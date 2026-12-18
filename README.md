@@ -14,8 +14,8 @@ A private Lean library for reusable econometric mathematics and substantial prob
 | Contribute a result | [Contribution guide](CONTRIBUTING.md) and [result template](templates/result-card.md) |
 | Review a mathematical proof | [Standards](STANDARDS.md) |
 | Understand versions and dependencies | [Versioning](VERSIONING.md) |
-| Find planned work | [Roadmap](ROADMAP.md) |
-| Reproduce the foundation checks | [Verification](docs/VERIFICATION.md) |
+| Find planned work | [Roadmap](ROADMAP.md) and [Bilinear migration plan](docs/MIGRATION.md) |
+| Reproduce the foundation checks | [Verification](docs/VERIFICATION.md) and [setup record](docs/verification/SETUP.md) |
 
 ## Reproduce the environment
 
