@@ -100,6 +100,8 @@ def imports_in(code: str, path: Path) -> list[tuple[bool, str]]:
     """Read one-line import commands in the project's maintained source style."""
     imports = []
     for line in code.splitlines():
+        if re.match(r"\s*(?:(?:public|private)\s+)?meta\s+import\b", line):
+            raise RuntimeError(f"Meta imports are unsupported in the scaffold inventory: {path}")
         match = re.match(r"\s*(?:(public|private)\s+)?import\s+(.+?)\s*$", line)
         if not match:
             if re.match(r"\s*(?:(?:public|private)\s+)?import\b", line):
