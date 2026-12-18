@@ -1,18 +1,20 @@
-# Instructions for ELU contributors and agents
+# ELU · instructions for new chats
 
-Read README.md, STANDARDS.md, VERSIONING.md, docs/WORKFLOW.md, and the relevant result card before implementation. ELU maintains eleven modules with 56 theorems, ten definitions, and two structures. See docs/results/P1-probability-utilities.md, docs/results/R1-regression-moments.md, and registry/results.json. The second migration is developed on `codex/regression-moments-migration`. The release preserves the existing mathematical scope.
+For Bilinear use **`codex/bilinear`** across sessions. The paper uses **`codex/development`** in its own checkout. For a different paper use its assigned branch. Read the [workflow](docs/WORKFLOW.md) for authorization, concurrency and integration, [version policy](VERSIONING.md) for releases and [standards](STANDARDS.md) plus the relevant result card for proof work.
 
-1. Preserve the intended statement. Inspect actual definitions, all assumptions, quantifier order, uniform constants, conditioning information, null sets, and boundary cases. Document scope changes before implementing them.
-2. Search the pinned Mathlib and compatible libraries first. Cite exact declarations and commits. Use familiar representations and the level of generality required by real applications.
-3. Keep data, primitive hypotheses, technical prerequisites, and open derived inputs distinct. Never put the desired conclusion in an assumption bundle and describe it as proved from primitive conditions.
-4. Maintained mathematical modules have no unfinished proofs or custom mathematical axioms. Only `propext`, `Classical.choice`, and `Quot.sound` may occur in their transitive axiom closure. Exploratory work must stay outside the public import closure.
-5. Give every admitted result a card, exact declaration inventory, source provenance, compiled application, and review record. A proposed declaration remains null until it exists. Label conditional implications and outstanding source inputs explicitly.
-6. The root imports every maintained ELU module. Every module and authored declaration must be registered and checked against its exact source hash and compiled defining module. Maintain nonempty mathematical audit coverage.
-7. Assign one editor to each file during parallel work. Agree on shared interfaces before splitting proof tasks. Review returned statements and compiled dependencies directly.
-8. Run `python3 scripts/check.py` before presenting proof changes as checked. Run appropriate inventory checks for documentation-only changes. Record commands actually completed, their revisions, and their limits.
-9. Keep Lean and Mathlib upgrades separate from mathematical changes. Commit exact dependency revisions and the manifest. Do not modify `.lake/packages` as a source of maintained work.
-10. Use `codex/` for agent-created branches. For concurrent projects, use independent clones or worktrees. Inspect the current branch and working tree before edits. Preserve other contributors' changes.
-11. Preserve Bilinear's original source files, snapshots, hashes, and verification records until the migration provenance mechanism is implemented and checked. Extraction is a new verification event. New evidence must not rewrite an earlier claim.
-12. Explain mathematical progress in plain language. Distinguish successful Lean checking, mathematical correspondence, and human review. Never attribute human sign-off to an agent.
+## Working agreement for every chat
 
-The user has authorized the private repository and revision branch. Routine local development and private Git operations within the assigned task can proceed. New collaborators, public visibility, licensing changes, and external messages remain separate owner decisions. These instructions do not override explicit user authorization.
+- Inspect `git status --short --branch` before editing. Preserve other work. Reuse the designated development branch across sessions. Switch from a clean main to the existing branch before editing. If another workstream is active, inspect it first.
+- Routine changes, targeted checks, coherent commits and substantive pushes to the existing working branch are authorized. A request to proceed authorizes the described work. Creating another branch, merging, tagging or publishing a release, upgrading Lean or Mathlib, changing access or visibility, or sending external messages each require explicit owner instruction. A standing milestone instruction covers its stated scope.
+- Use one agent for routine work. Split independent mathematical tasks or substantial reviews only when useful. Use focused checks while editing. Stop after the requested work and appropriate checks. Avoid repeated audits, polling, new reports or version bumps at routine checkpoints.
+- Run `python3 scripts/install_hooks.py` once in a new clone after checking out the development branch. GitHub requires a verified PR into main. Preserve active working branches. No direct main pushes.
+
+## Check what changed
+
+Run `python3 scripts/check.py dev ELU.Algebra.LeastSquares examples/LeastSquares.lean` with the actual affected modules and examples. Use `--inventory-only` for inventory changes. Use `python3 scripts/check.py integration` for a candidate and `python3 scripts/check.py release` for full local release evidence. Plain `python3 scripts/check.py` still runs full acceptance. No check publishes anything.
+
+## Mathematical safeguards
+
+- Search the pinned Mathlib first. Check exact definitions, hypotheses, quantifiers, uniformity, conditioning, null sets and boundary cases. Separate primitive hypotheses, technical conditions and unproved inputs. Document discrepancies before altering scope.
+- No unfinished proofs, custom axioms or Scratch imports. Only `propext`, `Classical.choice` and `Quot.sound` are allowed transitively. Root imports and the registry cover all modules, declarations and examples. Keep the result card, nonvacuous application and review status current. Distinguish targeted compilation, acceptance, mathematical correspondence and human review.
+- New ELU modules use `"source_provenance": {"kind": "native"}`. Keep historical extractions, source hashes and released evidence intact. Never edit maintained work in `.lake`. Preserve the pinned environment. Keep paper models, manuscript correspondence and private application material in their own repositories.

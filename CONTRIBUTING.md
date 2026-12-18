@@ -6,11 +6,11 @@ Start with [the workflow](docs/WORKFLOW.md), [standards](STANDARDS.md), and [ver
 
 Search the pinned dependencies for existing results. Prepare a result card using [the template](templates/result-card.md), state the intended mathematics, list dependencies, and show a real use case. Agree on the representation and boundary behavior before building a large API.
 
-Use a focused branch. Paper integration branches can coordinate several related contributions. Create independent worktrees when working on multiple branches locally. Keep one editor per file during parallel proof work and communicate changes to shared definitions early.
+Resume the existing branch assigned to the paper. For Bilinear use `codex/bilinear`. A separate workstream needs owner authorization for a new branch. Use independent worktrees for concurrent work. Keep one editor per file during parallel proof work and communicate changes to shared definitions early.
 
 ## Prepare review
 
-Add the Lean proof, docstrings, result inventory, and compiled examples together. State every new or strengthened assumption and every remaining open input. Run `python3 scripts/check.py` and the affected paper's acceptance command when changing its dependency or API. Preserve exact source and verification provenance when extracting work.
+Add the Lean proof, docstrings, result inventory, and compiled examples together. State every new or strengthened assumption and every remaining open input. Use the [verification levels](docs/VERIFICATION.md). Test affected downstream applications when changing a dependency or API. Preserve exact source and verification provenance when extracting work.
 
 Use the pull-request template to explain the resulting mathematical claim and checks. Keep dependency upgrades separate from proof development. A draft pull request can coordinate unfinished work, but its title and description must clearly state the unfinished status. Agents record their participation and their review limitations.
 

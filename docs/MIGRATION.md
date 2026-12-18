@@ -12,7 +12,7 @@ The plan below is the original proposal. Its [candidate inventory](../registry/m
 
 # Migration from Bilinear
 
-This plan belongs to the `codex/bilinear-revision` branch of Econometrics Lean Utilities. It records candidates for later extraction. No proof has been copied, moved, renamed or replaced, and Bilinear has no new dependency on ELU. Every destination declaration in the [candidate inventory](../registry/migration-candidates.json) is null until an actual declaration exists.
+The following is the original plan from the retired `codex/bilinear-revision` branch. For current work use the [workflow](WORKFLOW.md). It records candidates for later extraction. No proof has been copied, moved, renamed or replaced, and Bilinear has no new dependency on ELU. Every destination declaration in the [candidate inventory](../registry/migration-candidates.json) is null until an actual declaration exists.
 
 The source baseline is the private Bilinear repository at commit `f8e74d2c1f33151c5f1d2d417027b1cd65609911`. The inventory records exact file bytes, SHA-256 hashes, authored declarations and imports, checked against that commit and the clean working tree. Historical proof and verification records remain unchanged.
 

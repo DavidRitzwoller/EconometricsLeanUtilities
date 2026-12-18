@@ -2,7 +2,7 @@
 
 ## Foundation
 
-Establish the private ELU package, fixed Lean and Mathlib versions, local and CI verification, and the rules for mathematical development. Create `codex/bilinear-revision` for the first migration. The historical foundation contained zero mathematical results. The current library includes the probability API and the regression and conditional-moment group.
+Establish the private ELU package, fixed Lean and Mathlib versions, local and CI verification, and the rules for mathematical development. The original migration branches are retired. Follow the [current workflow](docs/WORKFLOW.md). The historical foundation contained zero mathematical results. The current library includes the probability API and the regression and conditional-moment group.
 
 ## First migration
 

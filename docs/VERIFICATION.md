@@ -1,10 +1,24 @@
 # Verification guide
 
-Run `python3 scripts/check.py` from the repository root. GitHub Actions uses the same command. For source and registry checks without Lean compilation, use `python3 scripts/check.py --inventory-only`.
+From the repository root, select the smallest check that answers the task.
+
+| Command | What passes |
+|---|---|
+| `python3 scripts/check.py dev ELU.Algebra.LeastSquares examples/LeastSquares.lean` | The requested modules and examples, including their required imports |
+| `python3 scripts/check.py --inventory-only` | Source, registry and dependency pins only |
+| `python3 scripts/check.py integration` | All ELU checks on the candidate. This is the PR gate |
+| `python3 scripts/check.py release` | Full acceptance in a clean checkout plus an ignored local report at `.lake/verification-<commit>.txt` |
+| `python3 scripts/check.py` | Original complete acceptance without generating a report |
+
+Use actual module names or paths and explicitly name relevant examples during development. An example importing the root can build the whole library. Development can use local Lake overrides. Remove them for integration and release. CI runs on PRs into main and manual dispatch only. Manual release checks print the transcript and report header to the job log. No mode tags or publishes anything.
+
+## New and extracted modules
+
+For an original proof, create a new module with the same declaration inventory, current source hash, root import, result card and meaningful example as any other maintained module. Set its registry field to `"source_provenance": {"kind": "native"}`. Cite any mathematical source in the result card. A future extraction from a different project needs a reviewed extraction format. Never label a copied module native.
 
 ## Coverage
 
-The library registry records every maintained module, its source hash, all authored mathematical declarations, and its original source provenance. The root must import every maintained module exactly once. The validator checks the complete source inventory and the approved namespace-and-internal-import transformation from each module’s recorded Bilinear baseline. Missing or extra files, declarations, and mappings are errors.
+The library registry records every maintained module, its source hash, all authored mathematical declarations, and its original source provenance. The root must import every maintained module exactly once. The validator checks the complete source inventory and the approved namespace-and-internal-import transformation for each extracted module against its recorded Bilinear baseline. Missing or extra files, declarations, and mappings are errors.
 
 The compiled audit loads theorem bodies through legacy imports and checks every ELU-origin declaration, including generated declarations. Public registry endpoints must exist in the expected defining module and have the recorded kind. Only `propext`, `Classical.choice`, and `Quot.sound` are permitted in transitive axiom closures. Source scans are supplementary.
 
@@ -16,7 +30,7 @@ The bundled `lake env leanchecker ELU` replays project declarations through Lean
 
 The paper pins a full ELU commit and records its own model correspondence. An extracted theorem remains the same mathematical result under its new ownership. Bilinear retains original proof bytes, historical ledgers and reports, and compatibility declarations. Its migration audit compares the elaborated historical statements with the imported interfaces.
 
-A paper's compiled transitive audit checks its use of ELU. ELU also receives a complete independent audit, examples, and kernel replay at the pinned commit. Reusing the same verified dependency cache saves disk space without changing source revisions. Record that cache use in the acceptance evidence.
+A paper's compiled transitive audit checks its use of ELU. Bilinear can reuse prior acceptance for a matching verified ELU pin during integration. Its complete acceptance and release paths always run ELU's audit, examples and replay. Reusing the same verified dependency cache saves disk space without changing source revisions. Record that cache use in the acceptance evidence.
 
 ## Evidence and limits
 

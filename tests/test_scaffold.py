@@ -215,6 +215,60 @@ class LibraryRegressionTests(unittest.TestCase):
         self.write_registry(self.registry)
         self.write("ELU.lean", ROOT_SOURCE + "public import ELU.Second\n")
 
+    def test_native_module_shares_inventory_and_source_checks(self) -> None:
+        self.add_second_source_revision()
+        module = self.registry["modules"][1]
+        module["source_provenance"] = {"kind": "native"}
+        self.write_registry(self.registry)
+        self.assertIn("2 authored theorems", self.validate())
+        original = (self.root / module["lean_file"]).read_text()
+        self.write(module["lean_file"], original.replace(":= rfl", ":= by rfl"))
+        with self.assertRaisesRegex(RuntimeError, "Source hash mismatch"):
+            self.validate()
+        self.write(module["lean_file"], original)
+        module["declarations"] = []
+        self.write_registry(self.registry)
+        with self.assertRaisesRegex(RuntimeError, "declaration inventory mismatch"):
+            self.validate()
+
+    def test_ambiguous_or_missing_provenance_is_rejected(self) -> None:
+        module = self.registry["modules"][0]
+        for provenance in [None, {}, {"kind": "other"}, dict(module["source_provenance"], kind="native")]:
+            with self.subTest(provenance=provenance):
+                module["source_provenance"] = provenance
+                self.write_registry(self.registry)
+                with self.assertRaisesRegex(RuntimeError, "Unreviewed extraction provenance"):
+                    self.validate()
+
+    def test_released_extraction_cannot_be_relabeled_native(self) -> None:
+        self.register_module("ELU/Algebra/FWL.lean", "module\nnamespace ELU\nend ELU\n")
+        self.write("ELU.lean", ROOT_SOURCE + "public import ELU.Algebra.FWL\n")
+        self.registry["modules"][-1]["source_provenance"] = {"kind": "native"}
+        self.write_registry(self.registry)
+        with self.assertRaisesRegex(RuntimeError, "cannot be relabeled"):
+            self.validate()
+
+    def test_version_must_be_numeric_and_match_lake(self) -> None:
+        self.write("lean-toolchain", check.LEAN_VERSION)
+        self.write("lake-manifest.json", json.dumps({
+            "name": "ELU", "packages": [
+                {"name": "mathlib", "type": "git", "rev": check.MATHLIB_REVISION}
+            ],
+        }))
+        for version in ["0.2.1", "0.3.0", "1.0.0", "1.0", "foo", "01.2.3"]:
+            with self.subTest(version=version):
+                self.write("lakefile.toml", f'name = "ELU"\nversion = "{version}"\n'
+                           f'[[require]]\nname = "mathlib"\nrev = "{check.MATHLIB_REVISION}"\n')
+                self.write_registry(dict(self.registry, package_version=version))
+                if version in ["0.2.1", "0.3.0", "1.0.0"]:
+                    check.check_pins()
+                    self.write_registry(self.registry)
+                    with self.assertRaisesRegex(RuntimeError, "differs from lakefile"):
+                        check.check_pins()
+                else:
+                    with self.assertRaisesRegex(RuntimeError, "numeric"):
+                        check.check_pins()
+
     def test_multiple_exact_source_revisions_preserve_each_original_record(self) -> None:
         first = json.loads(json.dumps(self.registry["modules"][0]))
         self.add_second_source_revision()

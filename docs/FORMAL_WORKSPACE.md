@@ -1,45 +1,33 @@
-# Formal research workspace
+# Lean formalization workspace
 
-This guide describes the common workflow for projects under `~/Dropbox/Work/Formal`. Its canonical tracked copy is `EconometricsLeanUtilities/docs/FORMAL_WORKSPACE.md`. A convenience copy lives at `Work/Formal/FORMALIZATION_WORKFLOW.md`. When changing the guide, update the tracked copy and refresh the convenience copy together.
+Start with the target repository’s `AGENTS.md` and `git status --short --branch`. Each repository carries its own instructions for fresh chats and coauthors. The full operating policy is in `EconometricsLeanUtilities/docs/WORKFLOW.md` under `~/Dropbox/Work/Formal`. In a standalone ELU clone use `docs/WORKFLOW.md`. Historical plans and release notes describe earlier stages.
 
-## Workspace map
+| Checkout | Active branch | Contents |
+|---|---|---|
+| EconometricsLeanUtilities | `codex/bilinear` | Reusable econometrics and probability proofs for this project |
+| Bilinear | `codex/development` | Model, assumptions, manuscript correspondence and applications |
+| Either repository | `main` | Accepted work, through verified pull requests only |
 
-| Location under Work/Formal | Purpose |
-|---|---|
-| `EconometricsLeanUtilities/` | Private shared library, package and namespace `ELU` |
-| `Bilinear/` | Formalization of Robust Inference for Bilinear Regression |
-| `Development/` when needed | Separate worktrees for concurrent mathematical work |
-| One directory per future paper | Its model, manuscript correspondence, application proofs, and verification |
+## Resume in a new chat
 
-The library repository is [DavidRitzwoller/EconometricsLeanUtilities](https://github.com/DavidRitzwoller/EconometricsLeanUtilities). Start with its README.md, AGENTS.md, docs/WORKFLOW.md, STANDARDS.md, and VERSIONING.md. Its initial revision branch is `codex/bilinear-revision`.
+A request to continue work means resume the designated branch. Inspect local changes and the last checkpoint. Keep unrelated work intact. Do not create a branch for the session. On this Mac, `~/.codex/AGENTS.md` points here for Formal work from other folders. The repository instructions travel with Git. An unrelated chat on another computer can be started with this sentence.
 
-## Begin a new paper
+> Read the Formal workspace and target repository AGENTS.md files, then resume the designated development branch. Use the development checks and stop at a checkpoint unless I request integration or release.
 
-1. Create a separate private paper repository and record the writing master. Preserve an exact manuscript snapshot and hash.
-2. Inventory intended theorem statements, primitive assumptions, external mathematical inputs, and open proof obligations. Review the statements before large-scale implementation.
-3. Select a compatible Lean version, exact Mathlib revision, and full ELU commit. Commit the toolchain, package configuration, and resolved manifest. An existing paper can remain on an earlier library version.
-4. Search the pinned libraries before proving new infrastructure. Put reusable mathematical results in ELU and paper applications in the paper repository.
-5. Define a single local and CI acceptance command. Include all maintained modules, compiled examples, a transitive axiom audit, and package kernel replay. Track mathematical correspondence separately from compilation.
-6. Record work in small reviewed milestones. Preserve prior evidence when the manuscript, assumptions, or formal statements change.
+In a fresh clone, check out the existing branch and run `python3 scripts/install_hooks.py` once. Do not replace custom hooks. Before the workflow changes reach main, clone or switch directly to the development branch.
 
-ELU now contains probability infrastructure, finite regression algebra, and conditional-moment tools, and Bilinear imports a full pinned ELU commit while preserving its original authored declarations through adapters. The revision branches record the proposals and successive migrations. Bilinear’s current catalog selects immutable records for each completed extraction. The source and toolchain remain pinned, with historical verification evidence preserved.
+## Daily routine
 
-## Work on several projects
+1. Work in the smallest relevant scope. Use `python3 scripts/check.py dev ELU.Algebra.LeastSquares examples/LeastSquares.lean` in ELU or `python3 scripts/check.py dev Bilinear.Algebra.FWL examples/ELURegressionConsumer.lean` in Bilinear, substituting the actual affected modules and examples.
+2. Update the relevant mathematical record or a short work-log entry. Keep records of assumptions, open inputs and verification separate. Commit coherent changes, push substantive checkpoints to the existing branch and stop. One agent is the default for routine work.
+3. Use `python3 scripts/check.py integration` at integration time. A pull request targeting main runs this gate. Avoid duplicating a passing run on identical inputs. Use `python3 scripts/check.py release` only for deliberate full evidence. The plain command remains full acceptance.
 
-Use independent clones or Git worktrees with separate working directories. Each contribution has a focused branch. Agent-created branches use `codex/`. An integration branch may coordinate a paper's related contributions, while accepted reusable results are merged back regularly.
+Obtain explicit owner instruction for new branches, merges, numbered releases, toolchain upgrades, access or visibility changes, and external communications. One authorization covers the described milestone. No automatic release follows a merge. Compatible changes accumulate until an intentional patch release.
 
-For terminal and editor integration, follow the pinned Lake development recipe in ELU's docs/WORKFLOW.md and Bilinear's docs/ELU_INTEGRATION.md. Local overrides are development aids. A submission records the actual full ELU commit and verifies without an override.
+## Start another paper
 
-Coauthors use their own clones, credentials, and assigned files. Fetch and merge reviewed changes through Git. Avoid simultaneous editing of one Dropbox working copy across computers. Branches share permissions, so project-confidential material stays in the appropriate paper repository.
+Keep a separate paper repository with a manuscript snapshot, result ledger and an assigned working branch. Add an ELU branch for independent shared work only when authorized. Give each paper its own exact ELU commit, Lean toolchain and Lake manifest. Use independent worktrees or clones for simultaneous checkouts. Coauthors use their own credentials and clones. Avoid simultaneous writes to a Dropbox checkout.
 
-## Preserve research evidence
+Copy the short working agreement from the tracked ELU `AGENTS.md` into the new repository and specify its branch, source, verification commands, and mathematical assumptions. Adapt the checks to that project. Keep reusable proofs in ELU, private applications in the paper, and published evidence intact. For a local override and safe pin update see Bilinear’s `docs/ELU_INTEGRATION.md`.
 
-A result can compile while its intended mathematical interpretation still needs review. Record statement status, proof status, actual commands, source and dependency commits, reviews, and outstanding inputs separately. An agent review is identified as such. An external citation becomes a proved input only when its actual formal theorem and hypotheses have been checked.
-
-Before moving verified code between repositories, record the old commit, source bytes and hashes, declaration names, target commit, and adapter proofs. Re-run both packages' verification and preserve historical reports. Do not update hashes merely to make an old verification claim pass against new code.
-
-## Release a paper milestone
-
-Use an immutable library commit, preserve the manuscript snapshot, and record the paper's exact source commit and dependency closure. Check both packages and inspect CI on those revisions. Follow ELU's version policy for library tags. No automatic library upgrade is required for an existing paper.
-
-Both repositories initially remain private under DavidRitzwoller. Private cross-repository CI needs explicit read-only authentication when the dependency is introduced. Collaborator invitations, an organization, public distribution, and licensing are owner decisions.
+This guide is mirrored from `EconometricsLeanUtilities/docs/FORMAL_WORKSPACE.md`. Update the tracked guide first and refresh this workspace copy when policy changes.

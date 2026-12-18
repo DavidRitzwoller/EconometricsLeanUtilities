@@ -1,34 +1,26 @@
-# Versions, compatibility, and releases
+# Versions and compatibility
 
-## Current status
+The current release is **v0.2.0**. Keep it and v0.1.0 immutable. Routine development and accepted integrations accumulate without changing the package version. Use the exact commit to identify the source between releases.
 
-The package version is `0.2.0`. It adds eight regression and conditional-moment modules to the unchanged three probability modules released in `0.1.0`. The earlier tag and evidence remain intact. Its tag is created after independent ELU and downstream Bilinear acceptance. Git tags and the migration verification record identify the exact released commit.
+| Decision | Example | When |
+|---|---|---|
+| Development checkpoint or merge | Unchanged | Normal work including compatible new proofs |
+| Patch release | 0.2.1 | Intentional collection of compatible improvements or repairs |
+| Minor release | 0.3.0 | Substantial new capability or significant interface change |
+| Stable release | 1.0.0 | Explicit decision on sustained API stability |
 
-The initial compatibility baseline is Lean `leanprover/lean4:v4.37.0` and Mathlib commit `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. The committed Lake manifest also records exact transitive revisions. A new library release must build in one coherent pinned environment with its downstream consumers.
+These examples describe our pre-1.0 policy. No milestone implies a bump. A release requires explicit owner instruction, including the intended version. An integration instruction alone does not authorize one.
 
-## Dependency selection
+## Pinning and compatibility
 
-Paper repositories record ELU by full commit SHA in their Lake configuration and commit the resolved manifest. Also record a release tag, when one exists, for human readers. Development may use an unreleased branch's exact commit after relevant checks. A branch name is a moving reference and cannot identify a reproducible submission by itself.
+Paper repositories commit a full ELU SHA and the resolved Lake manifest. A paper can use a checked, unreleased commit. Preserve its reachability. Do not rely on a branch name as a reproducibility identifier. The current Lean toolchain is `leanprover/lean4:v4.37.0` and Mathlib is `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Any upgrade is a separately authorized change.
 
-Local development may redirect an existing dependency to a worktree. Record the worktree commit and any dirty changes when reporting development checks. Release and paper-submission verification runs without local overrides and uses the committed dependency closure.
+Review names, binder order, types, definitions, notation, hypotheses, conclusions, constants, instances and simplification behavior. Narrowing a theorem with an extra premise changes compatibility. Document breaking changes and a downstream migration path. Keep old tags, checks and manifests intact.
 
-## Compatibility policy
+## When the owner commissions a release
 
-Before `1.0.0`, additive development may be released as a minor version. Breaking changes require a minor increment and a prominent migration note. Patch releases preserve public interfaces. After `1.0.0`, additive compatible results increment the minor version, compatible repairs increment the patch version, and incompatible changes increment the major version.
-
-Compatibility covers declaration names, parameter order, definitions, instances, notation, hypotheses, conclusions, and uniformity of constants. An added variance assumption can narrow a theorem's applicability even when its name stays the same. Default simplification behavior can affect downstream proofs and also needs review.
-
-Lean or Mathlib upgrades use a separate branch and a new compatibility record. Classify their version impact according to the actual API and required toolchain change. Preserve the old release and pins so papers can continue to use them.
-
-## Release process
-
-1. Complete the scoped mathematical results and their inventories, applications, and reviews.
-2. Update CHANGELOG.md with API changes, scope, open inputs, and migration instructions.
-3. Check a fresh checkout at the candidate commit with no local dependency overrides. Record any pinned dependency cache use.
-4. Run acceptance in ELU and affected paper repositories. Verify GitHub Actions on the exact candidate commit.
-5. Record the compatibility tuple, verification evidence, reviewer identities, and downstream commits.
-6. Tag an immutable version only after its scope and evidence are complete. Publish release notes inside the private repository.
-
-Release metadata may name a candidate commit whose source was checked before the later tag was created. Explain that relationship explicitly. Do not silently move tags or overwrite historical reports. If a flaw is discovered, issue a correction with its affected versions and mathematical consequences.
-
-Public visibility and selection of an open-source license are separate owner decisions. A private version tag does not authorize public distribution.
+1. Agree on its scope. Update `lakefile.toml`, `registry/results.json` and the changelog together on the working branch. Keep dependency upgrades separate.
+2. Integrate through an authorized verified PR. Check a clean exact checkout with no overrides. Use `python3 scripts/check.py release` in ELU and affected papers to collect missing evidence. Reuse an existing complete report only for identical source, environment and checks. An integration pass with skipped checks is insufficient on its own.
+3. Record exact commits, toolchain, manifests, commands, results, cache use, review status and outstanding mathematical inputs. The release command writes local evidence only.
+4. Confirm the approved version is unused and tag the verified commit. The local push guard requires `FORMAL_RELEASE_TAG` to match the explicitly authorized version tag for that push. Never set it persistently. Preserve published tags. Corrections get a new version.
+5. Publish the agreed notes and evidence inside the private repository when authorized. Public visibility, new access and licensing require separate decisions.

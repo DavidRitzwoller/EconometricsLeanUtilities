@@ -6,6 +6,8 @@ ELU contains eleven modules, 56 authored theorems, ten definitions, and two prop
 
 ## Start here
 
+For Bilinear work, resume `codex/bilinear`. In a fresh clone use `git switch codex/bilinear`, then `python3 scripts/install_hooks.py`. See [new chat instructions](AGENTS.md). Check just the current module and example with `python3 scripts/check.py dev ELU.Algebra.LeastSquares examples/LeastSquares.lean`. Integration and release are separate owner decisions.
+
 | Your task | Guide |
 |---|---|
 | Read the mathematical contracts and examples | [Probability utilities](docs/results/P1-probability-utilities.md) and [regression and moments](docs/results/R1-regression-moments.md) |
@@ -37,8 +39,9 @@ import ELU.Probability.ConditionalApproximation
 Install Git, Python 3.8 or later, and [elan](https://github.com/leanprover/elan). Authenticate with GitHub using an account with access to this private repository. From its parent directory, run the following commands.
 
 ```sh
-git clone git@github.com:DavidRitzwoller/EconometricsLeanUtilities.git
+git clone --branch codex/bilinear git@github.com:DavidRitzwoller/EconometricsLeanUtilities.git
 cd EconometricsLeanUtilities
+python3 scripts/install_hooks.py
 lake exe cache get
 python3 scripts/check.py
 ```

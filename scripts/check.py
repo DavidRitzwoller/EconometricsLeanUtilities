@@ -3,12 +3,11 @@
 
 Exact source inventories and extraction provenance complement the compiled
 module/declaration audit, transitive axiom checks, examples, and kernel replay.
-Each extraction preserves its own reviewed source revision and compiled coverage.
+Native modules share the same source and compiled checks as extracted modules.
 """
 
 from __future__ import annotations
 
-import argparse
 import hashlib
 import json
 import os
@@ -22,6 +21,16 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 LEAN_VERSION = "leanprover/lean4:v4.37.0"
 MATHLIB_REVISION = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+# These released modules have a historical source and cannot be relabeled native.
+EXTRACTED_MODULES = {
+    f"ELU/{area}/{name}.lean"
+    for area, names in (
+        ("Probability", ("Convergence", "ConditionalLaw", "ConditionalApproximation",
+                         "ConditionalExpectation", "ConditionalVariance", "IndependentVariance")),
+        ("Algebra", ("Centering", "Residualization", "LeastSquares", "FWL", "ScoreIdentity")),
+    )
+    for name in names
+}
 # Module roots supplied by Lean and the currently pinned dependency closure.
 # New dependency roots need review alongside the dependency declaration.
 DEPENDENCY_MODULE_ROOTS = {
@@ -136,9 +145,14 @@ def check_pins() -> None:
 
     configuration = (ROOT / "lakefile.toml").read_text()
     package_section = re.split(r"^\s*\[", configuration, maxsplit=1, flags=re.MULTILINE)[0]
-    if (quoted_field(package_section, "name") != "ELU"
-            or quoted_field(package_section, "version") != "0.2.0"):
-        raise RuntimeError("Expected the ELU 0.2.0 package")
+    if quoted_field(package_section, "name") != "ELU":
+        raise RuntimeError("Expected the ELU package")
+    version = quoted_field(package_section, "version")
+    if not re.fullmatch(r"(?:0|[1-9][0-9]*)(?:[.](?:0|[1-9][0-9]*)){2}", version):
+        raise RuntimeError("Expected a numeric major.minor.patch package version")
+    registry = json.loads((ROOT / "registry/results.json").read_text())
+    if registry.get("package_version") != version:
+        raise RuntimeError("Registry package version differs from lakefile.toml")
     requirements = re.findall(
         r"^\s*\[\[require\]\]\s*\n(.*?)(?=^\s*\[|\Z)",
         configuration, flags=re.MULTILINE | re.DOTALL,
@@ -174,7 +188,7 @@ def check_registered_modules(registry: dict, library_files: list[Path], codes: d
     This source inventory covers the admitted theorem/definition/structure style.
     A new declaration style must extend both this inventory and the compiled
     audit. Generated declarations are covered separately by the compiled audit.
-    Each module names its own exact source commit. The historical hashes are
+    Each extracted module names its original source commit. The historical hashes are
     reviewed trust seeds, not a claim of Git-object verification without a source
     checkout. The consuming paper separately checks its immutable archive.
     """
@@ -211,7 +225,12 @@ def check_registered_modules(registry: dict, library_files: list[Path], codes: d
         theorem_count += len(declarations)
         definition_count += len(definitions)
         provenance = record.get("source_provenance", {})
-        if (provenance.get("repository") != "https://github.com/DavidRitzwoller/Bilinear"
+        if provenance == {"kind": "native"}:
+            if relative in EXTRACTED_MODULES:
+                raise RuntimeError(f"Historical extraction cannot be relabeled native: {relative}")
+            continue
+        if (not isinstance(provenance, dict) or "kind" in provenance
+                or provenance.get("repository") != "https://github.com/DavidRitzwoller/Bilinear"
                 or not isinstance(provenance.get("commit"), str)
                 or not re.fullmatch(r"[0-9a-f]{40}", provenance["commit"])
                 or provenance["commit"] == "0" * 40
@@ -252,9 +271,8 @@ def check_registered_modules(registry: dict, library_files: list[Path], codes: d
 def check_inventory() -> None:
     """Validate the complete local source boundary and registered library."""
     registry = json.loads((ROOT / "registry/results.json").read_text())
-    if (registry.get("schema_version") != 2 or registry.get("stage") != "library"
-            or registry.get("package_version") != "0.2.0"):
-        raise RuntimeError("Expected registry schema 2 with stage 'library' and package version 0.2.0")
+    if registry.get("schema_version") != 2 or registry.get("stage") != "library":
+        raise RuntimeError("Expected registry schema 2 with stage 'library'")
     root_file = ROOT / "ELU.lean"
     local_files = []
     for directory, subdirectories, filenames in os.walk(ROOT):
@@ -353,20 +371,17 @@ def run(*args: str, reject_lean_warnings: bool = False) -> None:
             raise RuntimeError("Lean emitted a warning or error diagnostic during direct compilation")
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--inventory-only", action="store_true",
-        help="check source, imports, registry, and dependency pins without compiling Lean",
-    )
-    arguments = parser.parse_args()
-    if not arguments.inventory_only:
-        run(sys.executable, "-m", "unittest", "discover", "-s", "tests")
+def inventory() -> None:
     check_pins()
     check_inventory()
-    if arguments.inventory_only:
-        print("PASS: inventory checks only; Lean compilation and proof auditing were not run.")
-        return
+    print("PASS: inventory only. Lean compilation and proof auditing were not run.")
+
+
+def acceptance(*, integration: bool) -> None:
+    # ELU has no paper dependency or historical adapter replay to skip.
+    run(sys.executable, "-m", "unittest", "discover", "-s", "tests")
+    check_pins()
+    check_inventory()
     lake = shutil.which("lake")
     if lake is None:
         fallback = Path.home() / ".elan/bin/lake"
@@ -390,4 +405,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    from workflow import cli
+    cli(ROOT, "ELU", run, acceptance, inventory)
