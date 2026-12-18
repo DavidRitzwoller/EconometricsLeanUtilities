@@ -1,13 +1,13 @@
 # Instructions for ELU contributors and agents
 
-Read README.md, STANDARDS.md, VERSIONING.md, docs/WORKFLOW.md, and the relevant result card before implementation. Initial setup contains no ELU mathematical theorems. Bilinear migration planning is on `codex/bilinear-revision`.
+Read README.md, STANDARDS.md, VERSIONING.md, docs/WORKFLOW.md, and the relevant result card before implementation. ELU now maintains the three probability modules extracted from Bilinear, with 16 theorems and four definitions/structures. The mathematical scope is unchanged. See docs/results/P1-probability-utilities.md and registry/results.json. The migration is developed on `codex/bilinear-revision`.
 
 1. Preserve the intended statement. Inspect actual definitions, all assumptions, quantifier order, uniform constants, conditioning information, null sets, and boundary cases. Document scope changes before implementing them.
 2. Search the pinned Mathlib and compatible libraries first. Cite exact declarations and commits. Use familiar representations and the level of generality required by real applications.
 3. Keep data, primitive hypotheses, technical prerequisites, and open derived inputs distinct. Never put the desired conclusion in an assumption bundle and describe it as proved from primitive conditions.
 4. Maintained mathematical modules have no unfinished proofs or custom mathematical axioms. Only `propext`, `Classical.choice`, and `Quot.sound` may occur in their transitive axiom closure. Exploratory work must stay outside the public import closure.
 5. Give every admitted result a card, exact declaration inventory, source provenance, compiled application, and review record. A proposed declaration remains null until it exists. Label conditional implications and outstanding source inputs explicitly.
-6. The root imports every maintained ELU module. Extend the initial scaffold validator before admitting the first mathematical result. Zero declarations are acceptable only for the documented scaffold stage.
+6. The root imports every maintained ELU module. Every module and authored declaration must be registered and checked against its exact source hash and compiled defining module. Maintain nonempty mathematical audit coverage.
 7. Assign one editor to each file during parallel work. Agree on shared interfaces before splitting proof tasks. Review returned statements and compiled dependencies directly.
 8. Run `python3 scripts/check.py` before presenting proof changes as checked. Run appropriate inventory checks for documentation-only changes. Record commands actually completed, their revisions, and their limits.
 9. Keep Lean and Mathlib upgrades separate from mathematical changes. Commit exact dependency revisions and the manifest. Do not modify `.lake/packages` as a source of maintained work.

@@ -25,5 +25,5 @@ jobs:
           lint: false
           use-mathlib-cache: true
           use-github-cache: false
-      - name: Check scaffold inventory, build, axioms, examples, and kernel replay
+      - name: Check source, declarations, axioms, examples, and kernel replay
         run: python3 scripts/check.py

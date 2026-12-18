@@ -2,7 +2,7 @@
 
 ## Foundation
 
-Establish the private ELU package, fixed Lean and Mathlib versions, local and CI verification, and the rules for mathematical development. Create `codex/bilinear-revision` for the first migration. At this stage the library contains zero mathematical results.
+Establish the private ELU package, fixed Lean and Mathlib versions, local and CI verification, and the rules for mathematical development. Create `codex/bilinear-revision` for the first migration. The historical foundation contained zero mathematical results. The current library includes the first probability API.
 
 ## First migration
 

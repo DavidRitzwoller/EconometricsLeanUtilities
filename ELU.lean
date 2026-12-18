@@ -1,16 +1,16 @@
 /-
 Copyright (c) 2026 David Ritzwoller. All rights reserved.
 No license is granted for this project.
-Authors: David Ritzwoller
 -/
 module
 
-public import Mathlib.Basic.Real.Basic
+public import ELU.Probability.Convergence
+public import ELU.Probability.ConditionalLaw
+public import ELU.Probability.ConditionalApproximation
 
 /-!
 # Econometrics Lean Utilities
 
-This foundation entry point establishes the pinned environment. No mathematical
-results have yet been admitted to ELU. Future maintained ELU modules will all be
-publicly imported here and recorded in the result inventory.
+The public probability interface provides convergence and conditional-law
+representations. It does not establish a central limit theorem.
 -/

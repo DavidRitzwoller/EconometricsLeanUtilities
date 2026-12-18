@@ -1,6 +1,93 @@
 {
-  "schema_version": 1,
-  "stage": "scaffold",
-  "note": "No ELU mathematical results have been admitted. The compiled example uses Mathlib only. Extend the inventory and audit policy when admitting the first mathematical module.",
-  "results": []
+  "schema_version": 2,
+  "stage": "library",
+  "package_version": "0.1.0",
+  "authored_theorem_count": 16,
+  "definition_count": 4,
+  "modules": [
+    {
+      "lean_file": "ELU/Probability/Convergence.lean",
+      "source_sha256": "382100ba8355b965925d952c4e6d9e74ce0db58f920e6df234536b2a80654ac3",
+      "declarations": [
+        "ELU.array_tendsto_zero_zero",
+        "ELU.array_tendsto_zero_const",
+        "ELU.array_tendsto_zero_iff_tendstoInMeasure",
+        "ELU.array_tendsto_zero_of_rare_disagreement",
+        "ELU.array_tendsto_zero_div_of_scaled_lower_bound"
+      ],
+      "definitions": [
+        "ELU.ArrayTendstoInProbabilityZero"
+      ],
+      "source_provenance": {
+        "repository": "https://github.com/DavidRitzwoller/Bilinear",
+        "commit": "f8e74d2c1f33151c5f1d2d417027b1cd65609911",
+        "lean_file": "Bilinear/Probability/Convergence.lean",
+        "source_sha256": "018758a99c5c1392ffc6cc2167a4447646bdf3e69b491baf9ac806e373db8ebb",
+        "namespace_from": "Bilinear",
+        "namespace_to": "ELU",
+        "transformation": "namespace-and-internal-imports-only"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalLaw.lean",
+      "source_sha256": "08b86d7105af0a1b1da7c6f368fd8ba79d1f730b8cb47b23220c5893a8fc48b8",
+      "declarations": [
+        "ELU.measurable_kernel_cdf",
+        "ELU.measurable_rationalKernelCdfDistance",
+        "ELU.abs_cdf_sub_cdf_le_one",
+        "ELU.rationalKernelCdfDistance_mem_unitInterval",
+        "ELU.kernelCdfDistance_eq_rational",
+        "ELU.measurable_kernelCdfDistance",
+        "ELU.conditional_cdf_ae_eq",
+        "ELU.conditional_cdf_ae_eq_all_rat",
+        "ELU.measurable_conditional_gaussian_distance"
+      ],
+      "definitions": [
+        "ELU.rationalKernelCdfDistance",
+        "ELU.kernelCdfDistance"
+      ],
+      "source_provenance": {
+        "repository": "https://github.com/DavidRitzwoller/Bilinear",
+        "commit": "f8e74d2c1f33151c5f1d2d417027b1cd65609911",
+        "lean_file": "Bilinear/Probability/ConditionalLaw.lean",
+        "source_sha256": "768f6b4eb01085298a53ec8fc9f22537180f39ff86a7510b6c207611f88db1d9",
+        "namespace_from": "Bilinear",
+        "namespace_to": "ELU",
+        "transformation": "namespace-and-internal-imports-only"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalApproximation.lean",
+      "source_sha256": "5184f547342e7065da2ab59aa86724469e5bda4bf5314e5c11ea47ce9b247f3e",
+      "declarations": [
+        "ELU.array_conditional_gaussian_iff_tails",
+        "ELU.kernelCdfDistance_const_self"
+      ],
+      "definitions": [
+        "ELU.ArrayConditionalGaussianApproximation"
+      ],
+      "source_provenance": {
+        "repository": "https://github.com/DavidRitzwoller/Bilinear",
+        "commit": "f8e74d2c1f33151c5f1d2d417027b1cd65609911",
+        "lean_file": "Bilinear/Probability/ConditionalApproximation.lean",
+        "source_sha256": "20d6d14ebdc96ecf246a5e49381574e071412085870857ac8cc70ca3a0626e90",
+        "namespace_from": "Bilinear",
+        "namespace_to": "ELU",
+        "transformation": "namespace-and-internal-imports-only"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "P1",
+      "title": "Probability representation utilities",
+      "scope": "Varying-space convergence and measurable conditional-law representations. No central limit theorem or conditional Gaussian convergence theorem is proved.",
+      "lean_files": [
+        "ELU/Probability/Convergence.lean",
+        "ELU/Probability/ConditionalLaw.lean",
+        "ELU/Probability/ConditionalApproximation.lean"
+      ],
+      "result_card": "docs/results/P1-probability-utilities.md"
+    }
+  ]
 }

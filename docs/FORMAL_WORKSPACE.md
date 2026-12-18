@@ -22,13 +22,13 @@ The library repository is [DavidRitzwoller/EconometricsLeanUtilities](https://gi
 5. Define a single local and CI acceptance command. Include all maintained modules, compiled examples, a transitive axiom audit, and package kernel replay. Track mathematical correspondence separately from compilation.
 6. Record work in small reviewed milestones. Preserve prior evidence when the manuscript, assumptions, or formal statements change.
 
-At initial setup, Bilinear still uses its existing environment and proofs. ELU contains a checked package scaffold and no mathematical results. The revision branch records the proposed extraction. An actual paper dependency will be added during the first verified migration.
+ELU now contains the first probability API, and Bilinear imports a full pinned ELU commit while preserving its original authored declarations through adapters. The revision branch records the proposal and migration. The source and toolchain remain pinned, with historical verification evidence preserved.
 
 ## Work on several projects
 
 Use independent clones or Git worktrees with separate working directories. Each contribution has a focused branch. Agent-created branches use `codex/`. An integration branch may coordinate a paper's related contributions, while accepted reusable results are merged back regularly.
 
-For terminal and editor integration, follow the pinned Lake development recipe in ELU's docs/WORKFLOW.md. Local overrides are development aids. A submission records the actual full ELU commit and verifies without an override.
+For terminal and editor integration, follow the pinned Lake development recipe in ELU's docs/WORKFLOW.md and Bilinear's docs/ELU_INTEGRATION.md. Local overrides are development aids. A submission records the actual full ELU commit and verifies without an override.
 
 Coauthors use their own clones, credentials, and assigned files. Fetch and merge reviewed changes through Git. Avoid simultaneous editing of one Dropbox working copy across computers. Branches share permissions, so project-confidential material stays in the appropriate paper repository.
 

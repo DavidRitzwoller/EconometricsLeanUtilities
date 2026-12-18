@@ -4,7 +4,7 @@
 
 The direction is Lean → Mathlib → ELU → paper repositories. ELU must build without a private paper checkout. Paper applications import a full ELU commit and prove that their models satisfy its hypotheses.
 
-Use `ELU` as the package, library, and top-level namespace. Use subject-based module paths such as `ELU.Regression.FWL` and `ELU.Probability.ConditionalLaw`. These are planned examples. Create modules when actual content is admitted. Organize reusable APIs by mathematics and document source authors and theorem numbers alongside them.
+Use `ELU` as the package, library, and top-level namespace. Use subject-based module paths such as `ELU.Regression.FWL` and `ELU.Probability.ConditionalLaw`. The probability modules now exist. The regression path is a planned example. Create additional modules when actual content is admitted. Organize reusable APIs by mathematics and document source authors and theorem numbers alongside them.
 
 Use narrow imports in subject modules. `ELU.lean` imports every maintained mathematical module and is the complete library entry point. Tutorials and diagnostic scripts stay outside that entry point. Introduce cross-cutting notation or instances only when their downstream behavior is understood.
 
@@ -32,4 +32,4 @@ Large results receive their own blueprint and result card. They can initially li
 
 ## Initial decisions
 
-The owner chose the name ELU and private visibility. The initial GitHub owner remains DavidRitzwoller. The setup retains existing rights conventions and pins. No organization, new license, public site, external library dependency, or theorem release is introduced. The first migration branch prepares revision work without changing Bilinear's established proofs.
+The owner chose the name ELU and private visibility. The initial GitHub owner remains DavidRitzwoller. The setup retains existing rights conventions and pins. No organization, new license, public site, external library dependency, or theorem release is introduced. The first migration preserves Bilinear's established mathematical statements while moving the reusable implementations into ELU and retaining compatibility adapters.

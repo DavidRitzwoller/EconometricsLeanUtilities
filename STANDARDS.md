@@ -46,4 +46,4 @@ For a mathematical release, record the source commit, exact dependency closure, 
 
 Imported libraries remain part of the proof dependency closure. Audit all ELU declarations in ELU, and audit the paper's transitive dependencies in the paper. Replay each package separately. A paper's replay relative to imported ELU does not by itself recheck ELU's proofs.
 
-The foundation checks intentionally verify an empty scaffold. Before the first mathematical module is admitted, replace that stage with a complete maintained-module and declaration registry. Document any additional verification tools as planned until actually installed and run.
+The current library checks a complete maintained-module and declaration registry. The compiled audit checks recorded endpoint existence, kind, and defining module as well as all ELU transitive axioms. The initial empty-scaffold checks are preserved in their historical setup record. Document additional tools as planned until actually installed and run.

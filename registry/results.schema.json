@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ELU first mathematical admission registry",
+  "description": "Schema 2 records the first exact Bilinear extraction. The Python checker enforces inventory and provenance invariants without an external JSON Schema dependency. A later independent contribution must extend this reviewed provenance policy.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "stage",
+    "package_version",
+    "authored_theorem_count",
+    "definition_count",
+    "modules",
+    "results"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "stage": {
+      "const": "library"
+    },
+    "package_version": {
+      "const": "0.1.0"
+    },
+    "authored_theorem_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "definition_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "lean_file",
+          "source_sha256",
+          "declarations",
+          "definitions",
+          "source_provenance"
+        ],
+        "properties": {
+          "lean_file": {
+            "type": "string",
+            "pattern": "^ELU/.+\\.lean$"
+          },
+          "source_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "declarations": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^ELU\\.[A-Za-z_][A-Za-z0-9_]*$"
+            }
+          },
+          "definitions": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^ELU\\.[A-Za-z_][A-Za-z0-9_]*$"
+            }
+          },
+          "source_provenance": {
+            "type": "object",
+            "required": [
+              "repository",
+              "commit",
+              "lean_file",
+              "source_sha256",
+              "namespace_from",
+              "namespace_to",
+              "transformation"
+            ],
+            "properties": {
+              "repository": {
+                "const": "https://github.com/DavidRitzwoller/Bilinear"
+              },
+              "commit": {
+                "const": "f8e74d2c1f33151c5f1d2d417027b1cd65609911"
+              },
+              "lean_file": {
+                "type": "string",
+                "pattern": "^Bilinear/.+\\.lean$"
+              },
+              "source_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "namespace_from": {
+                "const": "Bilinear"
+              },
+              "namespace_to": {
+                "const": "ELU"
+              },
+              "transformation": {
+                "const": "namespace-and-internal-imports-only"
+              }
+            }
+          }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "scope",
+          "lean_files",
+          "result_card"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lean_files": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^ELU/.+\\.lean$"
+            }
+          },
+          "result_card": {
+            "type": "string",
+            "pattern": "^docs/results/.+\\.md$"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,4 +1,10 @@
-# Proposed migration from Bilinear
+# First migration status
+
+The first probability group is implemented as `ELU.Probability.Convergence`, `ELU.Probability.ConditionalLaw`, and `ELU.Probability.ConditionalApproximation`. The [result card](results/P1-probability-utilities.md) and [current registry](../registry/results.json) describe the admitted API. Bilinear retains its historical source bytes and uses compatibility adapters with a pinned ELU dependency. Acceptance evidence is recorded separately for the migration.
+
+The plan below is the original proposal. Its [candidate inventory](../registry/migration-candidates.json) remains an immutable planning record, so its null destinations and proposed statuses describe the proposal. The actual implementation and dependency mappings are recorded in the current library registry and Bilinear's `registry/migrations/ELU-P1.json`.
+
+# Migration from Bilinear
 
 This plan belongs to the `codex/bilinear-revision` branch of Econometrics Lean Utilities. It records candidates for later extraction. No proof has been copied, moved, renamed or replaced, and Bilinear has no new dependency on ELU. Every destination declaration in the [candidate inventory](../registry/migration-candidates.json) is null until an actual declaration exists.
 

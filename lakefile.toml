@@ -1,5 +1,5 @@
 name = "ELU"
-version = "0.1.0-dev"
+version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["ELU"]
 

@@ -2,24 +2,35 @@
 
 A private Lean library for reusable econometric mathematics and substantial probability results used in research papers.
 
-**Current state.** This repository contains the package foundation, verification tools, and development standards. It contains no ELU mathematical results yet. The smoke example checks that the pinned Lean and Mathlib environment can be used. The Bilinear extraction is planned on `codex/bilinear-revision`.
+The first probability API contains three modules, 16 authored theorems, two definitions, and two proposition-valued structures. It preserves the mathematical statements extracted from Bilinear at commit `f8e74d2c1f33151c5f1d2d417027b1cd65609911`. It supplies convergence-to-zero tools on varying probability spaces and measurable conditional CDF distances. The conditional Gaussian predicate specifies a target and does not establish a CLT.
 
 ## Start here
 
 | Your task | Guide |
 |---|---|
+| Read the mathematical contract and examples | [Probability utilities](docs/results/P1-probability-utilities.md) |
 | Understand the package and its boundaries | [Architecture](docs/ARCHITECTURE.md) |
 | Work on ELU and a paper together | [Development workflow](docs/WORKFLOW.md) |
 | Begin another formalization project | [Formal workspace guide](docs/FORMAL_WORKSPACE.md) |
 | Contribute a result | [Contribution guide](CONTRIBUTING.md) and [result template](templates/result-card.md) |
 | Review a mathematical proof | [Standards](STANDARDS.md) |
 | Understand versions and dependencies | [Versioning](VERSIONING.md) |
-| Find planned work | [Roadmap](ROADMAP.md) and [Bilinear migration plan](docs/MIGRATION.md) |
-| Reproduce the foundation checks | [Verification](docs/VERIFICATION.md) and [setup record](docs/verification/SETUP.md) |
+| Find planned work | [Roadmap](ROADMAP.md) and [migration plan](docs/MIGRATION.md) |
+| Reproduce the checks | [Verification](docs/VERIFICATION.md) |
+
+## Use the library
+
+```lean
+import ELU.Probability.Convergence
+import ELU.Probability.ConditionalLaw
+import ELU.Probability.ConditionalApproximation
+```
+
+`ELU.lean` imports all maintained modules. The exact declarations, source hashes, and original provenance are recorded in [the result registry](registry/results.json). Compiled examples under `examples/` show the current API and its scope.
 
 ## Reproduce the environment
 
-Install Git, Python 3.8 or later, and [elan](https://github.com/leanprover/elan). Authenticate with GitHub using an account that has access to this private repository. Then run the following commands from its parent directory.
+Install Git, Python 3.8 or later, and [elan](https://github.com/leanprover/elan). Authenticate with GitHub using an account with access to this private repository. From its parent directory, run the following commands.
 
 ```sh
 git clone git@github.com:DavidRitzwoller/EconometricsLeanUtilities.git
@@ -28,18 +39,16 @@ lake exe cache get
 python3 scripts/check.py
 ```
 
-The package pins Lean `4.37.0` and Mathlib commit `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`, matching the Bilinear baseline. Keep `lean-toolchain`, `lakefile.toml`, and `lake-manifest.json` together. Reproduction uses the committed manifest. Dependency updates are separate reviewed changes.
+Lean `4.37.0` and Mathlib commit `b19a33db3379b26e9dd8e640ee93c4f0548fca0a` remain pinned. Keep `lean-toolchain`, `lakefile.toml`, and `lake-manifest.json` together. Reproduction uses the committed manifest. Dependency updates are separate reviewed changes.
 
-The acceptance command runs validator regressions, validates the scaffold inventory, builds with warnings rejected, audits ELU declarations for transitive axioms, compiles examples, and runs the bundled Lean kernel replay. The empty scaffold is reported explicitly. Future admission of mathematical modules must add their result inventory and extend the scaffold validator.
+Acceptance runs validator regressions, checks every maintained module and declaration against the registry, builds with warnings rejected, audits transitive axioms, compiles examples, and replays ELU through Lean's kernel relative to pinned imports. Direct compiler checks inspect JSON diagnostic severity as well as the exit code.
 
-## Organization
+## Research applications
 
-`ELU.lean` is the public entry point. Future subject modules belong under `ELU/`. `docs/` explains design and verification, `templates/` supplies review forms, `registry/` records result status, and `examples/` contains compiled applications. Directories are added when their first maintained module is introduced.
-
-ELU supplies reusable results. Paper repositories supply their models, manuscript snapshots, theorem correspondence, and applications. The dependency direction is Mathlib → ELU → paper. ELU must build without access to a paper repository.
+ELU supplies reusable results. Paper repositories supply their models, manuscript snapshots, correspondence, and application proofs. The direction is Mathlib → ELU → paper. ELU builds without a paper checkout. Bilinear's migration record preserves old proof bytes and maps its compatibility declarations to a pinned ELU commit.
 
 ## Ownership and visibility
 
-Owner and initial maintainer is David Ritzwoller. The repository is private. Existing ownership conventions are retained and no open-source license is selected by this setup. See [rights and attribution](RIGHTS.md). Public release, access grants, and upstream submissions require the owner's instruction.
+Owner and initial maintainer is David Ritzwoller. This repository is private. Existing ownership conventions are retained and no open-source license has been selected. See [rights and attribution](RIGHTS.md). Public release, access grants, and upstream submissions require the owner's instruction.
 
-Package version `0.1.0-dev` denotes development. No mathematical release has been tagged.
+Package version `0.1.0` identifies the first probability API. Git tags and verification records identify released commits and the evidence for each claim.

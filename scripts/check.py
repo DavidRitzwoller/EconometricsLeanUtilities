@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Check the explicitly empty ELU scaffold locally and in CI.
+"""Check the registered ELU library locally and in CI.
 
-The first mathematical module needs a reviewed result schema and a nonempty
-declaration audit. Until then, an empty registry must not conceal project
-mathematics. Source scanning is supplementary to compilation and the axiom audit.
+Exact source inventories and extraction provenance complement the compiled
+module/declaration audit, transitive axiom checks, examples, and kernel replay.
+First admission extends the empty scaffold without reducing compiled coverage.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -101,7 +102,7 @@ def imports_in(code: str, path: Path) -> list[tuple[bool, str]]:
     imports = []
     for line in code.splitlines():
         if re.match(r"\s*(?:(?:public|private)\s+)?meta\s+import\b", line):
-            raise RuntimeError(f"Meta imports are unsupported in the scaffold inventory: {path}")
+            raise RuntimeError(f"Meta imports are unsupported in the source inventory: {path}")
         match = re.match(r"\s*(?:(public|private)\s+)?import\s+(.+?)\s*$", line)
         if not match:
             if re.match(r"\s*(?:(?:public|private)\s+)?import\b", line):
@@ -120,7 +121,7 @@ def check_pins() -> None:
         raise RuntimeError("Lean pin changed; review the toolchain migration separately")
 
     def quoted_field(section: str, field: str) -> str:
-        """Read the scaffold's simple quoted fields without a Python dependency.
+        """Read the package's simple quoted fields without a Python dependency.
 
         Lake validates the full TOML syntax during the build. A different TOML
         representation needs an explicit update to this narrow pin check.
@@ -130,20 +131,20 @@ def check_pins() -> None:
             section, flags=re.MULTILINE,
         )
         if len(matches) != 1:
-            raise RuntimeError(f"Expected one quoted {field} field in the scaffold Lake config")
+            raise RuntimeError(f"Expected one quoted {field} field in the Lake config")
         return matches[0]
 
     configuration = (ROOT / "lakefile.toml").read_text()
     package_section = re.split(r"^\s*\[", configuration, maxsplit=1, flags=re.MULTILINE)[0]
     if (quoted_field(package_section, "name") != "ELU"
-            or quoted_field(package_section, "version") != "0.1.0-dev"):
-        raise RuntimeError("Expected the ELU 0.1.0-dev scaffold package")
+            or quoted_field(package_section, "version") != "0.1.0"):
+        raise RuntimeError("Expected the ELU 0.1.0 package")
     requirements = re.findall(
         r"^\s*\[\[require\]\]\s*\n(.*?)(?=^\s*\[|\Z)",
         configuration, flags=re.MULTILINE | re.DOTALL,
     )
     if len(requirements) != 1 or quoted_field(requirements[0], "name") != "mathlib":
-        raise RuntimeError("The scaffold must have exactly the reviewed mathlib dependency")
+        raise RuntimeError("The package must have exactly the reviewed mathlib dependency")
     if quoted_field(requirements[0], "rev") != MATHLIB_REVISION:
         raise RuntimeError("mathlib declaration differs from the reviewed exact revision")
     manifest = json.loads((ROOT / "lake-manifest.json").read_text())
@@ -157,26 +158,98 @@ def check_pins() -> None:
         if package.get("type") != "git" or not re.fullmatch(
             r"[0-9a-f]{40}", package.get("rev", "")
         ):
-            raise RuntimeError("Every scaffold dependency must resolve to an exact Git commit")
+            raise RuntimeError("Every dependency must resolve to an exact Git commit")
     mathlib = [package for package in packages if package.get("name") == "mathlib"]
     if len(mathlib) != 1 or mathlib[0].get("rev") != MATHLIB_REVISION:
         raise RuntimeError("mathlib manifest revision differs from the dependency declaration")
 
 
-def check_inventory() -> None:
-    """Validate the empty stage and complete local import coverage.
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
 
-    A nonempty mathematical library must extend the registry and compiled audit
-    together. Do not merely remove this guard or exclude a module from imports.
+
+def check_registered_modules(registry: dict, library_files: list[Path], codes: dict) -> tuple[int, int]:
+    """Match authored declarations, exact source bytes, and extraction provenance.
+
+    This source inventory covers the admitted theorem/definition/structure style.
+    A new declaration style must extend both this inventory and the compiled
+    audit. Generated declarations are covered separately by the compiled audit.
     """
+    records = registry.get("modules")
+    if not isinstance(records, list) or not records:
+        raise RuntimeError("Library registry requires nonempty module records")
+    paths = [record.get("lean_file") for record in records]
+    expected = {str(path.relative_to(ROOT)) for path in library_files}
+    if len(set(paths)) != len(paths) or set(paths) != expected:
+        raise RuntimeError("Registry module coverage differs from maintained ELU modules")
+    all_names = []
+    theorem_count = definition_count = 0
+    for record in records:
+        relative = record["lean_file"]
+        path = ROOT / relative
+        data = path.read_bytes()
+        if record.get("source_sha256") != sha256_bytes(data):
+            raise RuntimeError(f"Source hash mismatch for {relative}")
+        code = codes[path]
+        found = list(re.finditer(
+            r"^(?:noncomputable\s+)?(theorem|def|structure)\s+([A-Za-z_][A-Za-z0-9_']*)\b",
+            code, flags=re.MULTILINE,
+        ))
+        if len(found) != len(list(DECLARATION.finditer(code))):
+            raise RuntimeError(f"Unsupported or unregistered declaration syntax in {relative}")
+        namespaces = re.findall(r"^namespace\s+(\S+)\s*$", code, flags=re.MULTILINE)
+        if namespaces != ["ELU"]:
+            raise RuntimeError(f"Expected one ELU namespace in {relative}")
+        declarations = ["ELU." + match[2] for match in found if match[1] == "theorem"]
+        definitions = ["ELU." + match[2] for match in found if match[1] != "theorem"]
+        if record.get("declarations") != declarations or record.get("definitions") != definitions:
+            raise RuntimeError(f"Authored declaration inventory mismatch for {relative}")
+        all_names.extend(declarations + definitions)
+        theorem_count += len(declarations)
+        definition_count += len(definitions)
+        provenance = record.get("source_provenance", {})
+        if (provenance.get("repository") != "https://github.com/DavidRitzwoller/Bilinear"
+                or provenance.get("commit") != "f8e74d2c1f33151c5f1d2d417027b1cd65609911"
+                or provenance.get("lean_file") != relative.replace("ELU/", "Bilinear/", 1)
+                or provenance.get("namespace_from") != "Bilinear"
+                or provenance.get("namespace_to") != "ELU"
+                or provenance.get("transformation") != "namespace-and-internal-imports-only"):
+            raise RuntimeError(f"Unreviewed extraction provenance for {relative}")
+        reconstructed = data.decode().replace("namespace ELU", "namespace Bilinear").replace(
+            "end ELU", "end Bilinear").replace("import ELU.", "import Bilinear.").encode()
+        if provenance.get("source_sha256") != sha256_bytes(reconstructed):
+            raise RuntimeError(f"Extracted source differs beyond namespace/import renaming in {relative}")
+    if len(set(all_names)) != len(all_names):
+        raise RuntimeError("Duplicate authored declaration across registry modules")
+    if (registry.get("authored_theorem_count") != theorem_count
+            or registry.get("definition_count") != definition_count):
+        raise RuntimeError("Registry authored declaration counts do not match the source inventory")
+    results = registry.get("results")
+    if not isinstance(results, list) or not results:
+        raise RuntimeError("Library registry requires a nonempty result-card inventory")
+    covered = set()
+    ids = []
+    for result in results:
+        ids.append(result.get("id"))
+        listed = result.get("lean_files")
+        if not isinstance(listed, list) or not listed or not set(listed) <= expected:
+            raise RuntimeError("Result card module coverage is invalid")
+        covered.update(listed)
+        card = Path(result.get("result_card", ""))
+        if (card.is_absolute() or ".." in card.parts or card.suffix != ".md"
+                or not (ROOT / card).is_file()):
+            raise RuntimeError("Result card path must identify a maintained Markdown file")
+    if covered != expected or None in ids or len(set(ids)) != len(ids):
+        raise RuntimeError("Result cards must uniquely identify and cover all maintained modules")
+    return theorem_count, definition_count
+
+
+def check_inventory() -> None:
+    """Validate the complete local source boundary and registered library."""
     registry = json.loads((ROOT / "registry/results.json").read_text())
-    if registry.get("schema_version") != 1 or registry.get("stage") != "scaffold":
-        raise RuntimeError("Expected registry schema 1 with explicit stage 'scaffold'")
-    if registry.get("results") != []:
-        raise RuntimeError(
-            "The scaffold registry must be empty; define and validate the result schema "
-            "before admitting mathematical results"
-        )
+    if (registry.get("schema_version") != 2 or registry.get("stage") != "library"
+            or registry.get("package_version") != "0.1.0"):
+        raise RuntimeError("Expected registry schema 2 with stage 'library' and package version 0.1.0")
     root_file = ROOT / "ELU.lean"
     local_files = []
     for directory, subdirectories, filenames in os.walk(ROOT):
@@ -194,7 +267,7 @@ def check_inventory() -> None:
                 raise RuntimeError(f"Lean source outside maintained locations: {relative}")
             local_files.append(path)
     if root_file not in local_files or ROOT / "scripts/Audit.lean" not in local_files:
-        raise RuntimeError("The scaffold requires ELU.lean and scripts/Audit.lean")
+        raise RuntimeError("The library requires ELU.lean and scripts/Audit.lean")
     library_files = sorted(path for path in local_files if path.relative_to(ROOT).parts[0] == "ELU")
     modules = {
         ".".join(path.relative_to(ROOT).with_suffix("").parts)
@@ -205,7 +278,7 @@ def check_inventory() -> None:
         path for path in local_files if path.relative_to(ROOT).parts[0] == "examples"
     )
     if not example_files:
-        raise RuntimeError("The scaffold needs a compiled environment smoke example")
+        raise RuntimeError("The library needs compiled usage examples")
     local_modules = {
         ".".join(path.relative_to(ROOT).with_suffix("").parts): path
         for path in local_files
@@ -243,15 +316,12 @@ def check_inventory() -> None:
             f"Root import mismatch; missing={sorted(modules-set(names))}, "
             f"extra={sorted(set(names)-modules)}"
         )
-    for path in source_files:
-        if DECLARATION.search(codes[path]):
-            raise RuntimeError(
-                f"Unregistered scaffold declaration in {path.relative_to(ROOT)}; "
-                "add the reviewed result schema and nonempty compiled audit together"
-            )
+    if DECLARATION.search(codes[root_file]):
+        raise RuntimeError("The public root must contain imports, not authored mathematical declarations")
+    theorem_count, definition_count = check_registered_modules(registry, library_files, codes)
     print(
-        f"PASS: scaffold inventory covers the root and {len(modules)} ELU submodules; "
-        "0 registered mathematical results.",
+        f"PASS: inventory covers the root and {len(modules)} ELU submodules; "
+        f"{theorem_count} authored theorems and {definition_count} definitions/structures.",
         flush=True,
     )
 
@@ -306,9 +376,9 @@ def main() -> None:
         run(lake, "env", "lean", "--json", "-DwarningAsError=true",
             str(example.relative_to(ROOT)), reject_lean_warnings=True)
     run(lake, "env", "leanchecker", "ELU")
-    print("PASS: ELU scaffold checks completed; 0 ELU mathematical results are claimed.", flush=True)
+    print("PASS: ELU library checks completed for the registered authored declarations.", flush=True)
     print(
-        "The smoke example checks the environment using mathlib. Kernel replay checks ELU "
+        "Examples check the registered interfaces. Kernel replay checks ELU "
         "relative to pinned imports; it is not a replay of all mathlib or an independent kernel.",
         flush=True,
     )
