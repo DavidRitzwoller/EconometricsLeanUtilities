@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 98,
+  "authored_theorem_count": 100,
   "definition_count": 21,
   "modules": [
     {
@@ -411,6 +411,18 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/WeightedProjection.lean",
+      "source_sha256": "090791c5658409f583d81867d363a1acb4618567d10e1eba744e64a6898d4ddb",
+      "declarations": [
+        "ELU.weighted_cross_integral",
+        "ELU.weighted_centered_sum_second"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -498,6 +510,15 @@
         "ELU/Probability/TripleProjection.lean"
       ],
       "result_card": "docs/results/P7-triple-projection.md"
+    },
+    {
+      "id": "P8",
+      "title": "Weighted centered sums",
+      "scope": "Second moment bound with heterogeneous weights and repeated index sets.",
+      "lean_files": [
+        "ELU/Probability/WeightedProjection.lean"
+      ],
+      "result_card": "docs/results/P8-weighted-projection.md"
     }
   ]
 }

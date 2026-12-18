@@ -13,6 +13,7 @@ public import ELU.Probability.ConditionalTransfer
 public import ELU.Probability.Hoeffding
 public import ELU.Probability.UStatistic
 public import ELU.Probability.TripleProjection
+public import ELU.Probability.WeightedProjection
 public import ELU.Probability.Replacement
 public import ELU.Probability.EfronStein
 public import ELU.Probability.QuadraticForm
