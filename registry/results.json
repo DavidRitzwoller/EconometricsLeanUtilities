@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 56,
+  "authored_theorem_count": 63,
   "definition_count": 12,
   "modules": [
     {
@@ -256,6 +256,43 @@
         "namespace_to": "ELU",
         "transformation": "namespace-and-internal-imports-only"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalRareEvents.lean",
+      "source_sha256": "9698a561c9140acd1c1a1572d253609ea17188b5f54ef64c9fe14d4746a74103",
+      "declarations": [
+        "ELU.conditional_event_tail_le",
+        "ELU.array_conditional_rare_events"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianSmoothing.lean",
+      "source_sha256": "a698692d026af5c080f5da6c0d7ffd11a542d349aa54bcce236f8fcc40b27449",
+      "declarations": [
+        "ELU.stdGaussian_cdf_increment",
+        "ELU.conditional_cdf_le_of_event",
+        "ELU.conditional_gaussian_smoothing"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalTransfer.lean",
+      "source_sha256": "12f94376f57de3e24e1a50b4793e92a9e194954a526c2764b06fd1dc0f4c054a",
+      "declarations": [
+        "ELU.array_conditional_gaussian_transfer",
+        "ELU.array_conditional_gaussian_transfer_scaled"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -285,6 +322,17 @@
         "ELU/Probability/IndependentVariance.lean"
       ],
       "result_card": "docs/results/R1-regression-moments.md"
+    },
+    {
+      "id": "P2",
+      "title": "Conditional Gaussian transfer",
+      "scope": "Finite smoothing and transfer for measurable statistics on varying probability spaces under a supplied leading approximation.",
+      "lean_files": [
+        "ELU/Probability/ConditionalRareEvents.lean",
+        "ELU/Probability/GaussianSmoothing.lean",
+        "ELU/Probability/ConditionalTransfer.lean"
+      ],
+      "result_card": "docs/results/P2-conditional-transfer.md"
     }
   ]
 }

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Prove conditional rare-event control, Gaussian smoothing and transfer under asymptotic equivalence and random normalization.
+
 - Reuse the assigned paper branch and require explicit integration and release decisions.
 - Support native ELU modules, targeted development checks, pull request verification and local release reports.
 

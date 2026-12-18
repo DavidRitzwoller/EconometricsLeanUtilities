@@ -14,7 +14,7 @@ Extract centering, residualization, least-squares comparison, FWL, and generic s
 
 ## Conditional Gaussian transfer
 
-Prove the finite smoothing bound and asymptotic conditional transfer theorem on varying probability spaces. Supply examples with all substantive premises proved. Bilinear supplies its normalized statistic, score approximation, leading-term Gaussian input, and random-scale conditions. This milestone alone does not prove its CLT.
+The [finite smoothing bound and conditional transfer theorem](docs/results/P2-conditional-transfer.md) are implemented on the development branch. Bilinear supplies its normalized statistic, score approximation, leading-term Gaussian input, and random-scale conditions. This milestone alone does not prove its CLT.
 
 ## Major probability inputs
 
