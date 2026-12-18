@@ -300,7 +300,8 @@ def main() -> None:
         lake = str(fallback)
     run(lake, "build", "--wfail")
     for diagnostic in sorted((ROOT / "scripts").rglob("*.lean")):
-        run(lake, "env", "lean", "-DwarningAsError=true", str(diagnostic.relative_to(ROOT)))
+        run(lake, "env", "lean", "--json", "-DwarningAsError=true",
+            str(diagnostic.relative_to(ROOT)), reject_lean_warnings=True)
     for example in sorted((ROOT / "examples").rglob("*.lean")):
         run(lake, "env", "lean", "--json", "-DwarningAsError=true",
             str(example.relative_to(ROOT)), reject_lean_warnings=True)
