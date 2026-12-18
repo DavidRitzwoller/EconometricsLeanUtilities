@@ -256,11 +256,26 @@ def check_inventory() -> None:
     )
 
 
-def run(*args: str) -> None:
+def run(*args: str, reject_lean_warnings: bool = False) -> None:
     print("+ " + " ".join(args), flush=True)
     environment = os.environ.copy()
     environment.setdefault("LEAN_NUM_THREADS", "1")
-    subprocess.run(args, cwd=ROOT, env=environment, check=True)
+    if not reject_lean_warnings:
+        subprocess.run(args, cwd=ROOT, env=environment, check=True)
+        return
+    completed = subprocess.run(
+        args, cwd=ROOT, env=environment, text=True,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    )
+    print(completed.stdout, end="", flush=True)
+    completed.check_returncode()
+    for line in completed.stdout.splitlines():
+        try:
+            diagnostic = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(diagnostic, dict) and diagnostic.get("severity") in {"warning", "error"}:
+            raise RuntimeError("Lean emitted a warning or error diagnostic during direct compilation")
 
 
 def main() -> None:
@@ -287,7 +302,8 @@ def main() -> None:
     for diagnostic in sorted((ROOT / "scripts").rglob("*.lean")):
         run(lake, "env", "lean", "-DwarningAsError=true", str(diagnostic.relative_to(ROOT)))
     for example in sorted((ROOT / "examples").rglob("*.lean")):
-        run(lake, "env", "lean", "-DwarningAsError=true", str(example.relative_to(ROOT)))
+        run(lake, "env", "lean", "--json", "-DwarningAsError=true",
+            str(example.relative_to(ROOT)), reject_lean_warnings=True)
     run(lake, "env", "leanchecker", "ELU")
     print("PASS: ELU scaffold checks completed; 0 ELU mathematical results are claimed.", flush=True)
     print(
