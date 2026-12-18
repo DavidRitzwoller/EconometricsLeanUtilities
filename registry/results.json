@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 71,
-  "definition_count": 15,
+  "authored_theorem_count": 82,
+  "definition_count": 19,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -325,6 +325,42 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/Replacement.lean",
+      "source_sha256": "30b0bf44790f29ed9cb0cbf83536024d092a5fa3774beca4bbf5cd4c334a4923",
+      "declarations": [
+        "ELU.exchangeBlock_preserving",
+        "ELU.independent_copies_law",
+        "ELU.resample_law",
+        "ELU.resample_memLp",
+        "ELU.exchangeBlock_integral",
+        "ELU.replacementEnergy_swap",
+        "ELU.replacementEnergy_union_le",
+        "ELU.replacementEnergy_le_sum"
+      ],
+      "definitions": [
+        "ELU.replaceBlock",
+        "ELU.exchangeBlock",
+        "ELU.resample",
+        "ELU.replacementEnergy"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/EfronStein.lean",
+      "source_sha256": "a104fa479c0bc2049f85ae831255acc45b9e06810fac38e78fe5399ac51e11a6",
+      "declarations": [
+        "ELU.resample_orthogonal",
+        "ELU.replacementEnergy_centered",
+        "ELU.efronStein_conditional"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -375,6 +411,16 @@
         "ELU/Probability/UStatistic.lean"
       ],
       "result_card": "docs/results/P3-u-statistics.md"
+    },
+    {
+      "id": "P4",
+      "title": "Conditional Efron–Stein",
+      "scope": "Expected conditional variance and single-coordinate replacements for independent finite families.",
+      "lean_files": [
+        "ELU/Probability/Replacement.lean",
+        "ELU/Probability/EfronStein.lean"
+      ],
+      "result_card": "docs/results/P4-efron-stein.md"
     }
   ]
 }

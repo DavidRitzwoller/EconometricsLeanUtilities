@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Prove the integrated conditional Efron–Stein inequality for independent coordinates.
+
 - Prove the order-two Hoeffding identity, degeneracy and exact iid U-statistic variance.
 
 - Prove conditional rare-event control, Gaussian smoothing and transfer under asymptotic equivalence and random normalization.

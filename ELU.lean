@@ -12,6 +12,8 @@ public import ELU.Probability.GaussianSmoothing
 public import ELU.Probability.ConditionalTransfer
 public import ELU.Probability.Hoeffding
 public import ELU.Probability.UStatistic
+public import ELU.Probability.Replacement
+public import ELU.Probability.EfronStein
 
 public import ELU.Algebra.Centering
 public import ELU.Algebra.Residualization
