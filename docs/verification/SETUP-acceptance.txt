@@ -1,15 +1,15 @@
 + /usr/local/opt/python@3.14/bin/python3.14 -m unittest discover -s tests
-........
+..........
 ----------------------------------------------------------------------
-Ran 8 tests in 0.147s
+Ran 10 tests in 0.052s
 
 OK
 PASS: scaffold inventory covers the root and 0 ELU submodules; 0 registered mathematical results.
 + /Users/davidritzwoller/.elan/bin/lake build --wfail
 Build completed successfully (1695 jobs).
-+ /Users/davidritzwoller/.elan/bin/lake env lean -DwarningAsError=true scripts/Audit.lean
-Scaffold audit passed with 0 ELU declarations and 0 kernel theorem declarations. No new mathematical result is claimed.
-+ /Users/davidritzwoller/.elan/bin/lake env lean -DwarningAsError=true examples/Smoke.lean
++ /Users/davidritzwoller/.elan/bin/lake env lean --json -DwarningAsError=true scripts/Audit.lean
+{"caption":"","data":"Scaffold audit passed with 0 ELU declarations and 0 kernel theorem declarations. No new mathematical result is claimed.","endPos":{"column":7,"line":16},"fileName":"scripts/Audit.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":16},"severity":"information"}
++ /Users/davidritzwoller/.elan/bin/lake env lean --json -DwarningAsError=true examples/Smoke.lean
 + /Users/davidritzwoller/.elan/bin/lake env leanchecker ELU
 PASS: ELU scaffold checks completed; 0 ELU mathematical results are claimed.
 The smoke example checks the environment using mathlib. Kernel replay checks ELU relative to pinned imports; it is not a replay of all mathlib or an independent kernel.

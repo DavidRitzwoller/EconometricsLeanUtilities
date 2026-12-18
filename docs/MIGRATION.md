@@ -89,3 +89,7 @@ The migration is accepted only when both projects and the statement-preservation
 At the recorded baseline, M1 has a closed proof and passed automated checks for `Bilinear.interpretation_sequence_ac`. Its scope includes selected jointly measurable actual conditional-mean versions satisfying coordinatewise AC and genuine Lebesgue-a.e. derivative assumptions, together with the explicitly authorized positive actual interaction variance. It derives the actual moment bounds and denominator control. It permits zero between variance. Human expert mathematical review remains separate from the recorded agent review and automated checks.
 
 M2 remains `not_started` with no main endpoint. The quantitative martingale Gaussian approximation E3 remains an open proof or compatible-library obligation, including its conditional application. The first probability group does not close either result. The proposed conditional Gaussian transfer milestone should be specified and proved after the extraction, with its leading-term Gaussian approximation remaining an explicit input until independently established.
+
+## Acceptance-driver detail discovered during setup
+
+ELU direct compiler calls inspect JSON diagnostic severity because the pinned compiler can return success for a deprecated-module warning even with `warningAsError`. Bilinear currently uses that option for its diagnostic and example calls. Extend its driver to enforce the same warning policy during migration. This does not change the checked mathematical statements or axiom closure.
