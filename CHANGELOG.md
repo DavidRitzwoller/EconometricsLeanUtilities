@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Prove the pair multiplicity and bound the second moment of the remainder for directed order-three sums.
+
 - Construct a common conditional mean across realizations of a law and prove finite iid reindexing.
 
 - Prove exact quadratic-form moments, a Gram identity and a tail bound under independence.

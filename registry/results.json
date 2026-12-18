@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 92,
-  "definition_count": 20,
+  "authored_theorem_count": 98,
+  "definition_count": 21,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -393,6 +393,24 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/TripleProjection.lean",
+      "source_sha256": "242df99f0c886b89b1e64a0e06c434ba7206f16d104af5ac9b1d6367817dda3e",
+      "declarations": [
+        "ELU.orderedTriples_sum",
+        "ELU.orderedTriples_pair",
+        "ELU.triple_orthogonal",
+        "ELU.triple_permutations",
+        "ELU.triple_sum_second",
+        "ELU.triple_projection_second"
+      ],
+      "definitions": [
+        "ELU.orderedTriples"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -471,6 +489,15 @@
         "ELU/Probability/ConditionalMeanLaw.lean"
       ],
       "result_card": "docs/results/P6-conditional-law.md"
+    },
+    {
+      "id": "P7",
+      "title": "Directed order-three projections",
+      "scope": "Pair multiplicity and second moment bound for the residual of an ordered triple sum under conditional centering.",
+      "lean_files": [
+        "ELU/Probability/TripleProjection.lean"
+      ],
+      "result_card": "docs/results/P7-triple-projection.md"
     }
   ]
 }
