@@ -78,6 +78,11 @@ class ScaffoldRegressionTests(unittest.TestCase):
                 self.write("ELU.lean", ROOT_SOURCE + f"public import {folder}.Helper\n")
                 with self.assertRaisesRegex(RuntimeError, "Library import outside audited ELU modules"):
                     self.validate()
+                for prefix in ["public meta import", "meta import"]:
+                    with self.subTest(prefix=prefix):
+                        self.write("ELU.lean", ROOT_SOURCE + f"{prefix} {folder}.Helper\n")
+                        with self.assertRaisesRegex(RuntimeError, "Meta imports are unsupported"):
+                            self.validate()
 
     def test_all_local_modules_need_exactly_one_public_root_import(self) -> None:
         self.write("ELU/Empty.lean", "module\n")
