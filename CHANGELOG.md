@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Construct a common conditional mean across realizations of a law and prove finite iid reindexing.
+
 - Prove exact quadratic-form moments, a Gram identity and a tail bound under independence.
 
 - Prove the integrated conditional Efron–Stein inequality for independent coordinates.

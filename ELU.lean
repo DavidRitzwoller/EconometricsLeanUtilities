@@ -15,6 +15,7 @@ public import ELU.Probability.UStatistic
 public import ELU.Probability.Replacement
 public import ELU.Probability.EfronStein
 public import ELU.Probability.QuadraticForm
+public import ELU.Probability.ConditionalMeanLaw
 
 public import ELU.Algebra.Centering
 public import ELU.Algebra.Residualization

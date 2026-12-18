@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 90,
+  "authored_theorem_count": 92,
   "definition_count": 20,
   "modules": [
     {
@@ -381,6 +381,18 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalMeanLaw.lean",
+      "source_sha256": "d7aaa5b264708720330a22f9fa7eb1eebd1617b3cb3ac35769e35885fb214412",
+      "declarations": [
+        "ELU.exists_common_condExp",
+        "ELU.iid_reindex_law"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -450,6 +462,15 @@
         "ELU/Probability/QuadraticForm.lean"
       ],
       "result_card": "docs/results/P5-quadratic-forms.md"
+    },
+    {
+      "id": "P6",
+      "title": "Common conditional means",
+      "scope": "Conditional means shared across realizations of one state law and finite iid reindexing.",
+      "lean_files": [
+        "ELU/Probability/ConditionalMeanLaw.lean"
+      ],
+      "result_card": "docs/results/P6-conditional-law.md"
     }
   ]
 }
