@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 82,
-  "definition_count": 19,
+  "authored_theorem_count": 90,
+  "definition_count": 20,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -361,6 +361,26 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticForm.lean",
+      "source_sha256": "a19ab4cb003f704cea86d286a60d310f534d3e9361b05d8ba3d9ffccc541d9e3",
+      "declarations": [
+        "ELU.product_memLp_two",
+        "ELU.covariance_shared_product",
+        "ELU.covariance_product_zero",
+        "ELU.variance_product_centered",
+        "ELU.quadraticValue_moments",
+        "ELU.quadraticValue_gram",
+        "ELU.quadraticValue_tail",
+        "ELU.independent_event_le"
+      ],
+      "definitions": [
+        "ELU.quadraticValue"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -421,6 +441,15 @@
         "ELU/Probability/EfronStein.lean"
       ],
       "result_card": "docs/results/P4-efron-stein.md"
+    },
+    {
+      "id": "P5",
+      "title": "Quadratic forms",
+      "scope": "Exact moments, Gram representation and Chebyshev bound for symmetric quadratic forms in centered independent observations.",
+      "lean_files": [
+        "ELU/Probability/QuadraticForm.lean"
+      ],
+      "result_card": "docs/results/P5-quadratic-forms.md"
     }
   ]
 }
