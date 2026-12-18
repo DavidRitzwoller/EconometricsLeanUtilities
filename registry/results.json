@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "stage": "scaffold",
+  "note": "No ELU mathematical results have been admitted. The compiled example uses Mathlib only. Extend the inventory and audit policy when admitting the first mathematical module.",
+  "results": []
+}

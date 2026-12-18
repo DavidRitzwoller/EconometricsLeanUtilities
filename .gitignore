@@ -1,0 +1,12 @@
+.DS_Store
+.lake/
+.elan/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.trace
+lake-manifest.overrides.json
+Scratch/
+
+# Keep the toolchain, package configuration, and resolved manifest tracked.
