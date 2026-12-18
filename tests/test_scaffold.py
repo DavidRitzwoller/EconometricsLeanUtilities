@@ -11,6 +11,7 @@ import io
 import json
 from pathlib import Path
 import tempfile
+import subprocess
 import unittest
 from unittest.mock import patch
 
@@ -120,6 +121,26 @@ class ScaffoldRegressionTests(unittest.TestCase):
         self.write("examples/Smoke.lean", "import ELU\nimport Scratch.Experiment\n")
         with self.assertRaisesRegex(RuntimeError, "Scratch import"):
             self.validate()
+
+
+    def test_direct_lean_compilation_rejects_warning_with_success_exit(self) -> None:
+        warning = json.dumps({"severity": "warning", "kind": "Lean.deprecatedModuleExt"})
+        completed = subprocess.CompletedProcess(["lean"], 0, warning + "\n")
+        with patch.object(check.subprocess, "run", return_value=completed), redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(RuntimeError, "warning or error diagnostic"):
+                check.run("lean", "--json", reject_lean_warnings=True)
+
+    def test_direct_lean_compilation_accepts_info_and_rejects_nonzero_exit(self) -> None:
+        for status in [0, 1]:
+            completed = subprocess.CompletedProcess(
+                ["lean"], status, json.dumps({"severity": "information"}) + "\n"
+            )
+            with self.subTest(status=status), patch.object(check.subprocess, "run", return_value=completed), redirect_stdout(io.StringIO()):
+                if status:
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        check.run("lean", "--json", reject_lean_warnings=True)
+                else:
+                    check.run("lean", "--json", reject_lean_warnings=True)
 
 
 if __name__ == "__main__":
