@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Prove the order-two Hoeffding identity, degeneracy and exact iid U-statistic variance.
+
 - Prove conditional rare-event control, Gaussian smoothing and transfer under asymptotic equivalence and random normalization.
 
 - Reuse the assigned paper branch and require explicit integration and release decisions.

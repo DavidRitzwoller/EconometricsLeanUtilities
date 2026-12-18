@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 63,
-  "definition_count": 12,
+  "authored_theorem_count": 71,
+  "definition_count": 15,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -293,6 +293,38 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/Hoeffding.lean",
+      "source_sha256": "26d7b5b3d94c9332ca92f069ce760716cfed1b7953d9caa62e8972374a7e49f9",
+      "declarations": [
+        "ELU.offDiag_sum_endpoints",
+        "ELU.offDiag_real_card",
+        "ELU.hoeffding_order_two",
+        "ELU.hoeffding_second_degenerate",
+        "ELU.ordered_pair_covariance_sum"
+      ],
+      "definitions": [
+        "ELU.uStatisticTwo",
+        "ELU.hoeffdingFirst",
+        "ELU.hoeffdingSecond"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/UStatistic.lean",
+      "source_sha256": "7319c29ea8b89fc98112362690bae280a02fc667a28a1218c8efbc821008f15a",
+      "declarations": [
+        "ELU.hoeffding_overlap",
+        "ELU.uStatisticTwo_moments",
+        "ELU.uStatisticTwo_symmetrize"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -333,6 +365,16 @@
         "ELU/Probability/ConditionalTransfer.lean"
       ],
       "result_card": "docs/results/P2-conditional-transfer.md"
+    },
+    {
+      "id": "P3",
+      "title": "Order-two U-statistics",
+      "scope": "Hoeffding decomposition, degeneracy, symmetrization and exact iid moments for symmetric kernels of order two.",
+      "lean_files": [
+        "ELU/Probability/Hoeffding.lean",
+        "ELU/Probability/UStatistic.lean"
+      ],
+      "result_card": "docs/results/P3-u-statistics.md"
     }
   ]
 }

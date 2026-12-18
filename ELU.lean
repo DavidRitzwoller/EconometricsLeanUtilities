@@ -10,6 +10,8 @@ public import ELU.Probability.ConditionalApproximation
 public import ELU.Probability.ConditionalRareEvents
 public import ELU.Probability.GaussianSmoothing
 public import ELU.Probability.ConditionalTransfer
+public import ELU.Probability.Hoeffding
+public import ELU.Probability.UStatistic
 
 public import ELU.Algebra.Centering
 public import ELU.Algebra.Residualization
