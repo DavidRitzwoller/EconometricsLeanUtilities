@@ -1,6 +1,6 @@
 # Instructions for ELU contributors and agents
 
-Read README.md, STANDARDS.md, VERSIONING.md, docs/WORKFLOW.md, and the relevant result card before implementation. ELU now maintains the three probability modules extracted from Bilinear, with 16 theorems and four definitions/structures. The mathematical scope is unchanged. See docs/results/P1-probability-utilities.md and registry/results.json. The migration is developed on `codex/bilinear-revision`.
+Read README.md, STANDARDS.md, VERSIONING.md, docs/WORKFLOW.md, and the relevant result card before implementation. ELU maintains eleven modules with 56 theorems, ten definitions, and two structures. See docs/results/P1-probability-utilities.md, docs/results/R1-regression-moments.md, and registry/results.json. The second migration is developed on `codex/regression-moments-migration`. The release preserves the existing mathematical scope.
 
 1. Preserve the intended statement. Inspect actual definitions, all assumptions, quantifier order, uniform constants, conditioning information, null sets, and boundary cases. Document scope changes before implementing them.
 2. Search the pinned Mathlib and compatible libraries first. Cite exact declarations and commits. Use familiar representations and the level of generality required by real applications.

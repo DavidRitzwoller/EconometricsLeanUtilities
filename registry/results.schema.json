@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "ELU first mathematical admission registry",
-  "description": "Schema 2 records the first exact Bilinear extraction. The Python checker enforces inventory and provenance invariants without an external JSON Schema dependency. A later independent contribution must extend this reviewed provenance policy.",
+  "title": "ELU extracted mathematical results registry",
+  "description": "Schema 2 records exact extractions with per-module immutable source commits. The Python checker enforces inventory and byte-reconstruction invariants without an external JSON Schema dependency. Historical hashes are reviewed trust seeds and source repositories independently check their archived bytes.",
   "type": "object",
   "required": [
     "schema_version",
@@ -20,7 +20,7 @@
       "const": "library"
     },
     "package_version": {
-      "const": "0.1.0"
+      "const": "0.2.0"
     },
     "authored_theorem_count": {
       "type": "integer",
@@ -83,7 +83,11 @@
                 "const": "https://github.com/DavidRitzwoller/Bilinear"
               },
               "commit": {
-                "const": "f8e74d2c1f33151c5f1d2d417027b1cd65609911"
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$",
+                "not": {
+                  "const": "0000000000000000000000000000000000000000"
+                }
               },
               "lean_file": {
                 "type": "string",

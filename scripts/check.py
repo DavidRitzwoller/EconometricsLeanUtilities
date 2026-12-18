@@ -3,7 +3,7 @@
 
 Exact source inventories and extraction provenance complement the compiled
 module/declaration audit, transitive axiom checks, examples, and kernel replay.
-First admission extends the empty scaffold without reducing compiled coverage.
+Each extraction preserves its own reviewed source revision and compiled coverage.
 """
 
 from __future__ import annotations
@@ -137,8 +137,8 @@ def check_pins() -> None:
     configuration = (ROOT / "lakefile.toml").read_text()
     package_section = re.split(r"^\s*\[", configuration, maxsplit=1, flags=re.MULTILINE)[0]
     if (quoted_field(package_section, "name") != "ELU"
-            or quoted_field(package_section, "version") != "0.1.0"):
-        raise RuntimeError("Expected the ELU 0.1.0 package")
+            or quoted_field(package_section, "version") != "0.2.0"):
+        raise RuntimeError("Expected the ELU 0.2.0 package")
     requirements = re.findall(
         r"^\s*\[\[require\]\]\s*\n(.*?)(?=^\s*\[|\Z)",
         configuration, flags=re.MULTILINE | re.DOTALL,
@@ -174,6 +174,9 @@ def check_registered_modules(registry: dict, library_files: list[Path], codes: d
     This source inventory covers the admitted theorem/definition/structure style.
     A new declaration style must extend both this inventory and the compiled
     audit. Generated declarations are covered separately by the compiled audit.
+    Each module names its own exact source commit. The historical hashes are
+    reviewed trust seeds, not a claim of Git-object verification without a source
+    checkout. The consuming paper separately checks its immutable archive.
     """
     records = registry.get("modules")
     if not isinstance(records, list) or not records:
@@ -209,7 +212,9 @@ def check_registered_modules(registry: dict, library_files: list[Path], codes: d
         definition_count += len(definitions)
         provenance = record.get("source_provenance", {})
         if (provenance.get("repository") != "https://github.com/DavidRitzwoller/Bilinear"
-                or provenance.get("commit") != "f8e74d2c1f33151c5f1d2d417027b1cd65609911"
+                or not isinstance(provenance.get("commit"), str)
+                or not re.fullmatch(r"[0-9a-f]{40}", provenance["commit"])
+                or provenance["commit"] == "0" * 40
                 or provenance.get("lean_file") != relative.replace("ELU/", "Bilinear/", 1)
                 or provenance.get("namespace_from") != "Bilinear"
                 or provenance.get("namespace_to") != "ELU"
@@ -248,8 +253,8 @@ def check_inventory() -> None:
     """Validate the complete local source boundary and registered library."""
     registry = json.loads((ROOT / "registry/results.json").read_text())
     if (registry.get("schema_version") != 2 or registry.get("stage") != "library"
-            or registry.get("package_version") != "0.1.0"):
-        raise RuntimeError("Expected registry schema 2 with stage 'library' and package version 0.1.0")
+            or registry.get("package_version") != "0.2.0"):
+        raise RuntimeError("Expected registry schema 2 with stage 'library' and package version 0.2.0")
     root_file = ROOT / "ELU.lean"
     local_files = []
     for directory, subdirectories, filenames in os.walk(ROOT):

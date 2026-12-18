@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "stage": "library",
-  "package_version": "0.1.0",
-  "authored_theorem_count": 16,
-  "definition_count": 4,
+  "package_version": "0.2.0",
+  "authored_theorem_count": 56,
+  "definition_count": 12,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -75,6 +75,187 @@
         "namespace_to": "ELU",
         "transformation": "namespace-and-internal-imports-only"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/Centering.lean",
+      "source_sha256": "f866cded7d9d7de3174e5e6652bd67d19b609b47d061c315963fe0a7f273e04e",
+      "declarations": [
+        "ELU.sampleMean_eq_expect",
+        "ELU.center_eq_balance",
+        "ELU.sum_center",
+        "ELU.sampleMean_center",
+        "ELU.center_idempotent",
+        "ELU.sampleMean_add",
+        "ELU.sampleMean_const",
+        "ELU.center_add_const"
+      ],
+      "definitions": [
+        "ELU.sampleMean",
+        "ELU.center"
+      ],
+      "source_provenance": {
+        "repository": "https://github.com/DavidRitzwoller/Bilinear",
+        "commit": "b628e1056715b5b43caeadf67b4c68dda1bd78cc",
+        "lean_file": "Bilinear/Algebra/Centering.lean",
+        "source_sha256": "5b2ce6cadbbe117ecc66f8734605fd1bbc0a4436fb497ebbf3851ab65b11b1e2",
+        "namespace_from": "Bilinear",
+        "namespace_to": "ELU",
+        "transformation": "namespace-and-internal-imports-only"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/Residualization.lean",
+      "source_sha256": "0a7fb1f859f2d26e5418c9f5bfd0cb989f935ae302b42bb7c6c3dce32f2d4941",
+      "declarations": [
+        "ELU.sum_residualize",
+        "ELU.sum_residualize_mul_center",
+        "ELU.sum_residualize_mul_treatment",
+        "ELU.sum_residualize_mul_exposure",
+        "ELU.sum_sq_residualize"
+      ],
+      "definitions": [
+        "ELU.residualize"
+      ],
+      "source_provenance": {
+        "repository": "https://github.com/DavidRitzwoller/Bilinear",
+        "commit": "b628e1056715b5b43caeadf67b4c68dda1bd78cc",
+        "lean_file": "Bilinear/Algebra/Residualization.lean",
+        "source_sha256": "ee606d9c1d5d6001ba8f846902a2748047f21d084545a488768409ca99a31bf4",
+        "namespace_from": "Bilinear",
+        "namespace_to": "ELU",
+        "transformation": "namespace-and-internal-imports-only"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/LeastSquares.lean",
+      "source_sha256": "10626c1b81e5e6665db4faf5c44454cb5074cc5e499a59a45bff1f7fe755bf64",
+      "declarations": [
+        "ELU.regressionLoss_eq_of_normal",
+        "ELU.regressionLoss_min_of_normal",
+        "ELU.regressionLoss_eq_iff_of_normal"
+      ],
+      "definitions": [
+        "ELU.regressionLoss"
+      ],
+      "source_provenance": {
+        "repository": "https://github.com/DavidRitzwoller/Bilinear",
+        "commit": "b628e1056715b5b43caeadf67b4c68dda1bd78cc",
+        "lean_file": "Bilinear/Algebra/LeastSquares.lean",
+        "source_sha256": "b51d3e66e636ab246cc889d8bd73fa5178afe1c488e97abd10c0414cc62f879b",
+        "namespace_from": "Bilinear",
+        "namespace_to": "ELU",
+        "transformation": "namespace-and-internal-imports-only"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/FWL.lean",
+      "source_sha256": "960c57eea2b8a5633372b35b878d54e766ebaf03be15ca4ad3340085d589e3fd",
+      "declarations": [
+        "ELU.sum_residualize_mul_residualize",
+        "ELU.fwl_residual_eq",
+        "ELU.fwl_normal_sum",
+        "ELU.fwl_normal_treatment",
+        "ELU.fwl_normal_exposure",
+        "ELU.regression_coefficients_eq_zero",
+        "ELU.fwl_minimizes",
+        "ELU.fwl_loss_eq_iff",
+        "ELU.fwl_minimizer_iff",
+        "ELU.fwl_exposure_iff"
+      ],
+      "definitions": [
+        "ELU.fwlExposure",
+        "ELU.fwlTreatment",
+        "ELU.fwlIntercept"
+      ],
+      "source_provenance": {
+        "repository": "https://github.com/DavidRitzwoller/Bilinear",
+        "commit": "b628e1056715b5b43caeadf67b4c68dda1bd78cc",
+        "lean_file": "Bilinear/Algebra/FWL.lean",
+        "source_sha256": "a7688301c4e2598aed5b5bfc74a030bbd3646e02cd1654ea709ccc6251c0cc2a",
+        "namespace_from": "Bilinear",
+        "namespace_to": "ELU",
+        "transformation": "namespace-and-internal-imports-only"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/ScoreIdentity.lean",
+      "source_sha256": "eb849b92f842cf62e6f287a041e24eb98a90ecded76cc8512c3729e114a6a447",
+      "declarations": [
+        "ELU.sum_residualize_mul_referenceResidual",
+        "ELU.fwlExposure_sub_eq_score",
+        "ELU.olsExposure_sub_eq_score",
+        "ELU.fwlExposure_sub_eq_normalized_score",
+        "ELU.olsExposure_sub_eq_normalized_score"
+      ],
+      "definitions": [
+        "ELU.referenceResidual"
+      ],
+      "source_provenance": {
+        "repository": "https://github.com/DavidRitzwoller/Bilinear",
+        "commit": "b628e1056715b5b43caeadf67b4c68dda1bd78cc",
+        "lean_file": "Bilinear/Algebra/ScoreIdentity.lean",
+        "source_sha256": "911dfb802b9098c26656108cf634ea255c6050214e3810cacc2d3cb286ab5287",
+        "namespace_from": "Bilinear",
+        "namespace_to": "ELU",
+        "transformation": "namespace-and-internal-imports-only"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalExpectation.lean",
+      "source_sha256": "61099dd6b9d40d3d26bed33ef32b05c101475c458dc959b3720f0dc2fdbb9f45",
+      "declarations": [
+        "ELU.condexp_sampleMean",
+        "ELU.condexp_center",
+        "ELU.condexp_sub_condexp",
+        "ELU.condexp_cauchySchwarz"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "repository": "https://github.com/DavidRitzwoller/Bilinear",
+        "commit": "b628e1056715b5b43caeadf67b4c68dda1bd78cc",
+        "lean_file": "Bilinear/Probability/ConditionalExpectation.lean",
+        "source_sha256": "2ef143fec48648622b93dd96117c5c2c77d229087027cdb8fb10bde8c382d282",
+        "namespace_from": "Bilinear",
+        "namespace_to": "ELU",
+        "transformation": "namespace-and-internal-imports-only"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalVariance.lean",
+      "source_sha256": "1140aa03eed3fe794f3535f61ae88cbfc1fa02f801d2cef4221612d75d93ab04",
+      "declarations": [
+        "ELU.integral_condexp_error_mul",
+        "ELU.integral_sq_sub_eq_condexp_decomposition",
+        "ELU.integral_condVar_eq_error_sq"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "repository": "https://github.com/DavidRitzwoller/Bilinear",
+        "commit": "b628e1056715b5b43caeadf67b4c68dda1bd78cc",
+        "lean_file": "Bilinear/Probability/ConditionalVariance.lean",
+        "source_sha256": "8fecd86cb5c9271287ce5e9f8ed55eb489a412466ad1917837f2397b4eeed185",
+        "namespace_from": "Bilinear",
+        "namespace_to": "ELU",
+        "transformation": "namespace-and-internal-imports-only"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/IndependentVariance.lean",
+      "source_sha256": "b37170ec73f1db19c02395dc165657db29b6654e0cbac765ba87db0fea639237",
+      "declarations": [
+        "ELU.condVar_eq_variance_of_indep",
+        "ELU.between_comparison_of_indep"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "repository": "https://github.com/DavidRitzwoller/Bilinear",
+        "commit": "b628e1056715b5b43caeadf67b4c68dda1bd78cc",
+        "lean_file": "Bilinear/Probability/IndependentVariance.lean",
+        "source_sha256": "6ab7dae8ed68b054448119661b4960d85ff0999e2dce2b0e93d2da08091a79c8",
+        "namespace_from": "Bilinear",
+        "namespace_to": "ELU",
+        "transformation": "namespace-and-internal-imports-only"
+      }
     }
   ],
   "results": [
@@ -88,6 +269,22 @@
         "ELU/Probability/ConditionalApproximation.lean"
       ],
       "result_card": "docs/results/P1-probability-utilities.md"
+    },
+    {
+      "id": "R1",
+      "title": "Finite regression and conditional moments",
+      "scope": "Exact finite regression with an intercept and two regressors, residualization and score identities, conditional expectation, and variance decompositions. No general matrix FWL theorem or asymptotic Gaussian result is added.",
+      "lean_files": [
+        "ELU/Algebra/Centering.lean",
+        "ELU/Algebra/Residualization.lean",
+        "ELU/Algebra/LeastSquares.lean",
+        "ELU/Algebra/FWL.lean",
+        "ELU/Algebra/ScoreIdentity.lean",
+        "ELU/Probability/ConditionalExpectation.lean",
+        "ELU/Probability/ConditionalVariance.lean",
+        "ELU/Probability/IndependentVariance.lean"
+      ],
+      "result_card": "docs/results/R1-regression-moments.md"
     }
   ]
 }

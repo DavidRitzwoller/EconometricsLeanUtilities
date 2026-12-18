@@ -10,7 +10,7 @@ Before starting, inspect the branch and working tree in every repository you wil
 
 Keep `main` as the accepted library foundation. Use a focused branch for each coherent mathematical contribution. Agent-created branches use the `codex/` prefix, such as `codex/bilinear-conditional-transfer`. A longer-lived integration branch can coordinate related unfinished work for a paper, provided completed reusable contributions return to `main` regularly.
 
-The initial integration branch is `codex/bilinear-revision`. It records the plan and first probability migration. The accepted mathematical contributions also flow into main.
+The initial integration branch was `codex/bilinear-revision`. The next focused branch is `codex/regression-moments-migration`. It records the plan and first probability migration. The accepted mathematical contributions also flow into main.
 
 Each paper can depend on a different full ELU commit. A paper can use a checked commit from an active branch when required. Record that unreleased status. A completed submission uses an immutable commit with complete relevant verification evidence. Updating the library's main branch never automatically changes a paper's committed dependency.
 

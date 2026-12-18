@@ -1,3 +1,9 @@
+# Second migration status
+
+Version 0.2.0 adds the eight regression and conditional-moment modules. The [R1 result card](results/R1-regression-moments.md) describes their scope. The earlier proposal and v0.1.0 verification records remain historical. Bilinear’s `registry/migrations/current.json` selects the current pinned dependency and immutable extraction records, preserving the original `ELU-P1.json` and adding `ELU-R1.json`.
+
+Bilinear retains eight short formula definitions to preserve existing proof-script unfolding behavior. The theorem proofs delegate to ELU, and type/body comparisons verify compatibility. No downstream paper theorem is strengthened or weakened.
+
 # First migration status
 
 The first probability group is implemented as `ELU.Probability.Convergence`, `ELU.Probability.ConditionalLaw`, and `ELU.Probability.ConditionalApproximation`. The [result card](results/P1-probability-utilities.md) and [current registry](../registry/results.json) describe the admitted API. Bilinear retains its historical source bytes and uses compatibility adapters with a pinned ELU dependency. Acceptance evidence is recorded separately for the migration.

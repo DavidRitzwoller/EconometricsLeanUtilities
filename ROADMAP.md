@@ -2,7 +2,7 @@
 
 ## Foundation
 
-Establish the private ELU package, fixed Lean and Mathlib versions, local and CI verification, and the rules for mathematical development. Create `codex/bilinear-revision` for the first migration. The historical foundation contained zero mathematical results. The current library includes the first probability API.
+Establish the private ELU package, fixed Lean and Mathlib versions, local and CI verification, and the rules for mathematical development. Create `codex/bilinear-revision` for the first migration. The historical foundation contained zero mathematical results. The current library includes the probability API and the regression and conditional-moment group.
 
 ## First migration
 
@@ -10,7 +10,7 @@ Inventory reusable Bilinear mathematics at a fixed source commit. Establish prov
 
 ## Regression algebra
 
-Extract centering, residualization, least-squares comparison, FWL, and generic score identities. Preserve the current finite-vector scope initially. General matrix FWL and weighted extensions are separate mathematical developments, after inspecting compatible existing libraries.
+Extract centering, residualization, least-squares comparison, FWL, and generic score identities. Preserve the current finite-vector scope initially. These eight modules are included in version 0.2.0 with their original scope. General matrix FWL and weighted extensions are separate mathematical developments, after inspecting compatible existing libraries.
 
 ## Conditional Gaussian transfer
 

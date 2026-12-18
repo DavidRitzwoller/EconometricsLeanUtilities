@@ -2,13 +2,13 @@
 
 A private Lean library for reusable econometric mathematics and substantial probability results used in research papers.
 
-The first probability API contains three modules, 16 authored theorems, two definitions, and two proposition-valued structures. It preserves the mathematical statements extracted from Bilinear at commit `f8e74d2c1f33151c5f1d2d417027b1cd65609911`. It supplies convergence-to-zero tools on varying probability spaces and measurable conditional CDF distances. The conditional Gaussian predicate specifies a target and does not establish a CLT.
+ELU contains eleven modules, 56 authored theorems, ten definitions, and two proposition-valued structures. The regression and conditional-moment migration adds 40 theorems and eight definitions to the first probability release. The first probability group comes from Bilinear commit `f8e74d2c1f33151c5f1d2d417027b1cd65609911`. The eight regression and conditional-moment modules come from `b628e1056715b5b43caeadf67b4c68dda1bd78cc`. Their statements and proof bodies are preserved apart from namespace and internal imports. It supplies convergence-to-zero tools on varying probability spaces and measurable conditional CDF distances. The conditional Gaussian predicate specifies a target and does not establish a CLT.
 
 ## Start here
 
 | Your task | Guide |
 |---|---|
-| Read the mathematical contract and examples | [Probability utilities](docs/results/P1-probability-utilities.md) |
+| Read the mathematical contracts and examples | [Probability utilities](docs/results/P1-probability-utilities.md) and [regression and moments](docs/results/R1-regression-moments.md) |
 | Understand the package and its boundaries | [Architecture](docs/ARCHITECTURE.md) |
 | Work on ELU and a paper together | [Development workflow](docs/WORKFLOW.md) |
 | Begin another formalization project | [Formal workspace guide](docs/FORMAL_WORKSPACE.md) |
@@ -21,6 +21,10 @@ The first probability API contains three modules, 16 authored theorems, two defi
 ## Use the library
 
 ```lean
+import ELU.Algebra.FWL
+import ELU.Algebra.ScoreIdentity
+import ELU.Probability.ConditionalExpectation
+import ELU.Probability.ConditionalVariance
 import ELU.Probability.Convergence
 import ELU.Probability.ConditionalLaw
 import ELU.Probability.ConditionalApproximation
@@ -51,4 +55,4 @@ ELU supplies reusable results. Paper repositories supply their models, manuscrip
 
 Owner and initial maintainer is David Ritzwoller. This repository is private. Existing ownership conventions are retained and no open-source license has been selected. See [rights and attribution](RIGHTS.md). Public release, access grants, and upstream submissions require the owner's instruction.
 
-Package version `0.1.0` identifies the first probability API. Git tags and verification records identify released commits and the evidence for each claim.
+Package version `0.2.0` adds finite regression algebra and conditional moments. FWL covers an intercept and two scalar regressors under explicit variation conditions. General matrix OLS is outside this release. Git tags and verification records identify released commits and the evidence for each claim.

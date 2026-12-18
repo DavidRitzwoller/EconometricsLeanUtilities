@@ -8,9 +8,19 @@ public import ELU.Probability.Convergence
 public import ELU.Probability.ConditionalLaw
 public import ELU.Probability.ConditionalApproximation
 
+public import ELU.Algebra.Centering
+public import ELU.Algebra.Residualization
+public import ELU.Algebra.LeastSquares
+public import ELU.Algebra.FWL
+public import ELU.Algebra.ScoreIdentity
+public import ELU.Probability.ConditionalExpectation
+public import ELU.Probability.ConditionalVariance
+public import ELU.Probability.IndependentVariance
+
 /-!
 # Econometrics Lean Utilities
 
-The public probability interface provides convergence and conditional-law
-representations. It does not establish a central limit theorem.
+The public interfaces provide finite regression algebra, conditional moments,
+convergence, and conditional-law representations. They do not establish a
+central limit theorem.
 -/

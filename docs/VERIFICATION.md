@@ -4,7 +4,7 @@ Run `python3 scripts/check.py` from the repository root. GitHub Actions uses the
 
 ## Coverage
 
-The library registry records every maintained module, its source hash, all authored mathematical declarations, and its original source provenance. The root must import every maintained module exactly once. The validator checks the complete source inventory and the approved namespace-and-internal-import transformation from the recorded Bilinear baseline. Missing or extra files, declarations, and mappings are errors.
+The library registry records every maintained module, its source hash, all authored mathematical declarations, and its original source provenance. The root must import every maintained module exactly once. The validator checks the complete source inventory and the approved namespace-and-internal-import transformation from each module’s recorded Bilinear baseline. Missing or extra files, declarations, and mappings are errors.
 
 The compiled audit loads theorem bodies through legacy imports and checks every ELU-origin declaration, including generated declarations. Public registry endpoints must exist in the expected defining module and have the recorded kind. Only `propext`, `Classical.choice`, and `Quot.sound` are permitted in transitive axiom closures. Source scans are supplementary.
 
@@ -20,6 +20,6 @@ A paper's compiled transitive audit checks its use of ELU. ELU also receives a c
 
 ## Evidence and limits
 
-The probability result card records the exact scope and examples. Verification records identify actual checked revisions and commands. Historical [setup evidence](verification/SETUP.md) describes the earlier empty scaffold and remains historical. The first migration has its own verification record.
+The probability result card records the exact scope and examples. Verification records identify actual checked revisions and commands. Historical [setup evidence](verification/SETUP.md) describes the earlier empty scaffold and remains historical. Both migrations have their own verification records. Bilinear’s current migration catalog preserves the earlier record and resolves its historical evidence through the appropriate immutable archives.
 
 Successful compilation proves the encoded statement. Mathematical correspondence and useful assumptions require separate review. The migrated Gaussian predicate is a target definition, and the random-scale result requires its lower bound a.e. at every sample size. No martingale approximation theorem, conditional transfer theorem, or paper CLT is established by this migration.

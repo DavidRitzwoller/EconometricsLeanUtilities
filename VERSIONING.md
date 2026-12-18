@@ -2,7 +2,7 @@
 
 ## Current status
 
-The package version is `0.1.0`. The first release contains the three probability modules extracted from Bilinear. Its tag is created after independent ELU and downstream Bilinear acceptance. Git tags and the migration verification record identify the exact released commit.
+The package version is `0.2.0`. It adds eight regression and conditional-moment modules to the unchanged three probability modules released in `0.1.0`. The earlier tag and evidence remain intact. Its tag is created after independent ELU and downstream Bilinear acceptance. Git tags and the migration verification record identify the exact released commit.
 
 The initial compatibility baseline is Lean `leanprover/lean4:v4.37.0` and Mathlib commit `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. The committed Lake manifest also records exact transitive revisions. A new library release must build in one coherent pinned environment with its downstream consumers.
 

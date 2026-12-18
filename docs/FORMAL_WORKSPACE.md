@@ -22,7 +22,7 @@ The library repository is [DavidRitzwoller/EconometricsLeanUtilities](https://gi
 5. Define a single local and CI acceptance command. Include all maintained modules, compiled examples, a transitive axiom audit, and package kernel replay. Track mathematical correspondence separately from compilation.
 6. Record work in small reviewed milestones. Preserve prior evidence when the manuscript, assumptions, or formal statements change.
 
-ELU now contains the first probability API, and Bilinear imports a full pinned ELU commit while preserving its original authored declarations through adapters. The revision branch records the proposal and migration. The source and toolchain remain pinned, with historical verification evidence preserved.
+ELU now contains probability infrastructure, finite regression algebra, and conditional-moment tools, and Bilinear imports a full pinned ELU commit while preserving its original authored declarations through adapters. The revision branches record the proposals and successive migrations. Bilinear’s current catalog selects immutable records for each completed extraction. The source and toolchain remain pinned, with historical verification evidence preserved.
 
 ## Work on several projects
 
