@@ -23,6 +23,9 @@ public import ELU.Probability.QuadraticForm
 public import ELU.Probability.QuadraticUpdate
 public import ELU.Probability.QuadraticMGF
 public import ELU.Probability.QuadraticTail
+public import ELU.Probability.PermutationMoments
+public import ELU.Probability.FiniteSampling
+public import ELU.Probability.HalfMean
 public import ELU.Probability.ConditionalMeanLaw
 public import ELU.Probability.PredictableVariance
 public import ELU.Probability.MartingaleFourth

@@ -12,6 +12,8 @@ The [Gaussian bounds card](docs/results/P10-gaussian-bounds.md) covers Taylor re
 
 [Common conditional means](docs/results/P6-conditional-law.md) constructs one measurable version for all realizations of a state law.
 
+[Permutation moments and sampling](docs/results/P12-permutation-moments.md) covers uniform permutations, independent draws and a second moment lower bound.
+
 [Quadratic forms](docs/results/P5-quadratic-forms.md) gives exact moments, a Chebyshev bound and exponential tails under absolute row bounds for independent centered inputs.
 
 [Conditional Efron–Stein](docs/results/P4-efron-stein.md) bounds expected conditional variance and third-order residual energy using independent replacements.

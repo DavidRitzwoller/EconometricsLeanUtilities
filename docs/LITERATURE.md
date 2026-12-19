@@ -13,6 +13,7 @@ Use this catalog for a cited theorem that a paper would otherwise take as a math
 | Doob threshold inequality | `Mathlib.Probability.Martingale.OptionalStopping` | `MeasureTheory.maximal_ineq` for nonnegative submartingales |
 | Weighted martingale isometry | [P11](results/P11-martingale-maximal.md) | Second moments on a subset, tested against a bounded predictable weight |
 | Doob second-moment inequality | [P11](results/P11-martingale-maximal.md) | Absolute partial sums, including conditioning on initial information |
+| Permutation moments and sampling | [P12](results/P12-permutation-moments.md) | Exchange identities, finite Monte Carlo averages and a half-mean probability lower bound |
 | Bounded quadratic forms | [P5](results/P5-quadratic-forms.md) | Native exponential estimate for symmetric matrices with controlled absolute row sums |
 | Gaussian derivatives and concentration | [P10](results/P10-gaussian-bounds.md) | Spatial Taylor bounds, variance changes and inverse quadratic weights |
 | Deterministic identities | [FiniteSums](../ELU/Algebra/FiniteSums.lean) and [TaylorCubic](../ELU/Analysis/TaylorCubic.lean) | Initial segments and scalar Taylor expansion, independent of probability |

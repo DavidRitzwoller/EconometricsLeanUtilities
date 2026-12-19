@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 238,
-  "definition_count": 63,
+  "authored_theorem_count": 247,
+  "definition_count": 64,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -997,6 +997,47 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/PermutationMoments.lean",
+      "source_sha256": "fa02111414453eb07618076f7d6dd1c724a04081f9b76bab54d7a49978a90073",
+      "declarations": [
+        "ELU.permLinear_swap",
+        "ELU.permLinear_exchange",
+        "ELU.permLinear_diagonal",
+        "ELU.permLinear_second_sum",
+        "ELU.permLinear_cube_step",
+        "ELU.permLinear_fourth_sum",
+        "ELU.permLinear_moments"
+      ],
+      "definitions": [
+        "ELU.permLinear"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteSampling.lean",
+      "source_sha256": "ab18c5787d640be2db9ff0e884926541275739d7a21f839bf1d50aa1338686b7",
+      "declarations": [
+        "ELU.finite_draws_tail"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/HalfMean.lean",
+      "source_sha256": "60648db2cc7b4b4bd18bd6129cf3c8742d13de745f690487b87dc73638aa579e",
+      "declarations": [
+        "ELU.half_mean_lower"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -1141,6 +1182,17 @@
         "ELU/Probability/MartingaleIsometry.lean"
       ],
       "result_card": "docs/results/P11-martingale-maximal.md"
+    },
+    {
+      "id": "P12",
+      "title": "Permutation moments and sampling",
+      "scope": "First, second and fourth moments for linear permutation statistics, finite Monte Carlo averaging and a half-mean probability lower bound.",
+      "lean_files": [
+        "ELU/Probability/PermutationMoments.lean",
+        "ELU/Probability/FiniteSampling.lean",
+        "ELU/Probability/HalfMean.lean"
+      ],
+      "result_card": "docs/results/P12-permutation-moments.md"
     },
     {
       "id": "L1",
