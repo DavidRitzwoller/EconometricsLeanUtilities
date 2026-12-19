@@ -182,6 +182,55 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def check_literature(registry: dict) -> None:
+    """Check ownership and status of cited results, separately from code provenance."""
+    modules = {m["lean_file"]: m for m in registry["modules"]}
+    owned = set()
+    for result in registry["results"]:
+        files = result["lean_files"]
+        paths = [p for p in files if p.startswith("ELU/Literature/")]
+        if not paths and "literature" not in result:
+            continue
+        key = result["id"]
+        entry = result.get("literature")
+        if not isinstance(entry, dict) or not re.fullmatch(r"L[1-9]\d*", key):
+            raise RuntimeError(f"{key}: use an L-number and literature metadata")
+        if not paths or len(paths) != len(files) or len(set(paths)) != len(paths) or owned.intersection(paths):
+            raise RuntimeError(f"{key}: literature modules need a single dedicated result card")
+        owned.update(paths)
+        folder = Path(paths[0]).parent
+        statement = str(folder / "Statement.lean")
+        if (folder.parent != Path("ELU/Literature") or statement not in paths
+                or any(Path(p).parent != folder for p in paths)):
+            raise RuntimeError(f"{key}: expected one Literature/<Key>/ folder with Statement.lean")
+        for field in ("source", "url", "locator", "specialization", "target", "example"):
+            if not isinstance(entry.get(field), str) or not entry[field].strip():
+                raise RuntimeError(f"{key}: missing literature field {field}")
+        if not re.fullmatch(r"https://\S+", entry["url"]):
+            raise RuntimeError(f"{key}: provide a stable HTTPS source URL")
+        if entry["target"] not in modules[statement]["definitions"]:
+            raise RuntimeError(f"{key}: target must be defined in {statement}")
+        example = Path(entry["example"])
+        if (example.parent != Path("examples") or example.suffix != ".lean"
+                or not (ROOT / example).is_file()):
+            raise RuntimeError(f"{key}: supply a maintained Lean example")
+        prefix = ".".join(folder.parts) + "."
+        imports = imports_in(lean_code((ROOT / example).read_text()), example)
+        if not any(name.startswith(prefix) for _, name in imports):
+            raise RuntimeError(f"{key}: example must import the literature family")
+        if entry.get("review") not in ("pending", "agent_reviewed", "human_reviewed"):
+            raise RuntimeError(f"{key}: record review separately from proof status")
+        status = entry.get("proof_status")
+        if status not in ("not_started", "in_progress", "conditional", "closed") or "proof_endpoint" not in entry:
+            raise RuntimeError(f"{key}: record proof status and endpoint")
+        endpoint = entry["proof_endpoint"]
+        if status == "closed":
+            if not any(endpoint in modules[p]["declarations"] for p in paths):
+                raise RuntimeError(f"{key}: closed requires a theorem in this family")
+        elif endpoint is not None:
+            raise RuntimeError(f"{key}: leave the endpoint null until the proof is closed")
+
+
 def check_registered_modules(registry: dict, library_files: list[Path], codes: dict) -> tuple[int, int]:
     """Match authored declarations, exact source bytes, and extraction provenance.
 
@@ -265,6 +314,7 @@ def check_registered_modules(registry: dict, library_files: list[Path], codes: d
             raise RuntimeError("Result card path must identify a maintained Markdown file")
     if covered != expected or None in ids or len(set(ids)) != len(ids):
         raise RuntimeError("Result cards must uniquely identify and cover all maintained modules")
+    check_literature(registry)
     return theorem_count, definition_count
 
 

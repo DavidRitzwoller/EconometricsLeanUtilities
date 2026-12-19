@@ -13,6 +13,10 @@ For Bilinear use **`codex/bilinear`** across sessions. The paper uses **`codex/d
 
 Run `python3 scripts/check.py dev ELU.Algebra.LeastSquares examples/LeastSquares.lean` with the actual affected modules and examples. Use `--inventory-only` for inventory changes. Use `python3 scripts/check.py integration` for a candidate and `python3 scripts/check.py release` for full local release evidence. Plain `python3 scripts/check.py` still runs full acceptance. No check publishes anything.
 
+## Cited theorems
+
+For a substantial result from another paper, read [the literature workflow](docs/LITERATURE.md) and the relevant L-card before editing. Use `ELU/Literature/<Key>/` for the statement and its proofs. Keep general tools in subject modules. Preserve explicit open hypotheses and update the proof blueprint, example and registry together.
+
 ## Mathematical safeguards
 
 - Search the pinned Mathlib first. Check exact definitions, hypotheses, quantifiers, uniformity, conditioning, null sets and boundary cases. Separate primitive hypotheses, technical conditions and unproved inputs. Document discrepancies before altering scope.

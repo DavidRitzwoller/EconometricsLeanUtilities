@@ -21,6 +21,11 @@ public import ELU.Probability.ThirdEfronStein
 public import ELU.Probability.QuadraticForm
 public import ELU.Probability.ConditionalMeanLaw
 public import ELU.Probability.PredictableVariance
+public import ELU.Probability.MartingaleFourth
+public import ELU.Probability.FourthMomentTransfer
+public import ELU.Literature.Haeusler.Statement
+public import ELU.Literature.Haeusler.Stopping
+public import ELU.Literature.Haeusler.Reduction
 public import ELU.Probability.Haeusler
 public import ELU.Probability.GaussianScale
 public import ELU.Probability.MartingaleApproximation

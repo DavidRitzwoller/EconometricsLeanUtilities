@@ -14,7 +14,7 @@ Maintained modules contain completed proofs. Their transitive axiom closures mus
 
 Source scans provide an early diagnostic. The compiled environment audit is the trust check for transitive axioms. The bundled `leanchecker` replays project declarations through Lean's own kernel relative to pinned imports. It does not provide an independently implemented kernel or a fresh replay of all Mathlib.
 
-Open literature results can be specified in documentation. Consequences may be proved with a clearly named theorem hypothesis and recorded as conditional. A literature citation does not create a verified formal dependency.
+For substantial cited theorems follow the [literature workflow](docs/LITERATURE.md). An open result may be defined as a named proposition. Consequences may be proved with a clearly named theorem hypothesis and recorded as conditional. A literature citation does not create a verified formal dependency.
 
 ## Examples and applicability
 

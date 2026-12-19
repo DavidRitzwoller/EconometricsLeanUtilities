@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 124,
-  "definition_count": 32,
+  "authored_theorem_count": 135,
+  "definition_count": 35,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -484,14 +484,12 @@
     },
     {
       "lean_file": "ELU/Probability/Haeusler.lean",
-      "source_sha256": "dfa8f534dfbe1aeebacc652c21a2873d8775ffe5451fa571dba541731b089a50",
+      "source_sha256": "3e4db848c13c359712fe2e783e2e8e64ca408d6d4d388a0001e9aee5691f783e",
       "declarations": [
         "ELU.haeusler_of_history",
         "ELU.haeusler_at_scale"
       ],
-      "definitions": [
-        "ELU.HaeuslerFourth"
-      ],
+      "definitions": [],
       "source_provenance": {
         "kind": "native"
       }
@@ -518,6 +516,74 @@
         "ELU.array_gaussian_of_sections"
       ],
       "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MartingaleFourth.lean",
+      "source_sha256": "ab1fdec5fc0d4e42ba1510a3f8cfaed93b52bd68c484f45ff688374698853c37",
+      "declarations": [
+        "ELU.fourth_step",
+        "ELU.sum_square_lp",
+        "ELU.fourth_potential",
+        "ELU.martingale_fourth_realized",
+        "ELU.predictable_mask",
+        "ELU.martingale_fourth_predictable"
+      ],
+      "definitions": [
+        "ELU.predictableTotal"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FourthMomentTransfer.lean",
+      "source_sha256": "9891fa5b1e7b0a6e2467ddf4ffd0630192ead9d3a9ec003a8bff51fc119c91d1",
+      "declarations": [
+        "ELU.gaussian_transfer_fourth"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Statement.lean",
+      "source_sha256": "7877b8b2bdd4122858dd9501e88bcc6d68eb38fb6eb1d1f4e07f65c324285aeb",
+      "declarations": [],
+      "definitions": [
+        "ELU.HaeuslerFourth"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Stopping.lean",
+      "source_sha256": "71a75cf31e2a22f6ee376ebd6f016bb90cf0796e300251dd3c5389717eea6a8a",
+      "declarations": [
+        "ELU.varianceCrossed_measurable",
+        "ELU.variance_crossing_bounds",
+        "ELU.haeusler_stopping"
+      ],
+      "definitions": [
+        "ELU.varianceCrossed"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Reduction.lean",
+      "source_sha256": "79078703c5558bb8e1407c20d69e5b362544b0828da4f6c346435584dcdedcff",
+      "declarations": [
+        "ELU.haeusler_of_bounded"
+      ],
+      "definitions": [
+        "ELU.HaeuslerBounded"
+      ],
       "source_provenance": {
         "kind": "native"
       }
@@ -574,7 +640,7 @@
     },
     {
       "id": "P4",
-      "title": "Conditional Efron\u2013Stein",
+      "title": "Conditional Efron–Stein",
       "scope": "Conditional variance and third-order residual energy for independent finite families, using one independent copy for all replacements.",
       "lean_files": [
         "ELU/Probability/Replacement.lean",
@@ -628,9 +694,33 @@
         "ELU/Probability/PredictableVariance.lean",
         "ELU/Probability/Haeusler.lean",
         "ELU/Probability/GaussianScale.lean",
-        "ELU/Probability/MartingaleApproximation.lean"
+        "ELU/Probability/MartingaleApproximation.lean",
+        "ELU/Probability/MartingaleFourth.lean",
+        "ELU/Probability/FourthMomentTransfer.lean"
       ],
       "result_card": "docs/results/P9-martingale-approximation.md"
+    },
+    {
+      "id": "L1",
+      "title": "Haeusler’s fourth-moment martingale bound",
+      "scope": "The p = 2 statement and a reduction to bounded predictable variation. The quantitative approximation remains open.",
+      "lean_files": [
+        "ELU/Literature/Haeusler/Statement.lean",
+        "ELU/Literature/Haeusler/Stopping.lean",
+        "ELU/Literature/Haeusler/Reduction.lean"
+      ],
+      "result_card": "docs/results/L1-haeusler.md",
+      "literature": {
+        "source": "Jean-Christophe Mourrat (2013), On the rate of convergence in the martingale central limit theorem, citing Haeusler (1988)",
+        "url": "https://arxiv.org/pdf/1103.5050v2#page=2",
+        "locator": "Theorem 1.1, equation (1.3)",
+        "specialization": "p = 2, positive variance, finite fourth moments, fifth-power error",
+        "target": "ELU.HaeuslerFourth",
+        "example": "examples/Haeusler.lean",
+        "proof_status": "in_progress",
+        "proof_endpoint": null,
+        "review": "pending"
+      }
     }
   ]
 }

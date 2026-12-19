@@ -8,6 +8,10 @@ Use `ELU` as the package, library, and top-level namespace. Use subject-based mo
 
 Use narrow imports in subject modules. `ELU.lean` imports every maintained mathematical module and is the complete library entry point. Tutorials and diagnostic scripts stay outside that entry point. Introduce cross-cutting notation or instances only when their downstream behavior is understood.
 
+## Theorems from other papers
+
+The [literature catalog](LITERATURE.md) tracks named results under `ELU/Literature/<Key>/`. The statement imports general mathematical foundations. Proof modules import the statement and reusable subject tools. Subject adapters can import the statement without importing proof development. The mathematical source and Lean code provenance are tracked separately.
+
 ## Content ownership
 
 ELU houses standard regression algebra, reusable measure and probability facts, asymptotic tools, and substantial external mathematical theorems. A specialized theorem is welcome when its scope is explicit and it has a plausible application.

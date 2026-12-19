@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add the literature catalog, result template and inventory checks. Preserve the existing Haeusler import and reduce the fourth-moment bound to bounded predictable variation. The latter bound remains open.
+
 - Prove the conditional expectation formula for a response with an independent input.
 
 - Bound the second moment of a conditionally centered sum with unequal weights.
