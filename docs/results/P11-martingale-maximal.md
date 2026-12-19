@@ -1,4 +1,4 @@
-# P11 · Finite martingale maximal inequalities
+# P11 · Finite martingale isometry and maximal inequalities
 
 **Proved in Lean.** Import [MartingaleMaximal](../../ELU/Probability/MartingaleMaximal.lean) for the conditional or unconditional second-moment inequality. The [examples](../../examples/GaussianBounds.lean) use a standard Gaussian increment. A [completed sign row](../../examples/Haeusler.lean) exercises the unconditional result.
 
@@ -11,6 +11,10 @@ E[M^2\mid G]\le 4E[S^2\mid G]\quad\text{almost surely}.
 $$
 
 The unconditional theorem is `doob_maximal_second`. An empty row has zero maximum. The history need not be natural. Conditioning at a random block entrance requires a further application argument that checks which increments are retained and what is known at entry.
+
+## Weighted isometry
+
+[MartingaleIsometry](../../ELU/Probability/MartingaleIsometry.lean) treats any fixed subset of a finite row. For a bounded real weight measurable before each selected jump, the expected weighted square of the selected sum equals the expected weighted sum of the selected conditional variances. The signed weight need not be nonnegative. The empty subset gives zero. The centered form `martingale_weighted_innovation` includes integrability and is applied to both single jumps and tails in [L1](L1-haeusler.md).
 
 ## Proof and reuse
 

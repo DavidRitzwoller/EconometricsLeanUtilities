@@ -44,6 +44,10 @@ public import ELU.Probability.GaussianVariance
 public import ELU.Probability.GaussianConcentration
 public import ELU.Probability.MartingaleMaximal
 public import ELU.Literature.Haeusler.Taylor
+public import ELU.Probability.MartingaleIsometry
+public import ELU.Literature.Haeusler.Clock
+public import ELU.Literature.Haeusler.Localization
+public import ELU.Literature.Haeusler.Theorem
 public import ELU.Probability.Haeusler
 public import ELU.Probability.GaussianScale
 public import ELU.Probability.MartingaleApproximation
@@ -61,6 +65,5 @@ public import ELU.Probability.IndependentVariance
 # Econometrics Lean Utilities
 
 The public interfaces provide finite regression algebra, conditional moments,
-convergence, and conditional-law representations. They do not establish a
-central limit theorem.
+convergence, conditional laws and the fourth-moment martingale CLT.
 -/

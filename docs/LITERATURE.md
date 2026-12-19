@@ -2,15 +2,16 @@
 
 Use this catalog for a cited theorem that a paper would otherwise take as a mathematical input. A proof can span many work sessions. The statement stays available to applications while each proved step is checked independently.
 
-| Entry | Source and scope | Lean target | What remains |
+| Entry | Source and scope | Lean target | Proof status |
 |---|---|---|---|
-| [L1 · Haeusler](results/L1-haeusler.md) | Mourrat, Theorem 1.1 at $p=2$ | [HaeuslerFourth](../ELU/Literature/Haeusler/Statement.lean) | [Localized third moments of the actual jumps](../ELU/Literature/Haeusler/Taylor.lean) |
+| [L1 · Haeusler](results/L1-haeusler.md) | Mourrat, Theorem 1.1 at $p=2$ | [HaeuslerFourth](../ELU/Literature/Haeusler/Statement.lean) | [Proved at p = 2](../ELU/Literature/Haeusler/Theorem.lean), independent review pending |
 
 ## Finding reusable inputs
 
 | Need | Import or entry point | Scope |
 |---|---|---|
 | Doob threshold inequality | `Mathlib.Probability.Martingale.OptionalStopping` | `MeasureTheory.maximal_ineq` for nonnegative submartingales |
+| Weighted martingale isometry | [P11](results/P11-martingale-maximal.md) | Second moments on a subset, tested against a bounded predictable weight |
 | Doob second-moment inequality | [P11](results/P11-martingale-maximal.md) | Absolute partial sums, including conditioning on initial information |
 | Gaussian derivatives and concentration | [P10](results/P10-gaussian-bounds.md) | Spatial Taylor bounds, variance changes and inverse quadratic weights |
 | Deterministic identities | [FiniteSums](../ELU/Algebra/FiniteSums.lean) and [TaylorCubic](../ELU/Analysis/TaylorCubic.lean) | Initial segments and scalar Taylor expansion, independent of probability |

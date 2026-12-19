@@ -1,10 +1,43 @@
 module
 
 import ELU.Literature.Haeusler.Barrier
-import ELU.Literature.Haeusler.Taylor
+import ELU.Literature.Haeusler.Theorem
 import ELU.Probability.MartingaleMaximal
 
 open ELU MeasureTheory ProbabilityTheory
+
+-- Check the full uniform type, without a theorem hypothesis.
+universe u
+example : ∃ C : ℝ, 0 ≤ C ∧ ∀ (A : Type u) [MeasurableSpace A], HaeuslerFourth A C :=
+  haeusler_fourth
+
+-- A concrete row with positive variance and no auxiliary estimates assumed.
+example :
+    let μ := gaussianReal 0 1
+    let X := fun _ : Fin 1 ↦ (id : ℝ → ℝ)
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : ℝ,
+      |cdf (μ.map (fun w ↦ (∑ j, X j w) / Real.sqrt (incrementVariance μ X))) x -
+        cdf (gaussianReal 0 1) x| ^ 5 ≤
+        C * (incrementFourth μ X + predictableEnergy μ X (incrementPast X)) /
+          incrementVariance μ X ^ 2 := by
+  intro μ X
+  obtain ⟨C,hc,h⟩ := haeusler_fourth.{0}
+  have hf : PriorHistory X (fun _ ↦ ⊥) :=
+    ⟨fun _ ↦ bot_le,monotone_const,fun i j hij ↦ by omega⟩
+  refine ⟨C,hc,h ℝ μ 1 (by decide) X (fun _ ↦ measurable_id) ?_ ?_ ?_⟩
+  · intro i
+    have hx : MemLp (id : ℝ → ℝ) (↑(4 : ℕ)) μ := memLp_id_gaussianReal' _ (by simp)
+    change MemLp (fun w : ℝ ↦ w ^ 2) 2 μ
+    refine (memLp_two_iff_integrable_sq (measurable_id'.pow_const 2).aestronglyMeasurable).mpr ?_
+    simpa only [id_eq,Real.norm_eq_abs,show 4 = 2 * 2 by rfl,pow_mul,even_two.pow_abs] using
+      hx.integrable_norm_pow'
+  · apply incrementPast_center hf
+    intro i
+    simp [X,μ,condExp_bot,integral_id_gaussianReal]
+  · have hv := variance_fun_id_gaussianReal (μ := 0) (v := 1)
+    rw [variance_eq_integral measurable_id'.aemeasurable] at hv
+    have hs : (∫ w, w ^ 2 ∂μ) = 1 := by simpa [μ,integral_id_gaussianReal] using hv
+    simp [incrementVariance,X,hs]
 
 -- A nondegenerate row. The sole conditional variance hits the target exactly.
 example {U₀ L M : ℝ × ℝ → ℝ} {K : ℝ} (hk : 0 ≤ K) (b : VarianceBarrier U₀ L M K) :

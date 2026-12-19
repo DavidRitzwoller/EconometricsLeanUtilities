@@ -5,7 +5,7 @@ Authors: David Ritzwoller
 -/
 module
 
-public import ELU.Literature.Haeusler.Statement
+public import ELU.Literature.Haeusler.Theorem
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -14,7 +14,7 @@ import Mathlib.Tactic.Ring
 # Fourth-moment martingale normal approximation
 
 Theorem 1.1 in Mourrat (2013), attributed there to Haeusler (1988),
-specialized to p = 2. The quantitative inequality is an explicit premise.
+specialized to p = 2. Use haeusler_fourth to obtain the uniform constant.
 The constant below is the fifth power of the usual constant.
 -/
 

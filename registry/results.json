@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 209,
-  "definition_count": 57,
+  "authored_theorem_count": 222,
+  "definition_count": 59,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -484,7 +484,7 @@
     },
     {
       "lean_file": "ELU/Probability/Haeusler.lean",
-      "source_sha256": "3e4db848c13c359712fe2e783e2e8e64ca408d6d4d388a0001e9aee5691f783e",
+      "source_sha256": "e0720a720663604c04367c1dcbc6c01060647607c6e8596bd5964ae10c9fc0d7",
       "declarations": [
         "ELU.haeusler_of_history",
         "ELU.haeusler_at_scale"
@@ -553,7 +553,7 @@
     },
     {
       "lean_file": "ELU/Literature/Haeusler/Statement.lean",
-      "source_sha256": "7877b8b2bdd4122858dd9501e88bcc6d68eb38fb6eb1d1f4e07f65c324285aeb",
+      "source_sha256": "a8cba65f163049b68fb74b2f23fd9c72206d6c65b51fdf1802c87028e2a94c0d",
       "declarations": [],
       "definitions": [
         "ELU.HaeuslerFourth"
@@ -878,6 +878,63 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/MartingaleIsometry.lean",
+      "source_sha256": "d535c9cc05bcb00da2a46931e2101475f1cc8a657380031711af3ff3cbb47477",
+      "declarations": [
+        "ELU.integral_predictable_mul",
+        "ELU.martingale_weighted_isometry",
+        "ELU.martingale_weighted_innovation"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Clock.lean",
+      "source_sha256": "91de994117986de60f340fa4d6fa6ba4b53314560b6f021b78d021d2f952cb10",
+      "declarations": [
+        "ELU.localizedThird_young",
+        "ELU.clock_transfer",
+        "ELU.clock_step"
+      ],
+      "definitions": [
+        "ELU.clockWeight"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Localization.lean",
+      "source_sha256": "49352a43c6ca958d61cdd3249fb002811b52b4a4d38b712ed09d3dad7f4650b4",
+      "declarations": [
+        "ELU.clockPotential_integrable",
+        "ELU.clock_expected_step",
+        "ELU.clock_endpoints",
+        "ELU.clock_localization"
+      ],
+      "definitions": [
+        "ELU.clockPotential"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Theorem.lean",
+      "source_sha256": "d8d65ee779d607eed8dbcda2ab59fab3dbc025ef87679994b5c4356e148ff008",
+      "declarations": [
+        "ELU.clock_optimize",
+        "ELU.haeusler_localized",
+        "ELU.haeusler_fourth"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -980,7 +1037,7 @@
     {
       "id": "P9",
       "title": "Martingale approximation conditional on independent information",
-      "scope": "Natural history comparison, scale change and independent sections. The quantitative fourth-moment inequality is an explicit input.",
+      "scope": "Natural history comparison, scale change and independent sections using the proved uniform fourth-moment inequality.",
       "lean_files": [
         "ELU/Probability/PredictableVariance.lean",
         "ELU/Probability/Haeusler.lean",
@@ -1010,18 +1067,19 @@
     },
     {
       "id": "P11",
-      "title": "Finite martingale maximal inequalities",
-      "scope": "Doob’s conditional and unconditional L² bounds for absolute partial sums and conditional centering of predictable transforms.",
+      "title": "Finite martingale isometry and maximal inequalities",
+      "scope": "Weighted second moments, Doob’s conditional and unconditional L² bounds and conditional centering of predictable transforms.",
       "lean_files": [
         "ELU/Algebra/FiniteSums.lean",
-        "ELU/Probability/MartingaleMaximal.lean"
+        "ELU/Probability/MartingaleMaximal.lean",
+        "ELU/Probability/MartingaleIsometry.lean"
       ],
       "result_card": "docs/results/P11-martingale-maximal.md"
     },
     {
       "id": "L1",
       "title": "Haeusler’s fourth-moment martingale bound",
-      "scope": "The p = 2 inequality is reduced to localized third moments of the actual jumps. The Gaussian comparison term is bounded by the fourth-moment budget.",
+      "scope": "The p = 2 martingale bound in fifth-power form, with a constant uniform over all spaces and rows.",
       "lean_files": [
         "ELU/Literature/Haeusler/Statement.lean",
         "ELU/Literature/Haeusler/Stopping.lean",
@@ -1032,7 +1090,10 @@
         "ELU/Literature/Haeusler/Signs.lean",
         "ELU/Literature/Haeusler/Smoothing.lean",
         "ELU/Literature/Haeusler/Blocks.lean",
-        "ELU/Literature/Haeusler/Taylor.lean"
+        "ELU/Literature/Haeusler/Taylor.lean",
+        "ELU/Literature/Haeusler/Clock.lean",
+        "ELU/Literature/Haeusler/Localization.lean",
+        "ELU/Literature/Haeusler/Theorem.lean"
       ],
       "result_card": "docs/results/L1-haeusler.md",
       "literature": {
@@ -1042,8 +1103,8 @@
         "specialization": "p = 2, positive variance, finite fourth moments, fifth-power error",
         "target": "ELU.HaeuslerFourth",
         "example": "examples/Haeusler.lean",
-        "proof_status": "in_progress",
-        "proof_endpoint": null,
+        "proof_status": "closed",
+        "proof_endpoint": "ELU.haeusler_fourth",
         "review": "pending"
       }
     }

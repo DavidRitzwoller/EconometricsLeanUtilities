@@ -15,7 +15,7 @@ import Mathlib.Tactic.Ring
 # Fourth-moment martingale normal approximation
 
 Theorem 1.1 in Mourrat (2013), attributed there to Haeusler (1988),
-specialized to p = 2. The quantitative inequality is an explicit premise.
+specialized to p = 2. The uniform proof is in ELU.Literature.Haeusler.Theorem.
 The constant below is the fifth power of the usual constant.
 -/
 
@@ -23,7 +23,7 @@ The constant below is the fifth power of the usual constant.
 open MeasureTheory ProbabilityTheory Finset Filter
 namespace ELU
 
-/-- The open quantitative input on a given sample space. Quantification
+/-- The quantitative inequality on a given sample space. Quantification
 over the law and row length keeps C uniform, including across sections.
 The squared increments belong to L². The power form removes the fifth root. -/
 def HaeuslerFourth (Ω : Type*) [MeasurableSpace Ω] (C : ℝ) : Prop :=

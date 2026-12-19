@@ -1,6 +1,6 @@
 # L1 · Haeusler’s fourth-moment martingale bound
 
-**In progress.** The [statement](../../ELU/Literature/Haeusler/Statement.lean) is a proposition. The [completed reduction](../../ELU/Literature/Haeusler/Completion.lean) proves it conditional on `ELU.HaeuslerExact` on the product with a fair sign. The [truncation argument](../../ELU/Literature/Haeusler/Truncation.lean) reduces the exact case to `HaeuslerBlocks`. The [sign extension](../../ELU/Literature/Haeusler/Signs.lean) and [smoothing argument](../../ELU/Literature/Haeusler/Smoothing.lean) reduce this input to `HaeuslerRemainders`. The [Taylor estimates](../../ELU/Literature/Haeusler/Taylor.lean) discharge the Gaussian term and reduce the open step to `HaeuslerLocalized` for the actual jumps. No unconditional proof endpoint exists yet. The [P9 application](P9-martingale-approximation.md) continues to take the original proposition as a hypothesis.
+**Proved in Lean.** [`ELU.haeusler_fourth`](../../ELU/Literature/Haeusler/Theorem.lean) supplies a common nonnegative constant for the [fourth-moment inequality](../../ELU/Literature/Haeusler/Statement.lean). The original row may have unbounded jumps and random predictable variation. The [P9 adapters](P9-martingale-approximation.md) expose the result to applications. Independent mathematical and human review remain pending.
 
 ## Source and scope
 
@@ -28,9 +28,9 @@ $$
 | Expression inside parentheses in (1.3) at $p=2$ | $(B+A)/V^2$ |
 | Supremum over thresholds | One inequality for every threshold, with the same constant |
 | Multiplicative constant | ELU takes the fifth power of the source constant |
-| Uniformity | `HaeuslerFourth Ω C` fixes the measurable space. It quantifies over all probability laws, row lengths and rows on it. A full uniform endpoint must supply one nonnegative constant before varying the space. |
+| Uniformity | `HaeuslerFourth Ω C` fixes the measurable space. It quantifies over all probability laws, row lengths and rows on it. The endpoint supplies one nonnegative constant before varying the space. |
 
-The intended endpoint, for each universe level `u`, has type
+The proved endpoint, for each universe level `u`, has type
 
 ```lean
 ∃ C : ℝ, 0 ≤ C ∧ ∀ (Ω : Type u) [MeasurableSpace Ω], ELU.HaeuslerFourth Ω C
@@ -67,19 +67,32 @@ Use $v$ for the target variance, $B$ for the original fourth-moment sum and $\be
 
 7. **Proved Gaussian comparison at $p=2$.** Write $a_i=E[y_i^2\mid F_i]$. ELU integrates the Gaussian replacement first and differentiates in variance. This changes Haeusler’s separate estimate for the Gaussian jumps. The absolute integrated residual is at most $12a_i^2/t_i^2$, including when $a_i=0$. Since $t_i\ge3d^2$ and $\sum_i E[a_i^2]\le\sum_i E[y_i^4]\le24d^5$, the total is at most $32d$. Consequently `haeusler_taylor_bound` bounds the absolute signed replacement sum by $\sum_i E[L_i(x)]+32d$.
 
-8. **Proved supporting inequalities.** [Conditional Doob](P11-martingale-maximal.md) gives the constant four for a finite martingale with initial information. [Inverse quadratic concentration](P10-gaussian-bounds.md) gives the needed weight estimate at an earlier observation if the remaining conditional second moment is at most twice the squared scale. This is a direct special case of the argument in (2.20) based on Bolthausen (1982), Lemmas 1–2. The general bounded variation inequality is outside the current result.
-
-9. **Open block estimate.** For the completed row let $D$ be the uniform unsmoothed CDF error. The remaining sufficient condition `HaeuslerLocalized` asks for one $K\ge0$ independent of the space, row, scale and threshold such that
-
+8. **Proved remaining-variance identity.** The [weighted isometry](../../ELU/Probability/MartingaleIsometry.lean) gives
    $$
-   \left(\sum_i E[L_i(x)]\right)^4\le K(D^3d+d^4).
+   E\left[H_i\left(\left(\sum_{j\ge i} y_j\right)^2-\sum_{j\ge i} a_j\right)\right]=0
    $$
+   for any bounded weight measurable before jump $i$. This is the integrated form of (2.21), applied at each index. It includes a weight restricted to a predictable entrance event. The analogous identity on the singleton $\{i\}$ replaces $y_i^2$ by $a_i$.
 
-   The next step is to condition at each block entrance and verify the remaining conditional variance estimate (2.21). Apply concentration at entry and the maximal inequality inside the block, then combine the near and far expectations and sum over blocks as in (2.16)–(2.26). The present unconditional lemmas do not carry out this argument.
+9. **Proved localization for the real jumps.** At $p=2$, [the clock argument](../../ELU/Literature/Haeusler/Clock.lean) refines the comparison to individual increments. It replaces the block Hölder and maximal estimates in (2.18)–(2.26). Write $e=x-\sum_j y_j$, $u_i=s_i-e$, $R_i=\sum_{j\ge i}a_j$ and
+   $$
+   G_i=\frac1{t_i(t_i+s_i^2)^2},\qquad H_i=G_i\frac{a_i}{2t_i}.
+   $$
+   Here $a_i\le d^2$, $t_i\ge3d^2$ and $R_i\le t_i+a_i\le2t_i$. Both weights are predictable and bounded at fixed $d>0$. Completing a square gives $cL_i(x)\le c^2y_i^4+144G_i y_i^2$ for every real $c$. The deterministic comparison is
+   $$
+   G_i a_i\le \frac{36}{d^2+e^2}
+      \left(\frac1{t_i}-\frac1{t_i+a_i}\right)+H_i(u_i^2-R_i).
+   $$
+   When $u_i^2\le4t_i$, use $d^2+e^2\le9(t_i+s_i^2)$. Otherwise the final term alone dominates the left side. The terminal distance $e$ enters only the telescoping term and the tail square. Neither predictable multiplier uses future data.
 
-10. **Proved conditional reduction.** `haeusler_uniform_of_localized` passes from the displayed estimate to `HaeuslerRemainders` with constant $64^4+16K$, then invokes `haeusler_uniform_of_remainders`. The absorption runs on the completed row before the transfer back to the original sum. Haeusler performs the absorption on the original row in (2.29)–(2.30). The change preserves the fifth-root rate.
+   [Taking expectations and summing](../../ELU/Literature/Haeusler/Localization.lean) leaves the fourth-moment budget and a terminal weight. The [inverse quadratic concentration bound](P10-gaussian-bounds.md) controls its mean by $3D+18d$, where $D$ is the uniform CDF error of the completed row. For $A_x=\sum_i E[L_i(x)]$ this gives
+   $$
+   cA_x\le 24c^2d^5+31104(D+d)/d^4.
+   $$
+   Taking $c=A_x/(48d^5)$ yields $A_x^2\le96\cdot31104\,d(D+d)$. [Optimization](../../ELU/Literature/Haeusler/Theorem.lean) proves `HaeuslerLocalized` with $K=4(96\cdot31104)^2$. The block bounds, conditional concentration and [Doob inequality](P11-martingale-maximal.md) remain available independently. This proof does not require a stopping-time version of Doob's inequality.
 
-## Alternative deterministic comparison
+10. **Proved absorption.** `haeusler_uniform_of_localized` gives the two-residual estimate with constant $64^4+16K$. The proof absorbs the recursive CDF error on the completed row before transferring back. Haeusler absorbs on the original row in (2.29)–(2.30). Both give the fifth-root rate.
+
+## Optional deterministic comparison outside the proof
 
 The following sufficient criterion is independent of the block argument. Haeusler estimates averaged remainders, so his proof does not supply the pointwise functions required here.
 
@@ -96,8 +109,8 @@ for all real $s,y$ and nonnegative $t,a$. When $Q=v$ almost surely, conditioning
 
 ## Verification and review
 
-[Example](../../examples/Haeusler.lean) checks a centered one-increment standard Gaussian row of variance one with the general expectation comparison and the strict crossing convention for a unit conditional second moment. It checks truncation at one half and a four-step variance allocation with two full steps, one partial step and a zero. It also checks that a gap of four yields a centered sign increment of fourth moment sixteen. The combined example starts from a zero row with a unit variance gap and jumps capped at one half. It checks exact completion, the fourth-moment budget, block mass, Doob’s inequality, and the replacement identity and Taylor estimate for every threshold. The examples exercise proved results without assuming the open bound.
+[Example](../../examples/Haeusler.lean) checks a centered one-increment standard Gaussian row of variance one with the general expectation comparison and the strict crossing convention for a unit conditional second moment. It checks truncation at one half and a four-step variance allocation with two full steps, one partial step and a zero. It also checks that a gap of four yields a centered sign increment of fourth moment sixteen. The combined example starts from a zero row with a unit variance gap and jumps capped at one half. It checks exact completion, the fourth-moment budget, block mass, Doob’s inequality, and the replacement identity and Taylor estimate for every threshold. The example assigns the endpoint to the full uniform type and applies it to a standard Gaussian increment without a theorem hypothesis.
 
 The inventory, targeted Lean checks for the affected modules and the Haeusler example, root build with warnings treated as errors, and compiled axiom audit passed on the pinned environment. Full integration and kernel replay remain pending.
 
-Statement drafted, proof in progress, API experimental. Codex compared the published statements of Haeusler and Mourrat and implemented the reductions. Independent mathematical review and human review are pending. Use the [literature workflow](../LITERATURE.md) for checks. Development checks do not confer release status.
+Statement checked against the sources by Codex, proof closed, API experimental. Codex compared the published statements of Haeusler and Mourrat and implemented the proof. Independent mathematical review and human review are pending. Use the [literature workflow](../LITERATURE.md) for checks. Development checks do not confer release status.

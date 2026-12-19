@@ -6,7 +6,7 @@ Fix a finite row X of measurable real increments under a probability law. Each s
 
 [PredictableVariance](../../ELU/Probability/PredictableVariance.lean) proves A(G) ≤ 3 A(F) + 6 B by bounding the second moments of the two sums of orthogonal square innovations. Conditional centering under F implies centering under G.
 
-[Haeusler](../../ELU/Probability/Haeusler.lean) reexports [L1](L1-haeusler.md), which defines the **unproved** input `HaeuslerFourth Ω C`. For every probability law on Ω and every nonempty row centered under G with V positive, the fifth power of the absolute CDF error of the sum divided by √V is at most C (B + A(G)) / V² at every threshold. C is the fifth power of the usual constant. Applications across varying spaces should use the same nonnegative C.
+[Haeusler](../../ELU/Probability/Haeusler.lean) reexports [L1](L1-haeusler.md), where `haeusler_fourth` proves `HaeuslerFourth Ω C` uniformly. Use `obtain ⟨C,hC,h⟩ := ELU.haeusler_fourth` once before varying the row, then supply `h Ω` and `hC` to the comparison lemmas. For every probability law on Ω and every nonempty row centered under G with V positive, the fifth power of the absolute CDF error of the sum divided by √V is at most C (B + A(G)) / V² at every threshold. C is the fifth power of the usual constant. Applications across varying spaces should use the same nonnegative C.
 
 [MartingaleApproximation](../../ELU/Probability/MartingaleApproximation.lean) proves that if √V ≥ 1/2 and C (7 B + 3 A(F)) / V² ≤ δ⁵ for δ ≥ 0, the unscaled sum has CDF error at most δ + 2 |√V − 1| / √(2π). [GaussianScale](../../ELU/Probability/GaussianScale.lean) proves the uniform scale estimate directly from the Gaussian density. Zero variance is excluded from this application.
 
