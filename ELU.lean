@@ -20,6 +20,9 @@ public import ELU.Probability.EfronStein
 public import ELU.Probability.MixedReplacement
 public import ELU.Probability.ThirdEfronStein
 public import ELU.Probability.QuadraticForm
+public import ELU.Probability.QuadraticUpdate
+public import ELU.Probability.QuadraticMGF
+public import ELU.Probability.QuadraticTail
 public import ELU.Probability.ConditionalMeanLaw
 public import ELU.Probability.PredictableVariance
 public import ELU.Probability.MartingaleFourth

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 227,
-  "definition_count": 60,
+  "authored_theorem_count": 238,
+  "definition_count": 63,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -952,6 +952,51 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticUpdate.lean",
+      "source_sha256": "1db814c5e8f728438fcf1e2b085d74bf2a854e0e7f822dbc9c11749904228d17",
+      "declarations": [
+        "ELU.quadUpdate_symm",
+        "ELU.quadUpdate_rows",
+        "ELU.quadUpdate_mass",
+        "ELU.quadCenter_insert",
+        "ELU.quadCenter_update"
+      ],
+      "definitions": [
+        "ELU.quadUpdate",
+        "ELU.quadMass",
+        "ELU.quadCenter"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticMGF.lean",
+      "source_sha256": "dd7a1bce1189b1bfebcf12e7341c39f159940b25bbc50c3ab1be4a66fba3952b",
+      "declarations": [
+        "ELU.bounded_quad_step",
+        "ELU.quadCenter_exp_integrable",
+        "ELU.quadCenter_mgf"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticTail.lean",
+      "source_sha256": "6af53624f2c92e7843ccd1848c5586cde431332bdf08d5f1cf1d41c979ba8f97",
+      "declarations": [
+        "ELU.quadraticValue_exp_one",
+        "ELU.quadraticValue_exp_tail",
+        "ELU.quadraticValue_exp_scale"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -1019,9 +1064,12 @@
     {
       "id": "P5",
       "title": "Quadratic forms",
-      "scope": "Exact moments, Gram representation and Chebyshev bound for symmetric quadratic forms in centered independent observations.",
+      "scope": "Exact moments, Gram representation, Chebyshev tails and exponential tails under bounded inputs and absolute row sums.",
       "lean_files": [
-        "ELU/Probability/QuadraticForm.lean"
+        "ELU/Probability/QuadraticForm.lean",
+        "ELU/Probability/QuadraticUpdate.lean",
+        "ELU/Probability/QuadraticMGF.lean",
+        "ELU/Probability/QuadraticTail.lean"
       ],
       "result_card": "docs/results/P5-quadratic-forms.md"
     },
