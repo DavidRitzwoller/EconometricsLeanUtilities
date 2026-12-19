@@ -4,7 +4,18 @@ Use this catalog for a cited theorem that a paper would otherwise take as a math
 
 | Entry | Source and scope | Lean target | What remains |
 |---|---|---|---|
-| [L1 · Haeusler](results/L1-haeusler.md) | Mourrat, Theorem 1.1 at $p=2$ | [HaeuslerFourth](../ELU/Literature/Haeusler/Statement.lean) | [Expected Taylor remainders](../ELU/Literature/Haeusler/Smoothing.lean) |
+| [L1 · Haeusler](results/L1-haeusler.md) | Mourrat, Theorem 1.1 at $p=2$ | [HaeuslerFourth](../ELU/Literature/Haeusler/Statement.lean) | [Localized third moments of the actual jumps](../ELU/Literature/Haeusler/Taylor.lean) |
+
+## Finding reusable inputs
+
+| Need | Import or entry point | Scope |
+|---|---|---|
+| Doob threshold inequality | `Mathlib.Probability.Martingale.OptionalStopping` | `MeasureTheory.maximal_ineq` for nonnegative submartingales |
+| Doob second-moment inequality | [P11](results/P11-martingale-maximal.md) | Absolute partial sums, including conditioning on initial information |
+| Gaussian derivatives and concentration | [P10](results/P10-gaussian-bounds.md) | Spatial Taylor bounds, variance changes and inverse quadratic weights |
+| Deterministic identities | [FiniteSums](../ELU/Algebra/FiniteSums.lean) and [TaylorCubic](../ELU/Analysis/TaylorCubic.lean) | Initial segments and scalar Taylor expansion, independent of probability |
+
+Check the pinned Mathlib for the exact form first. Document an upstream result here if a proof will use it directly. Give a new reusable estimate a subject module, an example and a subject result card. Record the exact specialization and constants on that card. Put the verification for a particular row or stopping rule in the cited theorem’s proof family. Link the subject card from the proof blueprint and distinguish the estimate from its application.
 
 ## Where work belongs
 

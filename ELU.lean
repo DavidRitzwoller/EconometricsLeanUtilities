@@ -37,6 +37,13 @@ public import ELU.Probability.ConvolutionSmoothing
 public import ELU.Literature.Haeusler.Signs
 public import ELU.Literature.Haeusler.Smoothing
 public import ELU.Literature.Haeusler.Blocks
+public import ELU.Algebra.FiniteSums
+public import ELU.Analysis.TaylorCubic
+public import ELU.Probability.GaussianTaylor
+public import ELU.Probability.GaussianVariance
+public import ELU.Probability.GaussianConcentration
+public import ELU.Probability.MartingaleMaximal
+public import ELU.Literature.Haeusler.Taylor
 public import ELU.Probability.Haeusler
 public import ELU.Probability.GaussianScale
 public import ELU.Probability.MartingaleApproximation

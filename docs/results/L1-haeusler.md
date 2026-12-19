@@ -1,6 +1,6 @@
 # L1 · Haeusler’s fourth-moment martingale bound
 
-**In progress.** The [statement](../../ELU/Literature/Haeusler/Statement.lean) is a proposition. The [completed reduction](../../ELU/Literature/Haeusler/Completion.lean) proves it conditional on `ELU.HaeuslerExact` on the product with a fair sign. The [truncation argument](../../ELU/Literature/Haeusler/Truncation.lean) reduces the exact case to `HaeuslerBlocks`. The [sign extension](../../ELU/Literature/Haeusler/Signs.lean) and [smoothing argument](../../ELU/Literature/Haeusler/Smoothing.lean) reduce this input to `HaeuslerRemainders`. The open step is bounding the Gaussian replacement residuals in expectation. No unconditional proof endpoint exists yet. The [P9 application](P9-martingale-approximation.md) continues to take the original proposition as a hypothesis.
+**In progress.** The [statement](../../ELU/Literature/Haeusler/Statement.lean) is a proposition. The [completed reduction](../../ELU/Literature/Haeusler/Completion.lean) proves it conditional on `ELU.HaeuslerExact` on the product with a fair sign. The [truncation argument](../../ELU/Literature/Haeusler/Truncation.lean) reduces the exact case to `HaeuslerBlocks`. The [sign extension](../../ELU/Literature/Haeusler/Signs.lean) and [smoothing argument](../../ELU/Literature/Haeusler/Smoothing.lean) reduce this input to `HaeuslerRemainders`. The [Taylor estimates](../../ELU/Literature/Haeusler/Taylor.lean) discharge the Gaussian term and reduce the open step to `HaeuslerLocalized` for the actual jumps. No unconditional proof endpoint exists yet. The [P9 application](P9-martingale-approximation.md) continues to take the original proposition as a hypothesis.
 
 ## Source and scope
 
@@ -55,14 +55,29 @@ Use $v$ for the target variance, $B$ for the original fourth-moment sum and $\be
 
    The expected squared change in the sum equals the variance deficit, at most $8d^3v$. The fourth-moment sum increases by at most $d^2v$ times this deficit, hence the total is at most $24d^5v^2$. [Transfer back](../../ELU/Literature/Haeusler/Signs.lean) costs at most $9d$ in CDF error, independently of the number of signs.
 3. **Proved, (2.9).** [Gaussian smoothing](../../ELU/Probability/ConvolutionSmoothing.lean) adds noise of variance $3d^2$ in normalized units. A uniform bound $R$ on the smoothed CDF error implies $D\le 2R+16d$ for the completed row. ELU proves this directly by shifting the threshold by $4d$ in each direction and integrating a quadratic bound on the noise tails.
-4. **Proved identity underlying (2.10) and scale bound (2.11).** [Gaussian replacement](../../ELU/Literature/Haeusler/Smoothing.lean) uses the threshold minus the normalized partial sum before each step, and the normalized remaining variance after that step plus $3d^2$. Both are measurable in the prior history. Lean integrates the Gaussian residual with matching conditional variance, cancels the linear and quadratic terms, and telescopes the signed differences. The identity permits any bounded measurable coefficients. The actual jump divided by the smoothing standard deviation is at most one in absolute value. The Taylor bound on the individual residuals in (2.10) remains open.
+4. **Proved identity underlying (2.10) and scale bound (2.11).** [Gaussian replacement](../../ELU/Literature/Haeusler/Smoothing.lean) uses the threshold minus the normalized partial sum before each step, and the normalized remaining variance after that step plus $3d^2$. Both are measurable in the prior history. Lean integrates the Gaussian residual with matching conditional variance, cancels the linear and quadratic terms, and telescopes the signed differences. The identity permits any bounded measurable coefficients. The actual jump divided by the smoothing standard deviation is at most one in absolute value. Steps 6 and 7 below supply the Taylor bounds.
 5. **Proved, (2.12)–(2.15).** [Variance blocks](../../ELU/Literature/Haeusler/Blocks.lean) use the integer part of the pre-increment clock divided by $d^2v$, starting at zero. The crossing increment belongs to the earlier block. Each block contains at most $2d^2v$ in conditional variance. Within block $j$, the normalized smoothing variance lies between $1-jd^2+d^2$ and $1-jd^2+3d^2$. The lower endpoint is positive and the upper endpoint is at most three times the lower endpoint.
-6. **Open, (2.10) and (2.16)–(2.28).** Choose the linear and quadratic Taylor coefficients of the smoothed Gaussian CDF, extending them boundedly below the variance floor. Bound the real and Gaussian residuals, then estimate their expectations by block. The next target is the cubic remainder estimate and the separation into near and far events in (2.17). The needed bound on the signed sum of expected differences $A(x)$ is
-$$
-|A(x)|^4 \le K(D^3d+d^4)
-$$
-uniformly in $x$ and the completed row. Here $D$ is its unsmoothed CDF error. This is the balanced-scale sufficient condition `HaeuslerRemainders`. Haeusler obtains separate bounds on absolute remainders, which would suffice.
-7. **Proved conditional reduction.** `haeusler_uniform_of_remainders` turns one nonnegative $K$ uniform over sample spaces into one constant for the original target. If $D>(512K+32)d$, the preceding estimate gives $R\le D/4$, a contradiction after smoothing is removed. This absorbs the recursive error on the completed row before transferring back. Haeusler performs the absorption on the original row in (2.29)–(2.30). The change preserves the fifth-root rate.
+6. **Proved Taylor estimates and the pointwise split in (2.17).** The [Gaussian bounds](P10-gaussian-bounds.md) give globally bounded measurable coefficients at the floor $3d^2$. For normalized jump $y_i$, threshold distance $s_i$ before the jump and smoothing variance $t_i$ after it, the absolute real residual is bounded by
+
+   $$
+   L_i(x)=\frac{24}{1+(s_i/\sqrt{t_i})^2}\left|\frac{y_i}{\sqrt{t_i}}\right|^3.
+   $$
+
+   The [Taylor argument](../../ELU/Literature/Haeusler/Taylor.lean) compares $s_i$ to any reference distance $b$. On $2|b-s_i|<|b|$, the weight is at most $96/(1+b^2/t_i)$. On the complementary event, including equality, it is at most $24$. This is a pointwise split. The proof has yet to sum it at random block entrances.
+
+7. **Proved Gaussian comparison at $p=2$.** Write $a_i=E[y_i^2\mid F_i]$. ELU integrates the Gaussian replacement first and differentiates in variance. This changes Haeusler’s separate estimate for the Gaussian jumps. The absolute integrated residual is at most $12a_i^2/t_i^2$, including when $a_i=0$. Since $t_i\ge3d^2$ and $\sum_i E[a_i^2]\le\sum_i E[y_i^4]\le24d^5$, the total is at most $32d$. Consequently `haeusler_taylor_bound` bounds the absolute signed replacement sum by $\sum_i E[L_i(x)]+32d$.
+
+8. **Proved supporting inequalities.** [Conditional Doob](P11-martingale-maximal.md) gives the constant four for a finite martingale with initial information. [Inverse quadratic concentration](P10-gaussian-bounds.md) gives the needed weight estimate at an earlier observation if the remaining conditional second moment is at most twice the squared scale. This is a direct special case of the argument in (2.20) based on Bolthausen (1982), Lemmas 1–2. The general bounded variation inequality is outside the current result.
+
+9. **Open block estimate.** For the completed row let $D$ be the uniform unsmoothed CDF error. The remaining sufficient condition `HaeuslerLocalized` asks for one $K\ge0$ independent of the space, row, scale and threshold such that
+
+   $$
+   \left(\sum_i E[L_i(x)]\right)^4\le K(D^3d+d^4).
+   $$
+
+   The next step is to condition at each block entrance and verify the remaining conditional variance estimate (2.21). Apply concentration at entry and the maximal inequality inside the block, then combine the near and far expectations and sum over blocks as in (2.16)–(2.26). The present unconditional lemmas do not carry out this argument.
+
+10. **Proved conditional reduction.** `haeusler_uniform_of_localized` passes from the displayed estimate to `HaeuslerRemainders` with constant $64^4+16K$, then invokes `haeusler_uniform_of_remainders`. The absorption runs on the completed row before the transfer back to the original sum. Haeusler performs the absorption on the original row in (2.29)–(2.30). The change preserves the fifth-root rate.
 
 ## Alternative deterministic comparison
 
@@ -81,7 +96,7 @@ for all real $s,y$ and nonnegative $t,a$. When $Q=v$ almost surely, conditioning
 
 ## Verification and review
 
-[Example](../../examples/Haeusler.lean) checks a centered one-increment standard Gaussian row of variance one with the general expectation comparison and the strict crossing convention for a unit conditional second moment. It checks truncation at one half and a four-step variance allocation with two full steps, one partial step and a zero. It also checks that a gap of four yields a centered sign increment of fourth moment sixteen. The combined example starts from a zero row with a unit variance gap and jumps capped at one half. It checks exact completion, the fourth-moment budget, block mass, and the replacement identity for every threshold. The examples exercise proved results without assuming the open bound.
+[Example](../../examples/Haeusler.lean) checks a centered one-increment standard Gaussian row of variance one with the general expectation comparison and the strict crossing convention for a unit conditional second moment. It checks truncation at one half and a four-step variance allocation with two full steps, one partial step and a zero. It also checks that a gap of four yields a centered sign increment of fourth moment sixteen. The combined example starts from a zero row with a unit variance gap and jumps capped at one half. It checks exact completion, the fourth-moment budget, block mass, Doob’s inequality, and the replacement identity and Taylor estimate for every threshold. The examples exercise proved results without assuming the open bound.
 
 The inventory, targeted Lean checks for the affected modules and the Haeusler example, root build with warnings treated as errors, and compiled axiom audit passed on the pinned environment. Full integration and kernel replay remain pending.
 

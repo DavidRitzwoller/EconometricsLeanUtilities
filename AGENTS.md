@@ -15,7 +15,7 @@ Run `python3 scripts/check.py dev ELU.Algebra.LeastSquares examples/LeastSquares
 
 ## Cited theorems
 
-For a substantial result from another paper, read [the literature workflow](docs/LITERATURE.md) and the relevant L-card before editing. Use `ELU/Literature/<Key>/` for the statement and its proofs. Keep general tools in subject modules. Preserve explicit open hypotheses and update the proof blueprint, example and registry together.
+For a substantial result from another paper, read [the literature workflow](docs/LITERATURE.md) and the relevant L-card before editing. Use `ELU/Literature/<Key>/` for the statement and its proofs. Keep reusable inequalities and identities in subject modules. Follow the [input index](docs/LITERATURE.md#finding-reusable-inputs) for existing Mathlib results, subject cards and examples. Preserve explicit open hypotheses and update the proof blueprint, example and registry together.
 
 ## Mathematical safeguards
 

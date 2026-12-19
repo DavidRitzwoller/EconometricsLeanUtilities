@@ -1,7 +1,8 @@
 module
 
 import ELU.Literature.Haeusler.Barrier
-import ELU.Literature.Haeusler.Blocks
+import ELU.Literature.Haeusler.Taylor
+import ELU.Probability.MartingaleMaximal
 
 open ELU MeasureTheory ProbabilityTheory
 
@@ -86,8 +87,12 @@ example (x : ℝ) :
       incrementFourth ρ Z ≤ 1/4 ∧
       (∀ᵐ z ∂ρ, ∀ j : ℕ, (∑ i ∈ Finset.univ.filter (fun i ↦
         varianceBlockIndex ρ Z J (1/4) i z = j), ρ[Z i ^ 2 | J i] z) ≤ 1/2) ∧
-      (∑ i, ∫ z, replacementError ρ Z J 1 (1/2) x 0 0 i z ∂ρ) =
-        (∫ z, gaussianHeat (x - ∑ i, Z i z) (3/4) ∂ρ) - gaussianHeat x (7/4) := by
+      (∑ i, ∫ z, replacementError ρ Z J 1 (1/2) x
+        (gaussianLinear (3/4)) (gaussianQuadratic (3/4)) i z ∂ρ) =
+        (∫ z, gaussianHeat (x - ∑ i, Z i z) (3/4) ∂ρ) - gaussianHeat x (7/4) ∧
+      |(∫ z, gaussianHeat (x - ∑ i, Z i z) (3/4) ∂ρ) - gaussianHeat x (7/4)| ≤
+        (∑ i, ∫ z, localizedThird (replacementState ρ Z J 1 (1/2) x i z) (Z i z) ∂ρ) + 16 ∧
+      (∫ z, partialSumMax Z Finset.univ z ^ 2 ∂ρ) ≤ 4 * ∫ z, (∑ i, Z i z)^2 ∂ρ := by
   let μ := gaussianReal 0 1
   let X := fun _ : Fin 1 ↦ (fun _ : ℝ ↦ (0 : ℝ))
   let F := fun _ : Fin 1 ↦ (⊥ : MeasurableSpace ℝ)
@@ -105,14 +110,22 @@ example (x : ℝ) :
     simp [predictableTotal,X,F,condExp_bot]
   obtain ⟨A,mA,ρ,hρ,π,k,Z,J,_,zr,_,hq,_,cost⟩ := bounded_completion row (by norm_num) ht
   have hr : BoundedDifferences ρ Z J ((1/2) * Real.sqrt 1) := by simpa using zr
-  refine ⟨A,mA,ρ,hρ,k,Z,J,zr,hq,?_,?_,?_⟩
-  · norm_num [incrementFourth,incrementVariance,X] at cost
-    exact cost
+  norm_num [incrementFourth,incrementVariance,X] at cost
+  have htay := haeusler_telescope (by norm_num) (by norm_num) hr hq x
+    (gaussianLinear_bounded (by norm_num : (0:ℝ) < 3/4))
+    (gaussianQuadratic_bounded (by norm_num : (0:ℝ) < 3/4))
+  simp only [Real.sqrt_one,div_one,show 3 * ((1:ℝ)/2)^2 = 3/4 by norm_num,
+    show (1:ℝ) + 3/4 = 7/4 by norm_num] at htay
+  refine ⟨A,mA,ρ,hρ,k,Z,J,zr,hq,cost,?_,htay,?_,?_⟩
   · filter_upwards [haeusler_variance_blocks (by norm_num) (by norm_num) hr hq x] with z hz
     simpa only [show ((1:ℝ)/2)^2 * 1 = 1/4 by norm_num,show (2:ℝ)*(1/4) = 1/2 by norm_num]
       using hz.1
-  · have h0 : Measurable (0 : ℝ × ℝ → ℝ) ∧ ∃ b, ∀ z, ‖(0 : ℝ × ℝ → ℝ) z‖ ≤ b :=
-      ⟨measurable_const,0,fun _ ↦ by simp⟩
+  · have hb := haeusler_taylor_bound (by norm_num) (by norm_num) hr hq
+      (cost.trans (by norm_num)) x
+    rw [← htay]
     simpa only [Real.sqrt_one,div_one,show 3 * ((1:ℝ)/2)^2 = 3/4 by norm_num,
-      show (1:ℝ) + 3/4 = 7/4 by norm_num] using
-      haeusler_telescope (by norm_num) (by norm_num) hr hq x h0 h0
+      show (32:ℝ)*(1/2) = 16 by norm_num] using hb
+  · apply doob_maximal_second zr.measurable zr.history _ zr.centered
+    intro i
+    exact (memLp_two_iff_integrable_sq (zr.measurable i).aestronglyMeasurable).mpr
+      ((zr.fourth i).integrable one_le_two)

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 175,
-  "definition_count": 50,
+  "authored_theorem_count": 209,
+  "definition_count": 57,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -732,9 +732,8 @@
     },
     {
       "lean_file": "ELU/Literature/Haeusler/Smoothing.lean",
-      "source_sha256": "33074989aa6dbe41de0f7a4cb0e9648cd11d63c4ae990beb1a1596603c3aa129",
+      "source_sha256": "9bca8a867c0d25ee4216aa82a07401062111873b39012cef90a511a07e14ecdc",
       "declarations": [
-        "ELU.initial_segment_telescope",
         "ELU.replacement_scale",
         "ELU.haeusler_telescope",
         "ELU.haeusler_jumps_of_remainders",
@@ -759,6 +758,122 @@
       ],
       "definitions": [
         "ELU.varianceBlockIndex"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/FiniteSums.lean",
+      "source_sha256": "7f1a8e422096e1d4f582d5d7f85f5375fc05a4e4f06e1e9784dab0e425653c1d",
+      "declarations": [
+        "ELU.initial_segment_telescope"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MartingaleMaximal.lean",
+      "source_sha256": "cf56842f54285d6eab9b50ea0dcded48fbafb7c95f45816c61f0f77e1d7ba5be",
+      "declarations": [
+        "ELU.partialSumMax_nonneg",
+        "ELU.abs_sum_le_partialSumMax",
+        "ELU.doob_step",
+        "ELU.doob_pathwise",
+        "ELU.partialSumMax_measurable",
+        "ELU.partialSumMax_memLp",
+        "ELU.condExp_predictable_sum",
+        "ELU.doob_maximal_second_cond",
+        "ELU.doob_maximal_second"
+      ],
+      "definitions": [
+        "ELU.partialSumMax",
+        "ELU.doobMultiplier"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/TaylorCubic.lean",
+      "source_sha256": "12e7b9a34cc638d4e3872ce9b69a2b003d32362568e629e6370edc32bb9b4d19",
+      "declarations": [
+        "ELU.taylor_cubic_remainder"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianTaylor.lean",
+      "source_sha256": "2eaaf0cdefcb97822ab8be43ec343f86b3836fd8b078e2395373e003614ab981",
+      "declarations": [
+        "ELU.gaussian_cdf_deriv",
+        "ELU.gaussian_density_deriv",
+        "ELU.gaussian_density_second_deriv",
+        "ELU.gaussian_peak_le_one",
+        "ELU.gaussian_density_decay",
+        "ELU.gaussian_third_decay",
+        "ELU.gaussianLinear_bounded",
+        "ELU.gaussianQuadratic_bounded",
+        "ELU.gaussianResidual_taylor",
+        "ELU.gaussianResidual_local"
+      ],
+      "definitions": [
+        "ELU.gaussianLinear",
+        "ELU.gaussianQuadratic"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianVariance.lean",
+      "source_sha256": "fae80c4b3b3d6d7e4650ee5b75541a28c34219c88f753d410018eb0e35c6dd50",
+      "declarations": [
+        "ELU.gaussian_argument_deriv",
+        "ELU.gaussianHeat_deriv",
+        "ELU.gaussianHeatRate_deriv",
+        "ELU.gaussianHeatRate_bound",
+        "ELU.integral_gaussianResidual_bound"
+      ],
+      "definitions": [
+        "ELU.gaussianHeatRate"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianConcentration.lean",
+      "source_sha256": "b993bae32a52f870901a9826b42fc97271d17ab56a70e154187e4651bf55bac8",
+      "declarations": [
+        "ELU.gaussian_interval_concentration",
+        "ELU.gaussian_inverse_quadratic",
+        "ELU.gaussian_inverse_quadratic_cond"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Taylor.lean",
+      "source_sha256": "7eb52bc5eb3ae19e18c41cdf83ccdbcfafeec67978e6ad45fa11bc4029367ea8",
+      "declarations": [
+        "ELU.localizedThird_split",
+        "ELU.localizedThird_integrable",
+        "ELU.replacementError_taylor",
+        "ELU.haeusler_taylor_bound",
+        "ELU.haeusler_remainders_of_localized",
+        "ELU.haeusler_uniform_of_localized"
+      ],
+      "definitions": [
+        "ELU.localizedThird",
+        "ELU.HaeuslerLocalized"
       ],
       "source_provenance": {
         "kind": "native"
@@ -882,9 +997,31 @@
       "result_card": "docs/results/P9-martingale-approximation.md"
     },
     {
+      "id": "P10",
+      "title": "Gaussian Taylor bounds and concentration",
+      "scope": "Spatial and variance derivatives, an integrated replacement bound, and inverse quadratic concentration at a terminal or earlier observation.",
+      "lean_files": [
+        "ELU/Analysis/TaylorCubic.lean",
+        "ELU/Probability/GaussianTaylor.lean",
+        "ELU/Probability/GaussianVariance.lean",
+        "ELU/Probability/GaussianConcentration.lean"
+      ],
+      "result_card": "docs/results/P10-gaussian-bounds.md"
+    },
+    {
+      "id": "P11",
+      "title": "Finite martingale maximal inequalities",
+      "scope": "Doob’s conditional and unconditional L² bounds for absolute partial sums and conditional centering of predictable transforms.",
+      "lean_files": [
+        "ELU/Algebra/FiniteSums.lean",
+        "ELU/Probability/MartingaleMaximal.lean"
+      ],
+      "result_card": "docs/results/P11-martingale-maximal.md"
+    },
+    {
       "id": "L1",
       "title": "Haeusler’s fourth-moment martingale bound",
-      "scope": "The p = 2 bound reduced to a uniform estimate on the sum of Gaussian replacement residuals. The bounded sign extension, smoothing and pathwise block bounds are proved.",
+      "scope": "The p = 2 inequality is reduced to localized third moments of the actual jumps. The Gaussian comparison term is bounded by the fourth-moment budget.",
       "lean_files": [
         "ELU/Literature/Haeusler/Statement.lean",
         "ELU/Literature/Haeusler/Stopping.lean",
@@ -894,7 +1031,8 @@
         "ELU/Literature/Haeusler/Truncation.lean",
         "ELU/Literature/Haeusler/Signs.lean",
         "ELU/Literature/Haeusler/Smoothing.lean",
-        "ELU/Literature/Haeusler/Blocks.lean"
+        "ELU/Literature/Haeusler/Blocks.lean",
+        "ELU/Literature/Haeusler/Taylor.lean"
       ],
       "result_card": "docs/results/L1-haeusler.md",
       "literature": {
