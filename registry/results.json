@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 247,
+  "authored_theorem_count": 256,
   "definition_count": 64,
   "modules": [
     {
@@ -1038,6 +1038,45 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianInterval.lean",
+      "source_sha256": "2d908832da8000adc623f14f26068e406542abe89a7697e58669dd7973027095",
+      "declarations": [
+        "ELU.stdGaussian_cdf_neg",
+        "ELU.exists_stdGaussian_critical",
+        "ELU.kernel_symmetric_error"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalInterval.lean",
+      "source_sha256": "57a5658eb878ad079bc7675acc7f29efff9018cde5d2a08beb46e72c37ff1f3c",
+      "declarations": [
+        "ELU.conditional_abs_eq",
+        "ELU.conditional_event_le_add",
+        "ELU.conditional_interval_bound"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalCoverage.lean",
+      "source_sha256": "96ec7e9c3b53687769973c4d2472cbee3c52718ae8929344343f4c1c7f1b00e1",
+      "declarations": [
+        "ELU.arrayProbability_map",
+        "ELU.array_conditional_gaussian_map",
+        "ELU.array_conditional_interval"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -1072,11 +1111,14 @@
     {
       "id": "P2",
       "title": "Conditional Gaussian transfer",
-      "scope": "Finite smoothing and transfer for measurable statistics on varying probability spaces under a supplied leading approximation.",
+      "scope": "Gaussian approximation under additive perturbations, data projections and symmetric interval comparisons with information-dependent radii.",
       "lean_files": [
         "ELU/Probability/ConditionalRareEvents.lean",
         "ELU/Probability/GaussianSmoothing.lean",
-        "ELU/Probability/ConditionalTransfer.lean"
+        "ELU/Probability/ConditionalTransfer.lean",
+        "ELU/Probability/GaussianInterval.lean",
+        "ELU/Probability/ConditionalInterval.lean",
+        "ELU/Probability/ConditionalCoverage.lean"
       ],
       "result_card": "docs/results/P2-conditional-transfer.md"
     },

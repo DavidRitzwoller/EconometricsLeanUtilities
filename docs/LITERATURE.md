@@ -15,6 +15,7 @@ Use this catalog for a cited theorem that a paper would otherwise take as a math
 | Doob second-moment inequality | [P11](results/P11-martingale-maximal.md) | Absolute partial sums, including conditioning on initial information |
 | Permutation moments and sampling | [P12](results/P12-permutation-moments.md) | Exchange identities, finite Monte Carlo averages and a half-mean probability lower bound |
 | Bounded quadratic forms | [P5](results/P5-quadratic-forms.md) | Native exponential estimate for symmetric matrices with controlled absolute row sums |
+| Conditional Gaussian coverage | [P2](results/P2-conditional-transfer.md) | Closed intervals with random radii, conditional event bounds and extra simulation randomness |
 | Gaussian derivatives and concentration | [P10](results/P10-gaussian-bounds.md) | Spatial Taylor bounds, variance changes and inverse quadratic weights |
 | Deterministic identities | [FiniteSums](../ELU/Algebra/FiniteSums.lean) and [TaylorCubic](../ELU/Analysis/TaylorCubic.lean) | Initial segments and scalar Taylor expansion, independent of probability |
 

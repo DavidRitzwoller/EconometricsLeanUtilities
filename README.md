@@ -24,7 +24,7 @@ The [Gaussian bounds card](docs/results/P10-gaussian-bounds.md) covers Taylor re
 
 [Order-two U-statistics](docs/results/P3-u-statistics.md) covers the Hoeffding projections and exact iid variance.
 
-[Conditional Gaussian transfer](docs/results/P2-conditional-transfer.md) proves stability under negligible perturbations, including random scales positive with high probability.
+[Conditional Gaussian transfer](docs/results/P2-conditional-transfer.md) proves stability under negligible perturbations, including random scales positive with high probability. It also gives conditional coverage for closed intervals with information-dependent radii.
 
 ## Start here
 
