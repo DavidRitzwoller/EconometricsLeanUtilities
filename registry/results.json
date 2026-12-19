@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 108,
-  "definition_count": 24,
+  "authored_theorem_count": 123,
+  "definition_count": 32,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -455,6 +455,71 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/PredictableVariance.lean",
+      "source_sha256": "828d26c528b3734595167cc31c0d8f219375d2dc03db6d1759f3b6dd87723c9c",
+      "declarations": [
+        "ELU.incrementPast_history",
+        "ELU.incrementPast_le",
+        "ELU.incrementPast_center",
+        "ELU.squareInnovation_lp",
+        "ELU.squareInnovation_cross",
+        "ELU.squareInnovation_energy",
+        "ELU.predictableEnergy_compare"
+      ],
+      "definitions": [
+        "ELU.incrementPast",
+        "ELU.PriorHistory",
+        "ELU.incrementVariance",
+        "ELU.incrementFourth",
+        "ELU.predictableError",
+        "ELU.squareInnovation",
+        "ELU.predictableEnergy"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/Haeusler.lean",
+      "source_sha256": "dfa8f534dfbe1aeebacc652c21a2873d8775ffe5451fa571dba541731b089a50",
+      "declarations": [
+        "ELU.haeusler_of_history",
+        "ELU.haeusler_at_scale"
+      ],
+      "definitions": [
+        "ELU.HaeuslerFourth"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianScale.lean",
+      "source_sha256": "4f354052cac0a093480cbb43c174ba7f8df55a7c812ba82122331bc3bb1df613",
+      "declarations": [
+        "ELU.gaussian_density_weight",
+        "ELU.gaussian_interval_scale",
+        "ELU.gaussian_scale_error"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MartingaleApproximation.lean",
+      "source_sha256": "4aa8a7fb64f6d8e42089634f18aa5447914438b84acb2ce21a7681d0a8941ee7",
+      "declarations": [
+        "ELU.haeusler_distance",
+        "ELU.conditional_distance_of_sections",
+        "ELU.array_gaussian_of_sections"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -553,6 +618,18 @@
         "ELU/Probability/WeightedProjection.lean"
       ],
       "result_card": "docs/results/P8-weighted-projection.md"
+    },
+    {
+      "id": "P9",
+      "title": "Martingale approximation conditional on independent information",
+      "scope": "Natural history comparison, scale change and independent sections. The quantitative fourth-moment inequality is an explicit input.",
+      "lean_files": [
+        "ELU/Probability/PredictableVariance.lean",
+        "ELU/Probability/Haeusler.lean",
+        "ELU/Probability/GaussianScale.lean",
+        "ELU/Probability/MartingaleApproximation.lean"
+      ],
+      "result_card": "docs/results/P9-martingale-approximation.md"
     }
   ]
 }

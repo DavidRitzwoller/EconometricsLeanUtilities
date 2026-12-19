@@ -20,6 +20,10 @@ public import ELU.Probability.MixedReplacement
 public import ELU.Probability.ThirdEfronStein
 public import ELU.Probability.QuadraticForm
 public import ELU.Probability.ConditionalMeanLaw
+public import ELU.Probability.PredictableVariance
+public import ELU.Probability.Haeusler
+public import ELU.Probability.GaussianScale
+public import ELU.Probability.MartingaleApproximation
 
 public import ELU.Algebra.Centering
 public import ELU.Algebra.Residualization

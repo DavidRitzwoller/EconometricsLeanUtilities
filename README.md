@@ -2,7 +2,9 @@
 
 A private Lean library for reusable econometric mathematics and substantial probability results used in research papers.
 
-ELU contains twenty-four modules, 108 authored theorems, twenty-two definitions, and two proposition-valued structures. The regression and conditional-moment migration adds 40 theorems and eight definitions to the first probability release. The first probability group comes from Bilinear commit `f8e74d2c1f33151c5f1d2d417027b1cd65609911`. The eight regression and conditional-moment modules come from `b628e1056715b5b43caeadf67b4c68dda1bd78cc`. Their statements and proof bodies are preserved apart from namespace and internal imports. It supplies convergence-to-zero tools on varying probability spaces and measurable conditional CDF distances. The conditional Gaussian predicate specifies a target and does not establish a CLT.
+ELU contains 28 modules, 123 authored theorems, 29 definitions, and three proposition-valued structures. The regression and conditional-moment migration adds 40 theorems and eight definitions to the first probability release. The first probability group comes from Bilinear commit `f8e74d2c1f33151c5f1d2d417027b1cd65609911`. The eight regression and conditional-moment modules come from `b628e1056715b5b43caeadf67b4c68dda1bd78cc`. Their statements and proof bodies are preserved apart from namespace and internal imports. It supplies convergence-to-zero tools on varying probability spaces and measurable conditional CDF distances. The conditional Gaussian predicate specifies a target and does not establish a CLT.
+
+[Martingale approximation](docs/results/P9-martingale-approximation.md) reduces conditional Gaussian approximation to independent sections. The quantitative Haeusler bound remains an explicit input.
 
 [Common conditional means](docs/results/P6-conditional-law.md) constructs one measurable version for all realizations of a state law.
 
