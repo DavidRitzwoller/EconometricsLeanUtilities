@@ -7,6 +7,7 @@ module
 
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import Mathlib.Probability.Independence.Basic
+import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Function.FactorsThrough
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
@@ -68,5 +69,35 @@ theorem iid_reindex_law {ι κ : Type*} [Fintype κ] {μ : Measure Ω} [IsProbab
   have h := hi.precomp hs
   rw [h.map_fun_eq_pi_map (fun i ↦ (hm (σ i)).aemeasurable)]
   simp only [hl]
+
+/-- Integrate out an independent argument of a measurable response. The
+spaces of the two inputs need no regular conditional probability kernels. -/
+theorem condExp_independent_input {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {X : Ω → E} {Y : Ω → B} (hx : Measurable X) (hy : Measurable Y)
+    (hi : IndepFun X Y μ) {f : E × B → ℝ} (hf : Measurable f)
+    (hp : Integrable (fun w ↦ f (X w, Y w)) μ) :
+    μ[fun w ↦ f (X w, Y w) | MeasurableSpace.comap X inferInstance] =ᵐ[μ]
+      fun w ↦ ∫ y, f (X w, y) ∂μ.map Y := by
+  let V := fun w ↦ (X w, Y w)
+  have hv : Measurable V := hx.prodMk hy
+  have hl : μ.map V = (μ.map X).prod (μ.map Y) :=
+    hi.map_prod_eq_prod_map_map hx.aemeasurable hy.aemeasurable
+  have hu : Integrable f ((μ.map X).prod (μ.map Y)) := by
+    rw [← hl,integrable_map_measure hf.aestronglyMeasurable hv.aemeasurable]
+    exact hp
+  have hg := hf.stronglyMeasurable.integral_prod_right' (ν := μ.map Y)
+  have ht := (integrable_map_measure hg.aestronglyMeasurable hx.aemeasurable).mp
+    hu.integral_prod_left
+  symm
+  refine ae_eq_condExp_of_forall_setIntegral_eq hx.comap_le hp
+    (fun _ _ _ ↦ ht.integrableOn) ?_ ?_
+  · rintro _ ⟨A, hA, rfl⟩ _
+    have he : X ⁻¹' A = V ⁻¹' (A ×ˢ Set.univ) := by ext; simp [V]
+    refine (setIntegral_map hA hg.aestronglyMeasurable hx.aemeasurable).symm.trans ?_
+    rw [he, ← setIntegral_map (hA.prod MeasurableSet.univ) hf.aestronglyMeasurable
+      hv.aemeasurable, hl, setIntegral_prod f hu.integrableOn]
+    simp
+  · exact (hg.comp_measurable (show Measurable[MeasurableSpace.comap X inferInstance] X from
+      measurable_iff_comap_le.mpr le_rfl)).aestronglyMeasurable
 
 end ELU

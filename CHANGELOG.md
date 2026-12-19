@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Prove the conditional expectation formula for a response with an independent input.
+
 - Bound the second moment of a conditionally centered sum with unequal weights.
 
 - Prove the pair multiplicity and bound the second moment of the remainder for directed order-three sums.

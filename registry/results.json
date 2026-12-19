@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 123,
+  "authored_theorem_count": 124,
   "definition_count": 32,
   "modules": [
     {
@@ -384,10 +384,11 @@
     },
     {
       "lean_file": "ELU/Probability/ConditionalMeanLaw.lean",
-      "source_sha256": "d7aaa5b264708720330a22f9fa7eb1eebd1617b3cb3ac35769e35885fb214412",
+      "source_sha256": "7f597f2f8b6e7bfc2a6f1554937f1d006f97dc3b205a4396f78e84caa593032c",
       "declarations": [
         "ELU.exists_common_condExp",
-        "ELU.iid_reindex_law"
+        "ELU.iid_reindex_law",
+        "ELU.condExp_independent_input"
       ],
       "definitions": [],
       "source_provenance": {
@@ -573,7 +574,7 @@
     },
     {
       "id": "P4",
-      "title": "Conditional Efron–Stein",
+      "title": "Conditional Efron\u2013Stein",
       "scope": "Conditional variance and third-order residual energy for independent finite families, using one independent copy for all replacements.",
       "lean_files": [
         "ELU/Probability/Replacement.lean",

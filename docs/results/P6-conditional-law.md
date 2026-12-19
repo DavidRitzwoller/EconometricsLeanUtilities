@@ -10,4 +10,6 @@ The proof factors the conditional expectation on the state space through T, then
 
 ELU.iid_reindex_law identifies the law of any finite injectively indexed subfamily of independent observations with common law ν as the product of copies of ν. Repeated indices are excluded.
 
+For independent measurable X and Y and a jointly measurable real f with f(X,Y) integrable, `ELU.condExp_independent_input` identifies E[f(X,Y) | X] almost surely by integrating the second argument against the law of Y. Both input spaces may be arbitrary measurable spaces. The proof uses Fubini on preimages of conditioning events.
+
 Development proofs pending independent statement review.

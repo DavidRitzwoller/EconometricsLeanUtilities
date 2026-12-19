@@ -21,3 +21,15 @@ example {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
     rw [Measure.map_apply hv MeasurableSet.univ, Set.preimage_univ, measure_univ]⟩
   obtain ⟨g, _, he⟩ := exists_common_condExp (Ω := Ω) (μ.map V) measurable_fst measurable_snd h
   exact (he μ V hv rfl).symm.trans (he μ _ (hx.prodMk hz) hl.symm)
+
+-- Conditional average of a product with an independent factor.
+example {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {X Y : Ω → ℝ} (hx : Measurable X) (hy : Measurable Y)
+    (hi : IndepFun X Y μ) (hp : Integrable (fun w ↦ X w * Y w) μ) :
+    μ[fun w ↦ X w * Y w | MeasurableSpace.comap X inferInstance] =ᵐ[μ]
+      fun w ↦ X w * ∫ v, Y v ∂μ := by
+  refine (condExp_independent_input hx hy hi (f := fun p ↦ p.1 * p.2)
+    (measurable_fst.mul measurable_snd) hp).trans ?_
+  filter_upwards with w
+  rw [integral_const_mul]
+  exact congrArg (X w * ·) (integral_map hy.aemeasurable measurable_id.aestronglyMeasurable)
