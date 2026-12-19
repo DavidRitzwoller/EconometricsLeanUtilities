@@ -1,7 +1,7 @@
 module
 
 import ELU.Literature.Haeusler.Barrier
-import ELU.Literature.Haeusler.Truncation
+import ELU.Literature.Haeusler.Blocks
 
 open ELU MeasureTheory ProbabilityTheory
 
@@ -75,3 +75,44 @@ example : signVariance 2 5 0 = 2 ∧ signVariance 2 5 1 = 2 ∧
   have h := (signVariance_bounds (b := 2) (g := 5) (n := 4)
     (by norm_num) (by norm_num) (by norm_num)).2.2
   refine ⟨?_,?_,?_,?_,by norm_num at h; exact h⟩ <;> norm_num [signVariance,max_def]
+
+-- A unit gap with jumps at most one half needs at least four nonzero
+-- increments. Test both the extension and Gaussian replacement at this scale.
+example (x : ℝ) :
+    ∃ (A : Type) (_ : MeasurableSpace A) (ρ : Measure A) (_ : IsProbabilityMeasure ρ)
+      (k : ℕ) (Z : Fin (1+k) → A → ℝ) (J : Fin (1+k) → MeasurableSpace A),
+      BoundedDifferences ρ Z J (1/2) ∧
+      (∀ᵐ z ∂ρ, predictableTotal ρ Z J z = 1) ∧
+      incrementFourth ρ Z ≤ 1/4 ∧
+      (∀ᵐ z ∂ρ, ∀ j : ℕ, (∑ i ∈ Finset.univ.filter (fun i ↦
+        varianceBlockIndex ρ Z J (1/4) i z = j), ρ[Z i ^ 2 | J i] z) ≤ 1/2) ∧
+      (∑ i, ∫ z, replacementError ρ Z J 1 (1/2) x 0 0 i z ∂ρ) =
+        (∫ z, gaussianHeat (x - ∑ i, Z i z) (3/4) ∂ρ) - gaussianHeat x (7/4) := by
+  let μ := gaussianReal 0 1
+  let X := fun _ : Fin 1 ↦ (fun _ : ℝ ↦ (0 : ℝ))
+  let F := fun _ : Fin 1 ↦ (⊥ : MeasurableSpace ℝ)
+  have row : BoundedDifferences μ X F (1/2) := by
+    refine ⟨fun _ ↦ measurable_const,⟨fun _ ↦ bot_le,monotone_const,
+      fun _ _ _ ↦ measurable_const⟩,?_,?_,?_⟩
+    · intro i
+      change MemLp (fun _ : ℝ ↦ (0 : ℝ)^2) 2 μ
+      exact memLp_const _
+    · intro i
+      simp [X,F]
+    · intro i
+      exact Filter.Eventually.of_forall fun _ ↦ by norm_num [X]
+  have ht : ∀ᵐ w ∂μ, predictableTotal μ X F w ≤ 1 := by
+    simp [predictableTotal,X,F,condExp_bot]
+  obtain ⟨A,mA,ρ,hρ,π,k,Z,J,_,zr,_,hq,_,cost⟩ := bounded_completion row (by norm_num) ht
+  have hr : BoundedDifferences ρ Z J ((1/2) * Real.sqrt 1) := by simpa using zr
+  refine ⟨A,mA,ρ,hρ,k,Z,J,zr,hq,?_,?_,?_⟩
+  · norm_num [incrementFourth,incrementVariance,X] at cost
+    exact cost
+  · filter_upwards [haeusler_variance_blocks (by norm_num) (by norm_num) hr hq x] with z hz
+    simpa only [show ((1:ℝ)/2)^2 * 1 = 1/4 by norm_num,show (2:ℝ)*(1/4) = 1/2 by norm_num]
+      using hz.1
+  · have h0 : Measurable (0 : ℝ × ℝ → ℝ) ∧ ∃ b, ∀ z, ‖(0 : ℝ × ℝ → ℝ) z‖ ≤ b :=
+      ⟨measurable_const,0,fun _ ↦ by simp⟩
+    simpa only [Real.sqrt_one,div_one,show 3 * ((1:ℝ)/2)^2 = 3/4 by norm_num,
+      show (1:ℝ) + 3/4 = 7/4 by norm_num] using
+      haeusler_telescope (by norm_num) (by norm_num) hr hq x h0 h0

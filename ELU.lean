@@ -32,6 +32,11 @@ public import ELU.Probability.VarianceBarrier
 public import ELU.Literature.Haeusler.Barrier
 public import ELU.Probability.MartingaleTruncation
 public import ELU.Literature.Haeusler.Truncation
+public import ELU.Probability.BoundedCompletion
+public import ELU.Probability.ConvolutionSmoothing
+public import ELU.Literature.Haeusler.Signs
+public import ELU.Literature.Haeusler.Smoothing
+public import ELU.Literature.Haeusler.Blocks
 public import ELU.Probability.Haeusler
 public import ELU.Probability.GaussianScale
 public import ELU.Probability.MartingaleApproximation

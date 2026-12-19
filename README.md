@@ -2,9 +2,9 @@
 
 A private Lean library for reusable econometric mathematics and substantial probability results used in research papers.
 
-ELU contains 39 modules, 156 authored theorems, 38 definitions, and four proposition-valued structures. The regression and conditional-moment migration adds 40 theorems and eight definitions to the first probability release. The first probability group comes from Bilinear commit `f8e74d2c1f33151c5f1d2d417027b1cd65609911`. The eight regression and conditional-moment modules come from `b628e1056715b5b43caeadf67b4c68dda1bd78cc`. Their statements and proof bodies are preserved apart from namespace and internal imports. It supplies convergence-to-zero tools on varying probability spaces and measurable conditional CDF distances. The conditional Gaussian predicate specifies a target and does not establish a CLT.
+ELU contains 44 modules, 175 authored theorems, 45 definitions, and five proposition-valued structures. The regression and conditional-moment migration adds 40 theorems and eight definitions to the first probability release. The first probability group comes from Bilinear commit `f8e74d2c1f33151c5f1d2d417027b1cd65609911`. The eight regression and conditional-moment modules come from `b628e1056715b5b43caeadf67b4c68dda1bd78cc`. Their statements and proof bodies are preserved apart from namespace and internal imports. It supplies convergence-to-zero tools on varying probability spaces and measurable conditional CDF distances. The conditional Gaussian predicate specifies a target and does not establish a CLT.
 
-The [literature catalog](docs/LITERATURE.md) tracks cited results, their Lean statements and open proofs. [Haeusler’s bound](docs/results/L1-haeusler.md) has been reduced to a recursive CDF estimate for truncated, recentered increments.
+The [literature catalog](docs/LITERATURE.md) tracks cited results, their Lean statements and open proofs. [Haeusler’s bound](docs/results/L1-haeusler.md) has been reduced to a uniform bound on expected Taylor remainders after completing and smoothing the row.
 
 [Martingale approximation](docs/results/P9-martingale-approximation.md) reduces conditional Gaussian approximation to independent sections. The quantitative Haeusler bound remains an explicit input.
 

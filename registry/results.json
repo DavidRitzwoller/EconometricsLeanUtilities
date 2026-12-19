@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 156,
-  "definition_count": 42,
+  "authored_theorem_count": 175,
+  "definition_count": 50,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -681,6 +681,88 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/BoundedCompletion.lean",
+      "source_sha256": "e3dee86ac5a59d4f4eaba1ae68f0f6334fd48f97c20f8cee861bdc52bf1f474e",
+      "declarations": [
+        "ELU.boundedDifferences_snoc",
+        "ELU.capped_sign_step",
+        "ELU.capped_sign_extension",
+        "ELU.bounded_completion"
+      ],
+      "definitions": [
+        "ELU.BoundedDifferences"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConvolutionSmoothing.lean",
+      "source_sha256": "67e16136c73528ea850001fae96a7813e7e2a5d9c5fc4b1a2e97829abcb9a6cf",
+      "declarations": [
+        "ELU.convolution_cdf",
+        "ELU.gaussian_remove_noise",
+        "ELU.centeredGaussian_cdf",
+        "ELU.gaussian_remove_smoothing",
+        "ELU.integral_gaussianResidual"
+      ],
+      "definitions": [
+        "ELU.gaussianHeat",
+        "ELU.gaussianResidual"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Signs.lean",
+      "source_sha256": "c7a8ad978c2235e7fbf494ff3571513c6d64bdd3c407e4b53363a64c8c79844c",
+      "declarations": [
+        "ELU.haeusler_blocks_of_jumps",
+        "ELU.haeusler_of_jumps"
+      ],
+      "definitions": [
+        "ELU.HaeuslerJumps"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Smoothing.lean",
+      "source_sha256": "33074989aa6dbe41de0f7a4cb0e9648cd11d63c4ae990beb1a1596603c3aa129",
+      "declarations": [
+        "ELU.initial_segment_telescope",
+        "ELU.replacement_scale",
+        "ELU.haeusler_telescope",
+        "ELU.haeusler_jumps_of_remainders",
+        "ELU.haeusler_uniform_of_remainders"
+      ],
+      "definitions": [
+        "ELU.replacementState",
+        "ELU.replacementError",
+        "ELU.HaeuslerRemainders"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Blocks.lean",
+      "source_sha256": "a5656e9530a4e19d4df8f4559f0135098c7f7e46d0114e8c0664e31f6946e2ba",
+      "declarations": [
+        "ELU.varianceBlockIndex_measurable",
+        "ELU.variance_block_mass",
+        "ELU.haeusler_variance_blocks"
+      ],
+      "definitions": [
+        "ELU.varianceBlockIndex"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -793,21 +875,26 @@
         "ELU/Probability/FourthMomentTransfer.lean",
         "ELU/Probability/VarianceCompletion.lean",
         "ELU/Probability/VarianceBarrier.lean",
-        "ELU/Probability/MartingaleTruncation.lean"
+        "ELU/Probability/MartingaleTruncation.lean",
+        "ELU/Probability/BoundedCompletion.lean",
+        "ELU/Probability/ConvolutionSmoothing.lean"
       ],
       "result_card": "docs/results/P9-martingale-approximation.md"
     },
     {
       "id": "L1",
       "title": "Haeusler’s fourth-moment martingale bound",
-      "scope": "The p = 2 bound reduced to a recursive estimate for bounded jumps. The variance block argument remains open. A separate deterministic comparison criterion is available.",
+      "scope": "The p = 2 bound reduced to a uniform estimate on the sum of Gaussian replacement residuals. The bounded sign extension, smoothing and pathwise block bounds are proved.",
       "lean_files": [
         "ELU/Literature/Haeusler/Statement.lean",
         "ELU/Literature/Haeusler/Stopping.lean",
         "ELU/Literature/Haeusler/Reduction.lean",
         "ELU/Literature/Haeusler/Completion.lean",
         "ELU/Literature/Haeusler/Barrier.lean",
-        "ELU/Literature/Haeusler/Truncation.lean"
+        "ELU/Literature/Haeusler/Truncation.lean",
+        "ELU/Literature/Haeusler/Signs.lean",
+        "ELU/Literature/Haeusler/Smoothing.lean",
+        "ELU/Literature/Haeusler/Blocks.lean"
       ],
       "result_card": "docs/results/L1-haeusler.md",
       "literature": {
