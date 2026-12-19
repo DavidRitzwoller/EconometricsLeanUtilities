@@ -16,6 +16,8 @@ public import ELU.Probability.TripleProjection
 public import ELU.Probability.WeightedProjection
 public import ELU.Probability.Replacement
 public import ELU.Probability.EfronStein
+public import ELU.Probability.MixedReplacement
+public import ELU.Probability.ThirdEfronStein
 public import ELU.Probability.QuadraticForm
 public import ELU.Probability.ConditionalMeanLaw
 

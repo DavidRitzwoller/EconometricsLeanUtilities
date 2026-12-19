@@ -2,13 +2,13 @@
 
 A private Lean library for reusable econometric mathematics and substantial probability results used in research papers.
 
-ELU contains twenty-two modules, 100 authored theorems, nineteen definitions, and two proposition-valued structures. The regression and conditional-moment migration adds 40 theorems and eight definitions to the first probability release. The first probability group comes from Bilinear commit `f8e74d2c1f33151c5f1d2d417027b1cd65609911`. The eight regression and conditional-moment modules come from `b628e1056715b5b43caeadf67b4c68dda1bd78cc`. Their statements and proof bodies are preserved apart from namespace and internal imports. It supplies convergence-to-zero tools on varying probability spaces and measurable conditional CDF distances. The conditional Gaussian predicate specifies a target and does not establish a CLT.
+ELU contains twenty-four modules, 108 authored theorems, twenty-two definitions, and two proposition-valued structures. The regression and conditional-moment migration adds 40 theorems and eight definitions to the first probability release. The first probability group comes from Bilinear commit `f8e74d2c1f33151c5f1d2d417027b1cd65609911`. The eight regression and conditional-moment modules come from `b628e1056715b5b43caeadf67b4c68dda1bd78cc`. Their statements and proof bodies are preserved apart from namespace and internal imports. It supplies convergence-to-zero tools on varying probability spaces and measurable conditional CDF distances. The conditional Gaussian predicate specifies a target and does not establish a CLT.
 
 [Common conditional means](docs/results/P6-conditional-law.md) constructs one measurable version for all realizations of a state law.
 
 [Quadratic forms](docs/results/P5-quadratic-forms.md) gives exact moments and a tail bound for independent centered inputs.
 
-[Conditional Efron–Stein](docs/results/P4-efron-stein.md) bounds expected conditional variance using independent replacements.
+[Conditional Efron–Stein](docs/results/P4-efron-stein.md) bounds expected conditional variance and third-order residual energy using independent replacements.
 
 [Weighted centered sums](docs/results/P8-weighted-projection.md) allows repeated sets of indices and unequal second moments.
 

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 100,
-  "definition_count": 21,
+  "authored_theorem_count": 108,
+  "definition_count": 24,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -423,6 +423,38 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/MixedReplacement.lean",
+      "source_sha256": "e41cf9b309d9bb92bb4cfa7f6e35c3ad3b2551a9c11f934559629842773704d8",
+      "declarations": [
+        "ELU.mixedResample_memLp",
+        "ELU.replacementMoment_swap",
+        "ELU.mixedResample_product",
+        "ELU.blockDiff_le_energy"
+      ],
+      "definitions": [
+        "ELU.blockDiff",
+        "ELU.mixedResample",
+        "ELU.replacementMoment"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ThirdEfronStein.lean",
+      "source_sha256": "226cad0fe0137df7b4f610ca7d65cbb89c5547295183931a4cc2a9083b7987c9",
+      "declarations": [
+        "ELU.replacement_telescope",
+        "ELU.replacement_telescope_three",
+        "ELU.efronStein_third",
+        "ELU.efronStein_third_of_pairs"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -477,10 +509,12 @@
     {
       "id": "P4",
       "title": "Conditional Efron–Stein",
-      "scope": "Expected conditional variance and single-coordinate replacements for independent finite families.",
+      "scope": "Conditional variance and third-order residual energy for independent finite families, using one independent copy for all replacements.",
       "lean_files": [
         "ELU/Probability/Replacement.lean",
-        "ELU/Probability/EfronStein.lean"
+        "ELU/Probability/EfronStein.lean",
+        "ELU/Probability/MixedReplacement.lean",
+        "ELU/Probability/ThirdEfronStein.lean"
       ],
       "result_card": "docs/results/P4-efron-stein.md"
     },
