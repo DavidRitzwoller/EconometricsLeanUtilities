@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 141,
-  "definition_count": 37,
+  "authored_theorem_count": 146,
+  "definition_count": 39,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -617,6 +617,35 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/VarianceBarrier.lean",
+      "source_sha256": "bae417b8ef67e2e56a7674cb637296340bfa4170a2d1e7b04fa5aefb297da218",
+      "declarations": [
+        "ELU.predictable_cancel",
+        "ELU.varianceBarrier_expectation"
+      ],
+      "definitions": [
+        "ELU.VarianceBarrier"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Barrier.lean",
+      "source_sha256": "d1b424e10c2d9845568c5ceb8c15b88512c30abd1e5ed8734e3ba99d6d0d616a",
+      "declarations": [
+        "ELU.fifth_power_balance",
+        "ELU.haeusler_exact_of_barriers",
+        "ELU.haeusler_of_barriers"
+      ],
+      "definitions": [
+        "ELU.HaeuslerBarriers"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -727,19 +756,21 @@
         "ELU/Probability/MartingaleApproximation.lean",
         "ELU/Probability/MartingaleFourth.lean",
         "ELU/Probability/FourthMomentTransfer.lean",
-        "ELU/Probability/VarianceCompletion.lean"
+        "ELU/Probability/VarianceCompletion.lean",
+        "ELU/Probability/VarianceBarrier.lean"
       ],
       "result_card": "docs/results/P9-martingale-approximation.md"
     },
     {
       "id": "L1",
       "title": "Haeusler’s fourth-moment martingale bound",
-      "scope": "The p = 2 statement and a reduction to exact predictable variation. The quantitative approximation remains open.",
+      "scope": "The p = 2 statement and a reduction through exact predictable variation to deterministic inequalities. The quantitative approximation remains open.",
       "lean_files": [
         "ELU/Literature/Haeusler/Statement.lean",
         "ELU/Literature/Haeusler/Stopping.lean",
         "ELU/Literature/Haeusler/Reduction.lean",
-        "ELU/Literature/Haeusler/Completion.lean"
+        "ELU/Literature/Haeusler/Completion.lean",
+        "ELU/Literature/Haeusler/Barrier.lean"
       ],
       "result_card": "docs/results/L1-haeusler.md",
       "literature": {

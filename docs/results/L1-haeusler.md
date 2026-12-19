@@ -1,6 +1,6 @@
 # L1 · Haeusler’s fourth-moment martingale bound
 
-**In progress.** The [statement](../../ELU/Literature/Haeusler/Statement.lean) is a proposition. The [completed reduction](../../ELU/Literature/Haeusler/Completion.lean) proves it conditional on `ELU.HaeuslerExact` on the product with a fair sign. No unconditional proof endpoint exists yet. The [P9 application](P9-martingale-approximation.md) continues to take the original proposition as a hypothesis.
+**In progress.** The [statement](../../ELU/Literature/Haeusler/Statement.lean) is a proposition. The [completed reduction](../../ELU/Literature/Haeusler/Completion.lean) proves it conditional on `ELU.HaeuslerExact` on the product with a fair sign. The [comparison criterion](../../ELU/Literature/Haeusler/Barrier.lean) reduces that case to deterministic inequalities. No unconditional proof endpoint exists yet. The [P9 application](P9-martingale-approximation.md) continues to take the original proposition as a hypothesis.
 
 ## Source and scope
 
@@ -45,11 +45,20 @@ The history begins with the trivial sigma algebra. Null sets for conditional exp
 3. **Proved.** [Gaussian transfer](../../ELU/Probability/FourthMomentTransfer.lean) converts a common upper bound $r$ on the fifth power of the retained CDF error and on $E[(T/\sqrt V)^4]$ into $3^5 r$ for the original row. [The reduction](../../ELU/Literature/Haeusler/Reduction.lean) takes a nonnegative constant $K$ for the bounded case and yields $C=3^5(2K+366)$.
 4. **Proved.** For the stopped row, write $g=v-Q_R$ with deterministic $v>0$. [Variance completion](../../ELU/Probability/VarianceCompletion.lean) adjoins an independent fair sign $\varepsilon$. Earlier histories are pulled back by the first projection. The last history sees the entire original sample. The increment $\varepsilon\sqrt g$ has conditional mean zero, conditional second moment $g$, and fourth moment $E[g^2]$. The identities hold almost surely, including when $g=0$ or the retained row vanishes.
 5. **Proved.** [Appending and transferring](../../ELU/Literature/Haeusler/Completion.lean) gives the bounded case with $K=3^5(C_0+1)$ from the exact case with constant $C_0$. The normalized perturbation costs $E[g^2]/v^2$. The theorem `haeusler_uniform_of_exact` keeps the choice of constant ahead of the sample space.
-6. **Open.** Prove `HaeuslerExact Ω C₀` uniformly. For an increasing history that observes all earlier increments and $Q=v>0$ almost surely, bound the fifth power of the CDF error by $C_0 B/v^2$. A possible next step is to telescope Gaussian-smoothed CDFs evaluated at partial sums with the remaining predictable variance. Any smoothing error must preserve the fifth-root rate without imposing bounded increments.
+6. **Proved.** [Expectation comparison](../../ELU/Probability/VarianceBarrier.lean) uses the sum $s$ before an increment $y$, its conditional variance $a$ and the remaining predictable variance $t$ after that step. All three inputs $s,a,t$ are known before observing $y$. Suppose bounded measurable functions satisfy
+
+$$
+U(s+y,t)\le U(s,t+a)+L(s,t)y+M(s,t)(y^2-a)+k(y^4+a^2)
+$$
+
+for all real $s,y$ and nonnegative $t,a$. When $Q=v$ almost surely, conditioning cancels the two middle terms. The bound $\sum_i E[a_i^2]\le B$ then gives $E[U(\sum_i X_i,0)]\le U(0,v)+2kB$ for $k\ge0$.
+
+7. **Proved conditional reduction.** [The fifth-power bound](../../ELU/Literature/Haeusler/Barrier.lean) follows if this comparison holds for each sign $\sigma=\pm1$ and threshold $x$ with $k=K/(d^4v^2)$, $U(s,0)\ge\sigma\,1\{s/\sqrt v\le x\}$ and $U(0,v)\le\sigma\Phi(x)+Kd$. Only $d>0$ with $Kd<1$ need checking. The resulting absolute error $e$ satisfies $e\le Kd+2KB/(d^4v^2)$. Choosing $d=e/(2K)$ for positive error gives $e^5\le 4K(2K)^4 B/v^2$.
+8. **Open.** Construct these functions with one positive $K$ independent of $v,d,x,\sigma$. This sufficient condition is an ELU proof strategy. Its relationship to the argument in [Haeusler (1988)](https://doi.org/10.1214/aop/1176991901) awaits comparison with the full text.
 
 ## Verification and review
 
-[Example](../../examples/Haeusler.lean) checks a centered one-increment standard Gaussian row of variance one and the strict crossing convention for a unit conditional second moment. It also checks that a gap of four yields a centered sign increment of fourth moment sixteen. The examples exercise proved results without assuming the open bound.
+[Example](../../examples/Haeusler.lean) checks a centered one-increment standard Gaussian row of variance one with the general expectation comparison and the strict crossing convention for a unit conditional second moment. It also checks that a gap of four yields a centered sign increment of fourth moment sixteen. The examples exercise proved results without assuming the open bound.
 
 The inventory, targeted Lean checks for the affected modules and both examples, root build with warnings treated as errors, and compiled axiom audit passed on the pinned environment. Full integration and kernel replay remain pending.
 
