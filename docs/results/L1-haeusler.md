@@ -1,10 +1,10 @@
 # L1 · Haeusler’s fourth-moment martingale bound
 
-**In progress.** The [statement](../../ELU/Literature/Haeusler/Statement.lean) is a proposition. The [completed reduction](../../ELU/Literature/Haeusler/Completion.lean) proves it conditional on `ELU.HaeuslerExact` on the product with a fair sign. The [comparison criterion](../../ELU/Literature/Haeusler/Barrier.lean) reduces that case to deterministic inequalities. No unconditional proof endpoint exists yet. The [P9 application](P9-martingale-approximation.md) continues to take the original proposition as a hypothesis.
+**In progress.** The [statement](../../ELU/Literature/Haeusler/Statement.lean) is a proposition. The [completed reduction](../../ELU/Literature/Haeusler/Completion.lean) proves it conditional on `ELU.HaeuslerExact` on the product with a fair sign. The [truncation argument](../../ELU/Literature/Haeusler/Truncation.lean) reduces the exact case to `HaeuslerBlocks`. The next open step is the bounded sign extension. No unconditional proof endpoint exists yet. The [P9 application](P9-martingale-approximation.md) continues to take the original proposition as a hypothesis.
 
 ## Source and scope
 
-Jean-Christophe Mourrat, [*On the rate of convergence in the martingale central limit theorem*](https://arxiv.org/pdf/1103.5050v2#page=2), Theorem 1.1, equation (1.3), p. 2 of arXiv v2 (2013). Mourrat attributes the bound to E. Haeusler (1988). This entry uses Mourrat’s statement at $p=2$. It does not claim a formalization of the original proof, general $p$, or Mourrat’s subsequent refinements. The proofs here are native to ELU.
+Jean-Christophe Mourrat, [*On the rate of convergence in the martingale central limit theorem*](https://arxiv.org/pdf/1103.5050v2#page=2), Theorem 1.1, equation (1.3), p. 2 of arXiv v2 (2013). The published version is in Bernoulli 19 (2013), p. 634, [DOI 10.3150/12-BEJ417](https://doi.org/10.3150/12-BEJ417). [E. Haeusler (1988)](https://doi.org/10.1214/aop/1176991901), Theorem 1, pp. 276–277, gives (1.5) for general martingale difference histories. After scaling by the standard deviation, his parameter δ equals p − 1. For δ = 1 the exponent is 1/5. Section 2 proves the exact-variation case and refers to his 1984 paper for removing that restriction. This entry uses Mourrat’s statement at $p=2$. It does not claim a formalization of the original proof, general $p$, or Mourrat’s subsequent refinements. The proofs here are native to ELU.
 
 ## Statement correspondence
 
@@ -45,7 +45,21 @@ The history begins with the trivial sigma algebra. Null sets for conditional exp
 3. **Proved.** [Gaussian transfer](../../ELU/Probability/FourthMomentTransfer.lean) converts a common upper bound $r$ on the fifth power of the retained CDF error and on $E[(T/\sqrt V)^4]$ into $3^5 r$ for the original row. [The reduction](../../ELU/Literature/Haeusler/Reduction.lean) takes a nonnegative constant $K$ for the bounded case and yields $C=3^5(2K+366)$.
 4. **Proved.** For the stopped row, write $g=v-Q_R$ with deterministic $v>0$. [Variance completion](../../ELU/Probability/VarianceCompletion.lean) adjoins an independent fair sign $\varepsilon$. Earlier histories are pulled back by the first projection. The last history sees the entire original sample. The increment $\varepsilon\sqrt g$ has conditional mean zero, conditional second moment $g$, and fourth moment $E[g^2]$. The identities hold almost surely, including when $g=0$ or the retained row vanishes.
 5. **Proved.** [Appending and transferring](../../ELU/Literature/Haeusler/Completion.lean) gives the bounded case with $K=3^5(C_0+1)$ from the exact case with constant $C_0$. The normalized perturbation costs $E[g^2]/v^2$. The theorem `haeusler_uniform_of_exact` keeps the choice of constant ahead of the sample space.
-6. **Proved.** [Expectation comparison](../../ELU/Probability/VarianceBarrier.lean) uses the sum $s$ before an increment $y$, its conditional variance $a$ and the remaining predictable variance $t$ after that step. All three inputs $s,a,t$ are known before observing $y$. Suppose bounded measurable functions satisfy
+
+## Haeusler’s argument for exact variation
+
+Use $v$ for the target variance, $B$ for the original fourth-moment sum and $\beta=d^2$ in Haeusler’s normalized units. The [Lean reduction](../../ELU/Literature/Haeusler/Truncation.lean) needs only $0<d<1$ with $B\le d^5v^2$.
+
+1. **Proved, p. 280 and (2.4).** [Truncate and recenter](../../ELU/Probability/MartingaleTruncation.lean) at $r=d\sqrt v/2$, retaining equality. The new row $Y$ is centered and bounded in absolute value by $d\sqrt v$ almost surely. Its predictable variation is at most $v$. Its variance deficit is at most $2B/r^2\le8d^3v$, and its fourth-moment sum is at most $16B$. The mean square change of the sum is at most $B/r^2\le4d^3v$. [Second-moment transfer](../../ELU/Probability/FourthMomentTransfer.lean) then adds at most $5d$ to the normalized CDF error by Markov’s inequality and the Gaussian density bound.
+2. **Partial, (2.5)–(2.8).** For gap $g$ and cap $b=d^2v$, `signVariance_bounds` proves the pathwise allocation of variance across full signs, a possible last partial sign, and zeros. The allocations sum to $g$ and their squares sum to at most $bg$. The single sign in the earlier exact-variance reduction can exceed this cap. The next step is to realize the allocations using independent signs in a finite product extension, prove the resulting history and moment identities, and transfer the CDF error.
+3. **Open, (2.9)–(2.28).** Haeusler smooths with a Gaussian of variance $3\beta$ in normalized units. He groups increments by crossings of predictable variance levels spaced by $\beta$ and bounds the Taylor remainders in expectation. The two contributions produce (2.28) on p. 288. These estimates remain to be formalized.
+4. **Proved conditional on the recursive estimate.** At $\delta=1$ the mixed term in (2.28) has scale $D^{3/4}d^{1/4}$ when the fourth-moment sum is of order $d^5$ in normalized units. `HaeuslerBlocks` asks for $D^4\le K(D^3d+d^4)$ for the **recentered** row, after transfer from the sign extension. This combines the estimates leading to (2.29) and allows a change of constant. It is not the literal statement of (2.28). Lean proves $D\le(2K+1)d$ by splitting at $D=d$. Together with step 1 this yields fifth-power constant $(2K+7)^5$ for the exact case. The proof chooses the width from the error in a contradiction argument, avoiding fractional powers and covering zero error.
+
+## Alternative deterministic comparison
+
+The following sufficient criterion is independent of the block argument. Haeusler estimates averaged remainders, so his proof does not supply the pointwise functions required here.
+
+1. **Proved.** [Expectation comparison](../../ELU/Probability/VarianceBarrier.lean) uses the sum $s$ before an increment $y$, its conditional variance $a$ and the remaining predictable variance $t$ after that step. All three inputs $s,a,t$ are known before observing $y$. Suppose bounded measurable functions satisfy
 
 $$
 U(s+y,t)\le U(s,t+a)+L(s,t)y+M(s,t)(y^2-a)+k(y^4+a^2)
@@ -53,13 +67,13 @@ $$
 
 for all real $s,y$ and nonnegative $t,a$. When $Q=v$ almost surely, conditioning cancels the two middle terms. The bound $\sum_i E[a_i^2]\le B$ then gives $E[U(\sum_i X_i,0)]\le U(0,v)+2kB$ for $k\ge0$.
 
-7. **Proved conditional reduction.** [The fifth-power bound](../../ELU/Literature/Haeusler/Barrier.lean) follows if this comparison holds for each sign $\sigma=\pm1$ and threshold $x$ with $k=K/(d^4v^2)$, $U(s,0)\ge\sigma\,1\{s/\sqrt v\le x\}$ and $U(0,v)\le\sigma\Phi(x)+Kd$. Only $d>0$ with $Kd<1$ need checking. The resulting absolute error $e$ satisfies $e\le Kd+2KB/(d^4v^2)$. Choosing $d=e/(2K)$ for positive error gives $e^5\le 4K(2K)^4 B/v^2$.
-8. **Open.** Construct these functions with one positive $K$ independent of $v,d,x,\sigma$. This sufficient condition is an ELU proof strategy. Its relationship to the argument in [Haeusler (1988)](https://doi.org/10.1214/aop/1176991901) awaits comparison with the full text.
+2. **Proved conditional reduction.** [The fifth-power bound](../../ELU/Literature/Haeusler/Barrier.lean) follows if this comparison holds for each sign $\sigma=\pm1$ and threshold $x$ with $k=K/(d^4v^2)$, $U(s,0)\ge\sigma\,1\{s/\sqrt v\le x\}$ and $U(0,v)\le\sigma\Phi(x)+Kd$. Only $d>0$ with $Kd<1$ need checking. The resulting absolute error $e$ satisfies $e\le Kd+2KB/(d^4v^2)$. Choosing $d=e/(2K)$ for positive error gives $e^5\le 4K(2K)^4 B/v^2$.
+3. **Open.** Construct these functions with one positive $K$ independent of $v,d,x,\sigma$. This sufficient condition is an ELU proof strategy.
 
 ## Verification and review
 
-[Example](../../examples/Haeusler.lean) checks a centered one-increment standard Gaussian row of variance one with the general expectation comparison and the strict crossing convention for a unit conditional second moment. It also checks that a gap of four yields a centered sign increment of fourth moment sixteen. The examples exercise proved results without assuming the open bound.
+[Example](../../examples/Haeusler.lean) checks a centered one-increment standard Gaussian row of variance one with the general expectation comparison and the strict crossing convention for a unit conditional second moment. It checks truncation at one half and a four-step variance allocation with two full steps, one partial step and a zero. It also checks that a gap of four yields a centered sign increment of fourth moment sixteen. The examples exercise proved results without assuming the open bound.
 
 The inventory, targeted Lean checks for the affected modules and both examples, root build with warnings treated as errors, and compiled axiom audit passed on the pinned environment. Full integration and kernel replay remain pending.
 
-Statement drafted, proof in progress, API experimental. Codex compared the specialization with Mourrat and implemented the reductions. Independent mathematical review and human review are pending. Use the [literature workflow](../LITERATURE.md) for checks. Development checks do not confer release status.
+Statement drafted, proof in progress, API experimental. Codex compared the published statements of Haeusler and Mourrat and implemented the reductions. Independent mathematical review and human review are pending. Use the [literature workflow](../LITERATURE.md) for checks. Development checks do not confer release status.

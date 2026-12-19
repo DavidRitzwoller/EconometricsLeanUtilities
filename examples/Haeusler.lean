@@ -1,6 +1,7 @@
 module
 
 import ELU.Literature.Haeusler.Barrier
+import ELU.Literature.Haeusler.Truncation
 
 open ELU MeasureTheory ProbabilityTheory
 
@@ -11,6 +12,7 @@ example {U₀ L M : ℝ × ℝ → ℝ} {K : ℝ} (hk : 0 ≤ K) (b : VarianceBa
     let F := fun _ : Fin 1 ↦ (⊥ : MeasurableSpace ℝ)
     let U := varianceCrossed μ X F (incrementVariance μ X)
     incrementVariance μ X = 1 ∧
+    (∀ᵐ w ∂μ, |recenteredCut μ (F 0) (1/2) (X 0) w| ≤ 1) ∧
     (∫ w, U₀ ((∑ i, X i w),0) ∂μ) ≤ U₀ (0,1) + 2*K*incrementFourth μ X ∧
     (∫ w, ((∑ i, (U i).indicator (X i) w) ^ 2) ^ 2 ∂μ) ≤
       224 * predictableEnergy μ X F + 366 * incrementFourth μ X := by
@@ -31,6 +33,9 @@ example {U₀ L M : ℝ × ℝ → ℝ} {K : ℝ} (hk : 0 ≤ K) (b : VarianceBa
   have hq : ∀ᵐ w ∂μ, predictableTotal μ X F w = 1 := by
     simp [predictableTotal,X,F,condExp_bot,hs]
   exact ⟨by simpa [incrementVariance,X] using hs,
+    by simpa only [show (2 : ℝ) * (1/2) = 1 by norm_num] using
+      (martingale_recenteredCut (r := 1/2) (by norm_num)
+        (fun _ ↦ measurable_id) h h4 hz).2.2.1 0,
     varianceBarrier_expectation hk b (fun _ ↦ measurable_id) h h4 hz hq,
     (haeusler_stopping (fun _ ↦ measurable_id) h h4 hz).2.2⟩
 
@@ -62,3 +67,11 @@ example :
     rw [hz]
     norm_num
   rw [integral_congr_ae he,integral_const,probReal_univ,one_smul]
+
+-- Two full steps, one partial step, then zero.
+example : signVariance 2 5 0 = 2 ∧ signVariance 2 5 1 = 2 ∧
+    signVariance 2 5 2 = 1 ∧ signVariance 2 5 3 = 0 ∧
+    (∑ j ∈ Finset.range 4, signVariance 2 5 j ^ 2) ≤ 10 := by
+  have h := (signVariance_bounds (b := 2) (g := 5) (n := 4)
+    (by norm_num) (by norm_num) (by norm_num)).2.2
+  refine ⟨?_,?_,?_,?_,by norm_num at h; exact h⟩ <;> norm_num [signVariance,max_def]

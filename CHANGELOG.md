@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Prove Haeusler’s truncation estimates at fourth moments, the bounded sign variance allocation and the reduction to the recursive CDF estimate. The sign extension and Gaussian block estimates remain open.
+
 - Prove a telescoping comparison for martingales and the fifth-power error bound conditional on deterministic comparison functions. Constructing those functions remains open.
 
 - Add the literature catalog, result template and inventory checks. Preserve the existing Haeusler import and reduce the fourth-moment bound to bounded predictable variation. Extend the stopped row by an independent fair sign. The Gaussian approximation for deterministic predictable variation remains open.

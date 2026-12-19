@@ -4,7 +4,7 @@ Use this catalog for a cited theorem that a paper would otherwise take as a math
 
 | Entry | Source and scope | Lean target | What remains |
 |---|---|---|---|
-| [L1 · Haeusler](results/L1-haeusler.md) | Mourrat, Theorem 1.1 at $p=2$ | [HaeuslerFourth](../ELU/Literature/Haeusler/Statement.lean) | [Deterministic comparison functions](../ELU/Literature/Haeusler/Barrier.lean) |
+| [L1 · Haeusler](results/L1-haeusler.md) | Mourrat, Theorem 1.1 at $p=2$ | [HaeuslerFourth](../ELU/Literature/Haeusler/Statement.lean) | [Bounded sign extension and variance blocks](../ELU/Literature/Haeusler/Truncation.lean) |
 
 ## Where work belongs
 
@@ -21,7 +21,7 @@ Use this catalog for a cited theorem that a paper would otherwise take as a math
 
 ```sh
 python3 scripts/check.py --inventory-only
-python3 scripts/check.py dev ELU.Literature.Haeusler.Barrier examples/Haeusler.lean
+python3 scripts/check.py dev ELU.Literature.Haeusler.Truncation examples/Haeusler.lean
 ```
 
 5. **Close the result.** Use `not_started`, `in_progress` or `conditional` with a null endpoint while an input is open. For `closed`, register the actual theorem and compile an example assigning it to the promised full type without an extra hypothesis. Check the transitive axiom audit and review the statement against the source. Update the card, catalog and affected adapters. Record review separately. A successful build cannot verify a citation or the intended scope of a theorem.

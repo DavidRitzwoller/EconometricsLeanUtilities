@@ -30,6 +30,8 @@ public import ELU.Probability.VarianceCompletion
 public import ELU.Literature.Haeusler.Completion
 public import ELU.Probability.VarianceBarrier
 public import ELU.Literature.Haeusler.Barrier
+public import ELU.Probability.MartingaleTruncation
+public import ELU.Literature.Haeusler.Truncation
 public import ELU.Probability.Haeusler
 public import ELU.Probability.GaussianScale
 public import ELU.Probability.MartingaleApproximation
