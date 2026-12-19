@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Add the literature catalog, result template and inventory checks. Preserve the existing Haeusler import and reduce the fourth-moment bound to bounded predictable variation. The latter bound remains open.
+- Add the literature catalog, result template and inventory checks. Preserve the existing Haeusler import and reduce the fourth-moment bound to bounded predictable variation. Extend the stopped row by an independent fair sign. The Gaussian approximation for deterministic predictable variation remains open.
 
 - Prove the conditional expectation formula for a response with an independent input.
 

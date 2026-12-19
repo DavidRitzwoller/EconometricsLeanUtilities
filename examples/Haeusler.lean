@@ -1,6 +1,6 @@
 module
 
-import ELU.Literature.Haeusler.Reduction
+import ELU.Literature.Haeusler.Completion
 
 open ELU MeasureTheory ProbabilityTheory
 
@@ -39,3 +39,21 @@ example :
   intro μ X F
   have hu : Finset.Iic (0 : Fin 1) = {0} := by ext i; simp [Subsingleton.elim i 0]
   simp [varianceCrossed,hu,X,F,condExp_bot]
+
+-- A stopped row may be zero. The new sign alone fills a gap of four.
+example :
+    let ν := bernoulliMeasure true false (⟨1/2,by constructor <;> norm_num⟩ : Set.Icc (0 : ℝ) 1)
+    let ρ := (gaussianReal 0 1).prod ν
+    let D := gapStep (fun _ : ℝ ↦ (4 : ℝ))
+    ρ[D | (inferInstance : MeasurableSpace ℝ).comap Prod.fst] =ᵐ[ρ] (fun _ ↦ 0) ∧
+    (∫ z, (D z ^ 2) ^ 2 ∂ρ) = 16 := by
+  intro ν ρ D
+  have hp := gapStep_properties (μ := gaussianReal 0 1) (g := fun _ ↦ (4 : ℝ))
+    measurable_const (Filter.Eventually.of_forall fun _ ↦ by norm_num) (memLp_const _)
+  refine ⟨hp.2.2.1,?_⟩
+  have he : (fun z ↦ (D z ^ 2) ^ 2) =ᵐ[ρ] (fun _ ↦ (16 : ℝ)) := by
+    filter_upwards [hp.2.2.2.2] with z hz
+    change D z ^ 2 = 4 at hz
+    rw [hz]
+    norm_num
+  rw [integral_congr_ae he,integral_const,probReal_univ,one_smul]
