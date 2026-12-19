@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 222,
-  "definition_count": 59,
+  "authored_theorem_count": 227,
+  "definition_count": 60,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -26,6 +26,23 @@
         "namespace_from": "Bilinear",
         "namespace_to": "ELU",
         "transformation": "namespace-and-internal-imports-only"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ArrayFilter.lean",
+      "source_sha256": "86b06dfe5b10d36a7177935cd25b7fcaa612f96997b338d67b5fedcd9fc328a4",
+      "declarations": [
+        "ELU.eventually_arrayProbability",
+        "ELU.arrayProbability_neBot",
+        "ELU.arrayProbability_index",
+        "ELU.tendsto_arrayProbability_iff",
+        "ELU.array_tendsto_zero_iff_filter"
+      ],
+      "definitions": [
+        "ELU.arrayProbability"
+      ],
+      "source_provenance": {
+        "kind": "native"
       }
     },
     {
@@ -944,6 +961,7 @@
       "scope": "Varying-space convergence and measurable conditional-law representations. No central limit theorem or conditional Gaussian convergence theorem is proved.",
       "lean_files": [
         "ELU/Probability/Convergence.lean",
+        "ELU/Probability/ArrayFilter.lean",
         "ELU/Probability/ConditionalLaw.lean",
         "ELU/Probability/ConditionalApproximation.lean"
       ],

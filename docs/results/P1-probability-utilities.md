@@ -10,7 +10,7 @@ The conditional-law interface represents the supremum CDF distance between real 
 
 ## Representation and API
 
-The public modules are `ELU.Probability.Convergence`, `ELU.Probability.ConditionalLaw`, and `ELU.Probability.ConditionalApproximation`. The root imports all three. The exact inventory in [results.json](../../registry/results.json) contains 16 authored theorems, two definitions, and two structures. Generated structure declarations are audited separately and do not inflate those authored counts.
+[ArrayFilter](../../ELU/Probability/ArrayFilter.lean) defines a filter on pairs consisting of the row index and a sample point in that row. An event holds eventually if the outer probability of failure tends to zero. The filter is proper for probability laws. For real statistics, convergence to a constant is equivalent to convergence of every strict deviation probability to zero. At zero, with almost everywhere measurability, this agrees with `ArrayTendstoInProbabilityZero`. The [examples](../../examples/ArrayFilter.lean) apply ordinary division of limits to dependent statistics with a nonzero limiting denominator and handle a deterministic sequence with a singular first row. The native addition is recorded alongside the three original modules in the [inventory](../../registry/results.json). Independent review is pending.
 
 The representations use Mathlib measures, measurable kernels, conditional distributions, real CDFs, Gaussian laws, filters, and convergence in measure. The migration preserves declaration names after changing the namespace from `Bilinear` to `ELU`. Arguments, hypotheses, conclusions, proof bodies, and documentation are otherwise unchanged. Reusable code has no dependency on the Bilinear repository.
 

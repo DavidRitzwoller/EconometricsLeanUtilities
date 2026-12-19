@@ -5,6 +5,7 @@ No license is granted for this project.
 module
 
 public import ELU.Probability.Convergence
+public import ELU.Probability.ArrayFilter
 public import ELU.Probability.ConditionalLaw
 public import ELU.Probability.ConditionalApproximation
 public import ELU.Probability.ConditionalRareEvents
