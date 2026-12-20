@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 572,
+  "authored_theorem_count": 582,
   "definition_count": 125,
   "modules": [
     {
@@ -2208,6 +2208,56 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/IndependentSelection.lean",
+      "source_sha256": "fb77fe41d5c852ba9cfdcb7bc145d12f46f7821ec0eb20242b5eb90b48868396",
+      "declarations": [
+        "ELU.integral_indep_selection",
+        "ELU.integral_selection_replacement"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ArrayProducts.lean",
+      "source_sha256": "8d0fb5df17bd36a48ccbb221a162a21629f17ccd84448151f8af0123cfbef2fd",
+      "declarations": [
+        "ELU.GaussianArray.integral_mul",
+        "ELU.GaussianArray.selected_product"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/RowAggregation.lean",
+      "source_sha256": "9ad58a1e59db2f84ef9af9ac0c4bb2312dd4c272371d34c15c01683aea2c6660",
+      "declarations": [
+        "ELU.abs_double_sum_le_of_rows",
+        "ELU.abs_double_sum_mul_le_of_rows",
+        "ELU.sparse_row_sum_le",
+        "ELU.abs_double_sum_le_of_sparse"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/LogSquareBound.lean",
+      "source_sha256": "7440a5986079ceec3bc90298399a26599e4b678324133fb44dbdd081f4b6260e",
+      "declarations": [
+        "ELU.rpow_log_sq_le_exp",
+        "ELU.eventually_rpow_log_sq_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -2687,6 +2737,34 @@
         "ELU/Probability/GaussianLogThreshold.lean"
       ],
       "result_card": "docs/results/P33-gaussian-log-threshold.md"
+    },
+    {
+      "id": "P34",
+      "title": "Independent selection and selected product moments",
+      "scope": "Factorization against an independent observation and exact signed correction for a replacement selection event, including products in Gaussian arrays.",
+      "lean_files": [
+        "ELU/Probability/IndependentSelection.lean",
+        "ELU/Probability/ArrayProducts.lean"
+      ],
+      "result_card": "docs/results/P34-independent-selection.md"
+    },
+    {
+      "id": "P35",
+      "title": "Row bounds for finite signed sums",
+      "scope": "Uniform absolute row sums and sparse support with one distinguished diagonal entry per row.",
+      "lean_files": [
+        "ELU/Algebra/RowAggregation.lean"
+      ],
+      "result_card": "docs/results/P35-row-aggregation.md"
+    },
+    {
+      "id": "P36",
+      "title": "Uniform bound for a squared logarithm",
+      "scope": "Exponential tail comparison and a uniform logarithmic remainder bound at powers at least one.",
+      "lean_files": [
+        "ELU/Analysis/LogSquareBound.lean"
+      ],
+      "result_card": "docs/results/P36-log-square-bound.md"
     }
   ]
 }

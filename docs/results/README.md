@@ -41,6 +41,9 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Covariance after centering](P31-centered-covariance.md) | [Independent unit variances](../../examples/CenteredCovariance.lean) |
 | [Projected covariance perturbations](P32-projection-bounds.md) | [Three observations](../../examples/ProjectionBounds.lean) |
 | [Gaussian logarithmic thresholds](P33-gaussian-log-threshold.md) | [Cubic bound](../../examples/GaussianLogThreshold.lean) |
+| [Independent selection](P34-independent-selection.md) | [Replacing a screening rule](../../examples/IndependentSelection.lean) |
+| [Row bounds for finite sums](P35-row-aggregation.md) | [Signed diagonal errors](../../examples/RowAggregation.lean) |
+| [Uniform bound for a squared logarithm](P36-log-square-bound.md) | [Exponential and arbitrary baselines](../../examples/LogSquareBound.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 
 ## Projections, resampling and moment bounds

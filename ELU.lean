@@ -198,6 +198,14 @@ public import ELU.Probability.ProjectionBounds
 
 public import ELU.Probability.GaussianLogThreshold
 
+public import ELU.Probability.IndependentSelection
+
+public import ELU.Probability.ArrayProducts
+
+public import ELU.Algebra.RowAggregation
+
+public import ELU.Analysis.LogSquareBound
+
 /-!
 # Econometrics Lean Utilities
 
