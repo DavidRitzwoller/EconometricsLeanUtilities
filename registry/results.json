@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 396,
+  "authored_theorem_count": 402,
   "definition_count": 103,
   "modules": [
     {
@@ -1498,6 +1498,32 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/TailThreshold.lean",
+      "source_sha256": "c7f799431d53dc471675340769af95be103da21c9476cc97be4f0027ff4a04b1",
+      "declarations": [
+        "ELU.continuousAt_upperTail",
+        "ELU.tendsto_upperTail_zero",
+        "ELU.upperTail_threshold_ray"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianProduct.lean",
+      "source_sha256": "6213d3b44cfb964648f97862ca74dbb6d7179d5371094fecec4531cfee50c199",
+      "declarations": [
+        "ELU.isGaussian_pi",
+        "ELU.covariance_pi_eval",
+        "ELU.covariance_standardGaussian_pi"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -1745,6 +1771,24 @@
         "ELU/Probability/SampleMean.lean"
       ],
       "result_card": "docs/results/P16-sample-mean.md"
+    },
+    {
+      "id": "P17",
+      "title": "Simultaneous upper-tail thresholds",
+      "scope": "Closed ray for a finite collection of weak upper tails with atomless marginal laws.",
+      "lean_files": [
+        "ELU/Probability/TailThreshold.lean"
+      ],
+      "result_card": "docs/results/P17-tail-threshold.md"
+    },
+    {
+      "id": "P18",
+      "title": "Finite products of Gaussian laws",
+      "scope": "Joint Gaussianity of product laws, covariance of transforms of two coordinates, and standard normal covariance.",
+      "lean_files": [
+        "ELU/Probability/GaussianProduct.lean"
+      ],
+      "result_card": "docs/results/P18-gaussian-product.md"
     }
   ]
 }

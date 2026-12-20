@@ -98,6 +98,10 @@ public import ELU.Probability.RootMeanSquare
 
 public import ELU.Probability.SampleMean
 
+public import ELU.Probability.TailThreshold
+
+public import ELU.Probability.GaussianProduct
+
 /-!
 # Econometrics Lean Utilities
 
