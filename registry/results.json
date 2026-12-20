@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 531,
+  "authored_theorem_count": 544,
   "definition_count": 125,
   "modules": [
     {
@@ -2067,6 +2067,59 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianSquareTail.lean",
+      "source_sha256": "00d5e573faa36b437dc244726b069032e4bfe1d12485fc4cd2c53492f32133ec",
+      "declarations": [
+        "ELU.centered_gaussian_map",
+        "ELU.gaussian_square_mgf",
+        "ELU.log_one_add_quadratic_lower",
+        "ELU.gaussian_square_cgf_bound"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/IndependentSquares.lean",
+      "source_sha256": "13a32fa5a094cd03e4e889bb26d50cfc03e27ef70d928f7f785de25d3908dbd4",
+      "declarations": [
+        "ELU.independent_squares_cgf",
+        "ELU.sum_sq_le_bound_mul_sum",
+        "ELU.independent_squares_lower_tail"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianNormTail.lean",
+      "source_sha256": "70a338e73d8bb01716cb17ad6ba649ff4990e5c7bd19eb307ddb298ff4923440",
+      "declarations": [
+        "ELU.GaussianArray.norm_representation",
+        "ELU.GaussianArray.norm_lower_tail"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianCoordinateTail.lean",
+      "source_sha256": "2f0a6c1062b2a6d232b744016d18e2a3861044f5348add3cb07708ae2c6c71be",
+      "declarations": [
+        "ELU.gaussianPDF_upper_compare",
+        "ELU.gaussian_standard_upper_tail",
+        "ELU.gaussian_standard_abs_tail",
+        "ELU.gaussian_abs_tail"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -2504,6 +2557,18 @@
         "ELU/Probability/ConditionalLogRate.lean"
       ],
       "result_card": "docs/results/P29-conditional-log-rate.md"
+    },
+    {
+      "id": "P30",
+      "title": "Lower tails of Gaussian norms and coordinate tails",
+      "scope": "Exponential lower-tail bounds from the trace and a spectral upper bound, allowing singular covariance.",
+      "lean_files": [
+        "ELU/Probability/GaussianSquareTail.lean",
+        "ELU/Probability/IndependentSquares.lean",
+        "ELU/Probability/GaussianNormTail.lean",
+        "ELU/Probability/GaussianCoordinateTail.lean"
+      ],
+      "result_card": "docs/results/P30-gaussian-norm-tail.md"
     }
   ]
 }

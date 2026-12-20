@@ -178,6 +178,14 @@ public import ELU.Probability.SectionBounds
 
 public import ELU.Probability.ConditionalLogRate
 
+public import ELU.Probability.GaussianSquareTail
+
+public import ELU.Probability.IndependentSquares
+
+public import ELU.Probability.GaussianNormTail
+
+public import ELU.Probability.GaussianCoordinateTail
+
 /-!
 # Econometrics Lean Utilities
 

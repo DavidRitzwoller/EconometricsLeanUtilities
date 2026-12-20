@@ -37,6 +37,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Moderate deviations of Gram averages](P27-weighted-gram.md) | [Gaussian sample second moment](../../examples/WeightedGram.lean) |
 | [Spectral and scale bounds](P28-residual-scales.md) | [Two correlated coordinates](../../examples/ResidualScales.lean) |
 | [Absolute and conditional log rates](P29-conditional-log-rate.md) | [Bounded random Gaussian shift](../../examples/ConditionalLogRate.lean) |
+| [Gaussian norm and coordinate tails](P30-gaussian-norm-tail.md) | [Singular column](../../examples/GaussianNormTail.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 
 ## Projections, resampling and moment bounds
