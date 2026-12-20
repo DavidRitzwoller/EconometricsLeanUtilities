@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 624,
-  "definition_count": 131,
+  "authored_theorem_count": 653,
+  "definition_count": 134,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -2489,6 +2489,139 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/AllMoments.lean",
+      "source_sha256": "db15103988b914b1e2065a13803d86a878ae1ea1d92b24c92cf70bb200cb4f7c",
+      "declarations": [
+        "ELU.allMoments_gaussian",
+        "ELU.AllMoments.integrable",
+        "ELU.AllMoments.add",
+        "ELU.AllMoments.sub",
+        "ELU.AllMoments.const_mul",
+        "ELU.AllMoments.mul",
+        "ELU.allMoments_const",
+        "ELU.AllMoments.pow",
+        "ELU.allMoments_prod"
+      ],
+      "definitions": [
+        "ELU.AllMoments"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/AffineProductMoment.lean",
+      "source_sha256": "8afdf5e2ad56a516c28d1f3b127896464577866ca94dcb0c53d6561cfab00a7b",
+      "declarations": [
+        "ELU.allMoments_affine_prod",
+        "ELU.hasDerivAt_affine_product_moment"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianCopies.lean",
+      "source_sha256": "5a5a8577acc0163997cc913d1c39763d3092295550fd09e9bdbe63f1b043eb2d",
+      "declarations": [
+        "ELU.gaussian_copies",
+        "ELU.gaussian_copies_indep_mix"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Isserlis/Statement.lean",
+      "source_sha256": "addce4e1d5be95e5b8f248f3681f941dcb437630184a2a9915c5d97c5be67ad3",
+      "declarations": [],
+      "definitions": [
+        "ELU.pairingSum",
+        "ELU.Isserlis"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Isserlis/Recursion.lean",
+      "source_sha256": "74684495d8c99c1afef77476d7969b7a1104d7334e8dddf825658d82316de651",
+      "declarations": [
+        "ELU.gaussian_mixed_product",
+        "ELU.gaussian_moment_recursion"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Isserlis/Theorem.lean",
+      "source_sha256": "b0ab31a441d84c7c2b09a42202ff1737329f4929017b0910e8706941c25fb442",
+      "declarations": [
+        "ELU.isserlis"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianMoments.lean",
+      "source_sha256": "f789d754c38efb75de3ab8e1b63ba6f7bba5be26d89c893e6b7351d970413de1",
+      "declarations": [
+        "ELU.gaussian_fourth_mixed",
+        "ELU.gaussian_moment_succ_succ",
+        "ELU.gaussian_fourth",
+        "ELU.gaussian_sixth"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianPairMoments.lean",
+      "source_sha256": "bd13d9cbf144b1153c27a3371b24dc8d15f47aadd64d7854e0ac7baa39522b88",
+      "declarations": [
+        "ELU.GaussianPair.product_moments",
+        "ELU.GaussianPair.product_mean",
+        "ELU.GaussianPair.product_second",
+        "ELU.GaussianPair.product_centered_second"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ProductThirdMoment.lean",
+      "source_sha256": "5777b6cf672633aeebca9f2eed49150dbacfcad239a1419ce8d0b6b61fb76616",
+      "declarations": [
+        "ELU.product_third_le_sixth",
+        "ELU.abs_sub_cube_le",
+        "ELU.integral_sub_cube_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianProductThird.lean",
+      "source_sha256": "bf7fa29c0cc34c98b453fc45097a5038a77e7450b1d605073c960e8239a0d381",
+      "declarations": [
+        "ELU.GaussianPair.product_third",
+        "ELU.GaussianPair.product_centered_third"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -3065,6 +3198,59 @@
         "ELU/Probability/CubicSmoothing.lean"
       ],
       "result_card": "docs/results/P40-fourier-smoothing.md"
+    },
+    {
+      "id": "P41",
+      "title": "Differentiating mixed affine moments",
+      "scope": "All finite moments, closure under products and a derivative identity at zero for an arbitrary finite product with a random weight.",
+      "lean_files": [
+        "ELU/Probability/AllMoments.lean",
+        "ELU/Probability/AffineProductMoment.lean"
+      ],
+      "result_card": "docs/results/P41-affine-product-moment.md"
+    },
+    {
+      "id": "P42",
+      "title": "Independent Gaussian copies",
+      "scope": "Joint law and independence under orthogonal mixing of two copies, with no nonsingularity condition.",
+      "lean_files": [
+        "ELU/Probability/GaussianCopies.lean"
+      ],
+      "result_card": "docs/results/P42-gaussian-copies.md"
+    },
+    {
+      "id": "L5",
+      "title": "Isserlis’ formula",
+      "scope": "All mixed moments of a centered Gaussian vector including repeated labels and singular covariance.",
+      "lean_files": [
+        "ELU/Literature/Isserlis/Statement.lean",
+        "ELU/Literature/Isserlis/Recursion.lean",
+        "ELU/Literature/Isserlis/Theorem.lean"
+      ],
+      "result_card": "docs/results/L5-isserlis.md",
+      "literature": {
+        "source": "Leon Isserlis (1918), Biometrika 12, 134–139. Exact formulation checked in Munthe-Kaas, Verdier and Vilmart (2025), A short proof of Isserlis’ theorem",
+        "url": "https://www.unige.ch/~vilmart/paper_isserlis.pdf",
+        "locator": "March 7, 2025, p. 1, Theorem 1, equation (1).",
+        "specialization": "Centered finite Gaussian vector with repeated positions allowed and pairings enumerated by least remaining position.",
+        "target": "ELU.Isserlis",
+        "example": "examples/Isserlis.lean",
+        "proof_status": "closed",
+        "proof_endpoint": "ELU.isserlis",
+        "review": "pending"
+      }
+    },
+    {
+      "id": "P43",
+      "title": "Fourth and sixth moments and Gaussian product bounds",
+      "scope": "Wick expansion, exact product variance and a uniform third absolute moment bound for any centered Gaussian pair.",
+      "lean_files": [
+        "ELU/Probability/GaussianMoments.lean",
+        "ELU/Probability/GaussianPairMoments.lean",
+        "ELU/Probability/ProductThirdMoment.lean",
+        "ELU/Probability/GaussianProductThird.lean"
+      ],
+      "result_card": "docs/results/P43-gaussian-product-third.md"
     }
   ]
 }

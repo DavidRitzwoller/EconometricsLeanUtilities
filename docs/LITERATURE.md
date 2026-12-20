@@ -8,6 +8,7 @@ Use this catalog for a cited theorem that a paper would otherwise take as a math
 | [L2 · Muirhead](results/L2-muirhead.md) | Theorem 1.2.11(a), coordinate regression | [GaussianCoordinateRegression](../ELU/Literature/Muirhead/Statement.lean) | [Proved for specified coefficients](../ELU/Literature/Muirhead/Theorem.lean), independent review pending |
 | [L3 · Gärtner–Ellis](results/L3-gartner-ellis.md) | Dembo and Zeitouni, Theorem 2.3.6(c), Remark (a) | [QuadraticGartnerEllis](../ELU/Literature/GartnerEllis/Statement.lean) | [Proved for the quadratic limit and unit half-lines](../ELU/Literature/GartnerEllis/Theorem.lean), independent review pending |
 | [L4 · Berry–Esseen](results/L4-berry-esseen.md) | Feller, volume II, XVI.5, Theorem 2 | [BerryEsseen](../ELU/Literature/BerryEsseen/Statement.lean) | [Proved at a uniform absolute constant](../ELU/Literature/BerryEsseen/Theorem.lean), independent review pending |
+| [L5 · Isserlis](results/L5-isserlis.md) | Isserlis (1918), as stated by Munthe-Kaas, Verdier and Vilmart, Theorem 1 | [Isserlis](../ELU/Literature/Isserlis/Statement.lean) | [Proved at every order](../ELU/Literature/Isserlis/Theorem.lean), independent review pending |
 
 ## Finding reusable inputs
 

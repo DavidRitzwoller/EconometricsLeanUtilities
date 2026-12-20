@@ -242,6 +242,26 @@ public import ELU.Literature.BerryEsseen.UnitVariance
 
 public import ELU.Literature.BerryEsseen.Theorem
 
+public import ELU.Probability.AllMoments
+
+public import ELU.Probability.AffineProductMoment
+
+public import ELU.Probability.GaussianCopies
+
+public import ELU.Literature.Isserlis.Statement
+
+public import ELU.Literature.Isserlis.Recursion
+
+public import ELU.Literature.Isserlis.Theorem
+
+public import ELU.Probability.GaussianMoments
+
+public import ELU.Probability.GaussianPairMoments
+
+public import ELU.Probability.ProductThirdMoment
+
+public import ELU.Probability.GaussianProductThird
+
 /-!
 # Econometrics Lean Utilities
 

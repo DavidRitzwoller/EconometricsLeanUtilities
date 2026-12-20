@@ -48,6 +48,10 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Characteristic function comparison](P38-characteristic-comparison.md) | [Gaussian expansion](../../examples/CharacteristicTaylor.lean) |
 | [Fejér law](P39-fejer-law.md) | [Symmetric increments](../../examples/FejerLaw.lean) |
 | [Fourier smoothing](P40-fourier-smoothing.md) | [A unit atom](../../examples/FourierSmoothing.lean) |
+| [Derivatives of mixed affine moments](P41-affine-product-moment.md) | [Repeated coefficients](../../examples/AffineProductMoment.lean) |
+| [Mixing two copies of a Gaussian vector](P42-gaussian-copies.md) | [Duplicated coordinates](../../examples/GaussianCopies.lean) |
+| [Isserlis’ formula](L5-isserlis.md) | [One draw at every position](../../examples/Isserlis.lean) |
+| [Moments of centered Gaussian products](P43-gaussian-product-third.md) | [Unequal variances](../../examples/GaussianProductThird.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 
