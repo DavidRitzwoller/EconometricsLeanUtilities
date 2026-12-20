@@ -7,10 +7,7 @@ import Mathlib.MeasureTheory.Measure.Dirac.Basic
 # Usage diagnostics for the conditional Gaussian target
 
 A constant Gaussian kernel supplies a concrete zero-distance example on
-varying finite latent spaces. This is an example of the distance interface,
-not a claim about the conditional law of the paper's estimator. The subsequent
-examples assume convergence and demonstrate how to use the target predicate;
-they do not establish a Gaussian approximation theorem.
+varying finite latent spaces. Later examples use the approximation predicate.
 -/
 
 open MeasureTheory ProbabilityTheory Filter ELU

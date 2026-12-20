@@ -18,9 +18,7 @@ the sample space and law to depend on `n`. Its fixed-space bridge is exactly
 
 The random-scale lemma is a sufficient-condition result: a deterministic
 positive scale may shrink, but the random denominator must dominate a positive
-constant times that scale almost everywhere at each `n`. This does not assert
-that the paper's normalizers satisfy that hypothesis, and it introduces no
-project-wide stochastic-order notation.
+constant times that scale almost everywhere at each `n`.
 -/
 
 @[expose] public section

@@ -1,0 +1,37 @@
+# Results and examples
+
+Each result links to its assumptions, Lean declarations and proof notes. The examples compile against the pinned [Lean toolchain](../../lean-toolchain) and [dependencies](../../lake-manifest.json).
+
+## Regression and conditional moments
+
+| Result | Example |
+|---|---|
+| [Least squares, residualization and Frisch–Waugh–Lovell](R1-regression-moments.md) | [Two regressors and an intercept](../../examples/FWL.lean) |
+| [Conditional expectation and variance](R1-regression-moments.md) | [Variance decomposition](../../examples/ProbabilityConditionalVariance.lean) |
+| [Common measurable conditional means](P6-conditional-law.md) | [Independent inputs](../../examples/ConditionalMeanLaw.lean) |
+
+## Probability and asymptotics
+
+| Result | Example |
+|---|---|
+| [Convergence on varying spaces and conditional CDFs](P1-probability-utilities.md) | [Array convergence](../../examples/ProbabilityConvergence.lean) |
+| [Conditional Gaussian approximation and interval probabilities](P2-conditional-transfer.md) | [Shifted normals](../../examples/ConditionalTransfer.lean) |
+| [Conditional martingale approximation](P9-martingale-approximation.md) | [Approximation](../../examples/MartingaleApproximation.lean) |
+| [Haeusler’s fourth-moment bound](L1-haeusler.md) | [Martingale CLT bound](../../examples/Haeusler.lean) |
+| [Gaussian derivatives and concentration](P10-gaussian-bounds.md) | [Taylor bounds](../../examples/GaussianBounds.lean) |
+| [Martingale isometry and Doob’s maximal inequality](P11-martingale-maximal.md) | [Partial sums](../../examples/Haeusler.lean) |
+
+## Projections, resampling and moment bounds
+
+| Result | Example |
+|---|---|
+| [Order-two U-statistics and Hoeffding decomposition](P3-u-statistics.md) | [Projection](../../examples/UStatistic.lean) |
+| [Directed order-three sums](P7-triple-projection.md) | [Remainder bound](../../examples/TripleProjection.lean) |
+| [Weighted centered sums](P8-weighted-projection.md) | [Unequal weights](../../examples/WeightedProjection.lean) |
+| [Conditional Efron–Stein inequalities](P4-efron-stein.md) | [Coordinate replacement](../../examples/EfronStein.lean) |
+| [Permutation moments and sampling](P12-permutation-moments.md) | [Permutations](../../examples/PermutationMoments.lean) |
+| [Quadratic forms](P5-quadratic-forms.md) | [Moments and tails](../../examples/QuadraticForm.lean) |
+| [Finite-order bilinear inequality](P13-finite-order-bilinear.md) | [Local functions](../../examples/FiniteOrderBilinear.lean) |
+| [First-order variance inequality](P14-first-order-variance.md) | [Additive rows](../../examples/FirstOrderVariance.lean) |
+
+See the [literature guide](../LITERATURE.md) for citations and the [registry](../../registry/results.json) for the complete declaration inventory.

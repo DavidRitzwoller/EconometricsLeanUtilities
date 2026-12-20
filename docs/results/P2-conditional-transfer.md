@@ -12,7 +12,7 @@ The scaled corollary takes measurable X and Y with X − Y = R / s almost surely
 
 ## Original evidence
 
-Original ELU development following the conditional smoothing argument in Bilinear, revision 4, lines 2517–2601. The [registry](../../registry/results.json) lists the original seven theorems. [A shifted normal](../../examples/ConditionalTransfer.lean) checks application with a deterministic vanishing perturbation. Development checks cover the three modules and consumer example. The source and proofs were reviewed by the implementing agent. No paper-specific CLT or human approval is claimed.
+[A shifted normal](../../examples/ConditionalTransfer.lean) checks the application with a deterministic vanishing perturbation.
 
 ## Closed intervals and conditional coverage
 
@@ -24,4 +24,4 @@ Original ELU development following the conditional smoothing argument in Bilinea
 
 [ConditionalCoverage](../../ELU/Probability/ConditionalCoverage.lean) gives convergence of the left side to zero in probability when D(X) vanishes in probability and each fixed δ admits exceptional events of vanishing probability. No boundedness of the radii or independence of F is needed. A separate pullback theorem permits auxiliary simulation randomness while preserving the original conditioning information.
 
-The argument follows the interval comparison in Bilinear, revision 4, lines 2851–2925. The [example](../../examples/ConditionalTransfer.lean) uses shifted normal observations and arbitrary deterministic nonnegative radii. The three modules and example were checked with warnings rejected. The implementing agent reviewed the statements. Independent review remains pending.
+The [example](../../examples/ConditionalTransfer.lean) uses shifted normal observations and arbitrary deterministic nonnegative radii. Independent review remains open.

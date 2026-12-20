@@ -4,7 +4,7 @@ Explain the resulting statement and intended application. Link the result card a
 
 ## Scope and compatibility
 
-Identify changed assumptions, conclusions, definitions, interfaces, and remaining open inputs. State affected downstream papers.
+Identify changed assumptions, conclusions, definitions, interfaces, and remaining open inputs. Describe any migration steps.
 
 ## Verification and review
 

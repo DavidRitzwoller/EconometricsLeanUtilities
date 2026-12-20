@@ -20,7 +20,8 @@
       "const": "library"
     },
     "package_version": {
-      "const": "0.2.0"
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
     },
     "authored_theorem_count": {
       "type": "integer",
@@ -76,49 +77,35 @@
               },
               {
                 "type": "object",
-                "required": [
-                  "repository",
-                  "commit",
-                  "lean_file",
-                  "source_sha256",
-                  "namespace_from",
-                  "namespace_to",
-                  "transformation"
-                ],
                 "properties": {
-                  "repository": {
-                    "const": "https://github.com/DavidRitzwoller/Bilinear"
+                  "kind": {
+                    "const": "released"
                   },
                   "commit": {
                     "type": "string",
-                    "pattern": "^[0-9a-f]{40}$",
-                    "not": {
-                      "const": "0000000000000000000000000000000000000000"
-                    }
+                    "pattern": "^(?!0{40}$)[0-9a-f]{40}$"
                   },
                   "lean_file": {
                     "type": "string",
-                    "pattern": "^Bilinear/.+\\.lean$"
+                    "pattern": "^ELU/.+\\.lean$"
                   },
                   "source_sha256": {
                     "type": "string",
                     "pattern": "^[0-9a-f]{64}$"
                   },
-                  "namespace_from": {
-                    "const": "Bilinear"
-                  },
-                  "namespace_to": {
-                    "const": "ELU"
-                  },
-                  "transformation": {
-                    "const": "namespace-and-internal-imports-only"
+                  "code_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
                   }
                 },
-                "not": {
-                  "required": [
-                    "kind"
-                  ]
-                }
+                "required": [
+                  "kind",
+                  "commit",
+                  "lean_file",
+                  "source_sha256",
+                  "code_sha256"
+                ],
+                "additionalProperties": false
               }
             ]
           }

@@ -8,38 +8,8 @@ The conditional-law interface represents the supremum CDF distance between real 
 
 `ArrayConditionalGaussianApproximation` records measurability of the statistic and information maps and convergence to zero of their conditional CDF distance from the standard Gaussian. Its tail-event equivalence is proved. The structure is a target predicate. Neither its definition nor the equivalence establishes Gaussian approximation for a statistic.
 
-## Representation and API
+## Usage
 
-[ArrayFilter](../../ELU/Probability/ArrayFilter.lean) defines a filter on pairs consisting of the row index and a sample point in that row. An event holds eventually if the outer probability of failure tends to zero. The filter is proper for probability laws. For real statistics, convergence to a constant is equivalent to convergence of every strict deviation probability to zero. At zero, with almost everywhere measurability, this agrees with `ArrayTendstoInProbabilityZero`. The [examples](../../examples/ArrayFilter.lean) apply ordinary division of limits to dependent statistics with a nonzero limiting denominator and handle a deterministic sequence with a singular first row. The native addition is recorded alongside the three original modules in the [inventory](../../registry/results.json). Independent review is pending.
+[Convergence](../../examples/ProbabilityConvergence.lean) covers varying spaces and random scales. [Array filters](../../examples/ArrayFilter.lean) express high-probability events. [Conditional laws](../../examples/ProbabilityConditionalLaw.lean) and [Gaussian approximation](../../examples/ProbabilityConditionalApproximation.lean) illustrate measurable CDF distances.
 
-The representations use Mathlib measures, measurable kernels, conditional distributions, real CDFs, Gaussian laws, filters, and convergence in measure. The migration preserves declaration names after changing the namespace from `Bilinear` to `ELU`. Arguments, hypotheses, conclusions, proof bodies, and documentation are otherwise unchanged. Reusable code has no dependency on the Bilinear repository.
-
-## Inputs and scope
-
-Probability measures, measurability, probability-kernel instances, and any convergence or denominator lower-bound hypotheses remain explicit inputs. The convergence utilities allow varying sample spaces. Conditional laws admit atoms. Standard-Borel requirements are supplied by the real-valued outcome representation. The intended conditional Gaussian limit remains an assumption wherever that target is consumed.
-
-This result card covers representation utilities. It claims no central limit theorem, Berry–Esseen bound, studentization result, consistency result, or theorem about the Bilinear estimator. The Bilinear conditional-expectation utility module remains in the paper repository and is not part of this extraction.
-
-## Sources and provenance
-
-The source is David Ritzwoller's private Bilinear repository at commit `f8e74d2c1f33151c5f1d2d417027b1cd65609911`. The three original files are under `Bilinear/Probability/`. Each registry module records the original file, original SHA256, destination SHA256, exact commit, and permitted namespace/import transformation. The validator reverses only that transformation and requires the original byte hash. Bilinear separately retains its original proof evidence and compatibility wrappers.
-
-The environment remains Lean `leanprover/lean4:v4.37.0` with Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. The committed Lake manifest pins the transitive dependency closure. This extraction makes no dependency upgrade and does not generalize the original propositions.
-
-## Proof organization
-
-Convergence utilities are independent of conditional laws. Conditional-law utilities establish the countable measurable representation before the conditional Gaussian target uses it. The migration reuses the exact existing proofs. Mathematical changes require a new reviewed source-provenance policy and updated inventory rather than an unexplained hash replacement.
-
-## Examples
-
-The three migrated example files contain nine compiled applications. [ProbabilityConvergence.lean](../../examples/ProbabilityConvergence.lean) covers varying finite carriers, random scaled denominators, the fixed-space bridge, and rare disagreement. [ProbabilityConditionalLaw.lean](../../examples/ProbabilityConditionalLaw.lean) covers measurable bounded distance and simultaneous conditional-event identities. [ProbabilityConditionalApproximation.lean](../../examples/ProbabilityConditionalApproximation.lean) covers a constant Gaussian kernel and use of supplied convergence hypotheses. The independent smoke example checks the environment and adds no ELU theorem claim.
-
-## Status and review
-
-The inherited formal propositions are closed. The extracted API remains experimental until the coordinated migration is accepted. The current extraction is reviewed by agents, with no human expert sign-off claimed. Verification records identify the checked commits and completed commands. The mathematical scope remains the same as the original utilities.
-
-## Verification
-
-Run `python3 scripts/check.py` for validator regression tests, exact source and declaration inventory, namespace-only provenance checks, warning-free package build, compiled name/kind/module and transitive axiom audit, all example compilations, and kernel replay of `ELU`. The compiled audit includes generated declarations and the root, regardless of namespace. The allowed transitive axioms are `propext`, `Classical.choice`, and `Quot.sound`.
-
-Kernel replay uses Lean's bundled kernel relative to pinned imports. It is not an independent kernel or a replay of all Mathlib. Source correspondence and whether a paper discharges the utility hypotheses remain separate review questions. Final acceptance and downstream verification are recorded in the repository's verification records.
+The original release checks are archived with the tagged source. Independent mathematical review remains open.

@@ -13,9 +13,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Finite-sample residualization
 
-`residualize d w` implements the residualized exposure in `eq: score exposure def`
-of the manuscript snapshot dated 2026-12-17. The exposure argument comes first,
-followed by treatment. Both are arbitrary finite real vectors.
+`residualize d w` removes the intercept and the component along `w` from `d`.
 
 The definition is total: when the centered treatment sum of squares is zero,
 the quotient is zero and the residual is just the centered exposure. The

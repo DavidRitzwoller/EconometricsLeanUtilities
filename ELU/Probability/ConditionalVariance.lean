@@ -16,7 +16,6 @@ import Mathlib.Tactic.Ring
 # Conditional column-mean variance decompositions
 
 The orthogonal decomposition is valid for any conditioning sub-sigma-algebra.
-It supplies the within/between column identity in the interpretation denominator.
 -/
 
 @[expose] public section

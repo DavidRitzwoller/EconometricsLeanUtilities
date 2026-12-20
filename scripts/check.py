@@ -44,7 +44,7 @@ DECLARATION = re.compile(
 )
 
 
-def lean_code(source: str) -> str:
+def lean_code(source: str, *, mask_strings: bool = True) -> str:
     """Mask strings and nested Lean comments while preserving line positions.
 
     This is a conservative source check, not a replacement for Lean's parser.
@@ -77,14 +77,13 @@ def lean_code(source: str) -> str:
                 i += 1
         elif in_string:
             if source[i] == "\\" and i + 1 < len(source):
-                masked[i] = " "
-                if source[i + 1] != "\n":
-                    masked[i + 1] = " "
+                if mask_strings:
+                    masked[i:i + 2] = "  "
                 i += 2
             else:
                 if source[i] == '"':
                     in_string = False
-                if source[i] != "\n":
+                if mask_strings and source[i] != "\n":
                     masked[i] = " "
                 i += 1
         elif source.startswith("--", i):
@@ -96,7 +95,8 @@ def lean_code(source: str) -> str:
             depth = 1
             i += 2
         elif source[i] == '"':
-            masked[i] = " "
+            if mask_strings:
+                masked[i] = " "
             in_string = True
             i += 1
         else:
@@ -125,7 +125,7 @@ def imports_in(code: str, path: Path) -> list[tuple[bool, str]]:
 
 
 def check_pins() -> None:
-    """Keep the initial environment aligned with the verified Bilinear baseline."""
+    """Check the Lean, Mathlib and package version pins."""
     if (ROOT / "lean-toolchain").read_text().strip() != LEAN_VERSION:
         raise RuntimeError("Lean pin changed; review the toolchain migration separately")
 
@@ -231,6 +231,12 @@ def check_literature(registry: dict) -> None:
             raise RuntimeError(f"{key}: leave the endpoint null until the proof is closed")
 
 
+def code_digest(source: str) -> str:
+    """Compare released code independently of documentation and blank lines."""
+    lines = lean_code(source, mask_strings=False).splitlines()
+    return sha256_bytes("\n".join(line.rstrip() for line in lines if line.strip()).encode())
+
+
 def check_registered_modules(registry: dict, library_files: list[Path], codes: dict) -> tuple[int, int]:
     """Match authored declarations, exact source bytes, and extraction provenance.
 
@@ -239,9 +245,8 @@ def check_registered_modules(registry: dict, library_files: list[Path], codes: d
     checks the full registered names and the originating module.
     A new declaration style must extend both this inventory and the compiled
     audit. Generated declarations are covered separately by the compiled audit.
-    Each extracted module names its original source commit. The historical hashes are
-    reviewed trust seeds, not a claim of Git-object verification without a source
-    checkout. The consuming paper separately checks its immutable archive.
+    Historical modules refer to the first ELU release containing them. Reviewed
+    fingerprints allow offline checks without prior Git objects or other repositories.
     """
     records = registry.get("modules")
     if not isinstance(records, list) or not records:
@@ -283,20 +288,18 @@ def check_registered_modules(registry: dict, library_files: list[Path], codes: d
             if relative in EXTRACTED_MODULES:
                 raise RuntimeError(f"Historical extraction cannot be relabeled native: {relative}")
             continue
-        if (not isinstance(provenance, dict) or "kind" in provenance
-                or provenance.get("repository") != "https://github.com/DavidRitzwoller/Bilinear"
+        if (not isinstance(provenance, dict)
+                or set(provenance) != {"kind", "commit", "lean_file", "source_sha256", "code_sha256"}
+                or provenance.get("kind") != "released"
+                or provenance.get("lean_file") != relative
                 or not isinstance(provenance.get("commit"), str)
                 or not re.fullmatch(r"[0-9a-f]{40}", provenance["commit"])
                 or provenance["commit"] == "0" * 40
-                or provenance.get("lean_file") != relative.replace("ELU/", "Bilinear/", 1)
-                or provenance.get("namespace_from") != "Bilinear"
-                or provenance.get("namespace_to") != "ELU"
-                or provenance.get("transformation") != "namespace-and-internal-imports-only"):
+                or not isinstance(provenance.get("source_sha256"), str)
+                or not re.fullmatch(r"[0-9a-f]{64}", provenance["source_sha256"])):
             raise RuntimeError(f"Unreviewed extraction provenance for {relative}")
-        reconstructed = data.decode().replace("namespace ELU", "namespace Bilinear").replace(
-            "end ELU", "end Bilinear").replace("import ELU.", "import Bilinear.").encode()
-        if provenance.get("source_sha256") != sha256_bytes(reconstructed):
-            raise RuntimeError(f"Extracted source differs beyond namespace/import renaming in {relative}")
+        if provenance["code_sha256"] != code_digest(data.decode()):
+            raise RuntimeError(f"Code differs from the released baseline in {relative}")
     if len(set(all_names)) != len(all_names):
         raise RuntimeError("Duplicate authored declaration across registry modules")
     if (registry.get("authored_theorem_count") != theorem_count

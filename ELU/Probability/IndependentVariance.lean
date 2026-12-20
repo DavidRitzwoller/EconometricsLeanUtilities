@@ -13,7 +13,7 @@ public import Mathlib.Probability.Moments.Variance
 # Conditional variance of an independent treatment
 
 Independence makes the conditional treatment variance constant. This permits
-cancelling its positive value from the paper's weighted between/within comparison.
+cancelling its positive value from a weighted between/within comparison.
 -/
 
 @[expose] public section

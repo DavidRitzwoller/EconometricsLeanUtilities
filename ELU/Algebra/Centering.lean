@@ -12,10 +12,6 @@ public import Mathlib.Data.Fintype.Fin
 /-!
 # Finite-sample centering
 
-This module implements the sample means and centered vectors in `eq: centered def`
-of the manuscript snapshot dated 2026-12-17. A Lean index `i : Fin n` corresponds
-to paper index `i.val + 1`.
-
 The definitions are total: the empty-vector mean is zero. Empirical use assumes
 `0 < n`, but the zero-sum and idempotence identities also hold for the empty vector.
 The bridge to `Fintype.balance` reuses mathlib's finite-average algebra.
@@ -37,13 +33,13 @@ noncomputable def sampleMean (x : Fin n → ℝ) : ℝ :=
 noncomputable def center (x : Fin n → ℝ) (i : Fin n) : ℝ :=
   x i - sampleMean x
 
-/-- The paper-facing sample mean agrees with mathlib's finite average. -/
+/-- The sample mean agrees with mathlib's finite average. -/
 theorem sampleMean_eq_expect (x : Fin n → ℝ) :
     sampleMean x = 𝔼 i, x i := by
   rw [Fintype.expect_eq_sum_div_card, Fintype.card_fin]
   rfl
 
-/-- The paper-facing centering operation agrees with mathlib's balancing operation. -/
+/-- The centering operation agrees with mathlib's balancing operation. -/
 theorem center_eq_balance (x : Fin n → ℝ) :
     center x = Fintype.balance x := by
   funext i

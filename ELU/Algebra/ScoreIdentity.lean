@@ -17,13 +17,9 @@ For arbitrary reference coefficients, the error in the FWL exposure coefficient
 equals a residualized-exposure score divided by its sum of squares. The same
 identity holds for the exposure coordinate of any least-squares minimizer.
 
-This is the deterministic algebra underlying `eq: score exact estimator ratio`
-in the frozen manuscript. The reference residual is defined by subtraction;
-no mean-zero, exogeneity, or population-optimality premise is imposed. Identifying
-the paper's population residual requires its common-mean/model bridge separately.
-
-The normalized forms multiply numerator and denominator by `((n : ℝ) ^ 2)⁻¹`,
-the paper's `n⁻²`. Nonzero sample size follows from positive treatment variation.
+The reference residual is defined by subtraction. No exogeneity or
+population optimality condition is required. The normalized forms multiply
+both numerator and denominator by the inverse squared sample size.
 -/
 
 @[expose] public section
@@ -71,7 +67,7 @@ theorem fwlExposure_sub_eq_score (y w d : Fin n → ℝ)
   rfl
 
 /-- The score identity holds for the exposure coordinate of any global OLS
-minimizer, using the proved minimizer characterization from A3. -/
+minimizer. -/
 theorem olsExposure_sub_eq_score (y w d : Fin n → ℝ)
     (hw : 0 < ∑ i, (center w i) ^ 2)
     (hd : 0 < ∑ i, (residualize d w i) ^ 2) (a t h : ℝ)
@@ -83,7 +79,7 @@ theorem olsExposure_sub_eq_score (y w d : Fin n → ℝ)
   rw [hh]
   exact fwlExposure_sub_eq_score y w d hw hd a0 t0 h0
 
-/-- The exact FWL score identity with the manuscript's common `n⁻²`
+/-- The exact FWL score identity with a common `n⁻²`
 normalization. Positive treatment variation ensures this factor is nonzero. -/
 theorem fwlExposure_sub_eq_normalized_score (y w d : Fin n → ℝ)
     (hw : 0 < ∑ i, (center w i) ^ 2)

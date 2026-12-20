@@ -1,6 +1,6 @@
 # ELU · instructions for new chats
 
-For Bilinear use **`codex/bilinear`** across sessions. The paper uses **`codex/development`** in its own checkout. For a different paper use its assigned branch. Read the [workflow](docs/WORKFLOW.md) for authorization, concurrency and integration, [version policy](VERSIONING.md) for releases and [standards](STANDARDS.md) plus the relevant result card for proof work.
+Reuse the designated development branch for the current workstream. Consult [workflow](docs/WORKFLOW.md), [versioning](VERSIONING.md) and [standards](STANDARDS.md) before editing.
 
 ## Working agreement for every chat
 
@@ -21,4 +21,4 @@ For a substantial result from another paper, read [the literature workflow](docs
 
 - Search the pinned Mathlib first. Check exact definitions, hypotheses, quantifiers, uniformity, conditioning, null sets and boundary cases. Separate primitive hypotheses, technical conditions and unproved inputs. Document discrepancies before altering scope.
 - No unfinished proofs, custom axioms or Scratch imports. Only `propext`, `Classical.choice` and `Quot.sound` are allowed transitively. Root imports and the registry cover all modules, declarations and examples. Keep the result card, nonvacuous application and review status current. Distinguish targeted compilation, acceptance, mathematical correspondence and human review.
-- New ELU modules use `"source_provenance": {"kind": "native"}`. Keep historical extractions, source hashes and released evidence intact. Never edit maintained work in `.lake`. Preserve the pinned environment. Keep paper models, manuscript correspondence and private application material in their own repositories.
+- New ELU modules use `"source_provenance": {"kind": "native"}`. Keep historical extractions, source hashes and released evidence intact. Never edit maintained work in `.lake`. Preserve the pinned environment. Keep private applications and workspace details outside the library.
