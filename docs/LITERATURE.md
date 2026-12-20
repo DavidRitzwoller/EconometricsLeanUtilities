@@ -6,6 +6,7 @@ Use this catalog for a cited theorem that a paper would otherwise take as a math
 |---|---|---|---|
 | [L1 · Haeusler](results/L1-haeusler.md) | Mourrat, Theorem 1.1 at $p=2$ | [HaeuslerFourth](../ELU/Literature/Haeusler/Statement.lean) | [Proved at p = 2](../ELU/Literature/Haeusler/Theorem.lean), independent review pending |
 | [L2 · Muirhead](results/L2-muirhead.md) | Theorem 1.2.11(a), coordinate regression | [GaussianCoordinateRegression](../ELU/Literature/Muirhead/Statement.lean) | [Proved for specified coefficients](../ELU/Literature/Muirhead/Theorem.lean), independent review pending |
+| [L3 · Gärtner–Ellis](results/L3-gartner-ellis.md) | Dembo and Zeitouni, Theorem 2.3.6(c), Remark (a) | [QuadraticGartnerEllis](../ELU/Literature/GartnerEllis/Statement.lean) | [Proved for the quadratic limit and unit half-lines](../ELU/Literature/GartnerEllis/Theorem.lean), independent review pending |
 
 ## Finding reusable inputs
 
@@ -13,6 +14,7 @@ Use this catalog for a cited theorem that a paper would otherwise take as a math
 |---|---|---|
 | Joint Gaussian independence | `Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence` | `HasGaussianLaw.indepFun_of_covariance_eval` uses characteristic functions for zero cross-covariance |
 | Finite product laws | [P18](results/P18-gaussian-product.md) | Gaussian families and covariances of coordinate transforms |
+| Exponential change of measure | [P23](results/P23-scaled-cgf.md) | Mathlib tilted measures, Chernoff bounds and the shifted cumulant formula |
 | Doob threshold inequality | `Mathlib.Probability.Martingale.OptionalStopping` | `MeasureTheory.maximal_ineq` for nonnegative submartingales |
 | Weighted martingale isometry | [P11](results/P11-martingale-maximal.md) | Second moments on a subset, tested against a bounded predictable weight |
 | Doob second-moment inequality | [P11](results/P11-martingale-maximal.md) | Absolute partial sums, including conditioning on initial information |

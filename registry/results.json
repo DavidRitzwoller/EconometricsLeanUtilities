@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 448,
-  "definition_count": 114,
+  "authored_theorem_count": 462,
+  "definition_count": 116,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -1716,6 +1716,73 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/ExponentialTilt.lean",
+      "source_sha256": "ccfd0c9cbc25fd0cb0f2bc095e65f11fbc5ea915bdc4cf31fa87ff3ebda9316c",
+      "declarations": [
+        "ELU.integrable_exp_tilted_iff",
+        "ELU.cgf_tilted_eq",
+        "ELU.tilted_mass_le",
+        "ELU.log_mass_ge_of_tilt"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ScaledCgf.lean",
+      "source_sha256": "409724c073f08b6e6c6f7bd7cb87ed41bd2fdd07f0eada01e25c0a5ac5f5deb4",
+      "declarations": [
+        "ELU.ScaledCgf.tilt",
+        "ELU.ScaledCgf.exp_bound_zero",
+        "ELU.ScaledCgf.neg",
+        "ELU.ScaledCgf.upper_zero",
+        "ELU.ScaledCgf.lower_zero",
+        "ELU.ScaledCgf.tilt_interval"
+      ],
+      "definitions": [
+        "ELU.ScaledCgf"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/GartnerEllis/Statement.lean",
+      "source_sha256": "1d89d0e187001e8f9aed63c25ec879f72953bcec274fa615c5ebb4f42ca95841",
+      "declarations": [],
+      "definitions": [
+        "ELU.QuadraticGartnerEllis"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/GartnerEllis/LowerBound.lean",
+      "source_sha256": "dc206dfa001f5e334f0c377c39dc92df8dc8cfee266b1bf180138dfd5930eedb",
+      "declarations": [
+        "ELU.gartnerEllis_tilt_lower",
+        "ELU.gartnerEllis_upper_tail_lower"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/GartnerEllis/Theorem.lean",
+      "source_sha256": "4ceec5dfea71874fc893158463d4924636b0f35601b4d9fa6feb963c11f2e092",
+      "declarations": [
+        "ELU.gartnerEllis_upper_tail",
+        "ELU.quadraticGartnerEllis"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -2053,6 +2120,38 @@
         "ELU/Probability/LogTailInversion.lean"
       ],
       "result_card": "docs/results/P22-log-tail-inversion.md"
+    },
+    {
+      "id": "P23",
+      "title": "Scaled cumulants and exponential tilting",
+      "scope": "Exponential moments under a tilt, shifted log moment limits and tilted concentration on varying spaces.",
+      "lean_files": [
+        "ELU/Probability/ExponentialTilt.lean",
+        "ELU/Probability/ScaledCgf.lean"
+      ],
+      "result_card": "docs/results/P23-scaled-cgf.md"
+    },
+    {
+      "id": "L3",
+      "title": "Gärtner–Ellis with a quadratic limit",
+      "scope": "Exact logarithmic asymptotics for the two unit half-lines at any diverging speed.",
+      "lean_files": [
+        "ELU/Literature/GartnerEllis/Statement.lean",
+        "ELU/Literature/GartnerEllis/LowerBound.lean",
+        "ELU/Literature/GartnerEllis/Theorem.lean"
+      ],
+      "result_card": "docs/results/L3-gartner-ellis.md",
+      "literature": {
+        "source": "Amir Dembo and Ofer Zeitouni (2010), Large Deviations Techniques and Applications, corrected printing of the 1998 edition",
+        "url": "https://doi.org/10.1007/978-3-642-03311-7",
+        "locator": "Theorem 2.3.6(c), Remark (a), pp. 43–45. Proof of (a) and (b), pp. 48–50, equations (2.3.13)–(2.3.15).",
+        "specialization": "One real coordinate, diverging positive speed, quadratic limiting cumulant t^2/2 and the two closed unit half-lines.",
+        "target": "ELU.QuadraticGartnerEllis",
+        "example": "examples/GartnerEllis.lean",
+        "proof_status": "closed",
+        "proof_endpoint": "ELU.quadraticGartnerEllis",
+        "review": "pending"
+      }
     }
   ]
 }

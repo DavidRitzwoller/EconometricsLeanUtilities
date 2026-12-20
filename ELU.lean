@@ -128,6 +128,16 @@ public import ELU.Probability.GaussianContrasts
 
 public import ELU.Probability.LogTailInversion
 
+public import ELU.Probability.ExponentialTilt
+
+public import ELU.Probability.ScaledCgf
+
+public import ELU.Literature.GartnerEllis.Statement
+
+public import ELU.Literature.GartnerEllis.LowerBound
+
+public import ELU.Literature.GartnerEllis.Theorem
+
 /-!
 # Econometrics Lean Utilities
 

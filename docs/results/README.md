@@ -30,6 +30,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Gaussian arrays with separable covariance](P20-gaussian-array.md) | [Replicated Gaussian rows](../../examples/GaussianArray.lean) |
 | [Regression and Gaussian contrasts](P21-gaussian-contrasts.md) | [Nonzero projection rows](../../examples/GaussianContrasts.lean) |
 | [Inverting logarithmic tail estimates](P22-log-tail-inversion.md) | [Exact Rayleigh tail](../../examples/LogTailInversion.lean) |
+| [Scaled cumulants and exponential tilting](P23-scaled-cgf.md) | [Gaussian tilt](../../examples/ScaledCgf.lean) |
+| [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 
 ## Projections, resampling and moment bounds
 
