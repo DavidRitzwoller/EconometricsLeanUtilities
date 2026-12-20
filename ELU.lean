@@ -112,6 +112,16 @@ public import ELU.Probability.GaussianAtomless
 
 public import ELU.Algebra.ResidualProjection
 
+public import ELU.Probability.GaussianArray
+
+public import ELU.Probability.GaussianCentering
+
+public import ELU.Probability.GaussianRegression
+
+public import ELU.Probability.GaussianRotation
+
+public import ELU.Probability.GaussianGram
+
 /-!
 # Econometrics Lean Utilities
 

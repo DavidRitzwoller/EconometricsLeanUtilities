@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 421,
-  "definition_count": 107,
+  "authored_theorem_count": 435,
+  "definition_count": 113,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -1598,6 +1598,79 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianArray.lean",
+      "source_sha256": "e472b3ab3b02ad4f342d9eca9066e2352a417f30578956a8efd6b19fd53b174c",
+      "declarations": [
+        "ELU.congruence_apply",
+        "ELU.GaussianArray.transpose",
+        "ELU.GaussianArray.rows",
+        "ELU.GaussianArray.cols",
+        "ELU.GaussianArray.indep_of_diagonal"
+      ],
+      "definitions": [
+        "ELU.GaussianArray",
+        "ELU.mixRows",
+        "ELU.mixCols"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianCentering.lean",
+      "source_sha256": "957300a76c254485aa002dd4685292626b03eb8604a5fc55fbeaab72cc0f8e72",
+      "declarations": [
+        "ELU.gaussianArray_sub_mean",
+        "ELU.gaussianArray_center",
+        "ELU.residualWeight_mul_centeringMatrix"
+      ],
+      "definitions": [
+        "ELU.centeringMatrix"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianRegression.lean",
+      "source_sha256": "43ed6bfc6f254f7c3a349e5bcfce594f7fcf7a5aec699a8d0f5e80dbe733f820",
+      "declarations": [
+        "ELU.GaussianArray.regress"
+      ],
+      "definitions": [
+        "ELU.residualCov",
+        "ELU.regressCols"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianRotation.lean",
+      "source_sha256": "eb50f5d85a3476b93b137254c06c33a91f002affd064ec66029f3fd294d0687a",
+      "declarations": [
+        "ELU.gram_mixCols",
+        "ELU.exists_orthogonal_diagonalization",
+        "ELU.GaussianArray.rotate",
+        "ELU.GaussianArray.weighted_gram"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianGram.lean",
+      "source_sha256": "83c8c4c17798aa93d7543d3937f587e0985b6208ee2d4b099607bdfe3680c8d9",
+      "declarations": [
+        "ELU.GaussianArray.gram_ae_ne"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -1903,6 +1976,19 @@
         "ELU/Algebra/ResidualProjection.lean"
       ],
       "result_card": "docs/results/R2-residual-projection.md"
+    },
+    {
+      "id": "P20",
+      "title": "Gaussian arrays with separable covariance",
+      "scope": "Linear transformations, empirical centering, regression, rotation and atomless row inner products.",
+      "lean_files": [
+        "ELU/Probability/GaussianArray.lean",
+        "ELU/Probability/GaussianCentering.lean",
+        "ELU/Probability/GaussianRegression.lean",
+        "ELU/Probability/GaussianRotation.lean",
+        "ELU/Probability/GaussianGram.lean"
+      ],
+      "result_card": "docs/results/P20-gaussian-array.md"
     }
   ]
 }
