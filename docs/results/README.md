@@ -21,6 +21,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Gaussian derivatives and concentration](P10-gaussian-bounds.md) | [Taylor bounds](../../examples/GaussianBounds.lean) |
 | [Martingale isometry and Doob’s maximal inequality](P11-martingale-maximal.md) | [Partial sums](../../examples/Haeusler.lean) |
 | [Root mean squared error and bias](P15-root-mean-square.md) | [Gaussian estimates](../../examples/RootMeanSquare.lean) |
+| [Sample means and centered covariances](P16-sample-mean.md) | [Perfectly dependent observations](../../examples/SampleMean.lean) |
 
 ## Projections, resampling and moment bounds
 

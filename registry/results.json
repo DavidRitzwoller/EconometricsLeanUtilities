@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 391,
+  "authored_theorem_count": 396,
   "definition_count": 103,
   "modules": [
     {
@@ -1483,6 +1483,21 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/SampleMean.lean",
+      "source_sha256": "4dc632bd0df2b32c06aabad69512fb8e6e2afab350b16bd4e64be939793641f6",
+      "declarations": [
+        "ELU.memLp_sampleMean",
+        "ELU.memLp_center",
+        "ELU.covariance_sampleMean",
+        "ELU.variance_sampleMean",
+        "ELU.covariance_center"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -1721,6 +1736,15 @@
         "ELU/Probability/RootMeanSquare.lean"
       ],
       "result_card": "docs/results/P15-root-mean-square.md"
+    },
+    {
+      "id": "P16",
+      "title": "Sample means and centered covariances",
+      "scope": "Finite moments, variance of the empirical mean and exact covariances after centering for dependent observations.",
+      "lean_files": [
+        "ELU/Probability/SampleMean.lean"
+      ],
+      "result_card": "docs/results/P16-sample-mean.md"
     }
   ]
 }

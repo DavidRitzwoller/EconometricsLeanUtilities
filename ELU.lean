@@ -96,6 +96,8 @@ public import ELU.Probability.IndependentVariance
 
 public import ELU.Probability.RootMeanSquare
 
+public import ELU.Probability.SampleMean
+
 /-!
 # Econometrics Lean Utilities
 
