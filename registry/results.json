@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 517,
-  "definition_count": 124,
+  "authored_theorem_count": 531,
+  "definition_count": 125,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -1991,6 +1991,82 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/LogRate.lean",
+      "source_sha256": "e9d80b57bf8c782968806870bf42286a5044e990162b296068b7e1a8441c0c32",
+      "declarations": [
+        "ELU.LogRate.bounds",
+        "ELU.logRate_of_sandwich",
+        "ELU.LogRate.between_sum"
+      ],
+      "definitions": [
+        "ELU.LogRate"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ModerateLevel.lean",
+      "source_sha256": "fbaec47a92710f35c6f15cbbec9e7ae7349aed495f7edf1db026a0b8d853ce65",
+      "declarations": [
+        "ELU.moderate_level_limits",
+        "ELU.logRate_of_moderate_level",
+        "ELU.shifted_level_limit"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ModerateAbsolute.lean",
+      "source_sha256": "d2d146de7d30e60d353139b10766806019cc9d78d03a6663e930417848ce88de",
+      "declarations": [
+        "ELU.logRate_abs_of_moderate"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramCenterBound.lean",
+      "source_sha256": "786d0fb26c4a684f6aeabdd75b4be60438fc075243fbffd8102769581c7f3b3e",
+      "declarations": [
+        "ELU.abs_gramCenter_le",
+        "ELU.gramCenter_relative_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SectionBounds.lean",
+      "source_sha256": "564f6b1ea2928d872137ea1e741b22782e5fa9964f68e423c5b69a2323c6d59b",
+      "declarations": [
+        "ELU.indep_section_integral",
+        "ELU.integral_on_good_bounds",
+        "ELU.indep_section_bounds"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalLogRate.lean",
+      "source_sha256": "a72a4ac899ddcf71f5d050be7e9b7bd58305b32277b9882c7b1c40fc7295ad3c",
+      "declarations": [
+        "ELU.eventually_all_rows",
+        "ELU.logRate_of_indep_sections"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -2414,6 +2490,20 @@
         "ELU/Probability/ResidualScales.lean"
       ],
       "result_card": "docs/results/P28-residual-scales.md"
+    },
+    {
+      "id": "P29",
+      "title": "Absolute and conditional logarithmic tail rates",
+      "scope": "Perturbed levels, a weighted Gram mean bound and removal of conditioning on a good set.",
+      "lean_files": [
+        "ELU/Probability/LogRate.lean",
+        "ELU/Probability/ModerateLevel.lean",
+        "ELU/Probability/ModerateAbsolute.lean",
+        "ELU/Probability/GramCenterBound.lean",
+        "ELU/Probability/SectionBounds.lean",
+        "ELU/Probability/ConditionalLogRate.lean"
+      ],
+      "result_card": "docs/results/P29-conditional-log-rate.md"
     }
   ]
 }

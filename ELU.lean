@@ -166,6 +166,18 @@ public import ELU.Probability.WeightBounds
 
 public import ELU.Probability.ResidualScales
 
+public import ELU.Probability.LogRate
+
+public import ELU.Probability.ModerateLevel
+
+public import ELU.Probability.ModerateAbsolute
+
+public import ELU.Probability.GramCenterBound
+
+public import ELU.Probability.SectionBounds
+
+public import ELU.Probability.ConditionalLogRate
+
 /-!
 # Econometrics Lean Utilities
 
