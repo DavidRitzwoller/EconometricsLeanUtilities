@@ -44,7 +44,10 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Independent selection](P34-independent-selection.md) | [Replacing a screening rule](../../examples/IndependentSelection.lean) |
 | [Row bounds for finite sums](P35-row-aggregation.md) | [Signed diagonal errors](../../examples/RowAggregation.lean) |
 | [Uniform bound for a squared logarithm](P36-log-square-bound.md) | [Exponential and arbitrary baselines](../../examples/LogSquareBound.lean) |
+| [Finite product comparison](P37-product-comparison.md) | [Signed product errors](../../examples/ProductComparison.lean) |
+| [Characteristic function comparison](P38-characteristic-comparison.md) | [Gaussian expansion](../../examples/CharacteristicTaylor.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
+| [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 
 ## Projections, resampling and moment bounds
 

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 582,
-  "definition_count": 125,
+  "authored_theorem_count": 591,
+  "definition_count": 126,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -2258,6 +2258,86 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Literature/BerryEsseen/Statement.lean",
+      "source_sha256": "0afb1d5241f40bb4077ecb844cb1bbde66310dfb6426e366fb00b3687c9471b9",
+      "declarations": [],
+      "definitions": [
+        "ELU.BerryEsseen"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/ProductComparison.lean",
+      "source_sha256": "e9309ab23cbe5d744fd0a33e112f493efd078c5c6559b043a8b4809d7e3aec23",
+      "declarations": [
+        "ELU.norm_prod_sub_prod_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ThirdMoment.lean",
+      "source_sha256": "1c158336837410ecd8775edfaa6635ea332344b88f6ecf776612f2ec41751d2a",
+      "declarations": [
+        "ELU.sqrt_second_cube_le_third",
+        "ELU.sum_third_pos"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CharacteristicTaylor.lean",
+      "source_sha256": "026124b0274d4e5de607f343b100b8578f001aa0f52f899724b1e803e4a888ae",
+      "declarations": [
+        "ELU.norm_third_charFun_le",
+        "ELU.charFun_quadratic_error"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/GaussianEnvelope.lean",
+      "source_sha256": "02ab12bc0066d5b2d0229a4fbe3eee45f5d3a4224cec15457186b2bc69676038",
+      "declarations": [
+        "ELU.gaussian_exp_cubic",
+        "ELU.quadratic_gaussian_envelope"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CharacteristicEnvelope.lean",
+      "source_sha256": "be507ee5545ab0bf07fb93c673fcac0e281d72a611b2395d0bd0a2075082a144",
+      "declarations": [
+        "ELU.charFun_gaussian_envelope"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CharacteristicComparison.lean",
+      "source_sha256": "0ab5cedd6dc47c3eda961ab3f614482e53e4ea9a29d254cd8c5e30182e00bd05",
+      "declarations": [
+        "ELU.charFun_sum_gaussian_error"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -2765,6 +2845,48 @@
         "ELU/Analysis/LogSquareBound.lean"
       ],
       "result_card": "docs/results/P36-log-square-bound.md"
+    },
+    {
+      "id": "L4",
+      "title": "Berry–Esseen for independent real summands",
+      "scope": "Uniform absolute-constant third-moment bound in Kolmogorov distance without identical distributions.",
+      "lean_files": [
+        "ELU/Literature/BerryEsseen/Statement.lean"
+      ],
+      "result_card": "docs/results/L4-berry-esseen.md",
+      "literature": {
+        "source": "William Feller (1971), An Introduction to Probability Theory and Its Applications, volume II, second edition, Wiley",
+        "url": "https://www.wiley.com/en-ie/an-introduction-to-probability-theory-and-its-applications-volume-2-2nd-edition-p-9780471257097",
+        "locator": "XVI.5, Theorem 2, pp. 544–545, (5.13)–(5.26).",
+        "specialization": "Independent centered real summands with finite third absolute moments and positive total variance. Uniform absolute constant in place of 6.",
+        "target": "ELU.BerryEsseen",
+        "example": "examples/BerryEsseen.lean",
+        "proof_status": "in_progress",
+        "proof_endpoint": null,
+        "review": "pending"
+      }
+    },
+    {
+      "id": "P37",
+      "title": "Envelope bound for finite products",
+      "scope": "Absolute difference of finite products with a common position-wise envelope and relative tolerances, even at zero factors.",
+      "lean_files": [
+        "ELU/Analysis/ProductComparison.lean"
+      ],
+      "result_card": "docs/results/P37-product-comparison.md"
+    },
+    {
+      "id": "P38",
+      "title": "Gaussian comparison for characteristic functions",
+      "scope": "Finite third absolute moments, quadratic Taylor remainder, and an exponentially weighted cubic bound for independent centered sums at nonnegative frequencies.",
+      "lean_files": [
+        "ELU/Probability/ThirdMoment.lean",
+        "ELU/Probability/CharacteristicTaylor.lean",
+        "ELU/Analysis/GaussianEnvelope.lean",
+        "ELU/Probability/CharacteristicEnvelope.lean",
+        "ELU/Probability/CharacteristicComparison.lean"
+      ],
+      "result_card": "docs/results/P38-characteristic-comparison.md"
     }
   ]
 }

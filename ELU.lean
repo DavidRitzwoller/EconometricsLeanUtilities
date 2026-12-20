@@ -206,6 +206,20 @@ public import ELU.Algebra.RowAggregation
 
 public import ELU.Analysis.LogSquareBound
 
+public import ELU.Literature.BerryEsseen.Statement
+
+public import ELU.Analysis.ProductComparison
+
+public import ELU.Probability.ThirdMoment
+
+public import ELU.Probability.CharacteristicTaylor
+
+public import ELU.Analysis.GaussianEnvelope
+
+public import ELU.Probability.CharacteristicEnvelope
+
+public import ELU.Probability.CharacteristicComparison
+
 /-!
 # Econometrics Lean Utilities
 
