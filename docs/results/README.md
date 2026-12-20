@@ -38,6 +38,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Spectral and scale bounds](P28-residual-scales.md) | [Two correlated coordinates](../../examples/ResidualScales.lean) |
 | [Absolute and conditional log rates](P29-conditional-log-rate.md) | [Bounded random Gaussian shift](../../examples/ConditionalLogRate.lean) |
 | [Gaussian norm and coordinate tails](P30-gaussian-norm-tail.md) | [Singular column](../../examples/GaussianNormTail.lean) |
+| [Covariance after centering](P31-centered-covariance.md) | [Independent unit variances](../../examples/CenteredCovariance.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 
 ## Projections, resampling and moment bounds

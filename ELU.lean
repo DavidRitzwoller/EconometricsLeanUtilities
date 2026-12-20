@@ -186,6 +186,12 @@ public import ELU.Probability.GaussianNormTail
 
 public import ELU.Probability.GaussianCoordinateTail
 
+public import ELU.Probability.CenteredQuadratic
+
+public import ELU.Probability.CenteredCovariance
+
+public import ELU.Probability.SpectralCubic
+
 /-!
 # Econometrics Lean Utilities
 

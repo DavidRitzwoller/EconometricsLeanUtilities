@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 544,
+  "authored_theorem_count": 562,
   "definition_count": 125,
   "modules": [
     {
@@ -2120,6 +2120,54 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/CenteredQuadratic.lean",
+      "source_sha256": "c7559a877b4d60fc6cbca6e9b59d7dcfdd91d19a4ce6639f854c5feee45d112f",
+      "declarations": [
+        "ELU.abs_quadratic_le_of_rows",
+        "ELU.sum_sq_center_le",
+        "ELU.centering_transpose",
+        "ELU.centering_mulVec",
+        "ELU.centering_mul_self",
+        "ELU.congruence_quadratic",
+        "ELU.centered_quadratic_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CenteredCovariance.lean",
+      "source_sha256": "8fe92b4d15222df1edcb29b7671bd81ee6bfee8300c4c9a2f8fa865d0e432ee6",
+      "declarations": [
+        "ELU.centering_mul_apply",
+        "ELU.mul_centering_apply",
+        "ELU.centered_entry_sub",
+        "ELU.centered_row_sum",
+        "ELU.centered_trace",
+        "ELU.centered_entry_bound",
+        "ELU.centering_posSemidef",
+        "ELU.centering_eigenvalue_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SpectralCubic.lean",
+      "source_sha256": "bf8c638934a1841095ab9fee16cf0af1497b3ab8a88aba310fd24815f477f240",
+      "declarations": [
+        "ELU.quadratic_in_eigenbasis",
+        "ELU.quadratic_mulVec_le",
+        "ELU.cubic_diagonal_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -2569,6 +2617,17 @@
         "ELU/Probability/GaussianCoordinateTail.lean"
       ],
       "result_card": "docs/results/P30-gaussian-norm-tail.md"
+    },
+    {
+      "id": "P31",
+      "title": "Trace, spectral and coordinate bounds after centering",
+      "scope": "Row-sum estimates, centering identities and third-power diagonal bounds for covariance matrices.",
+      "lean_files": [
+        "ELU/Probability/CenteredQuadratic.lean",
+        "ELU/Probability/CenteredCovariance.lean",
+        "ELU/Probability/SpectralCubic.lean"
+      ],
+      "result_card": "docs/results/P31-centered-covariance.md"
     }
   ]
 }
