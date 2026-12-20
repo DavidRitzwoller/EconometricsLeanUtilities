@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 389,
+  "authored_theorem_count": 391,
   "definition_count": 103,
   "modules": [
     {
@@ -1471,6 +1471,18 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/RootMeanSquare.lean",
+      "source_sha256": "c157809ec738b1c2f33c9bc8b142c4663bb4b485f8e65046f084b0fc448c72c2",
+      "declarations": [
+        "ELU.mse_eq_sq_bias_add_variance",
+        "ELU.abs_rmse_sub_abs_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -1700,6 +1712,15 @@
         "ELU/Probability/FirstOrderVariance.lean"
       ],
       "result_card": "docs/results/P14-first-order-variance.md"
+    },
+    {
+      "id": "P15",
+      "title": "Root mean squared error and bias",
+      "scope": "Exact bias and variance decomposition and comparison with an arbitrary signed bias approximation.",
+      "lean_files": [
+        "ELU/Probability/RootMeanSquare.lean"
+      ],
+      "result_card": "docs/results/P15-root-mean-square.md"
     }
   ]
 }

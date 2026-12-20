@@ -20,6 +20,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Haeusler’s fourth-moment bound](L1-haeusler.md) | [Martingale CLT bound](../../examples/Haeusler.lean) |
 | [Gaussian derivatives and concentration](P10-gaussian-bounds.md) | [Taylor bounds](../../examples/GaussianBounds.lean) |
 | [Martingale isometry and Doob’s maximal inequality](P11-martingale-maximal.md) | [Partial sums](../../examples/Haeusler.lean) |
+| [Root mean squared error and bias](P15-root-mean-square.md) | [Gaussian estimates](../../examples/RootMeanSquare.lean) |
 
 ## Projections, resampling and moment bounds
 

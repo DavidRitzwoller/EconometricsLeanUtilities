@@ -94,6 +94,8 @@ public import ELU.Probability.ConditionalExpectation
 public import ELU.Probability.ConditionalVariance
 public import ELU.Probability.IndependentVariance
 
+public import ELU.Probability.RootMeanSquare
+
 /-!
 # Econometrics Lean Utilities
 
