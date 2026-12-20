@@ -14,6 +14,8 @@ The [Gaussian bounds card](docs/results/P10-gaussian-bounds.md) covers Taylor re
 
 [Permutation moments and sampling](docs/results/P12-permutation-moments.md) covers uniform permutations, independent draws and a second moment lower bound.
 
+The [finite-order bilinear inequality](docs/results/P13-finite-order-bilinear.md) bounds the absolute first moment for sums of local functions of independent coordinates.
+
 [Quadratic forms](docs/results/P5-quadratic-forms.md) gives exact moments, a Chebyshev bound and exponential tails under absolute row bounds for independent centered inputs.
 
 [Conditional Efron–Stein](docs/results/P4-efron-stein.md) bounds expected conditional variance and third-order residual energy using independent replacements.

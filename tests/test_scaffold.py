@@ -215,6 +215,29 @@ class LibraryRegressionTests(unittest.TestCase):
         self.write_registry(self.registry)
         self.write("ELU.lean", ROOT_SOURCE + "public import ELU.Second\n")
 
+    def test_qualified_names_and_abbreviations_require_exact_registration(self) -> None:
+        source = ("module\nnamespace ELU.Group\nabbrev value : Nat := 1\n"
+                  "theorem value.eq : value = 1 := rfl\nend ELU.Group\n")
+        module = self.registry["modules"][0]
+        module["source_provenance"] = {"kind": "native"}
+        module["definitions"] = ["ELU.Group.value"]
+        module["declarations"] = ["ELU.Group.value.eq"]
+        self.write(module["lean_file"], source)
+        module["source_sha256"] = hashlib.sha256(source.encode()).hexdigest()
+        self.write_registry(self.registry)
+        self.assertIn("1 authored theorems", self.validate())
+        module["declarations"] = ["ELU.Group.value"]
+        self.write_registry(self.registry)
+        with self.assertRaisesRegex(RuntimeError, "declaration inventory mismatch"):
+            self.validate()
+        for bad in ["Other.Group", "ELUGroup", "ELU..Group", "ELU.Group\nnamespace ELU"]:
+            changed = source.replace("ELU.Group", bad)
+            self.write(module["lean_file"], changed)
+            module["source_sha256"] = hashlib.sha256(changed.encode()).hexdigest()
+            self.write_registry(self.registry)
+            with self.assertRaisesRegex(RuntimeError, "Expected one ELU namespace"):
+                self.validate()
+
     def test_native_module_shares_inventory_and_source_checks(self) -> None:
         self.add_second_source_revision()
         module = self.registry["modules"][1]

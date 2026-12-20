@@ -234,7 +234,9 @@ def check_literature(registry: dict) -> None:
 def check_registered_modules(registry: dict, library_files: list[Path], codes: dict) -> tuple[int, int]:
     """Match authored declarations, exact source bytes, and extraction provenance.
 
-    This source inventory covers the admitted theorem/definition/structure style.
+    This source inventory covers theorems, definitions, abbreviations and structures.
+    Each file has one ELU namespace, possibly qualified. The compiled audit
+    checks the full registered names and the originating module.
     A new declaration style must extend both this inventory and the compiled
     audit. Generated declarations are covered separately by the compiled audit.
     Each extracted module names its original source commit. The historical hashes are
@@ -258,16 +260,19 @@ def check_registered_modules(registry: dict, library_files: list[Path], codes: d
             raise RuntimeError(f"Source hash mismatch for {relative}")
         code = codes[path]
         found = list(re.finditer(
-            r"^(?:noncomputable\s+)?(theorem|def|structure)\s+([A-Za-z_][A-Za-z0-9_']*)\b",
+            r"^(?:noncomputable\s+)?(theorem|def|abbrev|structure)\s+"
+            r"([A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*)(?=\s|[:({\[])",
             code, flags=re.MULTILINE,
         ))
         if len(found) != len(list(DECLARATION.finditer(code))):
             raise RuntimeError(f"Unsupported or unregistered declaration syntax in {relative}")
         namespaces = re.findall(r"^namespace\s+(\S+)\s*$", code, flags=re.MULTILINE)
-        if namespaces != ["ELU"]:
+        if (len(namespaces) != 1 or not MODULE_NAME.fullmatch(namespaces[0])
+                or namespaces[0].split(".")[0] != "ELU"):
             raise RuntimeError(f"Expected one ELU namespace in {relative}")
-        declarations = ["ELU." + match[2] for match in found if match[1] == "theorem"]
-        definitions = ["ELU." + match[2] for match in found if match[1] != "theorem"]
+        prefix = namespaces[0] + "."
+        declarations = [prefix + match[2] for match in found if match[1] == "theorem"]
+        definitions = [prefix + match[2] for match in found if match[1] != "theorem"]
         if record.get("declarations") != declarations or record.get("definitions") != definitions:
             raise RuntimeError(f"Authored declaration inventory mismatch for {relative}")
         all_names.extend(declarations + definitions)

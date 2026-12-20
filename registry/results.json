@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 256,
-  "definition_count": 64,
+  "authored_theorem_count": 338,
+  "definition_count": 100,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -974,7 +974,7 @@
     },
     {
       "lean_file": "ELU/Probability/QuadraticMGF.lean",
-      "source_sha256": "dd7a1bce1189b1bfebcf12e7341c39f159940b25bbc50c3ab1be4a66fba3952b",
+      "source_sha256": "6fcfe27f70d799e89ad70f2b0bfbf246b73d9260056e8f406122d5786d014ff1",
       "declarations": [
         "ELU.bounded_quad_step",
         "ELU.quadCenter_exp_integrable",
@@ -1074,6 +1074,277 @@
         "ELU.array_conditional_interval"
       ],
       "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/CoordinateProjection.lean",
+      "source_sha256": "1ccacf5220e84c9a1fa8b1914bf92c0c4ef111ca8b9c0bc231b708fba6e1479c",
+      "declarations": [
+        "ELU.FiniteOrder.coordinate",
+        "ELU.FiniteOrder.info_mono",
+        "ELU.FiniteOrder.info_others",
+        "ELU.FiniteOrder.Sample.le",
+        "ELU.FiniteOrder.Sample.erase",
+        "ELU.FiniteOrder.Sample.erase_zero"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.info",
+        "ELU.FiniteOrder.others",
+        "ELU.FiniteOrder.Sample",
+        "ELU.FiniteOrder.Atom"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/CoordinateExpansion.lean",
+      "source_sha256": "6acfe4fc87abc4ccdcecff2e8b198d4372753fc3088389e300609ed1c263397c",
+      "declarations": [
+        "ELU.FiniteOrder.atom_zero",
+        "ELU.FiniteOrder.Atom.add",
+        "ELU.FiniteOrder.Atom.expands",
+        "ELU.FiniteOrder.Expands.add",
+        "ELU.FiniteOrder.Sample.expand",
+        "ELU.FiniteOrder.LocalSum.expand"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Components",
+        "ELU.FiniteOrder.Expands",
+        "ELU.FiniteOrder.LocalSum"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/CoordinateEnergy.lean",
+      "source_sha256": "9b02a595f89b6251b537f4c1da411bd50f4d17fb65658f98e14e8132103c79a1",
+      "declarations": [
+        "ELU.FiniteOrder.mass_nn",
+        "ELU.FiniteOrder.mass_zero",
+        "ELU.FiniteOrder.mass_smul",
+        "ELU.FiniteOrder.energy_nn",
+        "ELU.FiniteOrder.integral_abs_mul",
+        "ELU.FiniteOrder.integral_abs_dot",
+        "ELU.FiniteOrder.mass_sum",
+        "ELU.FiniteOrder.Atom.orthogonal",
+        "ELU.FiniteOrder.atom_mass"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.mass",
+        "ELU.FiniteOrder.energy"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/ConditionalOrthogonality.lean",
+      "source_sha256": "ef9fd9c065a0502d0c9bac0bdbf95368f610f4e5a1fbace1808ebc82353fc422",
+      "declarations": [
+        "ELU.FiniteOrder.Separate.square",
+        "ELU.FiniteOrder.Separate.smul",
+        "ELU.FiniteOrder.Separate.weighted",
+        "ELU.FiniteOrder.Separate.mass_le"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Separate"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/ConditionalProductBound.lean",
+      "source_sha256": "0b557292206017303972e73f46ea1ad9701ee855b6c0b5dd17583b1523d0666e",
+      "declarations": [
+        "ELU.FiniteOrder.condEnergy_sqrt",
+        "ELU.FiniteOrder.conditional_l1",
+        "ELU.FiniteOrder.square_factor",
+        "ELU.FiniteOrder.Separate.dot"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.condEnergy"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/SeparateBilinear.lean",
+      "source_sha256": "2a948af7fa4837580b3a7ca2f01191b881853d2e27e71a0c68000103064fc195",
+      "declarations": [
+        "ELU.FiniteOrder.form_int",
+        "ELU.FiniteOrder.separate_bilinear"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Weights",
+        "ELU.FiniteOrder.form"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/PartitionInterpolation.lean",
+      "source_sha256": "f1b78238a3845c6c58cf45ce2af04fd08a6b180eeadbff59d8bb60217d4a3591",
+      "declarations": [
+        "ELU.FiniteOrder.weight_sum",
+        "ELU.FiniteOrder.hit_weight",
+        "ELU.FiniteOrder.monomial",
+        "ELU.FiniteOrder.hit_coefficient",
+        "ELU.FiniteOrder.coefficient_bound"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.colorProb",
+        "ELU.FiniteOrder.weight",
+        "ELU.FiniteOrder.Hit",
+        "ELU.FiniteOrder.lagrange",
+        "ELU.FiniteOrder.factor",
+        "ELU.FiniteOrder.coefficient",
+        "ELU.FiniteOrder.variation"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/PartitionSlices.lean",
+      "source_sha256": "f00cffee196761449474826a6413973c610cc3b477db114f0c14bfebda161264",
+      "declarations": [
+        "ELU.FiniteOrder.Active.lp",
+        "ELU.FiniteOrder.Active.total_lp",
+        "ELU.FiniteOrder.Active.support",
+        "ELU.FiniteOrder.Active.center",
+        "ELU.FiniteOrder.Active.single_meas",
+        "ELU.FiniteOrder.Active.double_meas",
+        "ELU.FiniteOrder.single_color",
+        "ELU.FiniteOrder.double_color",
+        "ELU.FiniteOrder.Active.single_sep",
+        "ELU.FiniteOrder.Active.double_sep",
+        "ELU.FiniteOrder.Active.single_energy",
+        "ELU.FiniteOrder.Active.double_energy"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Active",
+        "ELU.FiniteOrder.total",
+        "ELU.FiniteOrder.background",
+        "ELU.FiniteOrder.OneSite",
+        "ELU.FiniteOrder.TwoSites",
+        "ELU.FiniteOrder.select",
+        "ELU.FiniteOrder.single",
+        "ELU.FiniteOrder.double"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/BilinearBounds.lean",
+      "source_sha256": "b143f7b363b83992f0e69e3ef050d0b01a4a52d2221887d093d227fc1f8e61c5",
+      "declarations": [
+        "ELU.FiniteOrder.Bound.mono",
+        "ELU.FiniteOrder.Bound.congr",
+        "ELU.FiniteOrder.Bound.add",
+        "ELU.FiniteOrder.Bound.smul",
+        "ELU.FiniteOrder.Bound.sum",
+        "ELU.FiniteOrder.paired_symm",
+        "ELU.FiniteOrder.form_symm",
+        "ELU.FiniteOrder.paired_bound",
+        "ELU.FiniteOrder.dot_bound",
+        "ELU.FiniteOrder.root_mono"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Bound",
+        "ELU.FiniteOrder.paired"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/FixedPartition.lean",
+      "source_sha256": "6b006b7edd44188d40c69f543fe0fe36d600c9e5d986c8d1a8c1547da3bf8c2e",
+      "declarations": [
+        "ELU.FiniteOrder.double_weight",
+        "ELU.FiniteOrder.double_single",
+        "ELU.FiniteOrder.single_single",
+        "ELU.FiniteOrder.fixed_partition"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.cut"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/PartitionReconstruction.lean",
+      "source_sha256": "b895712c171d2a9736085a24a44f641ca6318002a28548ddc53f9e3b74949318",
+      "declarations": [
+        "ELU.FiniteOrder.cut_apply",
+        "ELU.FiniteOrder.keep_iff",
+        "ELU.FiniteOrder.keep_pair",
+        "ELU.FiniteOrder.component_recovery",
+        "ELU.FiniteOrder.pair_recovery",
+        "ELU.FiniteOrder.partition_recovery",
+        "ELU.FiniteOrder.centered_bilinear"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Keep"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/ActiveSum.lean",
+      "source_sha256": "b9b2261b37c034af43fc6b31b578e311f4e20a221cd2fc69207a2a29a2bfda85",
+      "declarations": [
+        "ELU.FiniteOrder.Atom.smul",
+        "ELU.FiniteOrder.active_site_mass",
+        "ELU.FiniteOrder.active_sum_mass",
+        "ELU.FiniteOrder.active_columns",
+        "ELU.FiniteOrder.active_mixed"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/LeaveOneOutExpansion.lean",
+      "source_sha256": "36bded974abcfa2c029cfa9d72698ca3201813d3da213a6a0e16d2e57c7ce89f",
+      "declarations": [
+        "ELU.FiniteOrder.LocalSum.lp",
+        "ELU.FiniteOrder.omitted_lp",
+        "ELU.FiniteOrder.omitted_expansion",
+        "ELU.FiniteOrder.leave_one_out"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.omitted",
+        "ELU.FiniteOrder.cost"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrderBilinear.lean",
+      "source_sha256": "031cd39b5d8693847f7eef6d6c3146063ccda2738dfb80619420d18e10f59d14",
+      "declarations": [
+        "ELU.FiniteOrder.mean_weight",
+        "ELU.FiniteOrder.mean_bound",
+        "ELU.FiniteOrder.bilinear",
+        "ELU.FiniteOrder.finite_order_bilinear"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.bilinearConstant",
+        "ELU.FiniteOrder.hollow"
+      ],
       "source_provenance": {
         "kind": "native"
       }
@@ -1235,6 +1506,28 @@
         "ELU/Probability/HalfMean.lean"
       ],
       "result_card": "docs/results/P12-permutation-moments.md"
+    },
+    {
+      "id": "P13",
+      "title": "Finite-order bilinear inequality",
+      "scope": "Off-diagonal absolute moment for local functions of up to four independent coordinates per summand, with a uniform constant and leave-one-out energies.",
+      "lean_files": [
+        "ELU/Probability/FiniteOrder/CoordinateProjection.lean",
+        "ELU/Probability/FiniteOrder/CoordinateExpansion.lean",
+        "ELU/Probability/FiniteOrder/CoordinateEnergy.lean",
+        "ELU/Probability/FiniteOrder/ConditionalOrthogonality.lean",
+        "ELU/Probability/FiniteOrder/ConditionalProductBound.lean",
+        "ELU/Probability/FiniteOrder/SeparateBilinear.lean",
+        "ELU/Probability/FiniteOrder/PartitionInterpolation.lean",
+        "ELU/Probability/FiniteOrder/PartitionSlices.lean",
+        "ELU/Probability/FiniteOrder/BilinearBounds.lean",
+        "ELU/Probability/FiniteOrder/FixedPartition.lean",
+        "ELU/Probability/FiniteOrder/PartitionReconstruction.lean",
+        "ELU/Probability/FiniteOrder/ActiveSum.lean",
+        "ELU/Probability/FiniteOrder/LeaveOneOutExpansion.lean",
+        "ELU/Probability/FiniteOrderBilinear.lean"
+      ],
+      "result_card": "docs/results/P13-finite-order-bilinear.md"
     },
     {
       "id": "L1",

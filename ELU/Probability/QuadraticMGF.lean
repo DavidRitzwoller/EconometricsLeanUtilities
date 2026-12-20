@@ -59,7 +59,8 @@ theorem bounded_quad_step {Y : Ω → ℝ} {v : ℝ} (hm : Measurable Y)
       integral_sub hi.integrable_sq (integrable_const v),hz,hv]
     simp
   have ht := (hasSubgaussianMGF_of_mem_Icc_of_integral_eq_zero hm'.aemeasurable hZ h0).mgf_le 1
-  simp only [mgf,one_mul,NNReal.coe_pow,NNReal.coe_div,coe_nnNorm,NNReal.coe_ofNat,
+  change (∫ w, exp (1 * Z w) ∂μ) ≤ _ at ht
+  simp only [one_mul,NNReal.coe_pow,NNReal.coe_div,coe_nnNorm,NNReal.coe_ofNat,
     Real.norm_eq_abs,one_pow,mul_one,div_pow,sq_abs] at ht
   refine ht.trans (Real.exp_le_exp.mpr ?_)
   unfold B
