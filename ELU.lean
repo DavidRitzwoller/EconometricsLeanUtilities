@@ -102,6 +102,10 @@ public import ELU.Probability.TailThreshold
 
 public import ELU.Probability.GaussianProduct
 
+public import ELU.Literature.Muirhead.Statement
+
+public import ELU.Literature.Muirhead.Theorem
+
 /-!
 # Econometrics Lean Utilities
 

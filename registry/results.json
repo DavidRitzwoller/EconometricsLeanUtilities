@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 402,
-  "definition_count": 103,
+  "authored_theorem_count": 403,
+  "definition_count": 104,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -1524,6 +1524,28 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Literature/Muirhead/Statement.lean",
+      "source_sha256": "2df413d796c95d5912450e73ad6ea054f9e82f00f7a58783c53de9e1f44c3890",
+      "declarations": [],
+      "definitions": [
+        "ELU.GaussianCoordinateRegression"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Muirhead/Theorem.lean",
+      "source_sha256": "0390098800017ff535f704b4c05ac4940bbdb56f373affaeed6a78844f3670ea",
+      "declarations": [
+        "ELU.muirhead_coordinateRegression"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -1789,6 +1811,27 @@
         "ELU/Probability/GaussianProduct.lean"
       ],
       "result_card": "docs/results/P18-gaussian-product.md"
+    },
+    {
+      "id": "L2",
+      "title": "Gaussian regression on a possibly singular vector",
+      "scope": "Residual Gaussianity, independence, mean and covariance for one selected regressor per response coordinate.",
+      "lean_files": [
+        "ELU/Literature/Muirhead/Statement.lean",
+        "ELU/Literature/Muirhead/Theorem.lean"
+      ],
+      "result_card": "docs/results/L2-muirhead.md",
+      "literature": {
+        "source": "Robb J. Muirhead (1982), Aspects of Multivariate Statistical Theory",
+        "url": "https://doi.org/10.1002/9780470316559",
+        "locator": "Theorem 1.2.11(a), pp. 12–13, equations (13)–(15).",
+        "specialization": "One regressor per response coordinate with the covariance identity (15) given, allowing a singular regressor covariance.",
+        "target": "ELU.GaussianCoordinateRegression",
+        "example": "examples/Muirhead.lean",
+        "proof_status": "closed",
+        "proof_endpoint": "ELU.muirhead_coordinateRegression",
+        "review": "pending"
+      }
     }
   ]
 }
