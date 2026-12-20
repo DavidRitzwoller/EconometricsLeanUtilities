@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 411,
-  "definition_count": 104,
+  "authored_theorem_count": 421,
+  "definition_count": 107,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -1574,6 +1574,30 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/ResidualProjection.lean",
+      "source_sha256": "5d86a0ed809a17fa56b639270ddac65355cc9e5e75b93d4f29cd25a5ffd89367",
+      "declarations": [
+        "ELU.sum_centerWeight_mul",
+        "ELU.sum_residualWeight_mul",
+        "ELU.sum_residualWeight",
+        "ELU.sum_residualWeight_regressor",
+        "ELU.sum_residualWeight_center",
+        "ELU.residualize_eq_project_sub",
+        "ELU.residualWeight_ne_zero",
+        "ELU.sum_sq_pos_of_ne_zero",
+        "ELU.centered_loss_eq",
+        "ELU.centered_loss_min_iff"
+      ],
+      "definitions": [
+        "ELU.centerWeight",
+        "ELU.residualWeight",
+        "ELU.centeredSlope"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -1870,6 +1894,15 @@
         "ELU/Probability/GaussianAtomless.lean"
       ],
       "result_card": "docs/results/P19-gaussian-atomless.md"
+    },
+    {
+      "id": "R2",
+      "title": "Residual projection with one centered regressor",
+      "scope": "Projection weights, regression invariance and uniqueness of the least squares slope.",
+      "lean_files": [
+        "ELU/Algebra/ResidualProjection.lean"
+      ],
+      "result_card": "docs/results/R2-residual-projection.md"
     }
   ]
 }

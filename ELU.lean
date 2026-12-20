@@ -110,6 +110,8 @@ public import ELU.Probability.Atomless
 
 public import ELU.Probability.GaussianAtomless
 
+public import ELU.Algebra.ResidualProjection
+
 /-!
 # Econometrics Lean Utilities
 

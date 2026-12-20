@@ -7,6 +7,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | Result | Example |
 |---|---|
 | [Least squares, residualization and Frisch–Waugh–Lovell](R1-regression-moments.md) | [Two regressors and an intercept](../../examples/FWL.lean) |
+| [Residual projection with one centered regressor](R2-residual-projection.md) | [Three observations](../../examples/ResidualProjection.lean) |
 | [Conditional expectation and variance](R1-regression-moments.md) | [Variance decomposition](../../examples/ProbabilityConditionalVariance.lean) |
 | [Common measurable conditional means](P6-conditional-law.md) | [Independent inputs](../../examples/ConditionalMeanLaw.lean) |
 
