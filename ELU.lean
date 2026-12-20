@@ -138,6 +138,20 @@ public import ELU.Literature.GartnerEllis.LowerBound
 
 public import ELU.Literature.GartnerEllis.Theorem
 
+public import ELU.Analysis.LogQuadratic
+
+public import ELU.Probability.GaussianProductMGF
+
+public import ELU.Probability.GaussianProductExpansion
+
+public import ELU.Probability.CubicCgf
+
+public import ELU.Probability.ModerateCgf
+
+public import ELU.Probability.ModerateTails
+
+public import ELU.Probability.GaussianProductModerate
+
 /-!
 # Econometrics Lean Utilities
 

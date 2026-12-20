@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 462,
-  "definition_count": 116,
+  "authored_theorem_count": 484,
+  "definition_count": 121,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -1783,6 +1783,106 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Analysis/LogQuadratic.lean",
+      "source_sha256": "5ae168b129961554efd8330718f84d29041b2b63665beb799040464b6030a4e4",
+      "declarations": [
+        "ELU.abs_log_quadratic_remainder",
+        "ELU.abs_linear_add_quadratic",
+        "ELU.abs_log_linear_quadratic"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianProductMGF.lean",
+      "source_sha256": "b0f899a850493a93a253d433aee504ff07385d9a7d236dc64cb14010adb96d5e",
+      "declarations": [
+        "ELU.integral_exp_sq_standard",
+        "ELU.integrable_exp_sq_standard",
+        "ELU.gaussianProduct_conditional",
+        "ELU.mgf_gaussianProduct",
+        "ELU.mgf_standardizedProduct",
+        "ELU.integrable_standardizedProduct",
+        "ELU.cgf_standardizedProduct"
+      ],
+      "definitions": [
+        "ELU.standardPair",
+        "ELU.gaussianProduct",
+        "ELU.standardizedProduct"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianProductExpansion.lean",
+      "source_sha256": "89cae053844b6cc406a8b46a49acbcd641b712109949dd89faa76d72f3bf8ba9",
+      "declarations": [
+        "ELU.standardizedProduct_expansion"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CubicCgf.lean",
+      "source_sha256": "0f8146bd870113ba99d981eb535a346a11e34184f213e1eb7c983552ea4180c7",
+      "declarations": [
+        "ELU.CubicCgf.identDistrib",
+        "ELU.cubicCgf_weighted"
+      ],
+      "definitions": [
+        "ELU.CubicCgf"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ModerateCgf.lean",
+      "source_sha256": "fe402b91a4e0650b83bc4154583f1ca343eb0841d42aa05e9df1b26ee168db3c",
+      "declarations": [
+        "ELU.moderate_cgf_bound",
+        "ELU.scaledCgf_of_cubic",
+        "ELU.scaledCgf_weighted"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ModerateTails.lean",
+      "source_sha256": "19bee8254307cca34707ad2a4db7e368c649533080c5813dca4207b78dc4705c",
+      "declarations": [
+        "ELU.ScaledCgf.congr",
+        "ELU.moderateTails_of_scaled",
+        "ELU.moderateTails_weighted"
+      ],
+      "definitions": [
+        "ELU.ModerateTails"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianProductModerate.lean",
+      "source_sha256": "fc7f3634c6ab389c5f69e4ecdec04b391d408a96e22e27153e68b3bb1937bd3e",
+      "declarations": [
+        "ELU.sum_normalized_sq",
+        "ELU.moderateTails_gaussianProduct",
+        "ELU.moderateTails_standardPair"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -2152,6 +2252,29 @@
         "proof_endpoint": "ELU.quadraticGartnerEllis",
         "review": "pending"
       }
+    },
+    {
+      "id": "P24",
+      "title": "Moment generating function of a Gaussian product",
+      "scope": "Exact conditional Gaussian integral and uniform cubic cumulant bound with constant 56.",
+      "lean_files": [
+        "ELU/Analysis/LogQuadratic.lean",
+        "ELU/Probability/GaussianProductMGF.lean",
+        "ELU/Probability/GaussianProductExpansion.lean"
+      ],
+      "result_card": "docs/results/P24-gaussian-product-mgf.md"
+    },
+    {
+      "id": "P25",
+      "title": "Moderate deviations of weighted products",
+      "scope": "Independent array theorem with a cubic cumulant estimate and uniform Gaussian product specialization.",
+      "lean_files": [
+        "ELU/Probability/CubicCgf.lean",
+        "ELU/Probability/ModerateCgf.lean",
+        "ELU/Probability/ModerateTails.lean",
+        "ELU/Probability/GaussianProductModerate.lean"
+      ],
+      "result_card": "docs/results/P25-weighted-moderate.md"
     }
   ]
 }

@@ -31,6 +31,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Regression and Gaussian contrasts](P21-gaussian-contrasts.md) | [Nonzero projection rows](../../examples/GaussianContrasts.lean) |
 | [Inverting logarithmic tail estimates](P22-log-tail-inversion.md) | [Exact Rayleigh tail](../../examples/LogTailInversion.lean) |
 | [Scaled cumulants and exponential tilting](P23-scaled-cgf.md) | [Gaussian tilt](../../examples/ScaledCgf.lean) |
+| [Moments of Gaussian products](P24-gaussian-product-mgf.md) | [Independent and perfectly correlated factors](../../examples/GaussianProductMGF.lean) |
+| [Weighted moderate deviations](P25-weighted-moderate.md) | [Equal weights, varying correlation](../../examples/GaussianProductModerate.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 
 ## Projections, resampling and moment bounds
