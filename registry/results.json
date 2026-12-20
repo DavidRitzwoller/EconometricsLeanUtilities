@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 501,
+  "authored_theorem_count": 517,
   "definition_count": 124,
   "modules": [
     {
@@ -1945,6 +1945,52 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/SpectralBounds.lean",
+      "source_sha256": "04c6487e9c429c4be838db57d490601527eff5334544477e2be9574dea2ce41a",
+      "declarations": [
+        "ELU.eigenvalue_bounds",
+        "ELU.sum_eigenvalues",
+        "ELU.sum_eigenvalues_sq",
+        "ELU.sum_sq_orthogonal_mulVec",
+        "ELU.sum_sq_mulVec_le",
+        "ELU.row_sum_sq_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/WeightBounds.lean",
+      "source_sha256": "7009e57341118d7c6fbb380346f8aa340816552f7bb8fc869cc12f49ab059fb9",
+      "declarations": [
+        "ELU.sum_sq_between",
+        "ELU.normalized_weight_bound",
+        "ELU.abs_sum_le_sqrt_dim",
+        "ELU.abs_sqrt_ratio_sub_one"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ResidualScales.lean",
+      "source_sha256": "70696f73574e542680a9d234a7695d55c14dfe58e29955ece721754cd1bda940",
+      "declarations": [
+        "ELU.offDiag_row_sum_sq_le",
+        "ELU.residualCov_trace",
+        "ELU.frobenius_sq_sub_outer",
+        "ELU.principal_quadratic_bounds",
+        "ELU.residualCov_frobenius_bound",
+        "ELU.principal_sum_sq_bounds"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -2357,6 +2403,17 @@
         "ELU/Probability/WeightedGramModerate.lean"
       ],
       "result_card": "docs/results/P27-weighted-gram.md"
+    },
+    {
+      "id": "P28",
+      "title": "Spectral and scale bounds for residual covariance",
+      "scope": "Trace loss, rank-one correction to sums of squares, Euclidean norms and normalized weights.",
+      "lean_files": [
+        "ELU/Probability/SpectralBounds.lean",
+        "ELU/Probability/WeightBounds.lean",
+        "ELU/Probability/ResidualScales.lean"
+      ],
+      "result_card": "docs/results/P28-residual-scales.md"
     }
   ]
 }

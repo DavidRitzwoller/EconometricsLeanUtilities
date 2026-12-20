@@ -160,6 +160,12 @@ public import ELU.Probability.WeightedGram
 
 public import ELU.Probability.WeightedGramModerate
 
+public import ELU.Probability.SpectralBounds
+
+public import ELU.Probability.WeightBounds
+
+public import ELU.Probability.ResidualScales
+
 /-!
 # Econometrics Lean Utilities
 
