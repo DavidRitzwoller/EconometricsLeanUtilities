@@ -28,6 +28,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Finite products of Gaussian laws](P18-gaussian-product.md) | [Independent Gaussian coordinates](../../examples/GaussianProduct.lean) |
 | [Atomlessness by conditioning and Gaussian products](P19-gaussian-atomless.md) | [Sum of squares](../../examples/GaussianAtomless.lean) |
 | [Gaussian arrays with separable covariance](P20-gaussian-array.md) | [Replicated Gaussian rows](../../examples/GaussianArray.lean) |
+| [Regression and Gaussian contrasts](P21-gaussian-contrasts.md) | [Nonzero projection rows](../../examples/GaussianContrasts.lean) |
 
 ## Projections, resampling and moment bounds
 

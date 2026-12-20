@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 435,
+  "authored_theorem_count": 444,
   "definition_count": 113,
   "modules": [
     {
@@ -1671,6 +1671,35 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/ResidualCovariance.lean",
+      "source_sha256": "aa97d8cdb9665b1e697216fe8fa96d88c00cc56f40a42f7081160e9b8e28471f",
+      "declarations": [
+        "ELU.real_quadratic_apply",
+        "ELU.posDef_of_quadratic_lower",
+        "ELU.residualCov_isHermitian",
+        "ELU.residualCov_quadratic",
+        "ELU.residualCov_lower",
+        "ELU.residualCov_upper"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianContrasts.lean",
+      "source_sha256": "3b59f382052288e833e5f5990d04a26ed81f95bbcedb407ce1490bbf297fb73f",
+      "declarations": [
+        "ELU.gaussian_ae_contrast_ne",
+        "ELU.gaussian_ae_injective",
+        "ELU.center_projection_nonzero"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -1989,6 +2018,16 @@
         "ELU/Probability/GaussianGram.lean"
       ],
       "result_card": "docs/results/P20-gaussian-array.md"
+    },
+    {
+      "id": "P21",
+      "title": "Positive covariance, regression and Gaussian contrasts",
+      "scope": "Schur complement spectral bounds and nondegenerate Gaussian projection rows.",
+      "lean_files": [
+        "ELU/Probability/ResidualCovariance.lean",
+        "ELU/Probability/GaussianContrasts.lean"
+      ],
+      "result_card": "docs/results/P21-gaussian-contrasts.md"
     }
   ]
 }

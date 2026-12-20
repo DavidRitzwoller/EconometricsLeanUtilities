@@ -122,6 +122,10 @@ public import ELU.Probability.GaussianRotation
 
 public import ELU.Probability.GaussianGram
 
+public import ELU.Probability.ResidualCovariance
+
+public import ELU.Probability.GaussianContrasts
+
 /-!
 # Econometrics Lean Utilities
 
