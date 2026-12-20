@@ -152,6 +152,14 @@ public import ELU.Probability.ModerateTails
 
 public import ELU.Probability.GaussianProductModerate
 
+public import ELU.Probability.GaussianPair
+
+public import ELU.Probability.GaussianPairProduct
+
+public import ELU.Probability.WeightedGram
+
+public import ELU.Probability.WeightedGramModerate
+
 /-!
 # Econometrics Lean Utilities
 

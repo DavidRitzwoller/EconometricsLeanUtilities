@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 484,
-  "definition_count": 121,
+  "authored_theorem_count": 501,
+  "definition_count": 124,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -1883,6 +1883,68 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianPair.lean",
+      "source_sha256": "1f3adfbfa85c85fc83f49e291e05981f97c64a384641a5ad7f7b3375a2441540",
+      "declarations": [
+        "ELU.variance_linear_pair",
+        "ELU.GaussianPair.linear_map",
+        "ELU.GaussianPair.identDistrib",
+        "ELU.covariance_sq_le_of_pos",
+        "ELU.GaussianPair.abs_corr_le"
+      ],
+      "definitions": [
+        "ELU.GaussianPair"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianPairProduct.lean",
+      "source_sha256": "9c10e70193a80d9e557bf65606b461386254dbe84dca5fb4ffc026f40a774a8d",
+      "declarations": [
+        "ELU.standardPair_gaussianPair",
+        "ELU.GaussianPair.correlate",
+        "ELU.GaussianPair.represent",
+        "ELU.GaussianPair.product_identDistrib",
+        "ELU.GaussianPair.product_zero"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/WeightedGram.lean",
+      "source_sha256": "4656136e7f6cfaa726c49d1d2a07cced0f84218c7e9e8d91462333afb30d83d0",
+      "declarations": [
+        "ELU.GaussianArray.pair",
+        "ELU.weight_dim_pos",
+        "ELU.gramScale_pos",
+        "ELU.standardize_gram",
+        "ELU.GaussianArray.indep_products"
+      ],
+      "definitions": [
+        "ELU.gramCenter",
+        "ELU.gramScale"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/WeightedGramModerate.lean",
+      "source_sha256": "810d00f83f0db833cb321b692d17b551625d19629baf6cf5ee8ec582a5095f25",
+      "declarations": [
+        "ELU.ModerateTails.congr",
+        "ELU.moderateTails_gram"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -2275,6 +2337,26 @@
         "ELU/Probability/GaussianProductModerate.lean"
       ],
       "result_card": "docs/results/P25-weighted-moderate.md"
+    },
+    {
+      "id": "P26",
+      "title": "Representation of centered Gaussian pairs",
+      "scope": "Equality in law by matching covariance, positive and degenerate marginals, standardized products.",
+      "lean_files": [
+        "ELU/Probability/GaussianPair.lean",
+        "ELU/Probability/GaussianPairProduct.lean"
+      ],
+      "result_card": "docs/results/P26-gaussian-pair.md"
+    },
+    {
+      "id": "P27",
+      "title": "Moderate deviations of Gaussian Gram averages",
+      "scope": "Both log tails of a weighted Gram entry standardized by its covariance and weight parameters.",
+      "lean_files": [
+        "ELU/Probability/WeightedGram.lean",
+        "ELU/Probability/WeightedGramModerate.lean"
+      ],
+      "result_card": "docs/results/P27-weighted-gram.md"
     }
   ]
 }
