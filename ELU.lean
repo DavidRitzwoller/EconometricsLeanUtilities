@@ -32,6 +32,15 @@ public import ELU.Probability.FiniteOrder.PartitionReconstruction
 public import ELU.Probability.FiniteOrder.ActiveSum
 public import ELU.Probability.FiniteOrder.LeaveOneOutExpansion
 public import ELU.Probability.FiniteOrderBilinear
+public import ELU.Probability.FirstOrder.LocalVariance
+public import ELU.Probability.FirstOrder.ArrayVariance
+public import ELU.Probability.FirstOrder.Additive
+public import ELU.Probability.FirstOrder.Products
+public import ELU.Probability.FirstOrder.Fourth
+public import ELU.Probability.FirstOrder.Projection
+public import ELU.Probability.FirstOrder.PairBounds
+public import ELU.Probability.FirstOrder.Weighted
+public import ELU.Probability.FirstOrderVariance
 public import ELU.Probability.Replacement
 public import ELU.Probability.EfronStein
 public import ELU.Probability.MixedReplacement

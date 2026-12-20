@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.0",
-  "authored_theorem_count": 338,
-  "definition_count": 100,
+  "authored_theorem_count": 389,
+  "definition_count": 103,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -1348,6 +1348,151 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrder/LocalVariance.lean",
+      "source_sha256": "86fd204970cbac1aa8b62ca18e823571cac9fc6811c473c5d6b79d122605e0ee",
+      "declarations": [
+        "ELU.FiniteOrder.LocalSum.single",
+        "ELU.FiniteOrder.LocalSum.add",
+        "ELU.FiniteOrder.LocalSum.sum",
+        "ELU.FiniteOrder.LocalSum.scale",
+        "ELU.FiniteOrder.LocalSum.project",
+        "ELU.FiniteOrder.mass_add_bound",
+        "ELU.FiniteOrder.variance_shift_le",
+        "ELU.FiniteOrder.variance_by_omission"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrder/ArrayVariance.lean",
+      "source_sha256": "d069d3547293ceec283d1418b7225ab6b8cab03d8801d773016ffd4869b8e3a8",
+      "declarations": [
+        "ELU.FiniteOrder.variance_of_constant_ae",
+        "ELU.FiniteOrder.variance_omitted_const",
+        "ELU.FiniteOrder.variance_matrix"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrder/Additive.lean",
+      "source_sha256": "c3feefff4cd8d1a656b9278f611559d2d4bb9d979cbf51d14f5d146d36701b08",
+      "declarations": [
+        "ELU.FiniteOrder.mass_pos",
+        "ELU.FiniteOrder.mean_sq_le_mass",
+        "ELU.FiniteOrder.Site.top",
+        "ELU.FiniteOrder.Site.away",
+        "ELU.FiniteOrder.row_top",
+        "ELU.FiniteOrder.rest_top",
+        "ELU.FiniteOrder.rest_meas",
+        "ELU.FiniteOrder.row_split",
+        "ELU.FiniteOrder.project_mul",
+        "ELU.FiniteOrder.factor_mul",
+        "ELU.FiniteOrder.row_mean",
+        "ELU.FiniteOrder.mass_split",
+        "ELU.FiniteOrder.row_mass_split",
+        "ELU.FiniteOrder.row_mass"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Site",
+        "ELU.FiniteOrder.rowSum",
+        "ELU.FiniteOrder.rest"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrder/Products.lean",
+      "source_sha256": "4a14ede27b5119d0160df2502588f7ec2734295d2f3374aacaf3baa91baa72c6",
+      "declarations": [
+        "ELU.FiniteOrder.local_row_mul",
+        "ELU.FiniteOrder.product_local",
+        "ELU.FiniteOrder.project_site_row"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrder/Fourth.lean",
+      "source_sha256": "b0c4c43332e3e1f533f72460f8c31e27eb61807c21b6741c5c96033e44d934b5",
+      "declarations": [
+        "ELU.FiniteOrder.top_sq",
+        "ELU.FiniteOrder.mass_cap",
+        "ELU.FiniteOrder.mass_factor",
+        "ELU.FiniteOrder.centered_fourth",
+        "ELU.FiniteOrder.row_fourth"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrder/Projection.lean",
+      "source_sha256": "77e8d7bf685fe2ed6d82bcf9f5118e21219e4ea1fabb7e3fddc120389807ca4b",
+      "declarations": [
+        "ELU.FiniteOrder.project_triple",
+        "ELU.FiniteOrder.project_pair",
+        "ELU.FiniteOrder.project_site_rest",
+        "ELU.FiniteOrder.project_linear",
+        "ELU.FiniteOrder.pair_constant"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrder/PairBounds.lean",
+      "source_sha256": "8bd1928193df6bceaa4ea56ed303033877525c50b4629b0142462613f134c526",
+      "declarations": [
+        "ELU.FiniteOrder.mass_congr_ae",
+        "ELU.FiniteOrder.site_coefficient_bound",
+        "ELU.FiniteOrder.scaled_rest_bound",
+        "ELU.FiniteOrder.triple_bound",
+        "ELU.FiniteOrder.projection_bound",
+        "ELU.FiniteOrder.pair_mass"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrder/Weighted.lean",
+      "source_sha256": "d23329ce3255d5319a6a35e82db2a34a84bb8fccacd3bac3b85f96f1ec9a3618",
+      "declarations": [
+        "ELU.FiniteOrder.weighted_mass",
+        "ELU.FiniteOrder.weight_cost",
+        "ELU.FiniteOrder.entry_cost",
+        "ELU.FiniteOrder.omitted_cost",
+        "ELU.FiniteOrder.weighted_variance"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrderVariance.lean",
+      "source_sha256": "8dcd546597681914ba6c87e27dbfee2786956b12572d7b3b5250c4cb823a968c",
+      "declarations": [
+        "ELU.FiniteOrder.first_order_collect_cost",
+        "ELU.FiniteOrder.first_order_variance"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -1560,6 +1705,23 @@
         "proof_endpoint": "ELU.haeusler_fourth",
         "review": "pending"
       }
+    },
+    {
+      "id": "P14",
+      "title": "Variance of first-order weighted quadratic forms",
+      "scope": "Symmetric hollow weights, bounded centered scores and additive rows with explicit coordinate and variance bounds.",
+      "lean_files": [
+        "ELU/Probability/FirstOrder/LocalVariance.lean",
+        "ELU/Probability/FirstOrder/ArrayVariance.lean",
+        "ELU/Probability/FirstOrder/Additive.lean",
+        "ELU/Probability/FirstOrder/Products.lean",
+        "ELU/Probability/FirstOrder/Fourth.lean",
+        "ELU/Probability/FirstOrder/Projection.lean",
+        "ELU/Probability/FirstOrder/PairBounds.lean",
+        "ELU/Probability/FirstOrder/Weighted.lean",
+        "ELU/Probability/FirstOrderVariance.lean"
+      ],
+      "result_card": "docs/results/P14-first-order-variance.md"
     }
   ]
 }

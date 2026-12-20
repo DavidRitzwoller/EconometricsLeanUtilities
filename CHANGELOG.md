@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Bound the variance of weighted quadratic forms with centered scores and additive rows.
+
 - Prove Haeusler’s truncation estimates at fourth moments, the bounded sign variance allocation and the reduction to the recursive CDF estimate. Complete bounded rows with independent signs, remove Gaussian smoothing and prove the replacement identity and pathwise block bounds. Estimates of the expected Taylor remainders remain open.
 
 - Prove a telescoping comparison for martingales and the fifth-power error bound conditional on deterministic comparison functions. Constructing those functions remains open.
