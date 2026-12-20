@@ -27,8 +27,7 @@ conditioning objects under mathlib's total definitions. Their intended
 probabilistic applications use a probability measure and a sub-sigma-algebra
 `m ≤ mΩ`; the tower-property application states these conditions explicitly.
 Integrability or square-integrability requirements are explicit in the relevant
-statements. No smooth conditional-mean version at individual conditioning values
-or paper-specific stochastic model is selected here.
+statements. No pointwise smooth version is assumed.
 -/
 
 @[expose] public section
@@ -56,8 +55,7 @@ theorem condexp_sampleMean {n : ℕ} (Y : Fin n → Ω → ℝ)
   rw [hscale, hsum]
   simp only [sampleMean, div_eq_mul_inv, mul_comm]
 
-/-- Subtracting the random sample mean commutes with conditional expectation.
-This is the finite-sum algebra needed before specializing the paper's residuals. -/
+/-- Subtracting the random sample mean commutes with conditional expectation. -/
 theorem condexp_center {n : ℕ} (Y : Fin n → Ω → ℝ)
     (hY : ∀ i, Integrable (Y i) μ) (i : Fin n) :
     μ[(fun ω ↦ center (fun j ↦ Y j ω) i) | m] =ᵐ[μ]

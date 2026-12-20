@@ -11,13 +11,8 @@ public import ELU.Probability.ConditionalLaw
 /-!
 # A target for conditional Gaussian approximation on varying sample spaces
 
-This predicate describes the desired conditional-distribution conclusion for
-an arbitrary real statistic. It is not a model-assumption bundle and does not
-prove the paper's CLT. Both the statistic and conditioning variable are required
-to be measurable so that the conditional kernel has its intended interpretation.
-
-The supplied statistic would later be the paper's normalized estimator error.
-Its construction, scale positivity, and Gaussian approximation remain open.
+The predicate requires measurable statistics and conditioning variables.
+It expresses convergence in probability of the conditional CDF distance.
 -/
 
 @[expose] public section

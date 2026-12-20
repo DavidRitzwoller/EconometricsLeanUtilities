@@ -194,7 +194,7 @@ theorem fwl_minimizer_iff (y w d : Fin n → ℝ)
     exact fwl_minimizes y w d hw hd
 
 /-- The exposure coordinates of joint least-squares minimizers consist exactly
-of the FWL ratio. The joint argmin represents the paper's estimator at full rank. -/
+of the FWL ratio. -/
 theorem fwl_exposure_iff (y w d : Fin n → ℝ)
     (hw : 0 < ∑ i, (center w i) ^ 2)
     (hd : 0 < ∑ i, (residualize d w i) ^ 2) (h : ℝ) :

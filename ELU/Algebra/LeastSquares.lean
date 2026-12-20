@@ -14,7 +14,7 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 /-!
 # Least squares from the normal equations
 
-The loss is the paper's finite-sample sum of squared errors for an intercept,
+The loss is the finite-sample sum of squared errors for an intercept,
 treatment, and exposure. A candidate satisfying the three normal equations is
 a global minimizer. Another coefficient triple has the same loss exactly when
 it produces the same fitted values at every observation.

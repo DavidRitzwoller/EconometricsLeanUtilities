@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
   "stage": "library",
-  "package_version": "0.2.0",
-  "authored_theorem_count": 56,
-  "definition_count": 12,
+  "package_version": "0.2.1",
+  "authored_theorem_count": 389,
+  "definition_count": 103,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
-      "source_sha256": "382100ba8355b965925d952c4e6d9e74ce0db58f920e6df234536b2a80654ac3",
+      "source_sha256": "1a2471c4a1aa1b61a8a46b63b688be785c62f5b887519fbf980c25bff348a1e2",
       "declarations": [
         "ELU.array_tendsto_zero_zero",
         "ELU.array_tendsto_zero_const",
@@ -19,13 +19,28 @@
         "ELU.ArrayTendstoInProbabilityZero"
       ],
       "source_provenance": {
-        "repository": "https://github.com/DavidRitzwoller/Bilinear",
-        "commit": "f8e74d2c1f33151c5f1d2d417027b1cd65609911",
-        "lean_file": "Bilinear/Probability/Convergence.lean",
-        "source_sha256": "018758a99c5c1392ffc6cc2167a4447646bdf3e69b491baf9ac806e373db8ebb",
-        "namespace_from": "Bilinear",
-        "namespace_to": "ELU",
-        "transformation": "namespace-and-internal-imports-only"
+        "kind": "released",
+        "commit": "c2675d6d4eaaf94d0a4d9719342b7fda7ef2ee7b",
+        "lean_file": "ELU/Probability/Convergence.lean",
+        "source_sha256": "382100ba8355b965925d952c4e6d9e74ce0db58f920e6df234536b2a80654ac3",
+        "code_sha256": "43bb5257257005f1c1683a3bf32944526c004dcfe668d6ea42343d3e639ab955"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ArrayFilter.lean",
+      "source_sha256": "86b06dfe5b10d36a7177935cd25b7fcaa612f96997b338d67b5fedcd9fc328a4",
+      "declarations": [
+        "ELU.eventually_arrayProbability",
+        "ELU.arrayProbability_neBot",
+        "ELU.arrayProbability_index",
+        "ELU.tendsto_arrayProbability_iff",
+        "ELU.array_tendsto_zero_iff_filter"
+      ],
+      "definitions": [
+        "ELU.arrayProbability"
+      ],
+      "source_provenance": {
+        "kind": "native"
       }
     },
     {
@@ -47,18 +62,16 @@
         "ELU.kernelCdfDistance"
       ],
       "source_provenance": {
-        "repository": "https://github.com/DavidRitzwoller/Bilinear",
-        "commit": "f8e74d2c1f33151c5f1d2d417027b1cd65609911",
-        "lean_file": "Bilinear/Probability/ConditionalLaw.lean",
-        "source_sha256": "768f6b4eb01085298a53ec8fc9f22537180f39ff86a7510b6c207611f88db1d9",
-        "namespace_from": "Bilinear",
-        "namespace_to": "ELU",
-        "transformation": "namespace-and-internal-imports-only"
+        "kind": "released",
+        "commit": "c2675d6d4eaaf94d0a4d9719342b7fda7ef2ee7b",
+        "lean_file": "ELU/Probability/ConditionalLaw.lean",
+        "source_sha256": "08b86d7105af0a1b1da7c6f368fd8ba79d1f730b8cb47b23220c5893a8fc48b8",
+        "code_sha256": "88e3ab8df616b1c8da1d79f84cece2cdc6ede4ed0b3a8f75b76a9e587479643f"
       }
     },
     {
       "lean_file": "ELU/Probability/ConditionalApproximation.lean",
-      "source_sha256": "5184f547342e7065da2ab59aa86724469e5bda4bf5314e5c11ea47ce9b247f3e",
+      "source_sha256": "59265ac2bd9c6d8cd33ce93b4282017d4bc9025dfe0b65656c3d4730a36c08f2",
       "declarations": [
         "ELU.array_conditional_gaussian_iff_tails",
         "ELU.kernelCdfDistance_const_self"
@@ -67,18 +80,16 @@
         "ELU.ArrayConditionalGaussianApproximation"
       ],
       "source_provenance": {
-        "repository": "https://github.com/DavidRitzwoller/Bilinear",
-        "commit": "f8e74d2c1f33151c5f1d2d417027b1cd65609911",
-        "lean_file": "Bilinear/Probability/ConditionalApproximation.lean",
-        "source_sha256": "20d6d14ebdc96ecf246a5e49381574e071412085870857ac8cc70ca3a0626e90",
-        "namespace_from": "Bilinear",
-        "namespace_to": "ELU",
-        "transformation": "namespace-and-internal-imports-only"
+        "kind": "released",
+        "commit": "c2675d6d4eaaf94d0a4d9719342b7fda7ef2ee7b",
+        "lean_file": "ELU/Probability/ConditionalApproximation.lean",
+        "source_sha256": "5184f547342e7065da2ab59aa86724469e5bda4bf5314e5c11ea47ce9b247f3e",
+        "code_sha256": "c465e6d233f0741d939cfcdc732294fd8e9b03682c84aea085d5944a17fba911"
       }
     },
     {
       "lean_file": "ELU/Algebra/Centering.lean",
-      "source_sha256": "f866cded7d9d7de3174e5e6652bd67d19b609b47d061c315963fe0a7f273e04e",
+      "source_sha256": "e52b89306d75f2d95ea58632ec42423c14251629465def9183420eec842e07a5",
       "declarations": [
         "ELU.sampleMean_eq_expect",
         "ELU.center_eq_balance",
@@ -94,18 +105,16 @@
         "ELU.center"
       ],
       "source_provenance": {
-        "repository": "https://github.com/DavidRitzwoller/Bilinear",
-        "commit": "b628e1056715b5b43caeadf67b4c68dda1bd78cc",
-        "lean_file": "Bilinear/Algebra/Centering.lean",
-        "source_sha256": "5b2ce6cadbbe117ecc66f8734605fd1bbc0a4436fb497ebbf3851ab65b11b1e2",
-        "namespace_from": "Bilinear",
-        "namespace_to": "ELU",
-        "transformation": "namespace-and-internal-imports-only"
+        "kind": "released",
+        "commit": "5b5ac0c7501ac6ee3420bf29b7908d5229c7a3df",
+        "lean_file": "ELU/Algebra/Centering.lean",
+        "source_sha256": "f866cded7d9d7de3174e5e6652bd67d19b609b47d061c315963fe0a7f273e04e",
+        "code_sha256": "89f4f6d3f48fc9aabee0480e03fc4d55b3b4f88eb66cde597fefd9cf9aab32ba"
       }
     },
     {
       "lean_file": "ELU/Algebra/Residualization.lean",
-      "source_sha256": "0a7fb1f859f2d26e5418c9f5bfd0cb989f935ae302b42bb7c6c3dce32f2d4941",
+      "source_sha256": "9cad5c0a576e2648d25b1940dab04acd01208f6f168229153143a1388e701888",
       "declarations": [
         "ELU.sum_residualize",
         "ELU.sum_residualize_mul_center",
@@ -117,18 +126,16 @@
         "ELU.residualize"
       ],
       "source_provenance": {
-        "repository": "https://github.com/DavidRitzwoller/Bilinear",
-        "commit": "b628e1056715b5b43caeadf67b4c68dda1bd78cc",
-        "lean_file": "Bilinear/Algebra/Residualization.lean",
-        "source_sha256": "ee606d9c1d5d6001ba8f846902a2748047f21d084545a488768409ca99a31bf4",
-        "namespace_from": "Bilinear",
-        "namespace_to": "ELU",
-        "transformation": "namespace-and-internal-imports-only"
+        "kind": "released",
+        "commit": "5b5ac0c7501ac6ee3420bf29b7908d5229c7a3df",
+        "lean_file": "ELU/Algebra/Residualization.lean",
+        "source_sha256": "0a7fb1f859f2d26e5418c9f5bfd0cb989f935ae302b42bb7c6c3dce32f2d4941",
+        "code_sha256": "5a4370a58ec772ed29f482b9de42c12d6fb8fa8c1c04b325864b9d4d070cd215"
       }
     },
     {
       "lean_file": "ELU/Algebra/LeastSquares.lean",
-      "source_sha256": "10626c1b81e5e6665db4faf5c44454cb5074cc5e499a59a45bff1f7fe755bf64",
+      "source_sha256": "01c4194e6b66d7225e58384872b5308791099969fad0f74bbfbc688acc6a659e",
       "declarations": [
         "ELU.regressionLoss_eq_of_normal",
         "ELU.regressionLoss_min_of_normal",
@@ -138,18 +145,16 @@
         "ELU.regressionLoss"
       ],
       "source_provenance": {
-        "repository": "https://github.com/DavidRitzwoller/Bilinear",
-        "commit": "b628e1056715b5b43caeadf67b4c68dda1bd78cc",
-        "lean_file": "Bilinear/Algebra/LeastSquares.lean",
-        "source_sha256": "b51d3e66e636ab246cc889d8bd73fa5178afe1c488e97abd10c0414cc62f879b",
-        "namespace_from": "Bilinear",
-        "namespace_to": "ELU",
-        "transformation": "namespace-and-internal-imports-only"
+        "kind": "released",
+        "commit": "5b5ac0c7501ac6ee3420bf29b7908d5229c7a3df",
+        "lean_file": "ELU/Algebra/LeastSquares.lean",
+        "source_sha256": "10626c1b81e5e6665db4faf5c44454cb5074cc5e499a59a45bff1f7fe755bf64",
+        "code_sha256": "4349bc05ae424a5146c02f580c4cd0912366d67e6d17500d3b4dd78fe71b2ac4"
       }
     },
     {
       "lean_file": "ELU/Algebra/FWL.lean",
-      "source_sha256": "960c57eea2b8a5633372b35b878d54e766ebaf03be15ca4ad3340085d589e3fd",
+      "source_sha256": "486da8eb9c59ec2c0a84c451ee9b980f091c39a80acd5aa34e7108e55c2ac626",
       "declarations": [
         "ELU.sum_residualize_mul_residualize",
         "ELU.fwl_residual_eq",
@@ -168,18 +173,16 @@
         "ELU.fwlIntercept"
       ],
       "source_provenance": {
-        "repository": "https://github.com/DavidRitzwoller/Bilinear",
-        "commit": "b628e1056715b5b43caeadf67b4c68dda1bd78cc",
-        "lean_file": "Bilinear/Algebra/FWL.lean",
-        "source_sha256": "a7688301c4e2598aed5b5bfc74a030bbd3646e02cd1654ea709ccc6251c0cc2a",
-        "namespace_from": "Bilinear",
-        "namespace_to": "ELU",
-        "transformation": "namespace-and-internal-imports-only"
+        "kind": "released",
+        "commit": "5b5ac0c7501ac6ee3420bf29b7908d5229c7a3df",
+        "lean_file": "ELU/Algebra/FWL.lean",
+        "source_sha256": "960c57eea2b8a5633372b35b878d54e766ebaf03be15ca4ad3340085d589e3fd",
+        "code_sha256": "221087683df939e8bb5ba3dc9ac21addbd9e730a35eaab7ff93b71120dc92ee4"
       }
     },
     {
       "lean_file": "ELU/Algebra/ScoreIdentity.lean",
-      "source_sha256": "eb849b92f842cf62e6f287a041e24eb98a90ecded76cc8512c3729e114a6a447",
+      "source_sha256": "10e7fc433aa860c54684cb4aeed350f9c95dbe682f3397fa41902d55e93a4b0e",
       "declarations": [
         "ELU.sum_residualize_mul_referenceResidual",
         "ELU.fwlExposure_sub_eq_score",
@@ -191,18 +194,16 @@
         "ELU.referenceResidual"
       ],
       "source_provenance": {
-        "repository": "https://github.com/DavidRitzwoller/Bilinear",
-        "commit": "b628e1056715b5b43caeadf67b4c68dda1bd78cc",
-        "lean_file": "Bilinear/Algebra/ScoreIdentity.lean",
-        "source_sha256": "911dfb802b9098c26656108cf634ea255c6050214e3810cacc2d3cb286ab5287",
-        "namespace_from": "Bilinear",
-        "namespace_to": "ELU",
-        "transformation": "namespace-and-internal-imports-only"
+        "kind": "released",
+        "commit": "5b5ac0c7501ac6ee3420bf29b7908d5229c7a3df",
+        "lean_file": "ELU/Algebra/ScoreIdentity.lean",
+        "source_sha256": "eb849b92f842cf62e6f287a041e24eb98a90ecded76cc8512c3729e114a6a447",
+        "code_sha256": "044a4056aa2cf1e320e0e3f006268d08075d4526fa0693f39b4248e1061a1b90"
       }
     },
     {
       "lean_file": "ELU/Probability/ConditionalExpectation.lean",
-      "source_sha256": "61099dd6b9d40d3d26bed33ef32b05c101475c458dc959b3720f0dc2fdbb9f45",
+      "source_sha256": "901fbcc7d53156c566c6aa360b183bb07e6ed0a6cb35b82c939cd57cc500a5e3",
       "declarations": [
         "ELU.condexp_sampleMean",
         "ELU.condexp_center",
@@ -211,18 +212,16 @@
       ],
       "definitions": [],
       "source_provenance": {
-        "repository": "https://github.com/DavidRitzwoller/Bilinear",
-        "commit": "b628e1056715b5b43caeadf67b4c68dda1bd78cc",
-        "lean_file": "Bilinear/Probability/ConditionalExpectation.lean",
-        "source_sha256": "2ef143fec48648622b93dd96117c5c2c77d229087027cdb8fb10bde8c382d282",
-        "namespace_from": "Bilinear",
-        "namespace_to": "ELU",
-        "transformation": "namespace-and-internal-imports-only"
+        "kind": "released",
+        "commit": "5b5ac0c7501ac6ee3420bf29b7908d5229c7a3df",
+        "lean_file": "ELU/Probability/ConditionalExpectation.lean",
+        "source_sha256": "61099dd6b9d40d3d26bed33ef32b05c101475c458dc959b3720f0dc2fdbb9f45",
+        "code_sha256": "329f8dee494c896f8189cd3ac36d1ec96078294321e454d7840b931c449f20ca"
       }
     },
     {
       "lean_file": "ELU/Probability/ConditionalVariance.lean",
-      "source_sha256": "1140aa03eed3fe794f3535f61ae88cbfc1fa02f801d2cef4221612d75d93ab04",
+      "source_sha256": "4b9ce816c5e07ffa62b03c1254282a9ce29685b2e8f64f523925e6aeb970c995",
       "declarations": [
         "ELU.integral_condexp_error_mul",
         "ELU.integral_sq_sub_eq_condexp_decomposition",
@@ -230,31 +229,1247 @@
       ],
       "definitions": [],
       "source_provenance": {
-        "repository": "https://github.com/DavidRitzwoller/Bilinear",
-        "commit": "b628e1056715b5b43caeadf67b4c68dda1bd78cc",
-        "lean_file": "Bilinear/Probability/ConditionalVariance.lean",
-        "source_sha256": "8fecd86cb5c9271287ce5e9f8ed55eb489a412466ad1917837f2397b4eeed185",
-        "namespace_from": "Bilinear",
-        "namespace_to": "ELU",
-        "transformation": "namespace-and-internal-imports-only"
+        "kind": "released",
+        "commit": "5b5ac0c7501ac6ee3420bf29b7908d5229c7a3df",
+        "lean_file": "ELU/Probability/ConditionalVariance.lean",
+        "source_sha256": "1140aa03eed3fe794f3535f61ae88cbfc1fa02f801d2cef4221612d75d93ab04",
+        "code_sha256": "8b519d7fb15e7fb95c2341d03983076a201edfba64aac723d16ce77d5e6836bd"
       }
     },
     {
       "lean_file": "ELU/Probability/IndependentVariance.lean",
-      "source_sha256": "b37170ec73f1db19c02395dc165657db29b6654e0cbac765ba87db0fea639237",
+      "source_sha256": "6894131b58ed29dfa4aa1a71470074ceb3fcd8a4b895d5e80da444358c63550c",
       "declarations": [
         "ELU.condVar_eq_variance_of_indep",
         "ELU.between_comparison_of_indep"
       ],
       "definitions": [],
       "source_provenance": {
-        "repository": "https://github.com/DavidRitzwoller/Bilinear",
-        "commit": "b628e1056715b5b43caeadf67b4c68dda1bd78cc",
-        "lean_file": "Bilinear/Probability/IndependentVariance.lean",
-        "source_sha256": "6ab7dae8ed68b054448119661b4960d85ff0999e2dce2b0e93d2da08091a79c8",
-        "namespace_from": "Bilinear",
-        "namespace_to": "ELU",
-        "transformation": "namespace-and-internal-imports-only"
+        "kind": "released",
+        "commit": "5b5ac0c7501ac6ee3420bf29b7908d5229c7a3df",
+        "lean_file": "ELU/Probability/IndependentVariance.lean",
+        "source_sha256": "b37170ec73f1db19c02395dc165657db29b6654e0cbac765ba87db0fea639237",
+        "code_sha256": "ace51546ce466aec7da73b939d01d8576ccb6b9e51e62f3fc637fae7b2e90fb3"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalRareEvents.lean",
+      "source_sha256": "9698a561c9140acd1c1a1572d253609ea17188b5f54ef64c9fe14d4746a74103",
+      "declarations": [
+        "ELU.conditional_event_tail_le",
+        "ELU.array_conditional_rare_events"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianSmoothing.lean",
+      "source_sha256": "a698692d026af5c080f5da6c0d7ffd11a542d349aa54bcce236f8fcc40b27449",
+      "declarations": [
+        "ELU.stdGaussian_cdf_increment",
+        "ELU.conditional_cdf_le_of_event",
+        "ELU.conditional_gaussian_smoothing"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalTransfer.lean",
+      "source_sha256": "12f94376f57de3e24e1a50b4793e92a9e194954a526c2764b06fd1dc0f4c054a",
+      "declarations": [
+        "ELU.array_conditional_gaussian_transfer",
+        "ELU.array_conditional_gaussian_transfer_scaled"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/Hoeffding.lean",
+      "source_sha256": "26d7b5b3d94c9332ca92f069ce760716cfed1b7953d9caa62e8972374a7e49f9",
+      "declarations": [
+        "ELU.offDiag_sum_endpoints",
+        "ELU.offDiag_real_card",
+        "ELU.hoeffding_order_two",
+        "ELU.hoeffding_second_degenerate",
+        "ELU.ordered_pair_covariance_sum"
+      ],
+      "definitions": [
+        "ELU.uStatisticTwo",
+        "ELU.hoeffdingFirst",
+        "ELU.hoeffdingSecond"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/UStatistic.lean",
+      "source_sha256": "7319c29ea8b89fc98112362690bae280a02fc667a28a1218c8efbc821008f15a",
+      "declarations": [
+        "ELU.hoeffding_overlap",
+        "ELU.uStatisticTwo_moments",
+        "ELU.uStatisticTwo_symmetrize"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/Replacement.lean",
+      "source_sha256": "30b0bf44790f29ed9cb0cbf83536024d092a5fa3774beca4bbf5cd4c334a4923",
+      "declarations": [
+        "ELU.exchangeBlock_preserving",
+        "ELU.independent_copies_law",
+        "ELU.resample_law",
+        "ELU.resample_memLp",
+        "ELU.exchangeBlock_integral",
+        "ELU.replacementEnergy_swap",
+        "ELU.replacementEnergy_union_le",
+        "ELU.replacementEnergy_le_sum"
+      ],
+      "definitions": [
+        "ELU.replaceBlock",
+        "ELU.exchangeBlock",
+        "ELU.resample",
+        "ELU.replacementEnergy"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/EfronStein.lean",
+      "source_sha256": "a104fa479c0bc2049f85ae831255acc45b9e06810fac38e78fe5399ac51e11a6",
+      "declarations": [
+        "ELU.resample_orthogonal",
+        "ELU.replacementEnergy_centered",
+        "ELU.efronStein_conditional"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticForm.lean",
+      "source_sha256": "a19ab4cb003f704cea86d286a60d310f534d3e9361b05d8ba3d9ffccc541d9e3",
+      "declarations": [
+        "ELU.product_memLp_two",
+        "ELU.covariance_shared_product",
+        "ELU.covariance_product_zero",
+        "ELU.variance_product_centered",
+        "ELU.quadraticValue_moments",
+        "ELU.quadraticValue_gram",
+        "ELU.quadraticValue_tail",
+        "ELU.independent_event_le"
+      ],
+      "definitions": [
+        "ELU.quadraticValue"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalMeanLaw.lean",
+      "source_sha256": "7f597f2f8b6e7bfc2a6f1554937f1d006f97dc3b205a4396f78e84caa593032c",
+      "declarations": [
+        "ELU.exists_common_condExp",
+        "ELU.iid_reindex_law",
+        "ELU.condExp_independent_input"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/TripleProjection.lean",
+      "source_sha256": "242df99f0c886b89b1e64a0e06c434ba7206f16d104af5ac9b1d6367817dda3e",
+      "declarations": [
+        "ELU.orderedTriples_sum",
+        "ELU.orderedTriples_pair",
+        "ELU.triple_orthogonal",
+        "ELU.triple_permutations",
+        "ELU.triple_sum_second",
+        "ELU.triple_projection_second"
+      ],
+      "definitions": [
+        "ELU.orderedTriples"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/WeightedProjection.lean",
+      "source_sha256": "090791c5658409f583d81867d363a1acb4618567d10e1eba744e64a6898d4ddb",
+      "declarations": [
+        "ELU.weighted_cross_integral",
+        "ELU.weighted_centered_sum_second"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MixedReplacement.lean",
+      "source_sha256": "e41cf9b309d9bb92bb4cfa7f6e35c3ad3b2551a9c11f934559629842773704d8",
+      "declarations": [
+        "ELU.mixedResample_memLp",
+        "ELU.replacementMoment_swap",
+        "ELU.mixedResample_product",
+        "ELU.blockDiff_le_energy"
+      ],
+      "definitions": [
+        "ELU.blockDiff",
+        "ELU.mixedResample",
+        "ELU.replacementMoment"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ThirdEfronStein.lean",
+      "source_sha256": "226cad0fe0137df7b4f610ca7d65cbb89c5547295183931a4cc2a9083b7987c9",
+      "declarations": [
+        "ELU.replacement_telescope",
+        "ELU.replacement_telescope_three",
+        "ELU.efronStein_third",
+        "ELU.efronStein_third_of_pairs"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PredictableVariance.lean",
+      "source_sha256": "828d26c528b3734595167cc31c0d8f219375d2dc03db6d1759f3b6dd87723c9c",
+      "declarations": [
+        "ELU.incrementPast_history",
+        "ELU.incrementPast_le",
+        "ELU.incrementPast_center",
+        "ELU.squareInnovation_lp",
+        "ELU.squareInnovation_cross",
+        "ELU.squareInnovation_energy",
+        "ELU.predictableEnergy_compare"
+      ],
+      "definitions": [
+        "ELU.incrementPast",
+        "ELU.PriorHistory",
+        "ELU.incrementVariance",
+        "ELU.incrementFourth",
+        "ELU.predictableError",
+        "ELU.squareInnovation",
+        "ELU.predictableEnergy"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/Haeusler.lean",
+      "source_sha256": "e0720a720663604c04367c1dcbc6c01060647607c6e8596bd5964ae10c9fc0d7",
+      "declarations": [
+        "ELU.haeusler_of_history",
+        "ELU.haeusler_at_scale"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianScale.lean",
+      "source_sha256": "4f354052cac0a093480cbb43c174ba7f8df55a7c812ba82122331bc3bb1df613",
+      "declarations": [
+        "ELU.gaussian_density_weight",
+        "ELU.gaussian_interval_scale",
+        "ELU.gaussian_scale_error"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MartingaleApproximation.lean",
+      "source_sha256": "4aa8a7fb64f6d8e42089634f18aa5447914438b84acb2ce21a7681d0a8941ee7",
+      "declarations": [
+        "ELU.haeusler_distance",
+        "ELU.conditional_distance_of_sections",
+        "ELU.array_gaussian_of_sections"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MartingaleFourth.lean",
+      "source_sha256": "ab1fdec5fc0d4e42ba1510a3f8cfaed93b52bd68c484f45ff688374698853c37",
+      "declarations": [
+        "ELU.fourth_step",
+        "ELU.sum_square_lp",
+        "ELU.fourth_potential",
+        "ELU.martingale_fourth_realized",
+        "ELU.predictable_mask",
+        "ELU.martingale_fourth_predictable"
+      ],
+      "definitions": [
+        "ELU.predictableTotal"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FourthMomentTransfer.lean",
+      "source_sha256": "f014ebcc513f61e486e2837a1b23e414fbcebd16d60f87905d11d454db9d38ac",
+      "declarations": [
+        "ELU.gaussian_transfer_event",
+        "ELU.gaussian_transfer_second",
+        "ELU.gaussian_transfer_fourth"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Statement.lean",
+      "source_sha256": "a8cba65f163049b68fb74b2f23fd9c72206d6c65b51fdf1802c87028e2a94c0d",
+      "declarations": [],
+      "definitions": [
+        "ELU.HaeuslerFourth"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Stopping.lean",
+      "source_sha256": "71a75cf31e2a22f6ee376ebd6f016bb90cf0796e300251dd3c5389717eea6a8a",
+      "declarations": [
+        "ELU.varianceCrossed_measurable",
+        "ELU.variance_crossing_bounds",
+        "ELU.haeusler_stopping"
+      ],
+      "definitions": [
+        "ELU.varianceCrossed"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Reduction.lean",
+      "source_sha256": "79078703c5558bb8e1407c20d69e5b362544b0828da4f6c346435584dcdedcff",
+      "declarations": [
+        "ELU.haeusler_of_bounded"
+      ],
+      "definitions": [
+        "ELU.HaeuslerBounded"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/VarianceCompletion.lean",
+      "source_sha256": "0afa6cf1c7039dd6bc977aa672cf7b45a1273c319963379f3f59e56fb91b213d",
+      "declarations": [
+        "ELU.condExp_first_history",
+        "ELU.gapStep_properties"
+      ],
+      "definitions": [
+        "ELU.gapStep"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Completion.lean",
+      "source_sha256": "36aa3911c59846f5f3494040208b6714862d2cd26a601ef09df7b0c03e01098d",
+      "declarations": [
+        "ELU.haeusler_append",
+        "ELU.haeusler_bounded_of_exact",
+        "ELU.haeusler_of_exact",
+        "ELU.haeusler_uniform_of_exact"
+      ],
+      "definitions": [
+        "ELU.HaeuslerExact"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/VarianceBarrier.lean",
+      "source_sha256": "bae417b8ef67e2e56a7674cb637296340bfa4170a2d1e7b04fa5aefb297da218",
+      "declarations": [
+        "ELU.predictable_cancel",
+        "ELU.varianceBarrier_expectation"
+      ],
+      "definitions": [
+        "ELU.VarianceBarrier"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Barrier.lean",
+      "source_sha256": "d1b424e10c2d9845568c5ceb8c15b88512c30abd1e5ed8734e3ba99d6d0d616a",
+      "declarations": [
+        "ELU.fifth_power_balance",
+        "ELU.haeusler_exact_of_barriers",
+        "ELU.haeusler_of_barriers"
+      ],
+      "definitions": [
+        "ELU.HaeuslerBarriers"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MartingaleTruncation.lean",
+      "source_sha256": "20e6c8e937b45b671ecc0e3e15c3b09fa824de338daf4e4c313bb6adab75c25a",
+      "declarations": [
+        "ELU.martingale_sum_second",
+        "ELU.recenteredCut_estimates",
+        "ELU.martingale_recenteredCut",
+        "ELU.recenteredCut_fourth"
+      ],
+      "definitions": [
+        "ELU.recenteredCut"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Truncation.lean",
+      "source_sha256": "07ced14da1730299c9a32aac1a67793f80d396c6d2058b4a0aa0b79f563f1ed9",
+      "declarations": [
+        "ELU.haeusler_absorb",
+        "ELU.haeusler_exact_of_blocks",
+        "ELU.haeusler_of_blocks",
+        "ELU.signVariance_bounds"
+      ],
+      "definitions": [
+        "ELU.HaeuslerBlocks",
+        "ELU.signVariance"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/BoundedCompletion.lean",
+      "source_sha256": "e3dee86ac5a59d4f4eaba1ae68f0f6334fd48f97c20f8cee861bdc52bf1f474e",
+      "declarations": [
+        "ELU.boundedDifferences_snoc",
+        "ELU.capped_sign_step",
+        "ELU.capped_sign_extension",
+        "ELU.bounded_completion"
+      ],
+      "definitions": [
+        "ELU.BoundedDifferences"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConvolutionSmoothing.lean",
+      "source_sha256": "67e16136c73528ea850001fae96a7813e7e2a5d9c5fc4b1a2e97829abcb9a6cf",
+      "declarations": [
+        "ELU.convolution_cdf",
+        "ELU.gaussian_remove_noise",
+        "ELU.centeredGaussian_cdf",
+        "ELU.gaussian_remove_smoothing",
+        "ELU.integral_gaussianResidual"
+      ],
+      "definitions": [
+        "ELU.gaussianHeat",
+        "ELU.gaussianResidual"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Signs.lean",
+      "source_sha256": "c7a8ad978c2235e7fbf494ff3571513c6d64bdd3c407e4b53363a64c8c79844c",
+      "declarations": [
+        "ELU.haeusler_blocks_of_jumps",
+        "ELU.haeusler_of_jumps"
+      ],
+      "definitions": [
+        "ELU.HaeuslerJumps"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Smoothing.lean",
+      "source_sha256": "9bca8a867c0d25ee4216aa82a07401062111873b39012cef90a511a07e14ecdc",
+      "declarations": [
+        "ELU.replacement_scale",
+        "ELU.haeusler_telescope",
+        "ELU.haeusler_jumps_of_remainders",
+        "ELU.haeusler_uniform_of_remainders"
+      ],
+      "definitions": [
+        "ELU.replacementState",
+        "ELU.replacementError",
+        "ELU.HaeuslerRemainders"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Blocks.lean",
+      "source_sha256": "a5656e9530a4e19d4df8f4559f0135098c7f7e46d0114e8c0664e31f6946e2ba",
+      "declarations": [
+        "ELU.varianceBlockIndex_measurable",
+        "ELU.variance_block_mass",
+        "ELU.haeusler_variance_blocks"
+      ],
+      "definitions": [
+        "ELU.varianceBlockIndex"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/FiniteSums.lean",
+      "source_sha256": "7f1a8e422096e1d4f582d5d7f85f5375fc05a4e4f06e1e9784dab0e425653c1d",
+      "declarations": [
+        "ELU.initial_segment_telescope"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MartingaleMaximal.lean",
+      "source_sha256": "cf56842f54285d6eab9b50ea0dcded48fbafb7c95f45816c61f0f77e1d7ba5be",
+      "declarations": [
+        "ELU.partialSumMax_nonneg",
+        "ELU.abs_sum_le_partialSumMax",
+        "ELU.doob_step",
+        "ELU.doob_pathwise",
+        "ELU.partialSumMax_measurable",
+        "ELU.partialSumMax_memLp",
+        "ELU.condExp_predictable_sum",
+        "ELU.doob_maximal_second_cond",
+        "ELU.doob_maximal_second"
+      ],
+      "definitions": [
+        "ELU.partialSumMax",
+        "ELU.doobMultiplier"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/TaylorCubic.lean",
+      "source_sha256": "12e7b9a34cc638d4e3872ce9b69a2b003d32362568e629e6370edc32bb9b4d19",
+      "declarations": [
+        "ELU.taylor_cubic_remainder"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianTaylor.lean",
+      "source_sha256": "2eaaf0cdefcb97822ab8be43ec343f86b3836fd8b078e2395373e003614ab981",
+      "declarations": [
+        "ELU.gaussian_cdf_deriv",
+        "ELU.gaussian_density_deriv",
+        "ELU.gaussian_density_second_deriv",
+        "ELU.gaussian_peak_le_one",
+        "ELU.gaussian_density_decay",
+        "ELU.gaussian_third_decay",
+        "ELU.gaussianLinear_bounded",
+        "ELU.gaussianQuadratic_bounded",
+        "ELU.gaussianResidual_taylor",
+        "ELU.gaussianResidual_local"
+      ],
+      "definitions": [
+        "ELU.gaussianLinear",
+        "ELU.gaussianQuadratic"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianVariance.lean",
+      "source_sha256": "fae80c4b3b3d6d7e4650ee5b75541a28c34219c88f753d410018eb0e35c6dd50",
+      "declarations": [
+        "ELU.gaussian_argument_deriv",
+        "ELU.gaussianHeat_deriv",
+        "ELU.gaussianHeatRate_deriv",
+        "ELU.gaussianHeatRate_bound",
+        "ELU.integral_gaussianResidual_bound"
+      ],
+      "definitions": [
+        "ELU.gaussianHeatRate"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianConcentration.lean",
+      "source_sha256": "b993bae32a52f870901a9826b42fc97271d17ab56a70e154187e4651bf55bac8",
+      "declarations": [
+        "ELU.gaussian_interval_concentration",
+        "ELU.gaussian_inverse_quadratic",
+        "ELU.gaussian_inverse_quadratic_cond"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Taylor.lean",
+      "source_sha256": "7eb52bc5eb3ae19e18c41cdf83ccdbcfafeec67978e6ad45fa11bc4029367ea8",
+      "declarations": [
+        "ELU.localizedThird_split",
+        "ELU.localizedThird_integrable",
+        "ELU.replacementError_taylor",
+        "ELU.haeusler_taylor_bound",
+        "ELU.haeusler_remainders_of_localized",
+        "ELU.haeusler_uniform_of_localized"
+      ],
+      "definitions": [
+        "ELU.localizedThird",
+        "ELU.HaeuslerLocalized"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MartingaleIsometry.lean",
+      "source_sha256": "d535c9cc05bcb00da2a46931e2101475f1cc8a657380031711af3ff3cbb47477",
+      "declarations": [
+        "ELU.integral_predictable_mul",
+        "ELU.martingale_weighted_isometry",
+        "ELU.martingale_weighted_innovation"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Clock.lean",
+      "source_sha256": "91de994117986de60f340fa4d6fa6ba4b53314560b6f021b78d021d2f952cb10",
+      "declarations": [
+        "ELU.localizedThird_young",
+        "ELU.clock_transfer",
+        "ELU.clock_step"
+      ],
+      "definitions": [
+        "ELU.clockWeight"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Localization.lean",
+      "source_sha256": "49352a43c6ca958d61cdd3249fb002811b52b4a4d38b712ed09d3dad7f4650b4",
+      "declarations": [
+        "ELU.clockPotential_integrable",
+        "ELU.clock_expected_step",
+        "ELU.clock_endpoints",
+        "ELU.clock_localization"
+      ],
+      "definitions": [
+        "ELU.clockPotential"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Haeusler/Theorem.lean",
+      "source_sha256": "d8d65ee779d607eed8dbcda2ab59fab3dbc025ef87679994b5c4356e148ff008",
+      "declarations": [
+        "ELU.clock_optimize",
+        "ELU.haeusler_localized",
+        "ELU.haeusler_fourth"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticUpdate.lean",
+      "source_sha256": "1db814c5e8f728438fcf1e2b085d74bf2a854e0e7f822dbc9c11749904228d17",
+      "declarations": [
+        "ELU.quadUpdate_symm",
+        "ELU.quadUpdate_rows",
+        "ELU.quadUpdate_mass",
+        "ELU.quadCenter_insert",
+        "ELU.quadCenter_update"
+      ],
+      "definitions": [
+        "ELU.quadUpdate",
+        "ELU.quadMass",
+        "ELU.quadCenter"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticMGF.lean",
+      "source_sha256": "6fcfe27f70d799e89ad70f2b0bfbf246b73d9260056e8f406122d5786d014ff1",
+      "declarations": [
+        "ELU.bounded_quad_step",
+        "ELU.quadCenter_exp_integrable",
+        "ELU.quadCenter_mgf"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticTail.lean",
+      "source_sha256": "6af53624f2c92e7843ccd1848c5586cde431332bdf08d5f1cf1d41c979ba8f97",
+      "declarations": [
+        "ELU.quadraticValue_exp_one",
+        "ELU.quadraticValue_exp_tail",
+        "ELU.quadraticValue_exp_scale"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PermutationMoments.lean",
+      "source_sha256": "fa02111414453eb07618076f7d6dd1c724a04081f9b76bab54d7a49978a90073",
+      "declarations": [
+        "ELU.permLinear_swap",
+        "ELU.permLinear_exchange",
+        "ELU.permLinear_diagonal",
+        "ELU.permLinear_second_sum",
+        "ELU.permLinear_cube_step",
+        "ELU.permLinear_fourth_sum",
+        "ELU.permLinear_moments"
+      ],
+      "definitions": [
+        "ELU.permLinear"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteSampling.lean",
+      "source_sha256": "ab18c5787d640be2db9ff0e884926541275739d7a21f839bf1d50aa1338686b7",
+      "declarations": [
+        "ELU.finite_draws_tail"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/HalfMean.lean",
+      "source_sha256": "60648db2cc7b4b4bd18bd6129cf3c8742d13de745f690487b87dc73638aa579e",
+      "declarations": [
+        "ELU.half_mean_lower"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianInterval.lean",
+      "source_sha256": "2d908832da8000adc623f14f26068e406542abe89a7697e58669dd7973027095",
+      "declarations": [
+        "ELU.stdGaussian_cdf_neg",
+        "ELU.exists_stdGaussian_critical",
+        "ELU.kernel_symmetric_error"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalInterval.lean",
+      "source_sha256": "57a5658eb878ad079bc7675acc7f29efff9018cde5d2a08beb46e72c37ff1f3c",
+      "declarations": [
+        "ELU.conditional_abs_eq",
+        "ELU.conditional_event_le_add",
+        "ELU.conditional_interval_bound"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalCoverage.lean",
+      "source_sha256": "96ec7e9c3b53687769973c4d2472cbee3c52718ae8929344343f4c1c7f1b00e1",
+      "declarations": [
+        "ELU.arrayProbability_map",
+        "ELU.array_conditional_gaussian_map",
+        "ELU.array_conditional_interval"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/CoordinateProjection.lean",
+      "source_sha256": "1ccacf5220e84c9a1fa8b1914bf92c0c4ef111ca8b9c0bc231b708fba6e1479c",
+      "declarations": [
+        "ELU.FiniteOrder.coordinate",
+        "ELU.FiniteOrder.info_mono",
+        "ELU.FiniteOrder.info_others",
+        "ELU.FiniteOrder.Sample.le",
+        "ELU.FiniteOrder.Sample.erase",
+        "ELU.FiniteOrder.Sample.erase_zero"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.info",
+        "ELU.FiniteOrder.others",
+        "ELU.FiniteOrder.Sample",
+        "ELU.FiniteOrder.Atom"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/CoordinateExpansion.lean",
+      "source_sha256": "6acfe4fc87abc4ccdcecff2e8b198d4372753fc3088389e300609ed1c263397c",
+      "declarations": [
+        "ELU.FiniteOrder.atom_zero",
+        "ELU.FiniteOrder.Atom.add",
+        "ELU.FiniteOrder.Atom.expands",
+        "ELU.FiniteOrder.Expands.add",
+        "ELU.FiniteOrder.Sample.expand",
+        "ELU.FiniteOrder.LocalSum.expand"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Components",
+        "ELU.FiniteOrder.Expands",
+        "ELU.FiniteOrder.LocalSum"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/CoordinateEnergy.lean",
+      "source_sha256": "9b02a595f89b6251b537f4c1da411bd50f4d17fb65658f98e14e8132103c79a1",
+      "declarations": [
+        "ELU.FiniteOrder.mass_nn",
+        "ELU.FiniteOrder.mass_zero",
+        "ELU.FiniteOrder.mass_smul",
+        "ELU.FiniteOrder.energy_nn",
+        "ELU.FiniteOrder.integral_abs_mul",
+        "ELU.FiniteOrder.integral_abs_dot",
+        "ELU.FiniteOrder.mass_sum",
+        "ELU.FiniteOrder.Atom.orthogonal",
+        "ELU.FiniteOrder.atom_mass"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.mass",
+        "ELU.FiniteOrder.energy"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/ConditionalOrthogonality.lean",
+      "source_sha256": "ef9fd9c065a0502d0c9bac0bdbf95368f610f4e5a1fbace1808ebc82353fc422",
+      "declarations": [
+        "ELU.FiniteOrder.Separate.square",
+        "ELU.FiniteOrder.Separate.smul",
+        "ELU.FiniteOrder.Separate.weighted",
+        "ELU.FiniteOrder.Separate.mass_le"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Separate"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/ConditionalProductBound.lean",
+      "source_sha256": "0b557292206017303972e73f46ea1ad9701ee855b6c0b5dd17583b1523d0666e",
+      "declarations": [
+        "ELU.FiniteOrder.condEnergy_sqrt",
+        "ELU.FiniteOrder.conditional_l1",
+        "ELU.FiniteOrder.square_factor",
+        "ELU.FiniteOrder.Separate.dot"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.condEnergy"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/SeparateBilinear.lean",
+      "source_sha256": "2a948af7fa4837580b3a7ca2f01191b881853d2e27e71a0c68000103064fc195",
+      "declarations": [
+        "ELU.FiniteOrder.form_int",
+        "ELU.FiniteOrder.separate_bilinear"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Weights",
+        "ELU.FiniteOrder.form"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/PartitionInterpolation.lean",
+      "source_sha256": "f1b78238a3845c6c58cf45ce2af04fd08a6b180eeadbff59d8bb60217d4a3591",
+      "declarations": [
+        "ELU.FiniteOrder.weight_sum",
+        "ELU.FiniteOrder.hit_weight",
+        "ELU.FiniteOrder.monomial",
+        "ELU.FiniteOrder.hit_coefficient",
+        "ELU.FiniteOrder.coefficient_bound"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.colorProb",
+        "ELU.FiniteOrder.weight",
+        "ELU.FiniteOrder.Hit",
+        "ELU.FiniteOrder.lagrange",
+        "ELU.FiniteOrder.factor",
+        "ELU.FiniteOrder.coefficient",
+        "ELU.FiniteOrder.variation"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/PartitionSlices.lean",
+      "source_sha256": "f00cffee196761449474826a6413973c610cc3b477db114f0c14bfebda161264",
+      "declarations": [
+        "ELU.FiniteOrder.Active.lp",
+        "ELU.FiniteOrder.Active.total_lp",
+        "ELU.FiniteOrder.Active.support",
+        "ELU.FiniteOrder.Active.center",
+        "ELU.FiniteOrder.Active.single_meas",
+        "ELU.FiniteOrder.Active.double_meas",
+        "ELU.FiniteOrder.single_color",
+        "ELU.FiniteOrder.double_color",
+        "ELU.FiniteOrder.Active.single_sep",
+        "ELU.FiniteOrder.Active.double_sep",
+        "ELU.FiniteOrder.Active.single_energy",
+        "ELU.FiniteOrder.Active.double_energy"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Active",
+        "ELU.FiniteOrder.total",
+        "ELU.FiniteOrder.background",
+        "ELU.FiniteOrder.OneSite",
+        "ELU.FiniteOrder.TwoSites",
+        "ELU.FiniteOrder.select",
+        "ELU.FiniteOrder.single",
+        "ELU.FiniteOrder.double"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/BilinearBounds.lean",
+      "source_sha256": "b143f7b363b83992f0e69e3ef050d0b01a4a52d2221887d093d227fc1f8e61c5",
+      "declarations": [
+        "ELU.FiniteOrder.Bound.mono",
+        "ELU.FiniteOrder.Bound.congr",
+        "ELU.FiniteOrder.Bound.add",
+        "ELU.FiniteOrder.Bound.smul",
+        "ELU.FiniteOrder.Bound.sum",
+        "ELU.FiniteOrder.paired_symm",
+        "ELU.FiniteOrder.form_symm",
+        "ELU.FiniteOrder.paired_bound",
+        "ELU.FiniteOrder.dot_bound",
+        "ELU.FiniteOrder.root_mono"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Bound",
+        "ELU.FiniteOrder.paired"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/FixedPartition.lean",
+      "source_sha256": "6b006b7edd44188d40c69f543fe0fe36d600c9e5d986c8d1a8c1547da3bf8c2e",
+      "declarations": [
+        "ELU.FiniteOrder.double_weight",
+        "ELU.FiniteOrder.double_single",
+        "ELU.FiniteOrder.single_single",
+        "ELU.FiniteOrder.fixed_partition"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.cut"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/PartitionReconstruction.lean",
+      "source_sha256": "b895712c171d2a9736085a24a44f641ca6318002a28548ddc53f9e3b74949318",
+      "declarations": [
+        "ELU.FiniteOrder.cut_apply",
+        "ELU.FiniteOrder.keep_iff",
+        "ELU.FiniteOrder.keep_pair",
+        "ELU.FiniteOrder.component_recovery",
+        "ELU.FiniteOrder.pair_recovery",
+        "ELU.FiniteOrder.partition_recovery",
+        "ELU.FiniteOrder.centered_bilinear"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Keep"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/ActiveSum.lean",
+      "source_sha256": "b9b2261b37c034af43fc6b31b578e311f4e20a221cd2fc69207a2a29a2bfda85",
+      "declarations": [
+        "ELU.FiniteOrder.Atom.smul",
+        "ELU.FiniteOrder.active_site_mass",
+        "ELU.FiniteOrder.active_sum_mass",
+        "ELU.FiniteOrder.active_columns",
+        "ELU.FiniteOrder.active_mixed"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrder/LeaveOneOutExpansion.lean",
+      "source_sha256": "36bded974abcfa2c029cfa9d72698ca3201813d3da213a6a0e16d2e57c7ce89f",
+      "declarations": [
+        "ELU.FiniteOrder.LocalSum.lp",
+        "ELU.FiniteOrder.omitted_lp",
+        "ELU.FiniteOrder.omitted_expansion",
+        "ELU.FiniteOrder.leave_one_out"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.omitted",
+        "ELU.FiniteOrder.cost"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteOrderBilinear.lean",
+      "source_sha256": "031cd39b5d8693847f7eef6d6c3146063ccda2738dfb80619420d18e10f59d14",
+      "declarations": [
+        "ELU.FiniteOrder.mean_weight",
+        "ELU.FiniteOrder.mean_bound",
+        "ELU.FiniteOrder.bilinear",
+        "ELU.FiniteOrder.finite_order_bilinear"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.bilinearConstant",
+        "ELU.FiniteOrder.hollow"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrder/LocalVariance.lean",
+      "source_sha256": "86fd204970cbac1aa8b62ca18e823571cac9fc6811c473c5d6b79d122605e0ee",
+      "declarations": [
+        "ELU.FiniteOrder.LocalSum.single",
+        "ELU.FiniteOrder.LocalSum.add",
+        "ELU.FiniteOrder.LocalSum.sum",
+        "ELU.FiniteOrder.LocalSum.scale",
+        "ELU.FiniteOrder.LocalSum.project",
+        "ELU.FiniteOrder.mass_add_bound",
+        "ELU.FiniteOrder.variance_shift_le",
+        "ELU.FiniteOrder.variance_by_omission"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrder/ArrayVariance.lean",
+      "source_sha256": "d069d3547293ceec283d1418b7225ab6b8cab03d8801d773016ffd4869b8e3a8",
+      "declarations": [
+        "ELU.FiniteOrder.variance_of_constant_ae",
+        "ELU.FiniteOrder.variance_omitted_const",
+        "ELU.FiniteOrder.variance_matrix"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrder/Additive.lean",
+      "source_sha256": "c3feefff4cd8d1a656b9278f611559d2d4bb9d979cbf51d14f5d146d36701b08",
+      "declarations": [
+        "ELU.FiniteOrder.mass_pos",
+        "ELU.FiniteOrder.mean_sq_le_mass",
+        "ELU.FiniteOrder.Site.top",
+        "ELU.FiniteOrder.Site.away",
+        "ELU.FiniteOrder.row_top",
+        "ELU.FiniteOrder.rest_top",
+        "ELU.FiniteOrder.rest_meas",
+        "ELU.FiniteOrder.row_split",
+        "ELU.FiniteOrder.project_mul",
+        "ELU.FiniteOrder.factor_mul",
+        "ELU.FiniteOrder.row_mean",
+        "ELU.FiniteOrder.mass_split",
+        "ELU.FiniteOrder.row_mass_split",
+        "ELU.FiniteOrder.row_mass"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Site",
+        "ELU.FiniteOrder.rowSum",
+        "ELU.FiniteOrder.rest"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrder/Products.lean",
+      "source_sha256": "4a14ede27b5119d0160df2502588f7ec2734295d2f3374aacaf3baa91baa72c6",
+      "declarations": [
+        "ELU.FiniteOrder.local_row_mul",
+        "ELU.FiniteOrder.product_local",
+        "ELU.FiniteOrder.project_site_row"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrder/Fourth.lean",
+      "source_sha256": "b0c4c43332e3e1f533f72460f8c31e27eb61807c21b6741c5c96033e44d934b5",
+      "declarations": [
+        "ELU.FiniteOrder.top_sq",
+        "ELU.FiniteOrder.mass_cap",
+        "ELU.FiniteOrder.mass_factor",
+        "ELU.FiniteOrder.centered_fourth",
+        "ELU.FiniteOrder.row_fourth"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrder/Projection.lean",
+      "source_sha256": "77e8d7bf685fe2ed6d82bcf9f5118e21219e4ea1fabb7e3fddc120389807ca4b",
+      "declarations": [
+        "ELU.FiniteOrder.project_triple",
+        "ELU.FiniteOrder.project_pair",
+        "ELU.FiniteOrder.project_site_rest",
+        "ELU.FiniteOrder.project_linear",
+        "ELU.FiniteOrder.pair_constant"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrder/PairBounds.lean",
+      "source_sha256": "8bd1928193df6bceaa4ea56ed303033877525c50b4629b0142462613f134c526",
+      "declarations": [
+        "ELU.FiniteOrder.mass_congr_ae",
+        "ELU.FiniteOrder.site_coefficient_bound",
+        "ELU.FiniteOrder.scaled_rest_bound",
+        "ELU.FiniteOrder.triple_bound",
+        "ELU.FiniteOrder.projection_bound",
+        "ELU.FiniteOrder.pair_mass"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrder/Weighted.lean",
+      "source_sha256": "d23329ce3255d5319a6a35e82db2a34a84bb8fccacd3bac3b85f96f1ec9a3618",
+      "declarations": [
+        "ELU.FiniteOrder.weighted_mass",
+        "ELU.FiniteOrder.weight_cost",
+        "ELU.FiniteOrder.entry_cost",
+        "ELU.FiniteOrder.omitted_cost",
+        "ELU.FiniteOrder.weighted_variance"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FirstOrderVariance.lean",
+      "source_sha256": "8dcd546597681914ba6c87e27dbfee2786956b12572d7b3b5250c4cb823a968c",
+      "declarations": [
+        "ELU.FiniteOrder.first_order_collect_cost",
+        "ELU.FiniteOrder.first_order_variance"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
       }
     }
   ],
@@ -265,6 +1480,7 @@
       "scope": "Varying-space convergence and measurable conditional-law representations. No central limit theorem or conditional Gaussian convergence theorem is proved.",
       "lean_files": [
         "ELU/Probability/Convergence.lean",
+        "ELU/Probability/ArrayFilter.lean",
         "ELU/Probability/ConditionalLaw.lean",
         "ELU/Probability/ConditionalApproximation.lean"
       ],
@@ -285,6 +1501,205 @@
         "ELU/Probability/IndependentVariance.lean"
       ],
       "result_card": "docs/results/R1-regression-moments.md"
+    },
+    {
+      "id": "P2",
+      "title": "Conditional Gaussian transfer",
+      "scope": "Gaussian approximation under additive perturbations, data projections and symmetric interval comparisons with information-dependent radii.",
+      "lean_files": [
+        "ELU/Probability/ConditionalRareEvents.lean",
+        "ELU/Probability/GaussianSmoothing.lean",
+        "ELU/Probability/ConditionalTransfer.lean",
+        "ELU/Probability/GaussianInterval.lean",
+        "ELU/Probability/ConditionalInterval.lean",
+        "ELU/Probability/ConditionalCoverage.lean"
+      ],
+      "result_card": "docs/results/P2-conditional-transfer.md"
+    },
+    {
+      "id": "P3",
+      "title": "Order-two U-statistics",
+      "scope": "Hoeffding decomposition, degeneracy, symmetrization and exact iid moments for symmetric kernels of order two.",
+      "lean_files": [
+        "ELU/Probability/Hoeffding.lean",
+        "ELU/Probability/UStatistic.lean"
+      ],
+      "result_card": "docs/results/P3-u-statistics.md"
+    },
+    {
+      "id": "P4",
+      "title": "Conditional Efron–Stein",
+      "scope": "Conditional variance and third-order residual energy for independent finite families, using one independent copy for all replacements.",
+      "lean_files": [
+        "ELU/Probability/Replacement.lean",
+        "ELU/Probability/EfronStein.lean",
+        "ELU/Probability/MixedReplacement.lean",
+        "ELU/Probability/ThirdEfronStein.lean"
+      ],
+      "result_card": "docs/results/P4-efron-stein.md"
+    },
+    {
+      "id": "P5",
+      "title": "Quadratic forms",
+      "scope": "Exact moments, Gram representation, Chebyshev tails and exponential tails under bounded inputs and absolute row sums.",
+      "lean_files": [
+        "ELU/Probability/QuadraticForm.lean",
+        "ELU/Probability/QuadraticUpdate.lean",
+        "ELU/Probability/QuadraticMGF.lean",
+        "ELU/Probability/QuadraticTail.lean"
+      ],
+      "result_card": "docs/results/P5-quadratic-forms.md"
+    },
+    {
+      "id": "P6",
+      "title": "Common conditional means",
+      "scope": "Conditional means shared across realizations of one state law and finite iid reindexing.",
+      "lean_files": [
+        "ELU/Probability/ConditionalMeanLaw.lean"
+      ],
+      "result_card": "docs/results/P6-conditional-law.md"
+    },
+    {
+      "id": "P7",
+      "title": "Directed order-three projections",
+      "scope": "Pair multiplicity and second moment bound for the residual of an ordered triple sum under conditional centering.",
+      "lean_files": [
+        "ELU/Probability/TripleProjection.lean"
+      ],
+      "result_card": "docs/results/P7-triple-projection.md"
+    },
+    {
+      "id": "P8",
+      "title": "Weighted centered sums",
+      "scope": "Second moment bound with heterogeneous weights and repeated index sets.",
+      "lean_files": [
+        "ELU/Probability/WeightedProjection.lean"
+      ],
+      "result_card": "docs/results/P8-weighted-projection.md"
+    },
+    {
+      "id": "P9",
+      "title": "Martingale approximation conditional on independent information",
+      "scope": "Natural history comparison, scale change and independent sections using the proved uniform fourth-moment inequality.",
+      "lean_files": [
+        "ELU/Probability/PredictableVariance.lean",
+        "ELU/Probability/Haeusler.lean",
+        "ELU/Probability/GaussianScale.lean",
+        "ELU/Probability/MartingaleApproximation.lean",
+        "ELU/Probability/MartingaleFourth.lean",
+        "ELU/Probability/FourthMomentTransfer.lean",
+        "ELU/Probability/VarianceCompletion.lean",
+        "ELU/Probability/VarianceBarrier.lean",
+        "ELU/Probability/MartingaleTruncation.lean",
+        "ELU/Probability/BoundedCompletion.lean",
+        "ELU/Probability/ConvolutionSmoothing.lean"
+      ],
+      "result_card": "docs/results/P9-martingale-approximation.md"
+    },
+    {
+      "id": "P10",
+      "title": "Gaussian Taylor bounds and concentration",
+      "scope": "Spatial and variance derivatives, an integrated replacement bound, and inverse quadratic concentration at a terminal or earlier observation.",
+      "lean_files": [
+        "ELU/Analysis/TaylorCubic.lean",
+        "ELU/Probability/GaussianTaylor.lean",
+        "ELU/Probability/GaussianVariance.lean",
+        "ELU/Probability/GaussianConcentration.lean"
+      ],
+      "result_card": "docs/results/P10-gaussian-bounds.md"
+    },
+    {
+      "id": "P11",
+      "title": "Finite martingale isometry and maximal inequalities",
+      "scope": "Weighted second moments, Doob’s conditional and unconditional L² bounds and conditional centering of predictable transforms.",
+      "lean_files": [
+        "ELU/Algebra/FiniteSums.lean",
+        "ELU/Probability/MartingaleMaximal.lean",
+        "ELU/Probability/MartingaleIsometry.lean"
+      ],
+      "result_card": "docs/results/P11-martingale-maximal.md"
+    },
+    {
+      "id": "P12",
+      "title": "Permutation moments and sampling",
+      "scope": "First, second and fourth moments for linear permutation statistics, finite Monte Carlo averaging and a half-mean probability lower bound.",
+      "lean_files": [
+        "ELU/Probability/PermutationMoments.lean",
+        "ELU/Probability/FiniteSampling.lean",
+        "ELU/Probability/HalfMean.lean"
+      ],
+      "result_card": "docs/results/P12-permutation-moments.md"
+    },
+    {
+      "id": "P13",
+      "title": "Finite-order bilinear inequality",
+      "scope": "Off-diagonal absolute moment for local functions of up to four independent coordinates per summand, with a uniform constant and leave-one-out energies.",
+      "lean_files": [
+        "ELU/Probability/FiniteOrder/CoordinateProjection.lean",
+        "ELU/Probability/FiniteOrder/CoordinateExpansion.lean",
+        "ELU/Probability/FiniteOrder/CoordinateEnergy.lean",
+        "ELU/Probability/FiniteOrder/ConditionalOrthogonality.lean",
+        "ELU/Probability/FiniteOrder/ConditionalProductBound.lean",
+        "ELU/Probability/FiniteOrder/SeparateBilinear.lean",
+        "ELU/Probability/FiniteOrder/PartitionInterpolation.lean",
+        "ELU/Probability/FiniteOrder/PartitionSlices.lean",
+        "ELU/Probability/FiniteOrder/BilinearBounds.lean",
+        "ELU/Probability/FiniteOrder/FixedPartition.lean",
+        "ELU/Probability/FiniteOrder/PartitionReconstruction.lean",
+        "ELU/Probability/FiniteOrder/ActiveSum.lean",
+        "ELU/Probability/FiniteOrder/LeaveOneOutExpansion.lean",
+        "ELU/Probability/FiniteOrderBilinear.lean"
+      ],
+      "result_card": "docs/results/P13-finite-order-bilinear.md"
+    },
+    {
+      "id": "L1",
+      "title": "Haeusler’s fourth-moment martingale bound",
+      "scope": "The p = 2 martingale bound in fifth-power form, with a constant uniform over all spaces and rows.",
+      "lean_files": [
+        "ELU/Literature/Haeusler/Statement.lean",
+        "ELU/Literature/Haeusler/Stopping.lean",
+        "ELU/Literature/Haeusler/Reduction.lean",
+        "ELU/Literature/Haeusler/Completion.lean",
+        "ELU/Literature/Haeusler/Barrier.lean",
+        "ELU/Literature/Haeusler/Truncation.lean",
+        "ELU/Literature/Haeusler/Signs.lean",
+        "ELU/Literature/Haeusler/Smoothing.lean",
+        "ELU/Literature/Haeusler/Blocks.lean",
+        "ELU/Literature/Haeusler/Taylor.lean",
+        "ELU/Literature/Haeusler/Clock.lean",
+        "ELU/Literature/Haeusler/Localization.lean",
+        "ELU/Literature/Haeusler/Theorem.lean"
+      ],
+      "result_card": "docs/results/L1-haeusler.md",
+      "literature": {
+        "source": "Jean-Christophe Mourrat (2013), On the rate of convergence in the martingale central limit theorem, citing Haeusler (1988)",
+        "url": "https://arxiv.org/pdf/1103.5050v2#page=2",
+        "locator": "Mourrat, Theorem 1.1, equation (1.3). Haeusler (1988), Theorem 1, equation (1.5) and Section 2, DOI 10.1214/aop/1176991901.",
+        "specialization": "p = 2, positive variance, finite fourth moments, fifth-power error",
+        "target": "ELU.HaeuslerFourth",
+        "example": "examples/Haeusler.lean",
+        "proof_status": "closed",
+        "proof_endpoint": "ELU.haeusler_fourth",
+        "review": "pending"
+      }
+    },
+    {
+      "id": "P14",
+      "title": "Variance of first-order weighted quadratic forms",
+      "scope": "Symmetric hollow weights, bounded centered scores and additive rows with explicit coordinate and variance bounds.",
+      "lean_files": [
+        "ELU/Probability/FirstOrder/LocalVariance.lean",
+        "ELU/Probability/FirstOrder/ArrayVariance.lean",
+        "ELU/Probability/FirstOrder/Additive.lean",
+        "ELU/Probability/FirstOrder/Products.lean",
+        "ELU/Probability/FirstOrder/Fourth.lean",
+        "ELU/Probability/FirstOrder/Projection.lean",
+        "ELU/Probability/FirstOrder/PairBounds.lean",
+        "ELU/Probability/FirstOrder/Weighted.lean",
+        "ELU/Probability/FirstOrderVariance.lean"
+      ],
+      "result_card": "docs/results/P14-first-order-variance.md"
     }
   ]
 }

@@ -14,7 +14,7 @@ Maintained modules contain completed proofs. Their transitive axiom closures mus
 
 Source scans provide an early diagnostic. The compiled environment audit is the trust check for transitive axioms. The bundled `leanchecker` replays project declarations through Lean's own kernel relative to pinned imports. It does not provide an independently implemented kernel or a fresh replay of all Mathlib.
 
-Open literature results can be specified in documentation. Consequences may be proved with a clearly named theorem hypothesis and recorded as conditional. A literature citation does not create a verified formal dependency.
+For substantial cited theorems follow the [literature workflow](docs/LITERATURE.md). An open result may be defined as a named proposition. Consequences may be proved with a clearly named theorem hypothesis and recorded as conditional. A literature citation does not create a verified formal dependency.
 
 ## Examples and applicability
 
@@ -40,10 +40,10 @@ These are separate dimensions. `closed` refers to the exact formal proposition. 
 
 ## Verification and preservation
 
-The single acceptance command is `python3 scripts/check.py`, shared by local development and CI. All maintained modules must be built, imported, inventoried, and included in the compiled audit. All examples compile with warnings rejected. Run downstream acceptance when changing an API used by a paper.
+Use targeted development checks and the [integration and release gates](docs/VERIFICATION.md). The plain `python3 scripts/check.py` command retains full acceptance. All maintained modules must be built, imported, inventoried, and included in the compiled audit. All examples compile with warnings rejected. Run downstream acceptance when changing an API used by a paper.
 
 For a mathematical release, record the source commit, exact dependency closure, command transcript, review record, examples, and affected downstream commits. Retain earlier evidence. Hashes detect drift and establish source identity. Mathematical equivalence requires review and, where possible, explicit adapter proofs.
 
 Imported libraries remain part of the proof dependency closure. Audit all ELU declarations in ELU, and audit the paper's transitive dependencies in the paper. Replay each package separately. A paper's replay relative to imported ELU does not by itself recheck ELU's proofs.
 
-The current library checks a complete maintained-module and declaration registry. The compiled audit checks recorded endpoint existence, kind, and defining module as well as all ELU transitive axioms. The initial empty-scaffold checks are preserved in their historical setup record. Document additional tools as planned until actually installed and run.
+The current library checks a complete maintained-module and declaration registry. The compiled audit checks recorded endpoint existence, kind, and defining module as well as all ELU transitive axioms. Document additional tools as planned until actually installed and run.

@@ -3,12 +3,11 @@
 
 Exact source inventories and extraction provenance complement the compiled
 module/declaration audit, transitive axiom checks, examples, and kernel replay.
-Each extraction preserves its own reviewed source revision and compiled coverage.
+Native modules share the same source and compiled checks as extracted modules.
 """
 
 from __future__ import annotations
 
-import argparse
 import hashlib
 import json
 import os
@@ -22,6 +21,16 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 LEAN_VERSION = "leanprover/lean4:v4.37.0"
 MATHLIB_REVISION = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+# These released modules have a historical source and cannot be relabeled native.
+EXTRACTED_MODULES = {
+    f"ELU/{area}/{name}.lean"
+    for area, names in (
+        ("Probability", ("Convergence", "ConditionalLaw", "ConditionalApproximation",
+                         "ConditionalExpectation", "ConditionalVariance", "IndependentVariance")),
+        ("Algebra", ("Centering", "Residualization", "LeastSquares", "FWL", "ScoreIdentity")),
+    )
+    for name in names
+}
 # Module roots supplied by Lean and the currently pinned dependency closure.
 # New dependency roots need review alongside the dependency declaration.
 DEPENDENCY_MODULE_ROOTS = {
@@ -35,7 +44,7 @@ DECLARATION = re.compile(
 )
 
 
-def lean_code(source: str) -> str:
+def lean_code(source: str, *, mask_strings: bool = True) -> str:
     """Mask strings and nested Lean comments while preserving line positions.
 
     This is a conservative source check, not a replacement for Lean's parser.
@@ -68,14 +77,13 @@ def lean_code(source: str) -> str:
                 i += 1
         elif in_string:
             if source[i] == "\\" and i + 1 < len(source):
-                masked[i] = " "
-                if source[i + 1] != "\n":
-                    masked[i + 1] = " "
+                if mask_strings:
+                    masked[i:i + 2] = "  "
                 i += 2
             else:
                 if source[i] == '"':
                     in_string = False
-                if source[i] != "\n":
+                if mask_strings and source[i] != "\n":
                     masked[i] = " "
                 i += 1
         elif source.startswith("--", i):
@@ -87,7 +95,8 @@ def lean_code(source: str) -> str:
             depth = 1
             i += 2
         elif source[i] == '"':
-            masked[i] = " "
+            if mask_strings:
+                masked[i] = " "
             in_string = True
             i += 1
         else:
@@ -116,7 +125,7 @@ def imports_in(code: str, path: Path) -> list[tuple[bool, str]]:
 
 
 def check_pins() -> None:
-    """Keep the initial environment aligned with the verified Bilinear baseline."""
+    """Check the Lean, Mathlib and package version pins."""
     if (ROOT / "lean-toolchain").read_text().strip() != LEAN_VERSION:
         raise RuntimeError("Lean pin changed; review the toolchain migration separately")
 
@@ -136,9 +145,14 @@ def check_pins() -> None:
 
     configuration = (ROOT / "lakefile.toml").read_text()
     package_section = re.split(r"^\s*\[", configuration, maxsplit=1, flags=re.MULTILINE)[0]
-    if (quoted_field(package_section, "name") != "ELU"
-            or quoted_field(package_section, "version") != "0.2.0"):
-        raise RuntimeError("Expected the ELU 0.2.0 package")
+    if quoted_field(package_section, "name") != "ELU":
+        raise RuntimeError("Expected the ELU package")
+    version = quoted_field(package_section, "version")
+    if not re.fullmatch(r"(?:0|[1-9][0-9]*)(?:[.](?:0|[1-9][0-9]*)){2}", version):
+        raise RuntimeError("Expected a numeric major.minor.patch package version")
+    registry = json.loads((ROOT / "registry/results.json").read_text())
+    if registry.get("package_version") != version:
+        raise RuntimeError("Registry package version differs from lakefile.toml")
     requirements = re.findall(
         r"^\s*\[\[require\]\]\s*\n(.*?)(?=^\s*\[|\Z)",
         configuration, flags=re.MULTILINE | re.DOTALL,
@@ -168,15 +182,71 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def check_literature(registry: dict) -> None:
+    """Check ownership and status of cited results, separately from code provenance."""
+    modules = {m["lean_file"]: m for m in registry["modules"]}
+    owned = set()
+    for result in registry["results"]:
+        files = result["lean_files"]
+        paths = [p for p in files if p.startswith("ELU/Literature/")]
+        if not paths and "literature" not in result:
+            continue
+        key = result["id"]
+        entry = result.get("literature")
+        if not isinstance(entry, dict) or not re.fullmatch(r"L[1-9]\d*", key):
+            raise RuntimeError(f"{key}: use an L-number and literature metadata")
+        if not paths or len(paths) != len(files) or len(set(paths)) != len(paths) or owned.intersection(paths):
+            raise RuntimeError(f"{key}: literature modules need a single dedicated result card")
+        owned.update(paths)
+        folder = Path(paths[0]).parent
+        statement = str(folder / "Statement.lean")
+        if (folder.parent != Path("ELU/Literature") or statement not in paths
+                or any(Path(p).parent != folder for p in paths)):
+            raise RuntimeError(f"{key}: expected one Literature/<Key>/ folder with Statement.lean")
+        for field in ("source", "url", "locator", "specialization", "target", "example"):
+            if not isinstance(entry.get(field), str) or not entry[field].strip():
+                raise RuntimeError(f"{key}: missing literature field {field}")
+        if not re.fullmatch(r"https://\S+", entry["url"]):
+            raise RuntimeError(f"{key}: provide a stable HTTPS source URL")
+        if entry["target"] not in modules[statement]["definitions"]:
+            raise RuntimeError(f"{key}: target must be defined in {statement}")
+        example = Path(entry["example"])
+        if (example.parent != Path("examples") or example.suffix != ".lean"
+                or not (ROOT / example).is_file()):
+            raise RuntimeError(f"{key}: supply a maintained Lean example")
+        prefix = ".".join(folder.parts) + "."
+        imports = imports_in(lean_code((ROOT / example).read_text()), example)
+        if not any(name.startswith(prefix) for _, name in imports):
+            raise RuntimeError(f"{key}: example must import the literature family")
+        if entry.get("review") not in ("pending", "agent_reviewed", "human_reviewed"):
+            raise RuntimeError(f"{key}: record review separately from proof status")
+        status = entry.get("proof_status")
+        if status not in ("not_started", "in_progress", "conditional", "closed") or "proof_endpoint" not in entry:
+            raise RuntimeError(f"{key}: record proof status and endpoint")
+        endpoint = entry["proof_endpoint"]
+        if status == "closed":
+            if not any(endpoint in modules[p]["declarations"] for p in paths):
+                raise RuntimeError(f"{key}: closed requires a theorem in this family")
+        elif endpoint is not None:
+            raise RuntimeError(f"{key}: leave the endpoint null until the proof is closed")
+
+
+def code_digest(source: str) -> str:
+    """Compare released code independently of documentation and blank lines."""
+    lines = lean_code(source, mask_strings=False).splitlines()
+    return sha256_bytes("\n".join(line.rstrip() for line in lines if line.strip()).encode())
+
+
 def check_registered_modules(registry: dict, library_files: list[Path], codes: dict) -> tuple[int, int]:
     """Match authored declarations, exact source bytes, and extraction provenance.
 
-    This source inventory covers the admitted theorem/definition/structure style.
+    This source inventory covers theorems, definitions, abbreviations and structures.
+    Each file has one ELU namespace, possibly qualified. The compiled audit
+    checks the full registered names and the originating module.
     A new declaration style must extend both this inventory and the compiled
     audit. Generated declarations are covered separately by the compiled audit.
-    Each module names its own exact source commit. The historical hashes are
-    reviewed trust seeds, not a claim of Git-object verification without a source
-    checkout. The consuming paper separately checks its immutable archive.
+    Historical modules refer to the first ELU release containing them. Reviewed
+    fingerprints allow offline checks without prior Git objects or other repositories.
     """
     records = registry.get("modules")
     if not isinstance(records, list) or not records:
@@ -195,35 +265,41 @@ def check_registered_modules(registry: dict, library_files: list[Path], codes: d
             raise RuntimeError(f"Source hash mismatch for {relative}")
         code = codes[path]
         found = list(re.finditer(
-            r"^(?:noncomputable\s+)?(theorem|def|structure)\s+([A-Za-z_][A-Za-z0-9_']*)\b",
+            r"^(?:noncomputable\s+)?(theorem|def|abbrev|structure)\s+"
+            r"([A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*)(?=\s|[:({\[])",
             code, flags=re.MULTILINE,
         ))
         if len(found) != len(list(DECLARATION.finditer(code))):
             raise RuntimeError(f"Unsupported or unregistered declaration syntax in {relative}")
         namespaces = re.findall(r"^namespace\s+(\S+)\s*$", code, flags=re.MULTILINE)
-        if namespaces != ["ELU"]:
+        if (len(namespaces) != 1 or not MODULE_NAME.fullmatch(namespaces[0])
+                or namespaces[0].split(".")[0] != "ELU"):
             raise RuntimeError(f"Expected one ELU namespace in {relative}")
-        declarations = ["ELU." + match[2] for match in found if match[1] == "theorem"]
-        definitions = ["ELU." + match[2] for match in found if match[1] != "theorem"]
+        prefix = namespaces[0] + "."
+        declarations = [prefix + match[2] for match in found if match[1] == "theorem"]
+        definitions = [prefix + match[2] for match in found if match[1] != "theorem"]
         if record.get("declarations") != declarations or record.get("definitions") != definitions:
             raise RuntimeError(f"Authored declaration inventory mismatch for {relative}")
         all_names.extend(declarations + definitions)
         theorem_count += len(declarations)
         definition_count += len(definitions)
         provenance = record.get("source_provenance", {})
-        if (provenance.get("repository") != "https://github.com/DavidRitzwoller/Bilinear"
+        if provenance == {"kind": "native"}:
+            if relative in EXTRACTED_MODULES:
+                raise RuntimeError(f"Historical extraction cannot be relabeled native: {relative}")
+            continue
+        if (not isinstance(provenance, dict)
+                or set(provenance) != {"kind", "commit", "lean_file", "source_sha256", "code_sha256"}
+                or provenance.get("kind") != "released"
+                or provenance.get("lean_file") != relative
                 or not isinstance(provenance.get("commit"), str)
                 or not re.fullmatch(r"[0-9a-f]{40}", provenance["commit"])
                 or provenance["commit"] == "0" * 40
-                or provenance.get("lean_file") != relative.replace("ELU/", "Bilinear/", 1)
-                or provenance.get("namespace_from") != "Bilinear"
-                or provenance.get("namespace_to") != "ELU"
-                or provenance.get("transformation") != "namespace-and-internal-imports-only"):
+                or not isinstance(provenance.get("source_sha256"), str)
+                or not re.fullmatch(r"[0-9a-f]{64}", provenance["source_sha256"])):
             raise RuntimeError(f"Unreviewed extraction provenance for {relative}")
-        reconstructed = data.decode().replace("namespace ELU", "namespace Bilinear").replace(
-            "end ELU", "end Bilinear").replace("import ELU.", "import Bilinear.").encode()
-        if provenance.get("source_sha256") != sha256_bytes(reconstructed):
-            raise RuntimeError(f"Extracted source differs beyond namespace/import renaming in {relative}")
+        if provenance["code_sha256"] != code_digest(data.decode()):
+            raise RuntimeError(f"Code differs from the released baseline in {relative}")
     if len(set(all_names)) != len(all_names):
         raise RuntimeError("Duplicate authored declaration across registry modules")
     if (registry.get("authored_theorem_count") != theorem_count
@@ -246,15 +322,15 @@ def check_registered_modules(registry: dict, library_files: list[Path], codes: d
             raise RuntimeError("Result card path must identify a maintained Markdown file")
     if covered != expected or None in ids or len(set(ids)) != len(ids):
         raise RuntimeError("Result cards must uniquely identify and cover all maintained modules")
+    check_literature(registry)
     return theorem_count, definition_count
 
 
 def check_inventory() -> None:
     """Validate the complete local source boundary and registered library."""
     registry = json.loads((ROOT / "registry/results.json").read_text())
-    if (registry.get("schema_version") != 2 or registry.get("stage") != "library"
-            or registry.get("package_version") != "0.2.0"):
-        raise RuntimeError("Expected registry schema 2 with stage 'library' and package version 0.2.0")
+    if registry.get("schema_version") != 2 or registry.get("stage") != "library":
+        raise RuntimeError("Expected registry schema 2 with stage 'library'")
     root_file = ROOT / "ELU.lean"
     local_files = []
     for directory, subdirectories, filenames in os.walk(ROOT):
@@ -353,20 +429,17 @@ def run(*args: str, reject_lean_warnings: bool = False) -> None:
             raise RuntimeError("Lean emitted a warning or error diagnostic during direct compilation")
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--inventory-only", action="store_true",
-        help="check source, imports, registry, and dependency pins without compiling Lean",
-    )
-    arguments = parser.parse_args()
-    if not arguments.inventory_only:
-        run(sys.executable, "-m", "unittest", "discover", "-s", "tests")
+def inventory() -> None:
     check_pins()
     check_inventory()
-    if arguments.inventory_only:
-        print("PASS: inventory checks only; Lean compilation and proof auditing were not run.")
-        return
+    print("PASS: inventory only. Lean compilation and proof auditing were not run.")
+
+
+def acceptance(*, integration: bool) -> None:
+    # ELU has no paper dependency or historical adapter replay to skip.
+    run(sys.executable, "-m", "unittest", "discover", "-s", "tests")
+    check_pins()
+    check_inventory()
     lake = shutil.which("lake")
     if lake is None:
         fallback = Path.home() / ".elan/bin/lake"
@@ -390,4 +463,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    from workflow import cli
+    cli(ROOT, "ELU", run, acceptance, inventory)

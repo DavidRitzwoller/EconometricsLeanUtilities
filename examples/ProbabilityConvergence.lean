@@ -10,7 +10,7 @@ import Mathlib.Tactic.Positivity
 
 The first example uses genuinely varying finite carriers. The second permits
 arbitrary measurable random denominators and a deterministic scale tending to
-zero. Neither example is a model of the Bilinear paper.
+zero.
 -/
 
 open Filter MeasureTheory ELU

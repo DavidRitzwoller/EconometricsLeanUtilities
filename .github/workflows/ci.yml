@@ -1,9 +1,19 @@
 name: Lean verification
 
 on:
-  push:
   pull_request:
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      level:
+        description: Verification only (no publication)
+        type: choice
+        default: integration
+        options: [integration, release]
+
+concurrency:
+  group: verify-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -26,4 +36,9 @@ jobs:
           use-mathlib-cache: true
           use-github-cache: false
       - name: Check source, declarations, axioms, examples, and kernel replay
-        run: python3 scripts/check.py
+        env:
+          LEVEL: ${{ inputs.level || 'integration' }}
+        run: python3 scripts/check.py "$LEVEL"
+      - name: Include release evidence in the job log
+        if: inputs.level == 'release'
+        run: head -n 4 ".lake/verification-$GITHUB_SHA.txt"

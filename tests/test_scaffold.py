@@ -10,6 +10,7 @@ from contextlib import redirect_stdout
 import io
 import hashlib
 import json
+import re
 from pathlib import Path
 import tempfile
 import subprocess
@@ -49,20 +50,15 @@ class LibraryRegressionTests(unittest.TestCase):
         path.write_text(text)
 
     def register_module(self, relative: str, source: str, declarations=None, definitions=None,
-                        commit="f8e74d2c1f33151c5f1d2d417027b1cd65609911") -> None:
+                        commit="1111111111111111111111111111111111111111") -> None:
         self.write(relative, source)
-        original = source.replace("namespace ELU", "namespace Bilinear").replace(
-            "end ELU", "end Bilinear").replace("import ELU.", "import Bilinear.")
         self.registry["modules"].append({
             "lean_file": relative, "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
             "declarations": declarations or [], "definitions": definitions or [],
             "source_provenance": {
-                "repository": "https://github.com/DavidRitzwoller/Bilinear",
-                "commit": commit,
-                "lean_file": relative.replace("ELU/", "Bilinear/", 1),
-                "source_sha256": hashlib.sha256(original.encode()).hexdigest(),
-                "namespace_from": "Bilinear", "namespace_to": "ELU",
-                "transformation": "namespace-and-internal-imports-only",
+                "kind": "released", "commit": commit, "lean_file": relative,
+                "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
+                "code_sha256": check.code_digest(source),
             },
         })
         if relative not in self.registry["results"][0]["lean_files"]:
@@ -168,7 +164,7 @@ class LibraryRegressionTests(unittest.TestCase):
         self.write("ELU/Sample.lean", changed)
         self.registry["modules"][0]["source_sha256"] = hashlib.sha256(changed.encode()).hexdigest()
         self.write_registry(self.registry)
-        with self.assertRaisesRegex(RuntimeError, "differs beyond namespace/import renaming"):
+        with self.assertRaisesRegex(RuntimeError, "differs from the released baseline"):
             self.validate()
 
     def test_wrong_authored_names_kinds_and_counts_are_rejected(self) -> None:
@@ -190,7 +186,7 @@ class LibraryRegressionTests(unittest.TestCase):
         self.write_registry(self.registry)
         with self.assertRaisesRegex(RuntimeError, "Unreviewed extraction provenance"):
             self.validate()
-        self.registry["modules"][0]["source_provenance"]["commit"] = "f8e74d2c1f33151c5f1d2d417027b1cd65609911"
+        self.registry["modules"][0]["source_provenance"]["commit"] = "1111111111111111111111111111111111111111"
         self.registry["results"][0]["result_card"] = "docs/results/missing.md"
         self.write_registry(self.registry)
         with self.assertRaisesRegex(RuntimeError, "Result card path"):
@@ -209,11 +205,93 @@ class LibraryRegressionTests(unittest.TestCase):
                   "def secondValue : Nat := value + 1\n"
                   "theorem secondValue_eq : secondValue = 2 := rfl\nend ELU\n")
         self.register_module("ELU/Second.lean", source, ["ELU.secondValue_eq"],
-                             ["ELU.secondValue"], "b628e1056715b5b43caeadf67b4c68dda1bd78cc")
+                             ["ELU.secondValue"], "2222222222222222222222222222222222222222")
         self.registry["authored_theorem_count"] = 2
         self.registry["definition_count"] = 2
         self.write_registry(self.registry)
         self.write("ELU.lean", ROOT_SOURCE + "public import ELU.Second\n")
+
+    def test_qualified_names_and_abbreviations_require_exact_registration(self) -> None:
+        source = ("module\nnamespace ELU.Group\nabbrev value : Nat := 1\n"
+                  "theorem value.eq : value = 1 := rfl\nend ELU.Group\n")
+        module = self.registry["modules"][0]
+        module["source_provenance"] = {"kind": "native"}
+        module["definitions"] = ["ELU.Group.value"]
+        module["declarations"] = ["ELU.Group.value.eq"]
+        self.write(module["lean_file"], source)
+        module["source_sha256"] = hashlib.sha256(source.encode()).hexdigest()
+        self.write_registry(self.registry)
+        self.assertIn("1 authored theorems", self.validate())
+        module["declarations"] = ["ELU.Group.value"]
+        self.write_registry(self.registry)
+        with self.assertRaisesRegex(RuntimeError, "declaration inventory mismatch"):
+            self.validate()
+        for bad in ["Other.Group", "ELUGroup", "ELU..Group", "ELU.Group\nnamespace ELU"]:
+            changed = source.replace("ELU.Group", bad)
+            self.write(module["lean_file"], changed)
+            module["source_sha256"] = hashlib.sha256(changed.encode()).hexdigest()
+            self.write_registry(self.registry)
+            with self.assertRaisesRegex(RuntimeError, "Expected one ELU namespace"):
+                self.validate()
+
+    def test_native_module_shares_inventory_and_source_checks(self) -> None:
+        self.add_second_source_revision()
+        module = self.registry["modules"][1]
+        module["source_provenance"] = {"kind": "native"}
+        self.write_registry(self.registry)
+        self.assertIn("2 authored theorems", self.validate())
+        original = (self.root / module["lean_file"]).read_text()
+        self.write(module["lean_file"], original.replace(":= rfl", ":= by rfl"))
+        with self.assertRaisesRegex(RuntimeError, "Source hash mismatch"):
+            self.validate()
+        self.write(module["lean_file"], original)
+        module["declarations"] = []
+        self.write_registry(self.registry)
+        with self.assertRaisesRegex(RuntimeError, "declaration inventory mismatch"):
+            self.validate()
+
+    def test_ambiguous_or_missing_provenance_is_rejected(self) -> None:
+        module = self.registry["modules"][0]
+        for provenance in [None, {}, {"kind": "other"}, dict(module["source_provenance"], kind="native")]:
+            with self.subTest(provenance=provenance):
+                module["source_provenance"] = provenance
+                self.write_registry(self.registry)
+                with self.assertRaisesRegex(RuntimeError, "Unreviewed extraction provenance"):
+                    self.validate()
+
+    def test_released_extraction_cannot_be_relabeled_native(self) -> None:
+        self.register_module("ELU/Algebra/FWL.lean", "module\nnamespace ELU\nend ELU\n")
+        self.write("ELU.lean", ROOT_SOURCE + "public import ELU.Algebra.FWL\n")
+        self.registry["modules"][-1]["source_provenance"] = {"kind": "native"}
+        self.write_registry(self.registry)
+        with self.assertRaisesRegex(RuntimeError, "cannot be relabeled"):
+            self.validate()
+
+    def test_version_must_be_numeric_and_match_lake(self) -> None:
+        self.write("lean-toolchain", check.LEAN_VERSION)
+        self.write("lake-manifest.json", json.dumps({
+            "name": "ELU", "packages": [
+                {"name": "mathlib", "type": "git", "rev": check.MATHLIB_REVISION}
+            ],
+        }))
+        for version in ["0.2.1", "0.3.0", "1.0.0", "1.0", "foo", "01.2.3"]:
+            with self.subTest(version=version):
+                self.write("lakefile.toml", f'name = "ELU"\nversion = "{version}"\n'
+                           f'[[require]]\nname = "mathlib"\nrev = "{check.MATHLIB_REVISION}"\n')
+                self.write_registry(dict(self.registry, package_version=version))
+                if version in ["0.2.1", "0.3.0", "1.0.0"]:
+                    check.check_pins()
+                    self.write_registry(self.registry)
+                    with self.assertRaisesRegex(RuntimeError, "differs from lakefile"):
+                        check.check_pins()
+                else:
+                    with self.assertRaisesRegex(RuntimeError, "numeric"):
+                        check.check_pins()
+
+    def test_release_fingerprint_preserves_strings_and_ignores_documentation(self) -> None:
+        code = 'def s := "a /- value -/"'
+        self.assertEqual(check.code_digest(code), check.code_digest("/- docs -/\n" + code))
+        self.assertNotEqual(check.code_digest(code), check.code_digest(code.replace("a ", "b ")))
 
     def test_multiple_exact_source_revisions_preserve_each_original_record(self) -> None:
         first = json.loads(json.dumps(self.registry["modules"][0]))
@@ -224,7 +302,7 @@ class LibraryRegressionTests(unittest.TestCase):
         self.assertIn("2 authored theorems and 2 definitions/structures", self.validate())
 
     def test_floating_short_and_invalid_source_revisions_are_rejected(self) -> None:
-        for revision in ["main", "v0.2.0", "b628e10", "", None, "F" * 40, "0" * 40]:
+        for revision in ["main", "v0.2.0", "abcdef0", "", None, "F" * 40, "0" * 40]:
             with self.subTest(revision=revision):
                 self.registry["modules"][0]["source_provenance"]["commit"] = revision
                 self.write_registry(self.registry)
@@ -233,15 +311,15 @@ class LibraryRegressionTests(unittest.TestCase):
 
     def test_each_source_revision_uses_its_own_historical_hash(self) -> None:
         self.add_second_source_revision()
-        self.registry["modules"][1]["source_provenance"]["source_sha256"] = (
-            self.registry["modules"][0]["source_provenance"]["source_sha256"])
+        self.registry["modules"][1]["source_provenance"]["code_sha256"] = (
+            self.registry["modules"][0]["source_provenance"]["code_sha256"])
         self.write_registry(self.registry)
-        with self.assertRaisesRegex(RuntimeError, "differs beyond namespace/import renaming in ELU/Second"):
+        with self.assertRaisesRegex(RuntimeError, "differs from the released baseline in ELU/Second"):
             self.validate()
 
     def test_cross_revision_source_path_cannot_be_substituted(self) -> None:
         self.add_second_source_revision()
-        self.registry["modules"][1]["source_provenance"]["lean_file"] = "Bilinear/Sample.lean"
+        self.registry["modules"][1]["source_provenance"]["lean_file"] = "ELU/Sample.lean"
         self.write_registry(self.registry)
         with self.assertRaisesRegex(RuntimeError, "Unreviewed extraction provenance for ELU/Second"):
             self.validate()
@@ -264,6 +342,20 @@ class LibraryRegressionTests(unittest.TestCase):
                         check.run("lean", "--json", reject_lean_warnings=True)
                 else:
                     check.run("lean", "--json", reject_lean_warnings=True)
+
+
+class DocumentationTests(unittest.TestCase):
+    def test_index_covers_registered_results_and_examples_exist(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        registry = json.loads((root / "registry/results.json").read_text())
+        index = root / "docs/results/README.md"
+        links = re.findall(r"\]\(([^)#]+)\)", index.read_text())
+        paths = {(index.parent / target).resolve() for target in links}
+        for path in paths:
+            self.assertTrue(path.is_file(), path)
+        for item in registry["results"]:
+            self.assertIn((root / item["result_card"]).resolve(), paths)
+        self.assertIn(f'rev = "v{registry["package_version"]}"', (root / "README.md").read_text())
 
 
 if __name__ == "__main__":
