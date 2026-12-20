@@ -1,16 +1,21 @@
-import ELU.Literature.BerryEsseen.Statement
+import ELU.Literature.BerryEsseen.Theorem
 import ELU.Probability.GaussianProduct
 import Mathlib.Tactic.NormNum
 
 open ELU MeasureTheory ProbabilityTheory Real
 
+example : ∃ C : ℝ, 0 < C ∧ BerryEsseen C := berryEsseen
+
 -- Independent standard normal observations. The right side uses the
 -- third absolute moment of a single observation and the sample size.
-example {C : ℝ} (h : BerryEsseen.{0} C) (m : ℕ) (hm : 0 < m) (x : ℝ) :
+example : ∃ C : ℝ, 0 < C ∧ ∀ m : ℕ, 0 < m → ∀ x : ℝ,
     let ν := gaussianReal 0 1
     let μ := Measure.pi (fun _ : Fin m ↦ ν)
     |cdf (μ.map (fun y ↦ (∑ i, y i) / √m)) x - cdf ν x| ≤
       C * (m * ∫ y, |y| ^ 3 ∂ν) / (√m) ^ 3 := by
+  obtain ⟨C, hC, h⟩ := berryEsseen.{0}
+  refine ⟨C, hC, ?_⟩
+  intro m hm x
   let ν := gaussianReal 0 1
   let P := fun _ : Fin m ↦ ν
   let μ := Measure.pi P

@@ -46,6 +46,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Uniform bound for a squared logarithm](P36-log-square-bound.md) | [Exponential and arbitrary baselines](../../examples/LogSquareBound.lean) |
 | [Finite product comparison](P37-product-comparison.md) | [Signed product errors](../../examples/ProductComparison.lean) |
 | [Characteristic function comparison](P38-characteristic-comparison.md) | [Gaussian expansion](../../examples/CharacteristicTaylor.lean) |
+| [Fejér law](P39-fejer-law.md) | [Symmetric increments](../../examples/FejerLaw.lean) |
+| [Fourier smoothing](P40-fourier-smoothing.md) | [A unit atom](../../examples/FourierSmoothing.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

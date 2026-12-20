@@ -6,18 +6,18 @@ William Feller, [*An Introduction to Probability Theory and Its Applications*, v
 
 ## Statement correspondence
 
-[Statement](../../ELU/Literature/BerryEsseen/Statement.lean) defines `ELU.BerryEsseen C`. The intended endpoint is `ELU.berryEsseen.{u} : ∃ C : ℝ, 0 < C ∧ BerryEsseen.{u} C`. A single constant works for every probability space in the universe, row length, independent centered real summands with finite third absolute moments, and threshold. In (5.14) the sum of second moments is $v=s_n^2$ and the sum of third absolute moments is $r=r_n$. We require $v>0$. Each summand can have zero variance. The CDF uses closed left half-lines. The right side of (5.15) becomes $Cr/(\sqrt v)^3$.
+[Statement](../../ELU/Literature/BerryEsseen/Statement.lean) defines `ELU.BerryEsseen C`. The [endpoint](../../ELU/Literature/BerryEsseen/Theorem.lean) is `ELU.berryEsseen.{u} : ∃ C : ℝ, 0 < C ∧ BerryEsseen.{u} C`. A single constant works for every probability space in the universe, row length, independent centered real summands with finite third absolute moments, and threshold. In (5.14) the sum of second moments is $v=s_n^2$ and the sum of third absolute moments is $r=r_n$. We require $v>0$. Each summand can have zero variance. The CDF uses closed left half-lines. The right side of (5.15) becomes $Cr/(\sqrt v)^3$.
 
 ## Proof blueprint
 
 1. Use [P38](P38-characteristic-comparison.md) to bound the third derivative of a characteristic function by its third absolute moment. Expand at frequency zero.
 2. Bound each factor and its Gaussian comparison by a common exponential. Telescope the independent product with [P37](P37-product-comparison.md) as in (5.18) and bound the resulting error on the interval of frequencies in use.
-3. Establish the smoothing inequality of (5.16) with absolute constants by convolution with a nonnegative kernel whose Fourier representation uses a bounded interval.
-4. Use a cutoff proportional to the reciprocal of the normalized third moment. Integrate the product error and remove smoothing.
-5. Standardize by the positive total standard deviation and check the normalized third moment. The smoothing and standardization steps remain open.
+3. [P39](P39-fejer-law.md) and [P40](P40-fourier-smoothing.md) establish the smoothing inequality of (5.16) with absolute constants by convolution with a nonnegative kernel whose Fourier representation uses a bounded interval.
+4. [UnitVariance](../../ELU/Literature/BerryEsseen/UnitVariance.lean) uses the cutoff $1/(4r)$ after normalization to unit variance. The product error is bounded by $4rt^3\exp(-t^2/4)$ there. Integrate the product error and remove smoothing.
+5. [Theorem](../../ELU/Literature/BerryEsseen/Theorem.lean) standardizes by the positive total standard deviation and verifies the normalized third moment by scaling every summand.
 
 ## Verification and review
 
-The [direct example](../../examples/BerryEsseen.lean) discharges independence, moments, centering and positive total variance for a product of standard normal laws of arbitrary positive length. It currently takes the named proposition as a premise. The statement and this conditional example passed focused compilation. Proof in progress. Independent human review pending. Development API.
+The [direct example](../../examples/BerryEsseen.lean) discharges independence, moments, centering and positive total variance for a product of standard normal laws of arbitrary positive length. It assigns the closed proof to the target type and derives the inequality for every positive row length without an additional premise. The statement, proof and example passed focused compilation. The library build and compiled axiom audit passed. The statement was compared with (5.13)–(5.15) by Codex, including the change to an unspecified constant. Independent human review pending. Development API.
 
 Run `python3 scripts/check.py dev examples/BerryEsseen.lean`.

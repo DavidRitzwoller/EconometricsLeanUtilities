@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 591,
-  "definition_count": 126,
+  "authored_theorem_count": 624,
+  "definition_count": 131,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -695,9 +695,10 @@
     },
     {
       "lean_file": "ELU/Probability/ConvolutionSmoothing.lean",
-      "source_sha256": "67e16136c73528ea850001fae96a7813e7e2a5d9c5fc4b1a2e97829abcb9a6cf",
+      "source_sha256": "8b4c7667b4cf373bface22a86afa60c0645d104a5264b01dd1b2dcb180081e97",
       "declarations": [
         "ELU.convolution_cdf",
+        "ELU.gaussian_remove_noise_of_penalty",
         "ELU.gaussian_remove_noise",
         "ELU.centeredGaussian_cdf",
         "ELU.gaussian_remove_smoothing",
@@ -2338,6 +2339,156 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Analysis/FejerKernel.lean",
+      "source_sha256": "d04625b2c50e81d33cc967537f16bd02ad0d84d76c62c15feb2cd32ec1532f82",
+      "declarations": [
+        "ELU.fejer_nonneg",
+        "ELU.continuous_fejer",
+        "ELU.fejer_eq",
+        "ELU.integrable_fejer",
+        "ELU.integral_fejer_pos",
+        "ELU.fejer_cosine"
+      ],
+      "definitions": [
+        "ELU.fejer"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/FejerPrimitive.lean",
+      "source_sha256": "085d1f226ec572a260afa5a7b9e3b3990c6f996fa795861ea96938dad8ead940",
+      "declarations": [
+        "ELU.fejerWave_le",
+        "ELU.integrable_fejerWave",
+        "ELU.hasDerivAt_fejerPrimitive",
+        "ELU.integral_fejer_Iic_sub"
+      ],
+      "definitions": [
+        "ELU.fejerWave",
+        "ELU.fejerPrimitive"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FejerLaw.lean",
+      "source_sha256": "a0fcce64b2dfbd670e06690f348f43d15a2f4c075116b86ae7b9f63182b6ddc0",
+      "declarations": [
+        "ELU.fejerMass_pos",
+        "ELU.fejerLaw_apply",
+        "ELU.fejerLaw_probability",
+        "ELU.fejerLaw_cdf",
+        "ELU.fejerLaw_cdf_add"
+      ],
+      "definitions": [
+        "ELU.fejerMass",
+        "ELU.fejerLaw"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/NoiseTail.lean",
+      "source_sha256": "f71a3fabe6557848998abcca78ae9d0b1f28dc08f6a429ee1221186565a7dc2b",
+      "declarations": [
+        "ELU.gaussian_remove_noise_of_tail",
+        "ELU.exists_quarter_tail",
+        "ELU.scaled_quarter_tail"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CharacteristicSine.lean",
+      "source_sha256": "7253386b5114e135e2f467478f0551c35cf86a14a698fd42d00941f195e452c4",
+      "declarations": [
+        "ELU.integral_shifted_sin",
+        "ELU.abs_integral_shifted_sin_sub_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FejerSmoothing.lean",
+      "source_sha256": "23e074c510ed0c654d21fe334171ab1048e54aafac9778b000ea1b9f9b5ef9a3",
+      "declarations": [
+        "ELU.scaled_convolution_cdf",
+        "ELU.integrable_fejerWave_prod",
+        "ELU.fejer_smoothing_cdf"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FejerComparison.lean",
+      "source_sha256": "9e58b0d6b4114bd31c2f527c11bfbd4a5a044c228e5624926d3746eb6b370a41",
+      "declarations": [
+        "ELU.integral_fejerWave",
+        "ELU.integral_fejerWave_error",
+        "ELU.integral_scaled_majorant_le",
+        "ELU.fejer_cdf_error"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FourierSmoothing.lean",
+      "source_sha256": "e4bc00fb7f32426db624dd2124d1c9832f5915dd44845b0be922757690bfbfde",
+      "declarations": [
+        "ELU.gaussian_fourier_smoothing"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CubicSmoothing.lean",
+      "source_sha256": "3357c1a3314ac4065d43722c0e5b778d9089740f09e73e46f6f90a53d0905955",
+      "declarations": [
+        "ELU.gaussian_fourier_cubic"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/BerryEsseen/UnitVariance.lean",
+      "source_sha256": "83e0b82c331aa9109109249a766f7bade15a65bfd4ed10424be4f191b82c978d",
+      "declarations": [
+        "ELU.berryEsseen_frequency",
+        "ELU.berryEsseen_unit"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/BerryEsseen/Theorem.lean",
+      "source_sha256": "269cb791cab3b49ef486115905929b244218298dc91efcb766f362c506e7cf8d",
+      "declarations": [
+        "ELU.berryEsseen"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -2851,7 +3002,9 @@
       "title": "Berry–Esseen for independent real summands",
       "scope": "Uniform absolute-constant third-moment bound in Kolmogorov distance without identical distributions.",
       "lean_files": [
-        "ELU/Literature/BerryEsseen/Statement.lean"
+        "ELU/Literature/BerryEsseen/Statement.lean",
+        "ELU/Literature/BerryEsseen/UnitVariance.lean",
+        "ELU/Literature/BerryEsseen/Theorem.lean"
       ],
       "result_card": "docs/results/L4-berry-esseen.md",
       "literature": {
@@ -2861,8 +3014,8 @@
         "specialization": "Independent centered real summands with finite third absolute moments and positive total variance. Uniform absolute constant in place of 6.",
         "target": "ELU.BerryEsseen",
         "example": "examples/BerryEsseen.lean",
-        "proof_status": "in_progress",
-        "proof_endpoint": null,
+        "proof_status": "closed",
+        "proof_endpoint": "ELU.berryEsseen",
         "review": "pending"
       }
     },
@@ -2887,6 +3040,31 @@
         "ELU/Probability/CharacteristicComparison.lean"
       ],
       "result_card": "docs/results/P38-characteristic-comparison.md"
+    },
+    {
+      "id": "P39",
+      "title": "Fejér law on the real line",
+      "scope": "Positive finite kernel mass, triangular cosine representation, bounded-frequency primitive and normalized distribution function.",
+      "lean_files": [
+        "ELU/Analysis/FejerKernel.lean",
+        "ELU/Analysis/FejerPrimitive.lean",
+        "ELU/Probability/FejerLaw.lean"
+      ],
+      "result_card": "docs/results/P39-fejer-law.md"
+    },
+    {
+      "id": "P40",
+      "title": "Fourier smoothing for normal approximation",
+      "scope": "Real laws with first moment, Gaussian target, arbitrary positive cutoff, and a nonnegative integrable majorant of the characteristic function difference divided by frequency.",
+      "lean_files": [
+        "ELU/Probability/NoiseTail.lean",
+        "ELU/Probability/CharacteristicSine.lean",
+        "ELU/Probability/FejerSmoothing.lean",
+        "ELU/Probability/FejerComparison.lean",
+        "ELU/Probability/FourierSmoothing.lean",
+        "ELU/Probability/CubicSmoothing.lean"
+      ],
+      "result_card": "docs/results/P40-fourier-smoothing.md"
     }
   ]
 }

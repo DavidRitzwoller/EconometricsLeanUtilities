@@ -220,6 +220,28 @@ public import ELU.Probability.CharacteristicEnvelope
 
 public import ELU.Probability.CharacteristicComparison
 
+public import ELU.Analysis.FejerKernel
+
+public import ELU.Analysis.FejerPrimitive
+
+public import ELU.Probability.FejerLaw
+
+public import ELU.Probability.NoiseTail
+
+public import ELU.Probability.CharacteristicSine
+
+public import ELU.Probability.FejerSmoothing
+
+public import ELU.Probability.FejerComparison
+
+public import ELU.Probability.FourierSmoothing
+
+public import ELU.Probability.CubicSmoothing
+
+public import ELU.Literature.BerryEsseen.UnitVariance
+
+public import ELU.Literature.BerryEsseen.Theorem
+
 /-!
 # Econometrics Lean Utilities
 
