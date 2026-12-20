@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 562,
+  "authored_theorem_count": 572,
   "definition_count": 125,
   "modules": [
     {
@@ -2168,6 +2168,46 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/ProjectedCovariance.lean",
+      "source_sha256": "700623b0c9e477538ab95eadc66df8921932025621abe1bb10ebf28beff1d3e2",
+      "declarations": [
+        "ELU.sum_mulVec_zero",
+        "ELU.project_centered_apply",
+        "ELU.project_centered_left",
+        "ELU.residual_congruence_sub"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ProjectionBounds.lean",
+      "source_sha256": "37d79cfd31c331c15faada1ee020782e9ee916468e6576152a3fcab74406a941",
+      "declarations": [
+        "ELU.projection_terms_le",
+        "ELU.residual_congruence_bound",
+        "ELU.geometric_mean_close",
+        "ELU.pair_parameters_close"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianLogThreshold.lean",
+      "source_sha256": "d412da64b8725d250aaf69e158b1371f2666d45e26ffba8ff2efd7cb79b9ad34",
+      "declarations": [
+        "ELU.gaussian_abs_log_threshold",
+        "ELU.higher_power_exp_bound"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -2628,6 +2668,25 @@
         "ELU/Probability/SpectralCubic.lean"
       ],
       "result_card": "docs/results/P31-centered-covariance.md"
+    },
+    {
+      "id": "P32",
+      "title": "Projected covariance perturbations",
+      "scope": "Exact residual covariance identity, coordinate bounds and joint pair scale and correlation control.",
+      "lean_files": [
+        "ELU/Probability/ProjectedCovariance.lean",
+        "ELU/Probability/ProjectionBounds.lean"
+      ],
+      "result_card": "docs/results/P32-projection-bounds.md"
+    },
+    {
+      "id": "P33",
+      "title": "Gaussian tails at a logarithmic threshold",
+      "scope": "Varying coordinate scales and bounds relative to any fixed power of a vanishing baseline.",
+      "lean_files": [
+        "ELU/Probability/GaussianLogThreshold.lean"
+      ],
+      "result_card": "docs/results/P33-gaussian-log-threshold.md"
     }
   ]
 }

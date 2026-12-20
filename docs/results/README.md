@@ -39,6 +39,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Absolute and conditional log rates](P29-conditional-log-rate.md) | [Bounded random Gaussian shift](../../examples/ConditionalLogRate.lean) |
 | [Gaussian norm and coordinate tails](P30-gaussian-norm-tail.md) | [Singular column](../../examples/GaussianNormTail.lean) |
 | [Covariance after centering](P31-centered-covariance.md) | [Independent unit variances](../../examples/CenteredCovariance.lean) |
+| [Projected covariance perturbations](P32-projection-bounds.md) | [Three observations](../../examples/ProjectionBounds.lean) |
+| [Gaussian logarithmic thresholds](P33-gaussian-log-threshold.md) | [Cubic bound](../../examples/GaussianLogThreshold.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 
 ## Projections, resampling and moment bounds

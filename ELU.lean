@@ -192,6 +192,12 @@ public import ELU.Probability.CenteredCovariance
 
 public import ELU.Probability.SpectralCubic
 
+public import ELU.Probability.ProjectedCovariance
+
+public import ELU.Probability.ProjectionBounds
+
+public import ELU.Probability.GaussianLogThreshold
+
 /-!
 # Econometrics Lean Utilities
 
