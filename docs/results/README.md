@@ -25,6 +25,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Sample means and centered covariances](P16-sample-mean.md) | [Perfectly dependent observations](../../examples/SampleMean.lean) |
 | [Simultaneous upper-tail thresholds](P17-tail-threshold.md) | [Dependent translates](../../examples/TailThreshold.lean) |
 | [Finite products of Gaussian laws](P18-gaussian-product.md) | [Independent Gaussian coordinates](../../examples/GaussianProduct.lean) |
+| [Atomlessness by conditioning and Gaussian products](P19-gaussian-atomless.md) | [Sum of squares](../../examples/GaussianAtomless.lean) |
 
 ## Projections, resampling and moment bounds
 

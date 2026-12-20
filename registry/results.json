@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 403,
+  "authored_theorem_count": 411,
   "definition_count": 104,
   "modules": [
     {
@@ -1546,6 +1546,34 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/Atomless.lean",
+      "source_sha256": "69844b8c91458e1a1e935cf582d445504e97243376c78c9b39f0df97b6aacbbb",
+      "declarations": [
+        "ELU.ae_of_indep_sections",
+        "ELU.ae_map_ne_of_ae_ne",
+        "ELU.ae_add_ne_of_indep",
+        "ELU.ae_sum_ne_of_indep"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianAtomless.lean",
+      "source_sha256": "3f5c441fa6cc696d92121784c7298d5cb672d99867882a494bfe508a84e48d17",
+      "declarations": [
+        "ELU.gaussian_ae_ne",
+        "ELU.ae_mul_sq_ne",
+        "ELU.ae_mul_add_ne_of_indep",
+        "ELU.gaussian_ae_mul_ne"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -1832,6 +1860,16 @@
         "proof_endpoint": "ELU.muirhead_coordinateRegression",
         "review": "pending"
       }
+    },
+    {
+      "id": "P19",
+      "title": "Atomlessness by conditioning and Gaussian products",
+      "scope": "Almost sure sections under independence, sums and Gaussian products.",
+      "lean_files": [
+        "ELU/Probability/Atomless.lean",
+        "ELU/Probability/GaussianAtomless.lean"
+      ],
+      "result_card": "docs/results/P19-gaussian-atomless.md"
     }
   ]
 }

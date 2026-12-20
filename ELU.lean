@@ -106,6 +106,10 @@ public import ELU.Literature.Muirhead.Statement
 
 public import ELU.Literature.Muirhead.Theorem
 
+public import ELU.Probability.Atomless
+
+public import ELU.Probability.GaussianAtomless
+
 /-!
 # Econometrics Lean Utilities
 
