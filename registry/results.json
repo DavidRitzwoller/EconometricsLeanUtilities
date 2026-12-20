@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 444,
-  "definition_count": 113,
+  "authored_theorem_count": 448,
+  "definition_count": 114,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -1700,6 +1700,22 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/LogTailInversion.lean",
+      "source_sha256": "7ecef58344365db30e2a105a2f3261e6511b298ae12fe0989a184ee28699a496",
+      "declarations": [
+        "ELU.log_ratio_lt_iff",
+        "ELU.lt_log_ratio_iff",
+        "ELU.UniformLogTail.brackets",
+        "ELU.UniformLogTail.tendsto_endpoint"
+      ],
+      "definitions": [
+        "ELU.UniformLogTail"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -2028,6 +2044,15 @@
         "ELU/Probability/GaussianContrasts.lean"
       ],
       "result_card": "docs/results/P21-gaussian-contrasts.md"
+    },
+    {
+      "id": "P22",
+      "title": "Inverting uniform logarithmic tail estimates",
+      "scope": "First-order endpoint for a simultaneous tail constraint over varying index sets.",
+      "lean_files": [
+        "ELU/Probability/LogTailInversion.lean"
+      ],
+      "result_card": "docs/results/P22-log-tail-inversion.md"
     }
   ]
 }

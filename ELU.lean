@@ -126,6 +126,8 @@ public import ELU.Probability.ResidualCovariance
 
 public import ELU.Probability.GaussianContrasts
 
+public import ELU.Probability.LogTailInversion
+
 /-!
 # Econometrics Lean Utilities
 

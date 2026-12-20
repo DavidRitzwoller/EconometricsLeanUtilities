@@ -29,6 +29,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Atomlessness by conditioning and Gaussian products](P19-gaussian-atomless.md) | [Sum of squares](../../examples/GaussianAtomless.lean) |
 | [Gaussian arrays with separable covariance](P20-gaussian-array.md) | [Replicated Gaussian rows](../../examples/GaussianArray.lean) |
 | [Regression and Gaussian contrasts](P21-gaussian-contrasts.md) | [Nonzero projection rows](../../examples/GaussianContrasts.lean) |
+| [Inverting logarithmic tail estimates](P22-log-tail-inversion.md) | [Exact Rayleigh tail](../../examples/LogTailInversion.lean) |
 
 ## Projections, resampling and moment bounds
 
