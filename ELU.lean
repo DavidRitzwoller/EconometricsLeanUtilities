@@ -1038,6 +1038,28 @@ public import ELU.Probability.EntrySigns
 
 public import ELU.Probability.IdentityInteraction
 
+public import ELU.Probability.FunctionalTransfer
+
+public import ELU.Probability.CrossFunctional
+
+public import ELU.Probability.MarginalCross
+
+public import ELU.Probability.MarginalCorner
+
+public import ELU.Probability.MarginalRectangle
+
+public import ELU.Probability.MarginalCrossChange
+
+public import ELU.Probability.PairNeighborhood
+
+public import ELU.Probability.SingleRectangle
+
+public import ELU.Probability.PairIncrement
+
+public import ELU.Probability.PairEnvelope
+
+public import ELU.Probability.PairRectangle
+
 /-!
 # Econometrics Lean Utilities
 

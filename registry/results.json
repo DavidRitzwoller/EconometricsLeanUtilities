@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 2078,
-  "definition_count": 437,
+  "authored_theorem_count": 2115,
+  "definition_count": 452,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -8413,6 +8413,174 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/FunctionalTransfer.lean",
+      "source_sha256": "8194c5526515673bfba2ba5b828117886cdfbba29edd779753c07466d77930e4",
+      "declarations": [
+        "ELU.SecondBound.transform_low",
+        "ELU.StandardCoupling.functional_pairing",
+        "ELU.StandardCoupling.functional_change_right",
+        "ELU.StandardCoupling.functional_change"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CrossFunctional.lean",
+      "source_sha256": "7696dc4a8ceeed029797009bbbf28b733c2dca2350cd6f5c86c07152183e50ea",
+      "declarations": [
+        "ELU.CrossDomain.functional_change"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MarginalCross.lean",
+      "source_sha256": "60540d4e56ae41273ee2e46b017aaf893cbb598100034ff98e3df60b007eada7",
+      "declarations": [
+        "ELU.leftMarginalScore_zero_direction",
+        "ELU.rightMarginalScore_zero_direction",
+        "ELU.CrossDomain.left_score_change",
+        "ELU.CrossDomain.right_score_change"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MarginalCorner.lean",
+      "source_sha256": "3ff9ac650de92e244afe82ce2fea4cf7a372ffbcf616f32557c8b0758c5e9832",
+      "declarations": [
+        "ELU.SpectralLower.corner",
+        "ELU.MarginalCorner.expansion"
+      ],
+      "definitions": [
+        "ELU.MarginalCorner"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MarginalRectangle.lean",
+      "source_sha256": "0f720a098ccc72a4d4b4cfe619bc994f4419b3067ac99c7e347a94710e81aa82",
+      "declarations": [
+        "ELU.marginal_three_errors",
+        "ELU.marginalRectangle_bound"
+      ],
+      "definitions": [
+        "ELU.marginalRectangle"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MarginalCrossChange.lean",
+      "source_sha256": "04815a18ae7efcc7ba30ff47b7294bf3ca8717cd9fe8ea284363baca6fc8f603",
+      "declarations": [
+        "ELU.CrossDomain.smoothed_change",
+        "ELU.MarginalCorner.cross_change"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PairNeighborhood.lean",
+      "source_sha256": "dff421886893375147e1bd94a879114471ff1fe4a2756979875fe351346e4d7a",
+      "declarations": [
+        "ELU.PairScale.ratio",
+        "ELU.PairScale.enlarge",
+        "ELU.nearCross_self",
+        "ELU.NearCross.abs",
+        "ELU.NearCross.dist",
+        "ELU.nearCross_euclidean",
+        "ELU.NearCross.bound",
+        "ELU.NearCross.difference",
+        "ELU.PairBase.corner",
+        "ELU.PairBase.domain",
+        "ELU.PairBase.identity"
+      ],
+      "definitions": [
+        "ELU.PairScale",
+        "ELU.PairMatrix",
+        "ELU.PairBase",
+        "ELU.NearCross"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SingleRectangle.lean",
+      "source_sha256": "cba5c2c68593052104f58c5994f12fd95ff202f1621b83946eea56bce6c40e8b",
+      "declarations": [
+        "ELU.PairScale.single_domain",
+        "ELU.entryCov_change",
+        "ELU.entryRectangle_bound"
+      ],
+      "definitions": [
+        "ELU.entryCov",
+        "ELU.entryRectangle"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PairIncrement.lean",
+      "source_sha256": "e47b3f37a6c00bb78d845c4e297f2b96e77183b9b61504762a55a830eaf9fc37",
+      "declarations": [
+        "ELU.NearCross.envelope",
+        "ELU.PairBase.increment_coarse",
+        "ELU.PairBase.increment_refined",
+        "ELU.PairBase.increment"
+      ],
+      "definitions": [
+        "ELU.pairIncrement",
+        "ELU.crossEnvelope",
+        "ELU.pairMarginCost",
+        "ELU.pairIncrementBound"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PairEnvelope.lean",
+      "source_sha256": "ec3d6501f83c1d24906ed82ba23dd1244a59528af806bda023632f955ba51c61",
+      "declarations": [
+        "ELU.crossSize_two",
+        "ELU.crossEnvelope_interaction"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PairRectangle.lean",
+      "source_sha256": "2c82f593229fec3b15d0f3b58cf8a5ac6b6578b0d9270eea27b8145f69713daa",
+      "declarations": [
+        "ELU.pairRectangle_split",
+        "ELU.PairBase.rectangle"
+      ],
+      "definitions": [
+        "ELU.pairRectangle",
+        "ELU.entryRectangles",
+        "ELU.pairRectangleBound"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -10443,6 +10611,41 @@
         "ELU/Probability/IdentityInteraction.lean"
       ],
       "result_card": "docs/results/P153-identity-interaction.md"
+    },
+    {
+      "id": "P154",
+      "title": "Marginal terms in a covariance rectangle",
+      "scope": "Bound the mixed marginal contribution for two even Gaussian events by quadratic remainders and changes of the two marginal scores.",
+      "lean_files": [
+        "ELU/Probability/FunctionalTransfer.lean",
+        "ELU/Probability/CrossFunctional.lean",
+        "ELU/Probability/MarginalCross.lean",
+        "ELU/Probability/MarginalCorner.lean",
+        "ELU/Probability/MarginalRectangle.lean"
+      ],
+      "result_card": "docs/results/P154-marginal-rectangle.md"
+    },
+    {
+      "id": "P155",
+      "title": "Changes at one cross correlation",
+      "scope": "Control a rectangle with a single cross entry and compare increments at two sets of margins in an explicit spectral neighborhood.",
+      "lean_files": [
+        "ELU/Probability/MarginalCrossChange.lean",
+        "ELU/Probability/PairNeighborhood.lean",
+        "ELU/Probability/SingleRectangle.lean"
+      ],
+      "result_card": "docs/results/P155-single-rectangle.md"
+    },
+    {
+      "id": "P156",
+      "title": "Four single-entry corrections",
+      "scope": "Bound a mixed change of two Gaussian events under row sign symmetry after subtracting four rectangular changes at identity margins.",
+      "lean_files": [
+        "ELU/Probability/PairIncrement.lean",
+        "ELU/Probability/PairEnvelope.lean",
+        "ELU/Probability/PairRectangle.lean"
+      ],
+      "result_card": "docs/results/P156-pair-rectangle.md"
     }
   ]
 }

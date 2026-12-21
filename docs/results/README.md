@@ -169,6 +169,9 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Weighted cancellation over distinct triples](P151-weighted-triple.md) | [Centered correction](../../examples/WeightedTriple.lean) |
 | [Finite changes of even tensor interactions](P152-signed-insertion.md) | [Exact degree-two cancellation](../../examples/SignedInsertion.lean) |
 | [Change of a Gaussian cross interaction at identity margins](P153-identity-interaction.md) | [Two Gram thresholds](../../examples/IdentityInteraction.lean) |
+| [Marginal terms in a covariance rectangle](P154-marginal-rectangle.md) | [Fixed cross block](../../examples/MarginalRectangle.lean) |
+| [Changes at one cross correlation](P155-single-rectangle.md) | [Zero initial correlation](../../examples/SingleRectangle.lean) |
+| [Four single-entry corrections](P156-pair-rectangle.md) | [Order at independence](../../examples/PairRectangle.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 
