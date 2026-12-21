@@ -946,6 +946,22 @@ public import ELU.Analysis.DeterminantSlope
 
 public import ELU.Analysis.DeterminantBounds
 
+public import ELU.Analysis.QuadraticPencil
+
+public import ELU.Analysis.PencilSlopeBound
+
+public import ELU.Probability.QuadraticCharacteristic
+
+public import ELU.Probability.ArrayCharacteristic
+
+public import ELU.Probability.ArraySlopeBound
+
+public import ELU.Probability.ArrayTransformTaylor
+
+public import ELU.Probability.QuadraticArrayLaw
+
+public import ELU.Probability.ArrayTransformDecay
+
 /-!
 # Econometrics Lean Utilities
 

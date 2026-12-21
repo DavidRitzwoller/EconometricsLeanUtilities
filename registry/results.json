@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1903,
-  "definition_count": 373,
+  "authored_theorem_count": 1934,
+  "definition_count": 385,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -7676,6 +7676,135 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Analysis/QuadraticPencil.lean",
+      "source_sha256": "1ec6e56426d0f39655f181c6c756288e6c2406d1cd7ffdf10fe37ad62496378d",
+      "declarations": [
+        "ELU.quadraticPencil_det",
+        "ELU.quadraticPencil_sub",
+        "ELU.pencilSlope_apply",
+        "ELU.quadraticDet_deriv",
+        "ELU.pencilPart_bound"
+      ],
+      "definitions": [
+        "ELU.pencilPart",
+        "ELU.quadraticPencil",
+        "ELU.pencilSlope"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/PencilSlopeBound.lean",
+      "source_sha256": "057b05b9e036098d6c44dc255dda87bc892b91aabe99eda01e679cdc464dbe7a",
+      "declarations": [
+        "ELU.norm_inv_change",
+        "ELU.PencilScale.one",
+        "ELU.PencilScale.pos",
+        "ELU.PencilScale.bound",
+        "ELU.PencilScale.slope",
+        "ELU.PencilScale.change"
+      ],
+      "definitions": [
+        "ELU.PencilScale"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticCharacteristic.lean",
+      "source_sha256": "73d2bd5b995a4f618429ef7b1815b08fe7363a96323878653ef2fa5e4bc57599",
+      "declarations": [
+        "ELU.gaussianVector_sqrt",
+        "ELU.GaussianVector.quadraticPhi_eq",
+        "ELU.quadraticPhi_sq",
+        "ELU.quadraticDet_lower",
+        "ELU.continuousOn_quadraticPhi"
+      ],
+      "definitions": [
+        "ELU.covarianceSample",
+        "ELU.quadraticPhi"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ArrayCharacteristic.lean",
+      "source_sha256": "aa91b76f14f8e723c4c20a378bee45c483572000a5d9f473ddbdf36e9c7da4c6",
+      "declarations": [
+        "ELU.arraySlope_apply",
+        "ELU.arrayPhi_sq",
+        "ELU.arrayPhi_deriv",
+        "ELU.arrayPhi_fourth"
+      ],
+      "definitions": [
+        "ELU.arrayPhi",
+        "ELU.arraySlope"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ArraySlopeBound.lean",
+      "source_sha256": "9a4e1bc88a492b5dce8bd11ebbb037bdfce2d4cd4a7c8752c34186170ad1c257",
+      "declarations": [
+        "ELU.ArrayScale.slope",
+        "ELU.ArrayScale.slope_change",
+        "ELU.ArrayScale.lipschitz"
+      ],
+      "definitions": [
+        "ELU.ArrayScale",
+        "ELU.TransformBound"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ArrayTransformTaylor.lean",
+      "source_sha256": "53dd742ef1338821b98875e2b981ad1a8605d9977437d981641c8b69838bdb60",
+      "declarations": [
+        "ELU.inCovBall_self",
+        "ELU.InCovBall.segment",
+        "ELU.ArrayScale.linear_change",
+        "ELU.ArrayScale.taylor"
+      ],
+      "definitions": [
+        "ELU.InCovBall",
+        "ELU.arrayLinear"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticArrayLaw.lean",
+      "source_sha256": "ba9769eaf7f7a1e1753114ab75a0154fb5a0cd47e0f70536cd238873b510264c",
+      "declarations": [
+        "ELU.charFun_one_map",
+        "ELU.GaussianArray.arrayPhi_eq"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ArrayTransformDecay.lean",
+      "source_sha256": "eda5c81ec2ae8a16f44b405704bc60f3b8511b78f686a543b436ca48ef1cd1e6",
+      "declarations": [
+        "ELU.grouped_power_lower",
+        "ELU.arrayPhi_decay"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -9596,6 +9725,22 @@
         "ELU/Analysis/DeterminantBounds.lean"
       ],
       "result_card": "docs/results/P145-determinant-slope.md"
+    },
+    {
+      "id": "P146",
+      "title": "Taylor bounds for quadratic characteristic functions",
+      "scope": "A common linear expansion on a ball of positive semidefinite covariances, and polynomial decay via the trace of the squared pencil.",
+      "lean_files": [
+        "ELU/Analysis/QuadraticPencil.lean",
+        "ELU/Analysis/PencilSlopeBound.lean",
+        "ELU/Probability/QuadraticCharacteristic.lean",
+        "ELU/Probability/ArrayCharacteristic.lean",
+        "ELU/Probability/ArraySlopeBound.lean",
+        "ELU/Probability/ArrayTransformTaylor.lean",
+        "ELU/Probability/QuadraticArrayLaw.lean",
+        "ELU/Probability/ArrayTransformDecay.lean"
+      ],
+      "result_card": "docs/results/P146-array-transform-taylor.md"
     }
   ]
 }
