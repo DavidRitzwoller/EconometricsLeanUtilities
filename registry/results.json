@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1828,
-  "definition_count": 359,
+  "authored_theorem_count": 1844,
+  "definition_count": 361,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -7296,6 +7296,76 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/CenteredFrobenius.lean",
+      "source_sha256": "e69019aacfcdacf33a27e63cf10075809dc3fa772aaecb643d759fc1fdd9af3f",
+      "declarations": [
+        "ELU.sum_sq_center_eq",
+        "ELU.right_centered_sq",
+        "ELU.double_centered_lower",
+        "ELU.centered_quadraticVariance_lower"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SelectionCount.lean",
+      "source_sha256": "24159af54f79d7f8b5d0adf182493e4242dcc1af524309f5d11787f13df52c38",
+      "declarations": [
+        "ELU.SelectionMatrix.count_mean",
+        "ELU.SelectionMatrix.count_bias",
+        "ELU.dependent_pair_mass",
+        "ELU.SelectionMatrix.count_variance"
+      ],
+      "definitions": [
+        "ELU.selectionCount"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SelectionRows.lean",
+      "source_sha256": "824cfa39951322e1fdc9a2791d412723b4dbb96634a3306dbc840607dfbe7549",
+      "declarations": [
+        "ELU.SelectionMatrix.count_lp",
+        "ELU.SelectionMatrix.rows_integrable",
+        "ELU.SelectionMatrix.rows_mean",
+        "ELU.SelectionMatrix.rows_bound"
+      ],
+      "definitions": [
+        "ELU.rowSquareSum"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SelectionTails.lean",
+      "source_sha256": "e683ef551a8b7d24d5f7bff072ff09b12e4e963dd858aed215185d49ec42abf3",
+      "declarations": [
+        "ELU.SelectionMatrix.count_tail",
+        "ELU.SelectionMatrix.rows_tail"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SelectionEnergy.lean",
+      "source_sha256": "ee3b52e33643fb77c934f3bb914feed8ca1701bb9d78b701e2bd4662f42df79a",
+      "declarations": [
+        "ELU.SelectionMatrix.centered_energy",
+        "ELU.SelectionMatrix.energy_tail"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -9105,6 +9175,19 @@
         "ELU/Probability/GridMoment.lean"
       ],
       "result_card": "docs/results/P137-random-contrasts.md"
+    },
+    {
+      "id": "P138",
+      "title": "Lower bound for the variance after centering a selection matrix",
+      "scope": "Use sparse dependence and joint inclusion probabilities to control counts and the loss from centering.",
+      "lean_files": [
+        "ELU/Probability/CenteredFrobenius.lean",
+        "ELU/Probability/SelectionCount.lean",
+        "ELU/Probability/SelectionRows.lean",
+        "ELU/Probability/SelectionTails.lean",
+        "ELU/Probability/SelectionEnergy.lean"
+      ],
+      "result_card": "docs/results/P138-selection-energy.md"
     }
   ]
 }

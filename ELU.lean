@@ -890,6 +890,16 @@ public import ELU.Probability.ContrastLoss
 
 public import ELU.Probability.GridMoment
 
+public import ELU.Probability.CenteredFrobenius
+
+public import ELU.Probability.SelectionCount
+
+public import ELU.Probability.SelectionRows
+
+public import ELU.Probability.SelectionTails
+
+public import ELU.Probability.SelectionEnergy
+
 /-!
 # Econometrics Lean Utilities
 
