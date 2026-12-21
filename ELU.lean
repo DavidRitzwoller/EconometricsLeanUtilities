@@ -406,6 +406,20 @@ public import ELU.Algebra.CrossSupport
 
 public import ELU.Algebra.PairContractions
 
+public import ELU.Probability.PairAverage
+
+public import ELU.Probability.PairAverageSupport
+
+public import ELU.Probability.GaussianProductFourth
+
+public import ELU.Probability.SquaredWeight
+
+public import ELU.Analysis.FourthSeries
+
+public import ELU.Probability.WeightedExponentialFourth
+
+public import ELU.Probability.WeightedLocalNorm
+
 /-!
 # Econometrics Lean Utilities
 

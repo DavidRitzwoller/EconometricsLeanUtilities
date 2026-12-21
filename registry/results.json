@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 888,
-  "definition_count": 169,
+  "authored_theorem_count": 912,
+  "definition_count": 170,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -3634,6 +3634,102 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/PairAverage.lean",
+      "source_sha256": "7d147f463bc9e5908f3fa68b1fd33f39badbd1426d445e92b77021b8e3382804",
+      "declarations": [
+        "ELU.pairAverage_smul",
+        "ELU.pairAverage_add",
+        "ELU.pairAverage_sub",
+        "ELU.memLp_pairAverage",
+        "ELU.condExp_pairAverage",
+        "ELU.lpNorm_pairAverage_le",
+        "ELU.lpNorm_pairAverage_uniform"
+      ],
+      "definitions": [
+        "ELU.pairAverage"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PairAverageSupport.lean",
+      "source_sha256": "058cfd3a4e3ad356c1216efa4628fa63eae2fd162c2230000213b4a2057a9474",
+      "declarations": [
+        "ELU.lpNorm_pairAverage_rows",
+        "ELU.lpNorm_pairAverage_sparse",
+        "ELU.lpNorm_pairAverage_diagonal"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianProductFourth.lean",
+      "source_sha256": "7ef5178554d4701330bb0d44e86b34036bcfde6b22885f34a767379d61a8bae9",
+      "declarations": [
+        "ELU.gaussian_eighth",
+        "ELU.GaussianVector.product_fourth_norm"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SquaredWeight.lean",
+      "source_sha256": "ee5eaa0f573681b19e8b2b4f2ec92799afaabcbbf6a4ca37b58e51482548723a",
+      "declarations": [
+        "ELU.lpNorm_square_two",
+        "ELU.squared_weight_power_le",
+        "ELU.lpNorm_weighted_power_le",
+        "ELU.lpNorm_weighted_affine"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/FourthSeries.lean",
+      "source_sha256": "1139e2615e92706e02e5d623870cc98b94f473dbd33aa2d25fa25004a355562e",
+      "declarations": [
+        "ELU.shifted_index_fourth",
+        "ELU.moment_series_term_four"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/WeightedExponentialFourth.lean",
+      "source_sha256": "d706806920a856de9b3d0ece4f9d549f15aa84981a7689b9da1623a137a2cb69",
+      "declarations": [
+        "ELU.weighted_fourth_moment",
+        "ELU.weighted_exponential_fourth",
+        "ELU.weighted_exponential_square"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/WeightedLocalNorm.lean",
+      "source_sha256": "391a1c99aa393170535335467e798b675df11b5aff69acd586076b9232f6eda8",
+      "declarations": [
+        "ELU.weighted_exponential_norm",
+        "ELU.lpNorm_const_mul_real",
+        "ELU.lpNorm_weighted_local"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -4554,6 +4650,37 @@
         "ELU/Algebra/PairContractions.lean"
       ],
       "result_card": "docs/results/P68-pair-contractions.md"
+    },
+    {
+      "id": "P69",
+      "title": "Conditional expectations and norms of pair averages",
+      "scope": "Conditional expectation and moment norm bounds for ordered pairs, distinguishing diagonal and off-diagonal counts.",
+      "lean_files": [
+        "ELU/Probability/PairAverage.lean",
+        "ELU/Probability/PairAverageSupport.lean"
+      ],
+      "result_card": "docs/results/P69-pair-average.md"
+    },
+    {
+      "id": "P70",
+      "title": "Gaussian products with squared weights",
+      "scope": "Fourth moment norms and weighted powers of dependent perturbations.",
+      "lean_files": [
+        "ELU/Probability/GaussianProductFourth.lean",
+        "ELU/Probability/SquaredWeight.lean"
+      ],
+      "result_card": "docs/results/P70-squared-weight.md"
+    },
+    {
+      "id": "P71",
+      "title": "Local exponential comparison in second moment norm",
+      "scope": "Power series with a fourth-order shift and a local exponential comparison with an affine exterior bound.",
+      "lean_files": [
+        "ELU/Analysis/FourthSeries.lean",
+        "ELU/Probability/WeightedExponentialFourth.lean",
+        "ELU/Probability/WeightedLocalNorm.lean"
+      ],
+      "result_card": "docs/results/P71-weighted-local-norm.md"
     }
   ]
 }

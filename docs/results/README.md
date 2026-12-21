@@ -78,6 +78,9 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [A conditional standard deviation comparison](P66-variance-components.md) | [An oracle with a matching conditional mean](../../examples/VarianceComponents.lean) |
 | [Covariance of screened Gaussian products](P67-selected-gaussian-products.md) | [Gaussian squares and row energies](../../examples/SelectedGaussianProducts.lean) |
 | [Sparse support and pair contractions](P68-pair-contractions.md) | [Diagonal support and row bounds](../../examples/PairContractions.lean) |
+| [Conditional expectations and norms of pair averages](P69-pair-average.md) | [Conditional centering and diagonal support](../../examples/PairAverage.lean) |
+| [Gaussian products with squared weights](P70-squared-weight.md) | [Repeated Gaussian coordinate](../../examples/SquaredWeight.lean) |
+| [Local exponential comparison in second moment norm](P71-weighted-local-norm.md) | [Quadratic remainder with random scale](../../examples/WeightedLocalNorm.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 
