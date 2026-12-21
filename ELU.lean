@@ -272,6 +272,8 @@ public import ELU.Probability.WeightedBerryEsseen
 
 public import ELU.Probability.GaussianGramApproximation
 
+public import ELU.Probability.CovarianceEntries
+
 /-!
 # Econometrics Lean Utilities
 

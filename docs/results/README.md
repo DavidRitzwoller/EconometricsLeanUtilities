@@ -54,6 +54,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Moments of centered Gaussian products](P43-gaussian-product-third.md) | [Unequal variances](../../examples/GaussianProductThird.lean) |
 | [Location, scale and two closed tails](P44-gaussian-location-scale.md) | [An atom at the threshold](../../examples/GaussianLocationScale.lean) |
 | [Normal approximation of weighted Gram entries](P45-gaussian-gram-approximation.md) | [Averages of squares](../../examples/GaussianGramApproximation.lean) |
+| [Covariance entries and variance factors](P46-covariance-entries.md) | [Identity matrix and perturbation](../../examples/CovarianceEntries.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

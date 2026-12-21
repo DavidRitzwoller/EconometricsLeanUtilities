@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 671,
+  "authored_theorem_count": 675,
   "definition_count": 134,
   "modules": [
     {
@@ -2690,6 +2690,20 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/CovarianceEntries.lean",
+      "source_sha256": "d8919e3745954409948eef54335f1a8d27ebbc1ffab766a3585982d4a8ccd541",
+      "declarations": [
+        "ELU.covariance_abs_le_diagonal_avg",
+        "ELU.covariance_abs_le_of_lower",
+        "ELU.product_variance_factor_error",
+        "ELU.product_variance_factor_ratio"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -3340,6 +3354,15 @@
         "ELU/Probability/GaussianGramApproximation.lean"
       ],
       "result_card": "docs/results/P45-gaussian-gram-approximation.md"
+    },
+    {
+      "id": "P46",
+      "title": "Covariance entries and Gaussian product variance factors",
+      "scope": "Diagonal bounds, strengthened off-diagonal bounds under a quadratic lower bound, and explicit perturbation estimates for the Gaussian product variance.",
+      "lean_files": [
+        "ELU/Probability/CovarianceEntries.lean"
+      ],
+      "result_card": "docs/results/P46-covariance-entries.md"
     }
   ]
 }
