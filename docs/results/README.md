@@ -109,6 +109,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Changing both margins of paired Gaussian arrays](P93-marginal-variation.md) | [One cross correlation](../../examples/MarginalVariation.lean) |
 | [Diagonal score coefficients under a row reflection](P94-score-reflection.md) | [Off-diagonal cancellation](../../examples/ScoreComponents.lean) |
 | [Gaussian marginal estimates in covariance units](P95-marginal-endpoints.md) | [Unit variances](../../examples/SingleMarginChange.lean) |
+| [Cross weights and sparse completions of ordered pairs](P96-sparse-cross-sums.md) | [Restriction after cancellation](../../examples/SparseCrossRate.lean) |
+| [Interaction sums for a two by two cross block](P97-cross-interaction.md) | [Entrywise perturbation](../../examples/InteractionAverage.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

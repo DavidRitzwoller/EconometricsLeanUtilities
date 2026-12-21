@@ -634,6 +634,22 @@ public import ELU.Probability.SingleCrossScore
 
 public import ELU.Probability.SingleMarginChange
 
+public import ELU.Algebra.QuadCross
+
+public import ELU.Algebra.QuadCancellation
+
+public import ELU.Algebra.SparseCompletion
+
+public import ELU.Algebra.ExcludedCross
+
+public import ELU.Algebra.SparseCrossRate
+
+public import ELU.Probability.QuadIntegral
+
+public import ELU.Algebra.QuadInteraction
+
+public import ELU.Algebra.InteractionAverage
+
 /-!
 # Econometrics Lean Utilities
 

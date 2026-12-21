@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1355,
-  "definition_count": 263,
+  "authored_theorem_count": 1394,
+  "definition_count": 269,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -5386,6 +5386,135 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/QuadCross.lean",
+      "source_sha256": "389e4eef65f34d190bf8a935552f0be6058c6e06e6e44cd7030f8f281a9453fd",
+      "declarations": [
+        "ELU.quadCross_eq",
+        "ELU.quadCross_add",
+        "ELU.quadCross_scale",
+        "ELU.quadCross_nonneg",
+        "ELU.quadAverage_cross_weighted",
+        "ELU.quadAverage_cross"
+      ],
+      "definitions": [
+        "ELU.quadCross"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/QuadCancellation.lean",
+      "source_sha256": "7945b81a16ada49fdfffcae384788e1aeaedbaa0e5c24feb270bd755153d248f",
+      "declarations": [
+        "ELU.quadAverage_sum",
+        "ELU.quadPart_sub",
+        "ELU.abs_quadPart_le",
+        "ELU.quadAverage_free_last",
+        "ELU.quadAverage_free_right",
+        "ELU.quadAverage_free_left"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/SparseCompletion.lean",
+      "source_sha256": "77a87836faf4853fa6b6ba8d3845453c4f70d4d8257ceeb8ef63905317576b87",
+      "declarations": [
+        "ELU.excludedPair_nonneg",
+        "ELU.excludedPair_left",
+        "ELU.excludedPair_right",
+        "ELU.sameLabel_nonneg",
+        "ELU.excludedPair_le",
+        "ELU.sum_sameLabel",
+        "ELU.excluded_completion_count"
+      ],
+      "definitions": [
+        "ELU.disjointZeros",
+        "ELU.excludedPair",
+        "ELU.sameLabel"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/ExcludedCross.lean",
+      "source_sha256": "7471ae2158e48d08a7f292ccfc72c103c1cc14e6947b9a36476fe934fc1bcfb7",
+      "declarations": [
+        "ELU.excluded_single_sum",
+        "ELU.excluded_cross_sum",
+        "ELU.quadPart_excluded_bound"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/SparseCrossRate.lean",
+      "source_sha256": "f242e0b8dc7f5d909993981c97a35a96bdec3524de3fc6e843ed0cd7119a002c",
+      "declarations": [
+        "ELU.offWeight_nonneg",
+        "ELU.offWeight_diag",
+        "ELU.quadCross_offWeight",
+        "ELU.sum_offWeight_le",
+        "ELU.quadPart_excluded_rate",
+        "ELU.quadPart_disjoint_rate"
+      ],
+      "definitions": [
+        "ELU.offWeight"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadIntegral.lean",
+      "source_sha256": "11d7527fddf99e158cb9b855ed8f216cee7499c5aefbd9a46004a5cd9381ea1b",
+      "declarations": [
+        "ELU.quadAverage_integral",
+        "ELU.quadAverage_integral_zero"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/QuadInteraction.lean",
+      "source_sha256": "a54ff611d1c232c358b74c0e6685f4d4036c9af81e7e2288c4d607f5a73739b2",
+      "declarations": [
+        "ELU.quadInteraction_nonneg",
+        "ELU.quadInteraction_shift",
+        "ELU.crossInteraction_two",
+        "ELU.crossInteraction_le_quad",
+        "ELU.crossSize_two_sq"
+      ],
+      "definitions": [
+        "ELU.quadInteraction"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/InteractionAverage.lean",
+      "source_sha256": "f974a6e3b18eb326da3dc61d159755597f5fd6b987f0261451bfb2397cc56388",
+      "declarations": [
+        "ELU.quadAverage_scale",
+        "ELU.two_row_weight_sum",
+        "ELU.quadAverage_two_rows",
+        "ELU.quadAverage_interaction"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -6712,6 +6841,30 @@
         "ELU/Probability/SingleMarginChange.lean"
       ],
       "result_card": "docs/results/P95-marginal-endpoints.md"
+    },
+    {
+      "id": "P96",
+      "title": "Cross weights and sparse completions of ordered pairs",
+      "scope": "Free-index cancellation and counting on the complement of four distinct labels with two zero within-pair entries.",
+      "lean_files": [
+        "ELU/Algebra/QuadCross.lean",
+        "ELU/Algebra/QuadCancellation.lean",
+        "ELU/Algebra/SparseCompletion.lean",
+        "ELU/Algebra/ExcludedCross.lean",
+        "ELU/Algebra/SparseCrossRate.lean",
+        "ELU/Probability/QuadIntegral.lean"
+      ],
+      "result_card": "docs/results/P96-sparse-cross-sums.md"
+    },
+    {
+      "id": "P97",
+      "title": "Interaction sums for a two by two cross block",
+      "scope": "Products of distinct cross positions controlled by a symmetric nonnegative row envelope.",
+      "lean_files": [
+        "ELU/Algebra/QuadInteraction.lean",
+        "ELU/Algebra/InteractionAverage.lean"
+      ],
+      "result_card": "docs/results/P97-cross-interaction.md"
     }
   ]
 }
