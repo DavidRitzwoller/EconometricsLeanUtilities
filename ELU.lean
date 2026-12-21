@@ -1012,6 +1012,32 @@ public import ELU.Algebra.WeightedTriple
 
 public import ELU.Probability.SharedTriple
 
+public import ELU.Analysis.WordInsertion
+
+public import ELU.Analysis.WordInsertionChange
+
+public import ELU.Analysis.InsertionInteraction
+
+public import ELU.Analysis.InsertionBound
+
+public import ELU.Analysis.SignedInsertion
+
+public import ELU.Analysis.SignedWordChange
+
+public import ELU.Analysis.SignedTensorChange
+
+public import ELU.Probability.SignedEventChange
+
+public import ELU.Probability.SignedBlocks
+
+public import ELU.Probability.SignedBlockEvents
+
+public import ELU.Probability.CrossSigns
+
+public import ELU.Probability.EntrySigns
+
+public import ELU.Probability.IdentityInteraction
+
 /-!
 # Econometrics Lean Utilities
 

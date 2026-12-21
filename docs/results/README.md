@@ -167,6 +167,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Mixed change of two Gram probabilities with a common row](P149-shared-cosine.md) | [Splitting a shared row](../../examples/SharedCosine.lean) |
 | [Change of two threshold indicators with one row in common](P150-shared-gram-transfer.md) | [A common Gaussian array](../../examples/SharedGramTransfer.lean) |
 | [Weighted cancellation over distinct triples](P151-weighted-triple.md) | [Centered correction](../../examples/WeightedTriple.lean) |
+| [Finite changes of even tensor interactions](P152-signed-insertion.md) | [Exact degree-two cancellation](../../examples/SignedInsertion.lean) |
+| [Change of a Gaussian cross interaction at identity margins](P153-identity-interaction.md) | [Two Gram thresholds](../../examples/IdentityInteraction.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

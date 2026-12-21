@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 2041,
-  "definition_count": 424,
+  "authored_theorem_count": 2078,
+  "definition_count": 437,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -8225,6 +8225,194 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Analysis/WordInsertion.lean",
+      "source_sha256": "f1fa9354b65d576cf650543e2d91ffde41f751cb69ea82260c2df22da628f35d",
+      "declarations": [
+        "ELU.wordInsertion_change",
+        "ELU.wordPrepend_sum_right",
+        "ELU.wordInsertion_sum",
+        "ELU.wordPower_smul",
+        "ELU.wordInsertion_smul",
+        "ELU.wordInsertion_bound"
+      ],
+      "definitions": [
+        "ELU.wordInsertion"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/WordInsertionChange.lean",
+      "source_sha256": "998a426b975cbf0e83fb01bc86bfd51bee08dfa933b096066c9d3cbca301534f",
+      "declarations": [
+        "ELU.wordInsertion_sub_succ",
+        "ELU.wordInsertion_zero",
+        "ELU.wordInsertion_difference"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/InsertionInteraction.lean",
+      "source_sha256": "73455cf2013aeb29a8919143367789b53d4fe4b19fd75f0b94ae434bd36708b7",
+      "declarations": [
+        "ELU.insertion_interaction_eq",
+        "ELU.insertion_interaction_one",
+        "ELU.insertion_interaction"
+      ],
+      "definitions": [
+        "ELU.WordComponents"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/InsertionBound.lean",
+      "source_sha256": "ea9b83ae0d59c3e1dba8d8d5ef83377228f6d1b7e4155da6c482d5208c44b27d",
+      "declarations": [
+        "ELU.insertionConstant_nonneg",
+        "ELU.insertion_degree_bound",
+        "ELU.insertion_uniform"
+      ],
+      "definitions": [
+        "ELU.insertionConstant"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/SignedInsertion.lean",
+      "source_sha256": "11342deb60a1ce6ac10559c7a0942f581a2b121c682e35eafd1bfeb2af6a94a1",
+      "declarations": [
+        "ELU.OrthogonalSigns.odd_power",
+        "ELU.OrthogonalSigns.insertion",
+        "ELU.OrthogonalSigns.sum_insertion"
+      ],
+      "definitions": [
+        "ELU.OrthogonalSigns"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/SignedWordChange.lean",
+      "source_sha256": "d6b6e1bd0fa951e1d600de5e4838b32ea77ef3cba0b51dfbce6aef082d122e4f",
+      "declarations": [
+        "ELU.SignedComponents.nonneg",
+        "ELU.SignedComponents.words"
+      ],
+      "definitions": [
+        "ELU.SignedComponents",
+        "ELU.signedChangeCost"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/SignedTensorChange.lean",
+      "source_sha256": "d28f8c25f4cc8c4e0586a8286231cc58cd9162ed694c488bfb716b0d06c839a0",
+      "declarations": [
+        "ELU.SignedComponents.tensor"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SignedEventChange.lean",
+      "source_sha256": "f14653033a176c4b273e43d87f81c0fc5f98c34c08afbb9dc82850229526e11c",
+      "declarations": [
+        "ELU.SignedComponents.events"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SignedBlocks.lean",
+      "source_sha256": "94ac674584718ce79904a4866268a71d6a8cdb09c1dd3ed87d4828ca806cad7e",
+      "declarations": [
+        "ELU.CrossDomain.ray",
+        "ELU.SignedBlocks.words",
+        "ELU.SignedBlocks.standardize"
+      ],
+      "definitions": [
+        "ELU.CrossRay",
+        "ELU.SignedBlocks"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SignedBlockEvents.lean",
+      "source_sha256": "22992b68e6743b5bde37dd6964f2213889b0ec3b5ba20226546dac578d5e4da9",
+      "declarations": [
+        "ELU.SignedBlocks.covariances"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CrossSigns.lean",
+      "source_sha256": "c897b254ba6fb069158b44901c766eafa448c62d61c5b41795fcfbcebaf21613",
+      "declarations": [
+        "ELU.signCross_cov",
+        "ELU.CrossRay.sign",
+        "ELU.paired_single_psd",
+        "ELU.CrossRay.single",
+        "ELU.pairedEventCov_sign"
+      ],
+      "definitions": [
+        "ELU.signCross"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/EntrySigns.lean",
+      "source_sha256": "b7f968dd370759d13afcb0221cc8cb03801a39d1900a1809484eb991a9d4582b",
+      "declarations": [
+        "ELU.twoSign_sq",
+        "ELU.entrySign_orthogonal",
+        "ELU.CrossRay.signedBlocks",
+        "ELU.signedTwo_difference"
+      ],
+      "definitions": [
+        "ELU.twoSign",
+        "ELU.entrySign",
+        "ELU.signedTwo",
+        "ELU.crossPiece"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/IdentityInteraction.lean",
+      "source_sha256": "4835a728fea04f61be511f6b402e86cd9a48c6928a9fb3a14d2c0c4312c4f113",
+      "declarations": [
+        "ELU.pairedEventCov_signedTwo",
+        "ELU.identityInteraction_change"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -10226,6 +10414,35 @@
         "ELU/Probability/SharedTriple.lean"
       ],
       "result_card": "docs/results/P151-weighted-triple.md"
+    },
+    {
+      "id": "P152",
+      "title": "Finite changes of even tensor interactions",
+      "scope": "For orthogonal sign patterns, after subtracting a single-component contribution for every label, a finite tensor change retains the displacement size and two distinct component weights.",
+      "lean_files": [
+        "ELU/Analysis/WordInsertion.lean",
+        "ELU/Analysis/WordInsertionChange.lean",
+        "ELU/Analysis/InsertionInteraction.lean",
+        "ELU/Analysis/InsertionBound.lean",
+        "ELU/Analysis/SignedInsertion.lean",
+        "ELU/Analysis/SignedWordChange.lean",
+        "ELU/Analysis/SignedTensorChange.lean"
+      ],
+      "result_card": "docs/results/P152-signed-insertion.md"
+    },
+    {
+      "id": "P153",
+      "title": "Change of a Gaussian cross interaction at identity margins",
+      "scope": "Finite displacement of a row-sign invariant two-by-two paired Gaussian covariance after subtracting all four single-entry changes. The bound retains two distinct position weights.",
+      "lean_files": [
+        "ELU/Probability/SignedEventChange.lean",
+        "ELU/Probability/SignedBlocks.lean",
+        "ELU/Probability/SignedBlockEvents.lean",
+        "ELU/Probability/CrossSigns.lean",
+        "ELU/Probability/EntrySigns.lean",
+        "ELU/Probability/IdentityInteraction.lean"
+      ],
+      "result_card": "docs/results/P153-identity-interaction.md"
     }
   ]
 }
