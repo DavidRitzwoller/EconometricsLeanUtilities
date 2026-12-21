@@ -962,6 +962,28 @@ public import ELU.Probability.QuadraticArrayLaw
 
 public import ELU.Probability.ArrayTransformDecay
 
+public import ELU.Algebra.GramPairMatrix
+
+public import ELU.Algebra.GramPairTrace
+
+public import ELU.Probability.GramPairSymbol
+
+public import ELU.Probability.GramPairScale
+
+public import ELU.Probability.GramPairEnvelope
+
+public import ELU.Probability.GramPairTaylor
+
+public import ELU.Probability.FejerBox
+
+public import ELU.Probability.FejerCellTransform
+
+public import ELU.Probability.FejerFrequency
+
+public import ELU.Probability.CosineRectangle
+
+public import ELU.Probability.RectangleTest
+
 /-!
 # Econometrics Lean Utilities
 

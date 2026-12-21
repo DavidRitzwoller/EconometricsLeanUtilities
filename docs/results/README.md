@@ -162,6 +162,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Squared transforms and determinant bounds](P144-square-characteristic.md) | [Nonvanishing and modulus estimates](../../examples/SquareCharacteristic.lean) |
 | [Determinant changes and continuous inverse square roots](P145-determinant-slope.md) | [Two independent factors](../../examples/InverseSquareSlope.lean) |
 | [Taylor bounds for quadratic characteristic functions](P146-array-transform-taylor.md) | [Cancellation at a common reference point](../../examples/ArrayTransformTaylor.lean) |
+| [Joint Fourier remainder for two Gram entries](P147-gram-pair-taylor.md) | [Coincident first rows](../../examples/GramPairTaylor.lean) |
+| [Open-square comparisons by Fourier inversion](P148-rectangle-comparison.md) | [Comparing two laws](../../examples/FejerRectangle.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

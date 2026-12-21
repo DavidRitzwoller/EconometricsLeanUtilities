@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1934,
-  "definition_count": 385,
+  "authored_theorem_count": 1979,
+  "definition_count": 402,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -7805,6 +7805,189 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/GramPairMatrix.lean",
+      "source_sha256": "03ccbfc35e4f1aeaacaa5b5a7c2deacc9530d8e1bd856eaf4747b4506f00c3e2",
+      "declarations": [
+        "ELU.gramPairMatrix_hermitian",
+        "ELU.gramPairMatrix_bound",
+        "ELU.gramPairMatrix_value",
+        "ELU.gramPairMatrix_trace"
+      ],
+      "definitions": [
+        "ELU.gramPairMatrix"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/GramPairTrace.lean",
+      "source_sha256": "78a3b29ae82e8e014095e9caf6c87b28f8a045dac476b1f5058b9a892bce84b2",
+      "declarations": [
+        "ELU.GramPairGeometry.cross",
+        "ELU.GramPairGeometry.lower"
+      ],
+      "definitions": [
+        "ELU.GramPairGeometry"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramPairSymbol.lean",
+      "source_sha256": "b6aaa4fbfd1fcc12f48c3a4c8e663394f346b89f5d86706130c6b59a17a26e81",
+      "declarations": [
+        "ELU.gramDenominator_one",
+        "ELU.gramPairSymbol_lower",
+        "ELU.gramPairSymbol_decay",
+        "ELU.gramPairSymbol_bound"
+      ],
+      "definitions": [
+        "ELU.gramPairSymbol",
+        "ELU.gramFrequency",
+        "ELU.gramDenominator"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramPairScale.lean",
+      "source_sha256": "83744b32f2106c5f5869461bbdce876611b25eeef6350dcecccafa50a1716b55",
+      "declarations": [
+        "ELU.gramPair_scale",
+        "ELU.gramPairSymbol_scale",
+        "ELU.gramPair_scale_sq",
+        "ELU.gramFrequencyScale_pos",
+        "ELU.gramFrequencyScale_lower",
+        "ELU.gramFrequency_le"
+      ],
+      "definitions": [
+        "ELU.gramFrequencyScale"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramPairEnvelope.lean",
+      "source_sha256": "f0f0493c7da4fe94c668c0d47be99c918522406281875a03ec5aaa8544c037fc",
+      "declarations": [
+        "ELU.gramPairConstant_nonneg",
+        "ELU.gramDenominator_prod",
+        "ELU.gramPair_envelope"
+      ],
+      "definitions": [
+        "ELU.gramPairConstant"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramPairTaylor.lean",
+      "source_sha256": "b636458b8315f13fd34d2ae564e06956f4c823bbfcc5457da4d21ca76a5fc7e9",
+      "declarations": [
+        "ELU.GramReference.geometry",
+        "ELU.gramPair_taylor"
+      ],
+      "definitions": [
+        "ELU.GramReference"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FejerBox.lean",
+      "source_sha256": "ad962395151adab1b49a7d660464d5fd2a4eb05257878ffad9ed917029f532c5",
+      "declarations": [
+        "ELU.measurable_fejerCell",
+        "ELU.abs_fejerCell_le",
+        "ELU.quadratic_cutoff_pos",
+        "ELU.quadratic_cutoff_neg",
+        "ELU.tendsto_fejerCell"
+      ],
+      "definitions": [
+        "ELU.fejerCell"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FejerCellTransform.lean",
+      "source_sha256": "42f2425ed98f4367ff2d2f026c125cfed56c33f961e9bbfc45d307762567a400",
+      "declarations": [
+        "ELU.measurable_fejerWeight",
+        "ELU.fejerCell_integral",
+        "ELU.abs_fejerWeight"
+      ],
+      "definitions": [
+        "ELU.fejerWeight"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FejerFrequency.lean",
+      "source_sha256": "da10dafdd85dd3a20a98577bcd30cf94bc2a001ac34bf5e379d6c96ec75e4325",
+      "declarations": [
+        "ELU.fejerRatio_nonneg",
+        "ELU.rectangleCost_nonneg",
+        "ELU.fejerUnit_ae",
+        "ELU.fejerRectangle_integrable",
+        "ELU.fejerRectangle_le"
+      ],
+      "definitions": [
+        "ELU.fejerUnit",
+        "ELU.fejerRectangle",
+        "ELU.fejerRatio",
+        "ELU.rectangleCost"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CosineRectangle.lean",
+      "source_sha256": "097d1291dd6c675296bdc9635627fa76b6c661520fb3f71dd39e25abd95be1b7",
+      "declarations": [
+        "ELU.abs_cos_mul_le_one",
+        "ELU.abs_cosinePair_le",
+        "ELU.measurable_cosinePair",
+        "ELU.fejerRectangle_cosinePair",
+        "ELU.tendsto_fejerRectangle_cosinePair"
+      ],
+      "definitions": [
+        "ELU.cosinePair",
+        "ELU.openSquareProb"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/RectangleTest.lean",
+      "source_sha256": "f8b500d6c8152848daa5633dda89e08f560cc7bbbbc39c094e303effbd61f905",
+      "declarations": [
+        "ELU.rectangleTest_cosinePair",
+        "ELU.fejerRectangle_sub",
+        "ELU.RectangleTest.sub",
+        "ELU.fejerRectangle_mul",
+        "ELU.rectangle_aux_bound",
+        "ELU.rectangle_comparison"
+      ],
+      "definitions": [
+        "ELU.RectangleTest"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -9741,6 +9924,33 @@
         "ELU/Probability/ArrayTransformDecay.lean"
       ],
       "result_card": "docs/results/P146-array-transform-taylor.md"
+    },
+    {
+      "id": "P147",
+      "title": "Joint Fourier remainder for two Gram entries",
+      "scope": "A first-order comparison of two Gaussian product sums around a possibly singular reference with an integrable frequency bound.",
+      "lean_files": [
+        "ELU/Algebra/GramPairMatrix.lean",
+        "ELU/Algebra/GramPairTrace.lean",
+        "ELU/Probability/GramPairSymbol.lean",
+        "ELU/Probability/GramPairScale.lean",
+        "ELU/Probability/GramPairEnvelope.lean",
+        "ELU/Probability/GramPairTaylor.lean"
+      ],
+      "result_card": "docs/results/P147-gram-pair-taylor.md"
+    },
+    {
+      "id": "P148",
+      "title": "Open-square comparisons by Fourier inversion",
+      "scope": "A common first-order term for signed changes of joint probabilities from product-integrable cosine transform bounds, including atoms at the threshold.",
+      "lean_files": [
+        "ELU/Probability/FejerBox.lean",
+        "ELU/Probability/FejerCellTransform.lean",
+        "ELU/Probability/FejerFrequency.lean",
+        "ELU/Probability/CosineRectangle.lean",
+        "ELU/Probability/RectangleTest.lean"
+      ],
+      "result_card": "docs/results/P148-rectangle-comparison.md"
     }
   ]
 }
