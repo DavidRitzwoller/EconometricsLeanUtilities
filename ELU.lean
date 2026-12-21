@@ -650,6 +650,14 @@ public import ELU.Algebra.QuadInteraction
 
 public import ELU.Algebra.InteractionAverage
 
+public import ELU.Literature.TwoPriors.Statement
+
+public import ELU.Literature.TwoPriors.Theorem
+
+public import ELU.Probability.RelativeRMSE
+
+public import ELU.Probability.TwoPriorRisk
+
 /-!
 # Econometrics Lean Utilities
 

@@ -97,6 +97,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Homogeneous Gaussian coefficients](P83-gaussian-coefficients.md) | [Tilt and reflected tilt](../../examples/GaussianCoefficients.lean) |
 | [Finite Gaussian chaos transfer](L9-janson.md) | [Identical vectors](../../examples/Janson.lean) |
 | [Even Gaussian covariance contraction](L10-veraar.md) | [A symmetrized tilt](../../examples/Veraar.lean) |
+| [Two fuzzy hypotheses in total variation](L11-two-priors.md) | [Identical data laws at separated parameters](../../examples/TwoPriors.lean) |
 | [Contraction of even Gaussian row events](P84-gaussian-row-events.md) | [A diagonal pair on independent rows](../../examples/GramCovarianceContraction.lean) |
 | [Sparse triple sums with repeated labels](P85-sparse-triple.md) | [Triples with a coincident label](../../examples/SparseTriple.lean) |
 | [Gaussian event derivatives in diagonal coordinates](P86-diagonal-covariance.md) | [Thresholds with one shared coordinate](../../examples/DiagonalCovariance.lean) |
@@ -111,6 +112,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Gaussian marginal estimates in covariance units](P95-marginal-endpoints.md) | [Unit variances](../../examples/SingleMarginChange.lean) |
 | [Cross weights and sparse completions of ordered pairs](P96-sparse-cross-sums.md) | [Restriction after cancellation](../../examples/SparseCrossRate.lean) |
 | [Interaction sums for a two by two cross block](P97-cross-interaction.md) | [Entrywise perturbation](../../examples/InteractionAverage.lean) |
+| [Relative minimax risk and testing](P98-relative-rmse.md) | [Indistinguishable positive targets](../../examples/TwoPriorRisk.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1394,
-  "definition_count": 269,
+  "authored_theorem_count": 1404,
+  "definition_count": 273,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -5515,6 +5515,61 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Literature/TwoPriors/Statement.lean",
+      "source_sha256": "7faa452607e610a6b9309b43d23bbfbe29e147e8b4333b054e4bcccc7a718ad3",
+      "declarations": [],
+      "definitions": [
+        "ELU.testingError",
+        "ELU.TwoPriorLower"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/TwoPriors/Theorem.lean",
+      "source_sha256": "55704f82316902cc83799184d05df272c310ddaee4782f13e3401ef98e88d3c5",
+      "declarations": [
+        "ELU.le_testingError",
+        "ELU.prior_event_integrable",
+        "ELU.prior_test_error",
+        "ELU.twoPriorLower",
+        "ELU.minimax_testing"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/RelativeRMSE.lean",
+      "source_sha256": "853f70320f51472b3328580d1fe69339bc45f56e4a31aab39c12924044c71158",
+      "declarations": [
+        "ELU.relativeRMSE_eq",
+        "ELU.relativeRMSE_lower",
+        "ELU.minimaxRMSE_mono"
+      ],
+      "definitions": [
+        "ELU.relativeRMSE",
+        "ELU.minimaxRMSE"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/TwoPriorRisk.lean",
+      "source_sha256": "df7f9100425d0e7b1616de3ef140b4eba30a7ac3b00832f250ff83445f7d74aa",
+      "declarations": [
+        "ELU.relativeRMSE_of_testing",
+        "ELU.minimaxRMSE_twoPrior"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -6865,6 +6920,37 @@
         "ELU/Algebra/InteractionAverage.lean"
       ],
       "result_card": "docs/results/P97-cross-interaction.md"
+    },
+    {
+      "id": "L11",
+      "title": "Two fuzzy hypotheses in total variation",
+      "scope": "Worst probability of error at a fixed positive separation for two priors, with total variation bounded event by event.",
+      "lean_files": [
+        "ELU/Literature/TwoPriors/Statement.lean",
+        "ELU/Literature/TwoPriors/Theorem.lean"
+      ],
+      "result_card": "docs/results/L11-two-priors.md",
+      "literature": {
+        "source": "A. B. Tsybakov (2009), Introduction to Nonparametric Estimation",
+        "url": "https://doi.org/10.1007/978-0-387-79052-7",
+        "locator": "Section 2.7.4, pp. 126–128, Theorem 2.15(i), equation (2.102)",
+        "specialization": "Worst probability of error at a fixed positive separation for two priors, with total variation bounded event by event.",
+        "target": "ELU.TwoPriorLower",
+        "example": "examples/TwoPriors.lean",
+        "proof_status": "closed",
+        "proof_endpoint": "ELU.twoPriorLower",
+        "review": "pending"
+      }
+    },
+    {
+      "id": "P98",
+      "title": "Relative minimax risk and testing",
+      "scope": "Extended relative root mean square risk, projection to submodels and the two-prior lower bound for all measurable estimators.",
+      "lean_files": [
+        "ELU/Probability/RelativeRMSE.lean",
+        "ELU/Probability/TwoPriorRisk.lean"
+      ],
+      "result_card": "docs/results/P98-relative-rmse.md"
     }
   ]
 }
