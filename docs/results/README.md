@@ -155,6 +155,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Lower bound for the variance after centering a selection matrix](P138-selection-energy.md) | [Selections on disjoint pairs](../../examples/SelectionEnergy.lean) |
 | [Joint tails of two Gaussian Gram entries sharing a row](P139-shared-gram.md) | [Three independent rows and equal weights](../../examples/SharedGram.lean) |
 | [Conditional covariance of changes in weighted selections](P140-conditional-crossing.md) | [Covariance bound from either crossing probability](../../examples/ConditionalCrossing.lean) |
+| [Selection changes after row transformations](P141-projected-gram-tail.md) | [A bound for the transformed entry](../../examples/ProjectedGramTail.lean) |
+| [Local covariance bounds for regression](P142-residual-load.md) | [A lower bound on fitted variance](../../examples/ResidualLoad.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

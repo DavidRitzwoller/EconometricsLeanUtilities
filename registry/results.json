@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1857,
-  "definition_count": 362,
+  "authored_theorem_count": 1878,
+  "definition_count": 368,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -7431,6 +7431,117 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticLevelTail.lean",
+      "source_sha256": "2fd57b667454bacd613a35fbceac46dcbc09e09137b98d11bcb5d0fa0ffbb2bf",
+      "declarations": [
+        "ELU.LocalQuadraticMGF.level_tail",
+        "ELU.localQuadraticMGF_weighted"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/WeightedProductTail.lean",
+      "source_sha256": "15ad207bed9a76eff46337e0594b37b74c21110c7dc5760e7e44f2aca73094f7",
+      "declarations": [
+        "ELU.gaussianProduct_weighted_tail",
+        "ELU.gaussianGram_bound"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramEntryTail.lean",
+      "source_sha256": "e134ecb857de9392dfed7fc965a58f749f8b5df3e079e8d50fe48e1aa8589648",
+      "declarations": [
+        "ELU.GaussianArray.weighted_product_tail",
+        "ELU.GaussianArray.gram_entry_tail"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CrossGramTail.lean",
+      "source_sha256": "a47fd5654fdd6e5bd754b78751c3c66173a81101790d9228837409c746a60fb2",
+      "declarations": [
+        "ELU.GaussianArray.crossGram_tail",
+        "ELU.mixRows_one",
+        "ELU.rowGram_sub_mix"
+      ],
+      "definitions": [
+        "ELU.crossGram"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ProjectedGramTail.lean",
+      "source_sha256": "6aa2ce0636b75f893f7fb4dd14599e66b9ba9bc009973bf00744c0547ffe3d17",
+      "declarations": [
+        "ELU.GaussianArray.gram_change_tail",
+        "ELU.GaussianArray.gram_change_selection"
+      ],
+      "definitions": [
+        "ELU.gramWidth",
+        "ELU.GramChange"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ResidualLoad.lean",
+      "source_sha256": "0e736a116864ff9617fc66ec7176cc27d813833413d07ec409ce2d64c718034c",
+      "declarations": [
+        "ELU.residualLoad_nonneg",
+        "ELU.removedRows_apply",
+        "ELU.removedRows_sq",
+        "ELU.removedRows_mixed"
+      ],
+      "definitions": [
+        "ELU.residualLoad",
+        "ELU.removedRows"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/RemovedCovariance.lean",
+      "source_sha256": "ba2e5e96e43f09470c1a5a35f64f1f8a73aa7690e20c87ee69fcd9a7b3d5b1a5",
+      "declarations": [
+        "ELU.removedRows_diagonal",
+        "ELU.residual_removalBound",
+        "ELU.RemovalBound.mixed",
+        "ELU.RemovalBound.fitted",
+        "ELU.RemovalBound.gramChange"
+      ],
+      "definitions": [
+        "ELU.RemovalBound"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ResidualLoadMoment.lean",
+      "source_sha256": "b9d42e9b2dad4fb1c9bc5362f64d8f17ea4c286d80a5b4a5b64239f3c2145450",
+      "declarations": [
+        "ELU.GaussianVector.residualLoad_moment"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -9274,6 +9385,30 @@
         "ELU/Probability/ConditionalCrossing.lean"
       ],
       "result_card": "docs/results/P140-conditional-crossing.md"
+    },
+    {
+      "id": "P141",
+      "title": "Selection changes after row transformations",
+      "scope": "Exponential tails for weighted Gaussian products, Gram entries and selection changes under a linear transformation of rows.",
+      "lean_files": [
+        "ELU/Probability/QuadraticLevelTail.lean",
+        "ELU/Probability/WeightedProductTail.lean",
+        "ELU/Probability/GramEntryTail.lean",
+        "ELU/Probability/CrossGramTail.lean",
+        "ELU/Probability/ProjectedGramTail.lean"
+      ],
+      "result_card": "docs/results/P141-projected-gram-tail.md"
+    },
+    {
+      "id": "P142",
+      "title": "Local covariance bounds for regression",
+      "scope": "Entrywise mixed and fitted covariance bounds and all even moment norms of the controlling quantity for a Gaussian regressor.",
+      "lean_files": [
+        "ELU/Probability/ResidualLoad.lean",
+        "ELU/Probability/RemovedCovariance.lean",
+        "ELU/Probability/ResidualLoadMoment.lean"
+      ],
+      "result_card": "docs/results/P142-residual-load.md"
     }
   ]
 }

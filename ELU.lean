@@ -910,6 +910,22 @@ public import ELU.Probability.EventDifference
 
 public import ELU.Probability.ConditionalCrossing
 
+public import ELU.Probability.QuadraticLevelTail
+
+public import ELU.Probability.WeightedProductTail
+
+public import ELU.Probability.GramEntryTail
+
+public import ELU.Probability.CrossGramTail
+
+public import ELU.Probability.ProjectedGramTail
+
+public import ELU.Probability.ResidualLoad
+
+public import ELU.Probability.RemovedCovariance
+
+public import ELU.Probability.ResidualLoadMoment
+
 /-!
 # Econometrics Lean Utilities
 
