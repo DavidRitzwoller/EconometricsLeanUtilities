@@ -181,6 +181,9 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Gaussian interquartile fit](P163-gaussian-iqr.md) | [Ties at a jump](../../examples/GaussianIQR.lean) |
 | [Empirical CDF transfer by mean square error](P164-empirical-transfer.md) | [A transferred Gaussian fit](../../examples/EmpiricalTransfer.lean) |
 | [Empirical distributions of sparsely dependent pairs](P165-sparse-empirical-cdf.md) | [Independent rows](../../examples/GaussianEmpiricalCDF.lean) |
+| [Frobenius error of a projection](P166-frobenius-projection.md) | [Two removed directions](../../examples/ResidualComplement.lean) |
+| [Gaussian Gram matrix second moment](P167-gram-second-moment.md) | [Identity covariances](../../examples/GramSecondMoment.lean) |
+| [Independent random Gram projection](P168-independent-gram-projection.md) | [Random centered regressor](../../examples/IndependentGramProjection.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

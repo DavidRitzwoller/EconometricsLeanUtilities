@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 2230,
-  "definition_count": 476,
+  "authored_theorem_count": 2260,
+  "definition_count": 479,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -9079,6 +9079,132 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/AbsoluteRowBound.lean",
+      "source_sha256": "87995c161bda929b212be9bc044d52d4b0e77ec5dacbc3dab4682a226c6d8c2f",
+      "declarations": [
+        "ELU.quadratic_le_of_row_sum",
+        "ELU.euclideanBound_of_psd_row_sum"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/FrobeniusProjection.lean",
+      "source_sha256": "7f7bcf91cf5fe274f4e77189a57c1a7ba14b7e295abe974a082eac8610f9b69b",
+      "declarations": [
+        "ELU.mul_row_sq_eq_congruence",
+        "ELU.EuclideanBound.congruence_row",
+        "ELU.euclideanBound_of_projection",
+        "ELU.sum_sq_congruence_sub"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/ResidualComplement.lean",
+      "source_sha256": "5a22faf78a428e0aacd7c49c8eaf251482533583d420addd4c5e97ff94fb264a",
+      "declarations": [
+        "ELU.residualComplement_apply",
+        "ELU.residualComplement_transpose",
+        "ELU.residualComplement_sq",
+        "ELU.residualComplement_bound",
+        "ELU.residualComplement_sum_sq"
+      ],
+      "definitions": [
+        "ELU.residualComplement"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramSecondMoment.lean",
+      "source_sha256": "f2f93fd0264558f41479027459ce677e4aa90f5897f9002c189c0e3a6324b458",
+      "declarations": [
+        "ELU.GaussianArray.rowGram_memLp",
+        "ELU.GaussianArray.rowGram_cov",
+        "ELU.GaussianArray.rowGram_product",
+        "ELU.GaussianArray.rowGram_second_moment"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramCongruence.lean",
+      "source_sha256": "a8af87eedeccf5e2e8b736cbbb0d3cc299ab2f32a368e41e25328703dfcca769",
+      "declarations": [
+        "ELU.rowGram_transpose",
+        "ELU.rowGram_congruence",
+        "ELU.GaussianArray.integral_rowGram_row_sq"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramProjection.lean",
+      "source_sha256": "3ac92c2c09f7756e8fc86bd8f7acdc04078811f8e4945b797d95d1f67ba83f12",
+      "declarations": [
+        "ELU.gramProjectionError_nonneg",
+        "ELU.GaussianArray.integrable_gramProjectionError",
+        "ELU.GaussianArray.integrable_rowGram_row_sq",
+        "ELU.GaussianArray.integral_rowGram_sq_le",
+        "ELU.GaussianArray.integral_gramProjectionError_le"
+      ],
+      "definitions": [
+        "ELU.gramProjectionError"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/IndependentNonnegative.lean",
+      "source_sha256": "80bf8dfcf7e1e82b6532d7be837f90f2b0d54539fd256285a6542ec9b4d744a9",
+      "declarations": [
+        "ELU.indep_nonneg_integral_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/IndependentGramProjection.lean",
+      "source_sha256": "453552186f3dcf4a46e60bb0e20336d5ae146d78759c2211a9e554b9469f25bd",
+      "declarations": [
+        "ELU.empiricalMSE_meanRowGram",
+        "ELU.measurable_gramProjectionError",
+        "ELU.GaussianArray.empiricalMSE_projection"
+      ],
+      "definitions": [
+        "ELU.meanRowGram"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramProjectionRate.lean",
+      "source_sha256": "7dd72e00527e60f97e0d4516a41d4f666b2a0b64754dfa062bc40516383f9a7b",
+      "declarations": [
+        "ELU.trace_sq_le_card_mul",
+        "ELU.gramProjection_rate_bound",
+        "ELU.GaussianArray.empiricalMSE_projection_rate"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -11250,6 +11376,39 @@
         "ELU/Probability/GaussianEmpiricalCDF.lean"
       ],
       "result_card": "docs/results/P165-sparse-empirical-cdf.md"
+    },
+    {
+      "id": "P166",
+      "title": "Frobenius error of a projection",
+      "scope": "Bound the Frobenius change under congruence by a projection complement and compute the exact squared size of the directions removed by centered regression.",
+      "lean_files": [
+        "ELU/Algebra/AbsoluteRowBound.lean",
+        "ELU/Algebra/FrobeniusProjection.lean",
+        "ELU/Algebra/ResidualComplement.lean"
+      ],
+      "result_card": "docs/results/P166-frobenius-projection.md"
+    },
+    {
+      "id": "P167",
+      "title": "Gaussian Gram matrix second moment",
+      "scope": "Wick expansion of the matrix second moment and a Frobenius error estimate for fixed projections of Gaussian arrays with separable covariance.",
+      "lean_files": [
+        "ELU/Probability/GramSecondMoment.lean",
+        "ELU/Probability/GramCongruence.lean",
+        "ELU/Probability/GramProjection.lean"
+      ],
+      "result_card": "docs/results/P167-gram-second-moment.md"
+    },
+    {
+      "id": "P168",
+      "title": "Independent random Gram projection",
+      "scope": "Integrate nonnegative losses over independent arguments. Apply to the empirical squared distance between normalized Gaussian Gram matrices.",
+      "lean_files": [
+        "ELU/Probability/IndependentNonnegative.lean",
+        "ELU/Probability/IndependentGramProjection.lean",
+        "ELU/Probability/GramProjectionRate.lean"
+      ],
+      "result_card": "docs/results/P168-independent-gram-projection.md"
     }
   ]
 }

@@ -1128,6 +1128,24 @@ public import ELU.Probability.SparseEmpiricalCDF
 
 public import ELU.Probability.GaussianEmpiricalCDF
 
+public import ELU.Algebra.AbsoluteRowBound
+
+public import ELU.Algebra.FrobeniusProjection
+
+public import ELU.Algebra.ResidualComplement
+
+public import ELU.Probability.GramSecondMoment
+
+public import ELU.Probability.GramCongruence
+
+public import ELU.Probability.GramProjection
+
+public import ELU.Probability.IndependentNonnegative
+
+public import ELU.Probability.IndependentGramProjection
+
+public import ELU.Probability.GramProjectionRate
+
 /-!
 # Econometrics Lean Utilities
 
