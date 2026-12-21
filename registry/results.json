@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 675,
-  "definition_count": 134,
+  "authored_theorem_count": 705,
+  "definition_count": 139,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -2704,6 +2704,145 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianVector.lean",
+      "source_sha256": "0f6cb364d423ec0226df4802d32151061e6c9ba88329b47230ae0cd377d18aab",
+      "declarations": [
+        "ELU.GaussianArray.column",
+        "ELU.GaussianVector.single_column",
+        "ELU.GaussianVector.mulVec",
+        "ELU.GaussianVector.variance",
+        "ELU.gaussianVector_pi",
+        "ELU.GaussianVector.linear_map",
+        "ELU.GaussianVector.identDistrib"
+      ],
+      "definitions": [
+        "ELU.GaussianVector"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/ReflectionMatrix.lean",
+      "source_sha256": "62249cbc8adf148cc9a3b323daf4873e9b43ceb8980572bdb5eae17cde9352c9",
+      "declarations": [
+        "ELU.reflectionMatrix_mulVec",
+        "ELU.reflectionMatrix_transpose",
+        "ELU.reflectionMatrix_sq",
+        "ELU.reflectionMatrix_norm",
+        "ELU.reflectionMatrix_dot",
+        "ELU.reflectionMatrix_congruence",
+        "ELU.projected_dot_eq"
+      ],
+      "definitions": [
+        "ELU.reflectionMatrix"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/UnitDirection.lean",
+      "source_sha256": "49223522d547d058c087ca8bbfa964c7e443ec18c352a12caab405a84925dc9c",
+      "declarations": [
+        "ELU.measurable_unitDirection",
+        "ELU.unitDirection_sq",
+        "ELU.unitDirection_reflect",
+        "ELU.allMoments_of_unit"
+      ],
+      "definitions": [
+        "ELU.unitDirection"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ProjectionDirection.lean",
+      "source_sha256": "69bfb9df7612fec2f515776e8089bdda4a55ec83d960d900e71414fc76303e85",
+      "declarations": [
+        "ELU.GaussianVector.ae_ne_zero",
+        "ELU.GaussianVector.ae_project",
+        "ELU.GaussianVector.direction"
+      ],
+      "definitions": [
+        "ELU.ProjectionDirection"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/QuadraticDerivative.lean",
+      "source_sha256": "2ff7496fcdb2970d516f774bd525fdb636e54d567f95925af0ced52e9dcc1b4e",
+      "declarations": [
+        "ELU.hasDerivAt_mulVec_coordinate",
+        "ELU.hasDerivAt_quadratic_coordinate"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PowerMomentDerivative.lean",
+      "source_sha256": "f25ac8b1b4d469e9477983b0574a987668cb0bc047d76d3302065e706dee9a06",
+      "declarations": [
+        "ELU.allMoments_dotProduct",
+        "ELU.hasDerivAt_power_moment",
+        "ELU.hasDerivAt_dot_moment"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/MuirheadDirection/Statement.lean",
+      "source_sha256": "5ab8cd621e09d7c1570f7534071cc7c29a2d03da40a1b42934d9b38f22c7738c",
+      "declarations": [],
+      "definitions": [
+        "ELU.GaussianDirectionMoments"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/MuirheadDirection/Reflection.lean",
+      "source_sha256": "afc41a166b1162a2fc8f495b9836737849c6f4aa5477fc1416e70274c883c357",
+      "declarations": [
+        "ELU.ProjectionDirection.mixed"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/MuirheadDirection/Recursion.lean",
+      "source_sha256": "85142e2e7886ed961c93a2b70162264c1768a8bbc3fc030c41681175a2fe12d8",
+      "declarations": [
+        "ELU.ProjectionDirection.coordinate",
+        "ELU.ProjectionDirection.recursion"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/MuirheadDirection/Theorem.lean",
+      "source_sha256": "5aea4bf6cf8991fe5656a5354860d0c4d71d8479b1900e13b5a30110c30fbd6d",
+      "declarations": [
+        "ELU.muirhead_direction_moments"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -3363,6 +3502,59 @@
         "ELU/Probability/CovarianceEntries.lean"
       ],
       "result_card": "docs/results/P46-covariance-entries.md"
+    },
+    {
+      "id": "P47",
+      "title": "Centered Gaussian vectors",
+      "scope": "Finite linear images, scalar laws and equality in law for equal covariance matrices.",
+      "lean_files": [
+        "ELU/Probability/GaussianVector.lean"
+      ],
+      "result_card": "docs/results/P47-gaussian-vector.md"
+    },
+    {
+      "id": "P48",
+      "title": "Gaussian directions on a subspace",
+      "scope": "Support, normalization and reflection invariance for orthogonal projector covariances of positive trace.",
+      "lean_files": [
+        "ELU/Algebra/ReflectionMatrix.lean",
+        "ELU/Probability/UnitDirection.lean",
+        "ELU/Probability/ProjectionDirection.lean"
+      ],
+      "result_card": "docs/results/P48-projection-direction.md"
+    },
+    {
+      "id": "P49",
+      "title": "Coordinate derivatives of quadratics and power moments",
+      "scope": "Coordinate derivatives of real quadratic forms and integrals of weighted powers of linear forms under finite moment assumptions.",
+      "lean_files": [
+        "ELU/Analysis/QuadraticDerivative.lean",
+        "ELU/Probability/PowerMomentDerivative.lean"
+      ],
+      "result_card": "docs/results/P49-power-moment-derivative.md"
+    },
+    {
+      "id": "L6",
+      "title": "Muirhead direction moments",
+      "scope": "Rank-one even moment product for the direction of a Gaussian with orthogonal projector covariance of positive trace.",
+      "lean_files": [
+        "ELU/Literature/MuirheadDirection/Statement.lean",
+        "ELU/Literature/MuirheadDirection/Reflection.lean",
+        "ELU/Literature/MuirheadDirection/Recursion.lean",
+        "ELU/Literature/MuirheadDirection/Theorem.lean"
+      ],
+      "result_card": "docs/results/L6-muirhead-direction.md",
+      "literature": {
+        "source": "Robb J. Muirhead (1982), Aspects of Multivariate Statistical Theory",
+        "url": "https://doi.org/10.1002/9780470316559",
+        "locator": "pp. 38–39, Theorems 1.5.6 and 1.5.7(ii).",
+        "specialization": "Even moments of a linear functional of a normalized standard Gaussian on a subspace. Rank one in Theorem 1.5.7(ii).",
+        "target": "ELU.GaussianDirectionMoments",
+        "example": "examples/MuirheadDirection.lean",
+        "proof_status": "closed",
+        "proof_endpoint": "ELU.muirhead_direction_moments",
+        "review": "pending"
+      }
     }
   ]
 }

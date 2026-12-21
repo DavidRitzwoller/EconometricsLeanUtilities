@@ -274,6 +274,26 @@ public import ELU.Probability.GaussianGramApproximation
 
 public import ELU.Probability.CovarianceEntries
 
+public import ELU.Probability.GaussianVector
+
+public import ELU.Algebra.ReflectionMatrix
+
+public import ELU.Probability.UnitDirection
+
+public import ELU.Probability.ProjectionDirection
+
+public import ELU.Analysis.QuadraticDerivative
+
+public import ELU.Probability.PowerMomentDerivative
+
+public import ELU.Literature.MuirheadDirection.Statement
+
+public import ELU.Literature.MuirheadDirection.Reflection
+
+public import ELU.Literature.MuirheadDirection.Recursion
+
+public import ELU.Literature.MuirheadDirection.Theorem
+
 /-!
 # Econometrics Lean Utilities
 
