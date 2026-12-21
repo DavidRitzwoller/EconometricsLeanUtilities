@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1618,
+  "authored_theorem_count": 1626,
   "definition_count": 332,
   "modules": [
     {
@@ -6419,6 +6419,34 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianMiss.lean",
+      "source_sha256": "38c8bf603d40c8fec39af6026feecaa959f4dc71e7df1620bc527c9416aec48d",
+      "declarations": [
+        "ELU.gaussianReal_centered_tail",
+        "ELU.gaussianReal_miss_eq",
+        "ELU.gaussianReal_miss",
+        "ELU.gaussianReal_miss_mass",
+        "ELU.gaussianReal_log_tail"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/LogInverseComparison.lean",
+      "source_sha256": "abeef258a8018806b45f333286b53bafd9a9d1ba0e63de410a2d19171e0d9e98",
+      "declarations": [
+        "ELU.sq_log_inv_le",
+        "ELU.log_inv_le_two_log",
+        "ELU.tendsto_sq_log_inv_of_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -7998,6 +8026,24 @@
         "ELU/Probability/MatchingConvergence.lean"
       ],
       "result_card": "docs/results/P116-matching-convergence.md"
+    },
+    {
+      "id": "P117",
+      "title": "Gaussian false negatives and logarithmic thresholds",
+      "scope": "Explicit exponential, weighted and power bounds for two-sided Gaussian tests.",
+      "lean_files": [
+        "ELU/Probability/GaussianMiss.lean"
+      ],
+      "result_card": "docs/results/P117-gaussian-miss.md"
+    },
+    {
+      "id": "P118",
+      "title": "Logarithms of inverse scales",
+      "scope": "Upper and lower envelope comparisons for a scale times a logarithm and a corresponding convergence principle.",
+      "lean_files": [
+        "ELU/Analysis/LogInverseComparison.lean"
+      ],
+      "result_card": "docs/results/P118-log-inverse-comparison.md"
     }
   ]
 }

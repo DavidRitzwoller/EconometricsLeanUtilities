@@ -766,6 +766,10 @@ public import ELU.Probability.MatchingAmplitude
 
 public import ELU.Probability.MatchingConvergence
 
+public import ELU.Probability.GaussianMiss
+
+public import ELU.Analysis.LogInverseComparison
+
 /-!
 # Econometrics Lean Utilities
 

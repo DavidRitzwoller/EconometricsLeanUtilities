@@ -131,6 +131,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Minimax relative error for matching covariances](P114-matching-minimax.md) | [Any estimator after deletion](../../examples/MatchingMinimax.lean) |
 | [Logarithmic integer orders](P115-logarithmic-order.md) | [Two remainders at one order](../../examples/LogarithmicOrder.lean) |
 | [Convergence of the matching experiment comparison](P116-matching-convergence.md) | [Even and odd ambient sizes](../../examples/MatchingConvergence.lean) |
+| [Gaussian false negatives and logarithmic thresholds](P117-gaussian-miss.md) | [Unit and unknown signals](../../examples/GaussianMiss.lean) |
+| [Logarithms of inverse scales](P118-log-inverse-comparison.md) | [Reciprocal dimension](../../examples/LogInverseComparison.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 
