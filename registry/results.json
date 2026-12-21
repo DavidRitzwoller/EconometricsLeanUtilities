@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1171,
-  "definition_count": 230,
+  "authored_theorem_count": 1246,
+  "definition_count": 243,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -4751,6 +4751,241 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Analysis/MatrixBoundSum.lean",
+      "source_sha256": "f62798c8dec85cd060cf79cbc5c59cda41e2395b1e4efda4a5fe0100deb0077b",
+      "declarations": [
+        "ELU.euclideanBound_of_norm",
+        "ELU.coordinateOperator_add",
+        "ELU.coordinateOperator_sub",
+        "ELU.coordinateOperator_sum",
+        "ELU.EuclideanBound.add",
+        "ELU.EuclideanBound.sub",
+        "ELU.EuclideanBound.sum",
+        "ELU.EuclideanBound.smul"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/WordPrepend.lean",
+      "source_sha256": "d2531c4844a081f0a653e63dc80feb559ba37fbb57dd6332400665f81f2b3aff",
+      "declarations": [
+        "ELU.wordPower_succ",
+        "ELU.wordPrepend_sub",
+        "ELU.wordPrepend_sum",
+        "ELU.wordPower_sub_succ",
+        "ELU.wordPrepend_mulVec",
+        "ELU.EuclideanBound.prepend",
+        "ELU.EuclideanBound.wordPower"
+      ],
+      "definitions": [
+        "ELU.wordPrepend",
+        "ELU.wordPower"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/WordDifference.lean",
+      "source_sha256": "baf181228b89c3125d17770a4d4803aba980c5d786e983a6c3734fde400ce563",
+      "declarations": [
+        "ELU.wordPower_change",
+        "ELU.degree_geometric_bound",
+        "ELU.wordPower_change_two",
+        "ELU.wordPower_uniform_change"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/WordInteraction.lean",
+      "source_sha256": "72e3e157f30c71b436504f62ef67c1dc5935b63e59bf60b86d3f7a70c7f60ab2",
+      "declarations": [
+        "ELU.wordPower_interaction_eq",
+        "ELU.EuclideanBound.omit_component",
+        "ELU.wordPower_interaction",
+        "ELU.wordPower_uniform_interaction"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/TensorDifference.lean",
+      "source_sha256": "5538526b03d9da7e206e07dbfc7639e427ef75caa0fdbe552ef5652a918707a0",
+      "declarations": [
+        "ELU.tensorTransfer_change",
+        "ELU.tensorTransfer_interaction"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianEventTransfer.lean",
+      "source_sha256": "a04f696a9c5a325b648430288f5a354a061ccebb742f45b55e178d771cf12732",
+      "declarations": [
+        "ELU.eventTensor_norm",
+        "ELU.eventTensor_low",
+        "ELU.StandardCoupling.eventTransfer_eq",
+        "ELU.eventTensor_inner_le",
+        "ELU.eventTransfer_change",
+        "ELU.eventTransfer_interaction"
+      ],
+      "definitions": [
+        "ELU.eventTensor",
+        "ELU.eventTransfer"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/PairedCovariance.lean",
+      "source_sha256": "ec1e8e49482f3147a0179f55211b47aac22ea1ca81248614e7c59812ad92d5c4",
+      "declarations": [
+        "ELU.pairedCov_hermitian",
+        "ELU.whitening_exists",
+        "ELU.Whitening.factor_cov",
+        "ELU.standardCross_sub",
+        "ELU.standardCross_sum",
+        "ELU.standardCross_smul",
+        "ELU.standardCross_bound"
+      ],
+      "definitions": [
+        "ELU.pairedCov",
+        "ELU.Whitening",
+        "ELU.standardCross"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/SpectralLower.lean",
+      "source_sha256": "279e61363d940c73c65b2b5dac87cb871892b67381bba8f9b2c8cf91c74b0f28",
+      "declarations": [
+        "ELU.SpectralLower.posDef",
+        "ELU.SpectralLower.mono",
+        "ELU.SpectralLower.principal",
+        "ELU.SpectralLower.left",
+        "ELU.SpectralLower.right",
+        "ELU.SpectralLower.perturb",
+        "ELU.SpectralLower.whitening",
+        "ELU.SpectralLower.enlarge_cross"
+      ],
+      "definitions": [
+        "ELU.SpectralLower"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/CrossEntries.lean",
+      "source_sha256": "667abb7974cbe3fe5db685f5b14c30231c4c67e0bf7ba191268a088b9a6ff4af",
+      "declarations": [
+        "ELU.crossSize_nonneg",
+        "ELU.crossSize_apply",
+        "ELU.crossInteraction_nonneg",
+        "ELU.crossSize_of_entry",
+        "ELU.crossSize_add_bound",
+        "ELU.crossSize_bound",
+        "ELU.single_sub_single",
+        "ELU.single_euclideanBound",
+        "ELU.cross_entry_sum",
+        "ELU.crossInteraction_eq"
+      ],
+      "definitions": [
+        "ELU.crossSize",
+        "ELU.crossInteraction"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PairedStandardization.lean",
+      "source_sha256": "2c85e24d10ed81c8dcd1d3b2d48b6332d16891dcf6ab5095bc5db612412c046e",
+      "declarations": [
+        "ELU.Whitening.restoreLaw",
+        "ELU.GaussianArray.pairedCoupling",
+        "ELU.standardCross_unit",
+        "ELU.standardCross_strict"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PairedEvents.lean",
+      "source_sha256": "b56e7aaab12910d89363e1957e62cbee15b9666301894d28694fc9492026c977",
+      "declarations": [
+        "ELU.weightedGramCov_paired",
+        "ELU.GaussianArray.pairedEventCov_eq",
+        "ELU.pairedEventCov_transfer"
+      ],
+      "definitions": [
+        "ELU.pairedEventCov"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CrossChange.lean",
+      "source_sha256": "8c60f714f673869ed8e0f63864e939c4b6d21fce50e5fb9cc91b3c583f585280",
+      "declarations": [
+        "ELU.pairedEventCov_cross_change",
+        "ELU.pairedEventCov_interaction"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CrossEstimates.lean",
+      "source_sha256": "477b7ec49a16aaaf0837283f1470eea0d543f4ded9e41302b585bf9fb515afdd",
+      "declarations": [
+        "ELU.SpectralLower.crossDomain",
+        "ELU.crossConstant_nonneg",
+        "ELU.CrossDomain.change",
+        "ELU.CrossDomain.entry_change",
+        "ELU.CrossDomain.interaction",
+        "ELU.CrossDomain.single_change"
+      ],
+      "definitions": [
+        "ELU.CrossDomain",
+        "ELU.crossConstant"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/PairedLower.lean",
+      "source_sha256": "d99189a8056404b24fdb20b2d2ce5de12b16ab273473a76b36547b0692d2f55f",
+      "declarations": [
+        "ELU.EuclideanBound.cross_quadratic",
+        "ELU.paired_identity_lower",
+        "ELU.paired_single_lower",
+        "ELU.spectralLower_identity"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -5981,6 +6216,36 @@
         "ELU/Algebra/TripleCancellation.lean"
       ],
       "result_card": "docs/results/P88-triple-cancellation.md"
+    },
+    {
+      "id": "P89",
+      "title": "Changes and interactions of Gaussian tensor transfers",
+      "scope": "Dimension-free finite differences of tensor powers and cross-component interactions for centered even events with fixed margins.",
+      "lean_files": [
+        "ELU/Analysis/MatrixBoundSum.lean",
+        "ELU/Analysis/WordPrepend.lean",
+        "ELU/Analysis/WordDifference.lean",
+        "ELU/Analysis/WordInteraction.lean",
+        "ELU/Analysis/TensorDifference.lean",
+        "ELU/Probability/GaussianEventTransfer.lean"
+      ],
+      "result_card": "docs/results/P89-tensor-difference.md"
+    },
+    {
+      "id": "P90",
+      "title": "Cross changes in paired Gaussian arrays",
+      "scope": "Whiten fixed margins, obtain a strict operator gap by spectral perturbation, and control arbitrary changes and positional interactions of a Gaussian cross covariance.",
+      "lean_files": [
+        "ELU/Algebra/PairedCovariance.lean",
+        "ELU/Algebra/SpectralLower.lean",
+        "ELU/Algebra/CrossEntries.lean",
+        "ELU/Probability/PairedStandardization.lean",
+        "ELU/Probability/PairedEvents.lean",
+        "ELU/Probability/CrossChange.lean",
+        "ELU/Probability/CrossEstimates.lean",
+        "ELU/Algebra/PairedLower.lean"
+      ],
+      "result_card": "docs/results/P90-cross-estimates.md"
     }
   ]
 }
