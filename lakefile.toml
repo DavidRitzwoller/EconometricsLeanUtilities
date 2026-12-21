@@ -1,5 +1,6 @@
 name = "ELU"
-version = "0.2.2"
+version = "0.2.3"
+license = "Apache-2.0"
 keywords = ["math"]
 defaultTargets = ["ELU"]
 
@@ -8,7 +9,6 @@ pp.unicode.fun = true # pretty-prints `fun a ↦ b`
 relaxedAutoImplicit = false
 autoImplicit = false
 weak.linter.mathlibStandardSet = true
-linter.style.header.license = "No license is granted for this project."
 maxSynthPendingDepth = 3
 
 [[require]]
