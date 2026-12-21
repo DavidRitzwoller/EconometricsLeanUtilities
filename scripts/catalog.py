@@ -84,7 +84,9 @@ def tables(items: list[dict], locations: dict, root: Path = ROOT) -> str:
 
 
 def check_links(root: Path) -> None:
-    for p in [root / "README.md", *(root / "docs").rglob("*.md"), *(root / "ELU").rglob("*.md")]:
+    documents = {root / "README.md", *root.glob("*.md"), *root.glob("docs/**/*.md"),
+                 *root.glob("ELU/**/*.md")}
+    for p in sorted(documents):
         for target in re.findall(r"\]\(([^)#]+)", p.read_text()):
             if target.startswith(("https://", "http://", "mailto:")):
                 continue

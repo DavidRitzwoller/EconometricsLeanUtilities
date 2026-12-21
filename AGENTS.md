@@ -15,7 +15,9 @@ Use the [subject guides](docs/results/README.md) and [layout](docs/ARCHITECTURE.
 
 For a new family add its card, source inventory and catalog fields, direct-import example, guide introduction and [identifier lookup](docs/results/IDENTIFIERS.md) entry. Run `python3 scripts/catalog.py --write` to update the tables. The inventory check validates them.
 
-Run `python3 scripts/check.py dev ELU.Algebra.LeastSquares examples/LeastSquares.lean` with the actual affected modules and examples. Use `--inventory-only` for inventory changes. Use `python3 scripts/check.py integration` for a candidate and `python3 scripts/check.py release` for full local release evidence. Plain `python3 scripts/check.py` still runs full acceptance. No check publishes anything.
+Use `python3 scripts/check.py dev ELU.Algebra.LeastSquares examples/LeastSquares.lean` with the actual affected modules and examples. Use `python3 scripts/check.py --inventory-only` for links, registry entries and source hashes. For checker changes, run the relevant tests. Check affected consumers when an interface or pin changes.
+
+These [focused checks](docs/VERIFICATION.md) suffice for development commits and pushes. Reuse passing evidence for unchanged inputs. CI runs integration on the current PR merge candidate and again on each push to `main`. Reserve local full checks for explicit requests, unresolved verification problems or an authorized release. Plain `python3 scripts/check.py` runs full acceptance. No check publishes anything.
 
 ## Cited theorems
 

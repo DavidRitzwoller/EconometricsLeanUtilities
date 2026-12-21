@@ -431,11 +431,13 @@ def run(*args: str, reject_lean_warnings: bool = False) -> None:
             raise RuntimeError("Lean emitted a warning or error diagnostic during direct compilation")
 
 
-def check_replay_modules(root: Path) -> None:
+def check_replay_modules(root: Path, *, before_build: bool = False) -> None:
     """Check exactly the local module prefix that LeanChecker will enumerate."""
     expected = {p.relative_to(root).with_suffix(".olean") for p in (root / "ELU").rglob("*.lean")}
     cache = root / ".lake/build/lib/lean"
     actual = {p.relative_to(cache) for p in (cache / "ELU").rglob("*.olean")}
+    if before_build and actual <= expected:
+        return
     if expected != actual or not (cache / "ELU.olean").is_file():
         raise RuntimeError("ELU build products differ from source modules. "
                            "Use `lake clean ELU` and rebuild before replay.")
@@ -459,6 +461,7 @@ def acceptance(*, integration: bool) -> None:
         if not fallback.is_file():
             raise RuntimeError("Install elan and the pinned Lean toolchain before verification")
         lake = str(fallback)
+    check_replay_modules(ROOT, before_build=True)
     run(lake, "build", "--wfail")
     check_replay_modules(ROOT)
     for diagnostic in sorted((ROOT / "scripts").rglob("*.lean")):
@@ -467,7 +470,7 @@ def acceptance(*, integration: bool) -> None:
     for example in sorted((ROOT / "examples").rglob("*.lean")):
         run(lake, "env", "lean", "--json", "-DwarningAsError=true",
             str(example.relative_to(ROOT)), reject_lean_warnings=True)
-    run(lake, "env", "leanchecker", "ELU")
+    run(lake, "env", sys.executable, "scripts/replay.py", "ELU")
     print("PASS: ELU library checks completed for the registered authored declarations.", flush=True)
     print(
         "Examples check the registered interfaces. Kernel replay checks ELU "

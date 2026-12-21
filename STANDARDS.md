@@ -40,7 +40,7 @@ These are separate dimensions. `closed` refers to the exact formal proposition. 
 
 ## Verification and preservation
 
-Use targeted development checks and the [integration and release gates](docs/VERIFICATION.md). The plain `python3 scripts/check.py` command retains full acceptance. All maintained modules must be built, imported, inventoried, and included in the compiled audit. All examples compile with warnings rejected. Run downstream acceptance when changing an API used by a paper.
+Use targeted development checks and the [integration and release gates](docs/VERIFICATION.md). The plain `python3 scripts/check.py` command retains full acceptance. All maintained modules must be built, imported, inventoried, and included in the compiled audit. All examples compile with warnings rejected. When an interface changes, check the downstream modules and examples that use it. Each consumer runs its full suite at its own integration and release gates.
 
 For a mathematical release, record the source commit, exact dependency closure, command transcript, review record, examples, and affected downstream commits. Retain earlier evidence. Hashes detect drift and establish source identity. Mathematical equivalence requires review and, where possible, explicit adapter proofs.
 

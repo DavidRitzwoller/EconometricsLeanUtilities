@@ -389,17 +389,30 @@ class DocumentationTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Reserved result"):
             catalog.check_compatibility(self.registry, self.protected)
 
+    def test_development_guide_link(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").touch()
+            (root / "AGENTS.md").write_text("[Missing](docs/Missing.md)\n")
+            with self.assertRaisesRegex(RuntimeError, "Missing local link in AGENTS.md"):
+                catalog.check_links(root)
+
     def test_replay_rejects_old_module_artifacts(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "ELU/Area").mkdir(parents=True)
             (root / "ELU/Area/Result.lean").touch()
+            check.check_replay_modules(root, before_build=True)
+            with self.assertRaisesRegex(RuntimeError, "lake clean ELU"):
+                check.check_replay_modules(root)
             cache = root / ".lake/build/lib/lean"
             (cache / "ELU/Area").mkdir(parents=True)
             (cache / "ELU.olean").touch()
             (cache / "ELU/Area/Result.olean").touch()
             check.check_replay_modules(root)
             (cache / "ELU/Result.olean").touch()
+            with self.assertRaisesRegex(RuntimeError, "lake clean ELU"):
+                check.check_replay_modules(root, before_build=True)
             with self.assertRaisesRegex(RuntimeError, "lake clean ELU"):
                 check.check_replay_modules(root)
 
