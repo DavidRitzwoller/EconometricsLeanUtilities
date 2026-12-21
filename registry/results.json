@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 869,
-  "definition_count": 166,
+  "authored_theorem_count": 888,
+  "definition_count": 169,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -3549,6 +3549,91 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/EventCovariance.lean",
+      "source_sha256": "5eb25a13058f7135f1024114e17565a9fda736e71034fdd668e98bb8db3a6044",
+      "declarations": [
+        "ELU.eventCov_of_indep",
+        "ELU.selection_mul",
+        "ELU.eventCov_eq_indicator",
+        "ELU.abs_eventCov_le_left",
+        "ELU.cov_indep_selection"
+      ],
+      "definitions": [
+        "ELU.eventCov"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SelectedGaussianProducts.lean",
+      "source_sha256": "bfb2d476d3169efaed168f07e735644cb45bd61d96ad125a67f7d75c2603b2e5",
+      "declarations": [
+        "ELU.GaussianVector.product_mean",
+        "ELU.GaussianVector.selected_product_covariance"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianBlocks.lean",
+      "source_sha256": "af8a43093f5427454f8e56ea405e86bd2cf9e3c29da3da035d320c762922252b",
+      "declarations": [
+        "ELU.GaussianArray.indep_rows",
+        "ELU.GaussianArray.indep_gram"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PairVariance.lean",
+      "source_sha256": "d0c8eaaec3cd12be69dc0c97e76cd2b499f643fdec7aa0fe5f53a7b1e34e6f54",
+      "declarations": [
+        "ELU.variance_pair_average"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/CrossSupport.lean",
+      "source_sha256": "5e5b1bb393bdc0a306d994fc04303f9402e0ed1dc8b4cda8351eca4fb0d759d2",
+      "declarations": [
+        "ELU.entrySupport_nonneg",
+        "ELU.sum_entrySupport",
+        "ELU.dependent_pair_sum",
+        "ELU.dependent_quad_sum"
+      ],
+      "definitions": [
+        "ELU.entrySupport"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/PairContractions.lean",
+      "source_sha256": "d286325231213f227d9f61fe3f10b69cd0be280d43dfaeba87ffaaee0971e884",
+      "declarations": [
+        "ELU.crossPair_comm",
+        "ELU.crossPair_row",
+        "ELU.crossPair_total",
+        "ELU.crossPair_support",
+        "ELU.crossPair_weighted"
+      ],
+      "definitions": [
+        "ELU.crossPair"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -4447,6 +4532,28 @@
         "ELU/Probability/VarianceComponents.lean"
       ],
       "result_card": "docs/results/P66-variance-components.md"
+    },
+    {
+      "id": "P67",
+      "title": "Covariance of screened Gaussian products",
+      "scope": "Exact pair covariance under independent selection, independence of Gaussian row blocks and variance aggregation.",
+      "lean_files": [
+        "ELU/Probability/EventCovariance.lean",
+        "ELU/Probability/SelectedGaussianProducts.lean",
+        "ELU/Probability/GaussianBlocks.lean",
+        "ELU/Probability/PairVariance.lean"
+      ],
+      "result_card": "docs/results/P67-selected-gaussian-products.md"
+    },
+    {
+      "id": "P68",
+      "title": "Sparse support and pair contractions",
+      "scope": "Four-index row bounds for joint selection weights and sparse cross dependence.",
+      "lean_files": [
+        "ELU/Algebra/CrossSupport.lean",
+        "ELU/Algebra/PairContractions.lean"
+      ],
+      "result_card": "docs/results/P68-pair-contractions.md"
     }
   ]
 }

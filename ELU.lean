@@ -394,6 +394,18 @@ public import ELU.Probability.GaussianGramReference
 
 public import ELU.Probability.VarianceComponents
 
+public import ELU.Probability.EventCovariance
+
+public import ELU.Probability.SelectedGaussianProducts
+
+public import ELU.Probability.GaussianBlocks
+
+public import ELU.Probability.PairVariance
+
+public import ELU.Algebra.CrossSupport
+
+public import ELU.Algebra.PairContractions
+
 /-!
 # Econometrics Lean Utilities
 
