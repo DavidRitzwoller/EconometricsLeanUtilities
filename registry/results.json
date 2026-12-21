@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 2260,
+  "authored_theorem_count": 2265,
   "definition_count": 479,
   "modules": [
     {
@@ -9205,6 +9205,51 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/NullGramCDF.lean",
+      "source_sha256": "fa4cbb0e1a6cb7007a55a73d4c32743aa3f058a548b027cba3b1bbc28f7d26c0",
+      "declarations": [
+        "ELU.cdf_error_at_reference",
+        "ELU.GaussianArray.null_gram_cdf_error"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/ProductScale.lean",
+      "source_sha256": "2c748273df399a0b2d250b8945527c2691fa542bd412748e6a01fc5a4c155a8c",
+      "declarations": [
+        "ELU.tendsto_sqrt_product_ratio"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ProbabilityPullback.lean",
+      "source_sha256": "236615d3b05dece38fd7acd91a1ea71432d4cc9feb787bfadcea942554494f9b",
+      "declarations": [
+        "ELU.tendsto_probabilityFilter_pullback"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/LogProductScale.lean",
+      "source_sha256": "b31863ede41d3d2a9b0a014b5e0f43321d3215b9290c5767f7e9880241060039",
+      "declarations": [
+        "ELU.probability_log_product_scale"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -11409,6 +11454,26 @@
         "ELU/Probability/GramProjectionRate.lean"
       ],
       "result_card": "docs/results/P168-independent-gram-projection.md"
+    },
+    {
+      "id": "P169",
+      "title": "Normal approximation at zero row correlation",
+      "scope": "Uniform weak-cutoff CDF bounds after changing the variance scale for weighted Gaussian row inner products.",
+      "lean_files": [
+        "ELU/Probability/NullGramCDF.lean"
+      ],
+      "result_card": "docs/results/P169-null-gram-cdf.md"
+    },
+    {
+      "id": "P170",
+      "title": "Ratio consistency with a logarithmic factor",
+      "scope": "Transfer convergence to a joint realization of the data and a rate-correct second statistic, then prove a ratio limit for a square root containing a logarithm.",
+      "lean_files": [
+        "ELU/Analysis/ProductScale.lean",
+        "ELU/Probability/ProbabilityPullback.lean",
+        "ELU/Probability/LogProductScale.lean"
+      ],
+      "result_card": "docs/results/P170-log-product-scale.md"
     }
   ]
 }

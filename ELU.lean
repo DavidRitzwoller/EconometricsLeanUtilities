@@ -1146,6 +1146,14 @@ public import ELU.Probability.IndependentGramProjection
 
 public import ELU.Probability.GramProjectionRate
 
+public import ELU.Probability.NullGramCDF
+
+public import ELU.Analysis.ProductScale
+
+public import ELU.Probability.ProbabilityPullback
+
+public import ELU.Probability.LogProductScale
+
 /-!
 # Econometrics Lean Utilities
 

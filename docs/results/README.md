@@ -184,6 +184,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Frobenius error of a projection](P166-frobenius-projection.md) | [Two removed directions](../../examples/ResidualComplement.lean) |
 | [Gaussian Gram matrix second moment](P167-gram-second-moment.md) | [Identity covariances](../../examples/GramSecondMoment.lean) |
 | [Independent random Gram projection](P168-independent-gram-projection.md) | [Random centered regressor](../../examples/IndependentGramProjection.lean) |
+| [Normal approximation at zero row correlation](P169-null-gram-cdf.md) | [True variance](../../examples/NullGramCDF.lean) |
+| [Ratio consistency with a logarithmic factor](P170-log-product-scale.md) | [Fixed multiple of the target](../../examples/LogProductScale.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 
