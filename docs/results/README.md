@@ -176,6 +176,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Positional corrections for Gram covariances](P158-gram-pair-rectangle.md) | [Four independent rows](../../examples/GramPairRectangle.lean) |
 | [Completing the ordered four-row sum](P159-quad-rate.md) | [Products of two entries](../../examples/QuadRate.lean) |
 | [Weighted four-row sums after centering](P160-positional-rate.md) | [Positional cancellation under the integral](../../examples/PositionalRate.lean) |
+| [Distinct rows in a weighted Gram comparison](P161-gram-four-rate.md) | [Common deterministic load](../../examples/GramFourRate.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

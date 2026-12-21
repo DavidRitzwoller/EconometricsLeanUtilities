@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 2163,
-  "definition_count": 465,
+  "authored_theorem_count": 2181,
+  "definition_count": 470,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -8792,6 +8792,82 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/LocalGram.lean",
+      "source_sha256": "6c39c72031de4fdcc1f660a63919239132161df9420967fcc56883e72d4fc275",
+      "declarations": [
+        "ELU.GramLocal.scale",
+        "ELU.GramLocal.nonneg",
+        "ELU.GramLocal.gap",
+        "ELU.fourDistinct.cross",
+        "ELU.fourDistinct.pairs_injective",
+        "ELU.GramLocal.four_lower",
+        "ELU.GramLocal.removed"
+      ],
+      "definitions": [
+        "ELU.GramLocal",
+        "ELU.FourLoads"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ClippedGramEntry.lean",
+      "source_sha256": "d0517014a18ef3e5f936861075312e7601efe291a50cad4d786db279e04d322e",
+      "declarations": [
+        "ELU.gramEntryFactor_nonneg",
+        "ELU.clippedGramEntry_abs",
+        "ELU.clippedGramEntry_sum",
+        "ELU.GramLocal.entry_bound"
+      ],
+      "definitions": [
+        "ELU.clippedGramEntry",
+        "ELU.gramEntryFactor"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramCompletion.lean",
+      "source_sha256": "ecb6c598792cca1f210c95bc6f96788fe13d42bc6e8d2bf65f09ffe2e6b6ddaa",
+      "declarations": [
+        "ELU.GramLocal.repeated",
+        "ELU.GramLocal.regular",
+        "ELU.GramLocal.exceptional"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramFourBound.lean",
+      "source_sha256": "57c13a47e02cfe2e2ba4ffa1ac19fb5c4de58fd5a0af5f69dbd91b63715ffd0e",
+      "declarations": [
+        "ELU.gramFourFactor_nonneg",
+        "ELU.GramLocal.distinct_bound",
+        "ELU.GramLocal.repeated_bound"
+      ],
+      "definitions": [
+        "ELU.gramFourFactor"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramFourRate.lean",
+      "source_sha256": "32cdd67974217f83b47284842fe412e39407670f4800cad6d6e5fe34496ca1b9",
+      "declarations": [
+        "ELU.gram_four_rate"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -10903,6 +10979,19 @@
         "ELU/Probability/PositionalRate.lean"
       ],
       "result_card": "docs/results/P160-positional-rate.md"
+    },
+    {
+      "id": "P161",
+      "title": "Distinct rows in a weighted Gram comparison",
+      "scope": "Use local covariance removal bounds to obtain a cubic aggregate after exact positional cancellation.",
+      "lean_files": [
+        "ELU/Probability/LocalGram.lean",
+        "ELU/Probability/ClippedGramEntry.lean",
+        "ELU/Probability/GramCompletion.lean",
+        "ELU/Probability/GramFourBound.lean",
+        "ELU/Probability/GramFourRate.lean"
+      ],
+      "result_card": "docs/results/P161-gram-four-rate.md"
     }
   ]
 }

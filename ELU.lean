@@ -1088,6 +1088,16 @@ public import ELU.Probability.QuadMoments
 
 public import ELU.Probability.PositionalRate
 
+public import ELU.Probability.LocalGram
+
+public import ELU.Probability.ClippedGramEntry
+
+public import ELU.Probability.GramCompletion
+
+public import ELU.Probability.GramFourBound
+
+public import ELU.Probability.GramFourRate
+
 /-!
 # Econometrics Lean Utilities
 
