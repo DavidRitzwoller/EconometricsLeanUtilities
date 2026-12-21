@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1134,
-  "definition_count": 222,
+  "authored_theorem_count": 1166,
+  "definition_count": 230,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -4631,6 +4631,111 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/ArrayScore.lean",
+      "source_sha256": "d698ea926be8ff796db10dc1c93e0649e571935627d4f82ebaacff079166df29",
+      "declarations": [
+        "ELU.measurable_arrayScoreEntry",
+        "ELU.measurable_arrayScore",
+        "ELU.arrayScore_column",
+        "ELU.arrayScore_rotate",
+        "ELU.centeredArrayLaw_orthogonal",
+        "ELU.arrayScoreMean_rotate"
+      ],
+      "definitions": [
+        "ELU.arrayScoreEntry",
+        "ELU.arrayScore",
+        "ELU.arrayScoreMean"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/RowSign.lean",
+      "source_sha256": "47bc36754b4d78a4239b935b3c018ea57415c1f017defccf0ed3bce9acd3fbab",
+      "declarations": [
+        "ELU.RowSignInvariant.inter",
+        "ELU.rowSignInvariant_weightedGramEvent",
+        "ELU.arrayFactor_diagonal",
+        "ELU.arrayFactor_identity",
+        "ELU.arrayScoreEntry_integrable",
+        "ELU.RowSignInvariant.cross_integral"
+      ],
+      "definitions": [
+        "ELU.RowSignInvariant"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ArrayLinear.lean",
+      "source_sha256": "dc1c46d975b159ea1495c894a3eb8f36534c36731d2a2b45c80834785da4c131",
+      "declarations": [
+        "ELU.RowSignInvariant.scoreMean",
+        "ELU.arrayScoreWeight_eq",
+        "ELU.arrayCovWeight_rotate",
+        "ELU.arrayScoreWeight_bound",
+        "ELU.arrayCovWeight_bound"
+      ],
+      "definitions": [
+        "ELU.arrayScoreWeight",
+        "ELU.arrayCovWeight"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ArraySpectralPath.lean",
+      "source_sha256": "a79959a3d484399cd0f1d73bbd8cbb2acc911f5d312d8e3ab307727cbf363d20",
+      "declarations": [
+        "ELU.spectralPath_zero",
+        "ELU.hasDerivAt_spectralPath",
+        "ELU.spectralPath_factor",
+        "ELU.spectralPath_psd",
+        "ELU.centeredArrayLaw_spectralPath",
+        "ELU.eventCov_spectralPath",
+        "ELU.eigenvalue_abs_le_frobenius",
+        "ELU.spectralPath_speed"
+      ],
+      "definitions": [
+        "ELU.spectralPath"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ArrayTaylor.lean",
+      "source_sha256": "29705d989d4cb4d610a971294d5bb77e4d2724ef6ba12d0cfd4cf53f4c7f890d",
+      "declarations": [
+        "ELU.hasDerivAt_arrayCov",
+        "ELU.arrayCov_remainder",
+        "ELU.arrayCov_entry_remainder"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramCovarianceTaylor.lean",
+      "source_sha256": "a9100502e8f740efa3b78d15a03541a5514d47ec2aa8698985a2c41a2b4aa90f",
+      "declarations": [
+        "ELU.gramCovWeight_bound",
+        "ELU.identity_segment_entry",
+        "ELU.weightedGramCov_remainder",
+        "ELU.weightedGramCov_linear_change"
+      ],
+      "definitions": [
+        "ELU.gramCovWeight"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -5838,6 +5943,20 @@
         "ELU/Probability/DiagonalCovariance.lean"
       ],
       "result_card": "docs/results/P86-diagonal-covariance.md"
+    },
+    {
+      "id": "P87",
+      "title": "Taylor expansion of Gaussian Gram covariances",
+      "scope": "At the identity row-sign invariance removes all off-diagonal directions. The remainder on a small spectral ball retains an event probability envelope.",
+      "lean_files": [
+        "ELU/Probability/ArrayScore.lean",
+        "ELU/Probability/RowSign.lean",
+        "ELU/Probability/ArrayLinear.lean",
+        "ELU/Probability/ArraySpectralPath.lean",
+        "ELU/Probability/ArrayTaylor.lean",
+        "ELU/Probability/GramCovarianceTaylor.lean"
+      ],
+      "result_card": "docs/results/P87-gram-covariance-taylor.md"
     }
   ]
 }

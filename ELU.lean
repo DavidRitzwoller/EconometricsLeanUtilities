@@ -540,6 +540,18 @@ public import ELU.Probability.DiagonalBounds
 
 public import ELU.Probability.DiagonalCovariance
 
+public import ELU.Probability.ArrayScore
+
+public import ELU.Probability.RowSign
+
+public import ELU.Probability.ArrayLinear
+
+public import ELU.Probability.ArraySpectralPath
+
+public import ELU.Probability.ArrayTaylor
+
+public import ELU.Probability.GramCovarianceTaylor
+
 /-!
 # Econometrics Lean Utilities
 
