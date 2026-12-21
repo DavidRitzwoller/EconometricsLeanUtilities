@@ -114,6 +114,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Interaction sums for a two by two cross block](P97-cross-interaction.md) | [Entrywise perturbation](../../examples/InteractionAverage.lean) |
 | [Relative minimax risk and testing](P98-relative-rmse.md) | [Indistinguishable positive targets](../../examples/TwoPriorRisk.lean) |
 | [Positive laws with matched higher moments](P99-matched-moments.md) | [Two orders and separation after sampling](../../examples/MatchedMoments.lean) |
+| [Permutation averages in the word basis](P100-permutation-coefficient.md) | [A single color](../../examples/PermutationCoefficient.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

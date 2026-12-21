@@ -668,6 +668,18 @@ public import ELU.Probability.MatchedMoments
 
 public import ELU.Probability.MatchedSeparation
 
+public import ELU.Algebra.OrbitWeights
+
+public import ELU.Algebra.RunEnds
+
+public import ELU.Algebra.ColoredWords
+
+public import ELU.Algebra.PermutationPower
+
+public import ELU.Analysis.PairedWords
+
+public import ELU.Analysis.PermutationCoefficient
+
 /-!
 # Econometrics Lean Utilities
 

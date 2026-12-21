@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1417,
-  "definition_count": 277,
+  "authored_theorem_count": 1440,
+  "definition_count": 288,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -5640,6 +5640,106 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/OrbitWeights.lean",
+      "source_sha256": "c86862a16e4ce46f32a7c018c88557707ca9634feab65bce501481aec759dc3b",
+      "declarations": [
+        "ELU.orbitWeight_nonneg",
+        "ELU.orbitWeight_apply",
+        "ELU.orbitWeight_sum",
+        "ELU.orbitWeight_move",
+        "ELU.orbitWeight_row_sq",
+        "ELU.orbitWeight_sq_le"
+      ],
+      "definitions": [
+        "ELU.orbitWeight"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/RunEnds.lean",
+      "source_sha256": "3965adda1b523d520286447e28d5da657ee308f0d5eb7bfef35e9f3feef8cf15",
+      "declarations": [
+        "ELU.perm_of_same_fibers",
+        "ELU.lt_iff_runEnd",
+        "ELU.perm_of_runEnds"
+      ],
+      "definitions": [
+        "ELU.runEnds"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/ColoredWords.lean",
+      "source_sha256": "8e452aa29cfc677027ed058459ec8632378fb85980fa89e2bc4f17554f7c2225",
+      "declarations": [
+        "ELU.wordMove_mul",
+        "ELU.wordMove_injective",
+        "ELU.wordCode_orbit",
+        "ELU.coloredWeight_sq"
+      ],
+      "definitions": [
+        "ELU.ColoredWord",
+        "ELU.wordMove",
+        "ELU.wordSort",
+        "ELU.wordCode",
+        "ELU.coloredWeight"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/PermutationPower.lean",
+      "source_sha256": "87258473871a9ead5d794223c3aeb0efd50a534dafd6bc3494f71a79d2763c0a",
+      "declarations": [
+        "ELU.permutationPair_pow",
+        "ELU.coloredWeight_eval"
+      ],
+      "definitions": [
+        "ELU.permutationPair"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/PairedWords.lean",
+      "source_sha256": "75978d8173f6fddfd1535269772439de4d82c13937541ddaa90d34f88e92804b",
+      "declarations": [
+        "ELU.word_subsum",
+        "ELU.weighted_word_sq",
+        "ELU.pairedWord_product"
+      ],
+      "definitions": [
+        "ELU.pairedWord"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/PermutationCoefficient.lean",
+      "source_sha256": "b7598301d118da16d95639b960170f649d5d5bf9906e8c8af3a5b54e27a53018",
+      "declarations": [
+        "ELU.paired_factorial",
+        "ELU.pairRead_sq",
+        "ELU.pairRead_pure",
+        "ELU.permutationCoeff_pure",
+        "ELU.permutationCoeff_bound"
+      ],
+      "definitions": [
+        "ELU.pairRead",
+        "ELU.permutationCoeff"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -7034,6 +7134,20 @@
         "ELU/Probability/MatchedSeparation.lean"
       ],
       "result_card": "docs/results/P99-matched-moments.md"
+    },
+    {
+      "id": "P100",
+      "title": "Permutation averages in the word basis",
+      "scope": "Uniform bound on the coefficient of the jth power of an averaged permutation sum, independent of the number of rows.",
+      "lean_files": [
+        "ELU/Algebra/OrbitWeights.lean",
+        "ELU/Algebra/RunEnds.lean",
+        "ELU/Algebra/ColoredWords.lean",
+        "ELU/Algebra/PermutationPower.lean",
+        "ELU/Analysis/PairedWords.lean",
+        "ELU/Analysis/PermutationCoefficient.lean"
+      ],
+      "result_card": "docs/results/P100-permutation-coefficient.md"
     }
   ]
 }
