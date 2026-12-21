@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1462,
-  "definition_count": 297,
+  "authored_theorem_count": 1488,
+  "definition_count": 304,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -5815,6 +5815,123 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Analysis/GeometricGap.lean",
+      "source_sha256": "744bd94c22ccdd3e2bc82dd74950c35a93b284c20c014b1f0cae3f529b6a1218",
+      "declarations": [
+        "ELU.abs_hasSum_gap"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MatchedSeries.lean",
+      "source_sha256": "915326c0e0cb921aacc421b39e7cd85d2fbd044abb5218c9f9112bd6040f3328",
+      "declarations": [
+        "ELU.signedMoment_bound",
+        "ELU.MatchedMoments.series_bound"
+      ],
+      "definitions": [
+        "ELU.signedMoment"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MixedLaplaceSeries.lean",
+      "source_sha256": "352a94e6fc996fd5a9291b32cb0ec768a4df31bb17524debc01d07fe1da90097",
+      "declarations": [
+        "ELU.pmf_exp_series",
+        "ELU.mixed_exp_series",
+        "ELU.signed_exp_series"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/DominatedL2.lean",
+      "source_sha256": "6f85b7b1d26080fbf8ce0c3bb5192686d28fd93c0fb77318fe1d8af1ef375d20",
+      "declarations": [
+        "ELU.dominatedL2_ae",
+        "ELU.dominatedL2_toLp",
+        "ELU.dominatedIntegral_eq",
+        "ELU.dominatedIntegral_toLp"
+      ],
+      "definitions": [
+        "ELU.dominatedL2",
+        "ELU.dominatedIntegral"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/TotalSeries.lean",
+      "source_sha256": "8dfdfa47c3e156e3d0c41cc07fcd3007ada595c8d296aa92f82f92f535f9cbf7",
+      "declarations": [
+        "ELU.total_series_bound"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/WickSeries.lean",
+      "source_sha256": "7fc4bbbc6b8ae237bd57d9cdf46943bf4f1cab164d2b1765082e78b29489adc2",
+      "declarations": [
+        "ELU.wickLp_total",
+        "ELU.wick_series_bound",
+        "ELU.wick_series_event",
+        "ELU.wick_memLp_of_transform"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MatchingChaos.lean",
+      "source_sha256": "4132bd388b47e0a33de500141fefc2b3770d4eaa7a8ee7824b03a663e3e2263d",
+      "declarations": [
+        "ELU.gaussianCoeff_norm_le",
+        "ELU.projectedChaos_wick",
+        "ELU.projectedChaos_norm_le",
+        "ELU.matchingChaos_first",
+        "ELU.matchingChaos_wick",
+        "ELU.matchingChaos_bound"
+      ],
+      "definitions": [
+        "ELU.projectedChaos",
+        "ELU.matchingChaos"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MatchingLaplace.lean",
+      "source_sha256": "4606605742e967e3e6facc88f204bd16e35d2e7058380ac45e6cbaac45676cac",
+      "declarations": [
+        "ELU.MatchingLaplace.memLp",
+        "ELU.MatchingLaplace.signed_series",
+        "ELU.matchingSeries_bound",
+        "ELU.MatchingLaplace.test",
+        "ELU.MatchingLaplace.event"
+      ],
+      "definitions": [
+        "ELU.MatchingLaplace",
+        "ELU.matchingSeries"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -7235,6 +7352,38 @@
         "ELU/Analysis/MatchingTrace.lean"
       ],
       "result_card": "docs/results/P101-matching-coefficients.md"
+    },
+    {
+      "id": "P102",
+      "title": "Exponential series with matching higher moments",
+      "scope": "Exact moment expansion of a finite mixture and a bound on the signed series with a gap from order two through L.",
+      "lean_files": [
+        "ELU/Analysis/GeometricGap.lean",
+        "ELU/Probability/MatchedSeries.lean",
+        "ELU/Probability/MixedLaplaceSeries.lean"
+      ],
+      "result_card": "docs/results/P102-matched-series.md"
+    },
+    {
+      "id": "P103",
+      "title": "Test bounds from Wick series",
+      "scope": "Pass a signed series estimate on Gaussian exponentials to square-integrable functions and all measurable events.",
+      "lean_files": [
+        "ELU/Analysis/DominatedL2.lean",
+        "ELU/Analysis/TotalSeries.lean",
+        "ELU/Probability/WickSeries.lean"
+      ],
+      "result_card": "docs/results/P103-wick-series.md"
+    },
+    {
+      "id": "P104",
+      "title": "A signed Gaussian matching series",
+      "scope": "Signed L² test and event bounds for matching mixtures specified by normalized Laplace transforms.",
+      "lean_files": [
+        "ELU/Probability/MatchingChaos.lean",
+        "ELU/Probability/MatchingLaplace.lean"
+      ],
+      "result_card": "docs/results/P104-matching-laplace.md"
     }
   ]
 }

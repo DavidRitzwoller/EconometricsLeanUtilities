@@ -688,6 +688,22 @@ public import ELU.Analysis.MatchCoefficient
 
 public import ELU.Analysis.MatchingTrace
 
+public import ELU.Analysis.GeometricGap
+
+public import ELU.Probability.MatchedSeries
+
+public import ELU.Probability.MixedLaplaceSeries
+
+public import ELU.Analysis.DominatedL2
+
+public import ELU.Analysis.TotalSeries
+
+public import ELU.Probability.WickSeries
+
+public import ELU.Probability.MatchingChaos
+
+public import ELU.Probability.MatchingLaplace
+
 /-!
 # Econometrics Lean Utilities
 

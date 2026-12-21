@@ -116,6 +116,9 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Positive laws with matched higher moments](P99-matched-moments.md) | [Two orders and separation after sampling](../../examples/MatchedMoments.lean) |
 | [Permutation averages in the word basis](P100-permutation-coefficient.md) | [A single color](../../examples/PermutationCoefficient.lean) |
 | [Uniform matching coefficients](P101-matching-coefficients.md) | [One and two edges](../../examples/Matching.lean) |
+| [Exponential series with matching higher moments](P102-matched-series.md) | [Comparison of Laplace transforms](../../examples/MatchedSeries.lean) |
+| [Test bounds from Wick series](P103-wick-series.md) | [Identification of the white law](../../examples/WickSeries.lean) |
+| [A signed Gaussian matching series](P104-matching-laplace.md) | [A four-vertex contrast](../../examples/MatchingLaplace.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 
