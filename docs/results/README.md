@@ -98,6 +98,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Finite Gaussian chaos transfer](L9-janson.md) | [Identical vectors](../../examples/Janson.lean) |
 | [Even Gaussian covariance contraction](L10-veraar.md) | [A symmetrized tilt](../../examples/Veraar.lean) |
 | [Contraction of even Gaussian row events](P84-gaussian-row-events.md) | [A diagonal pair on independent rows](../../examples/GramCovarianceContraction.lean) |
+| [Sparse triple sums with repeated labels](P85-sparse-triple.md) | [Triples with a coincident label](../../examples/SparseTriple.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

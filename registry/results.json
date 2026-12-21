@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1098,
+  "authored_theorem_count": 1102,
   "definition_count": 213,
   "modules": [
     {
@@ -4491,6 +4491,20 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/SparseTriple.lean",
+      "source_sha256": "587b71e79bc9712c32fc4e3fc3b77abc594c02b3c1d1a9a30f21b71c7747e6e9",
+      "declarations": [
+        "ELU.sparse_edge_weight",
+        "ELU.sparse_triple_row",
+        "ELU.quadPart_diagonal_le",
+        "ELU.quadPart_diagonal_bound"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -5673,6 +5687,15 @@
         "ELU/Probability/GramCovarianceContraction.lean"
       ],
       "result_card": "docs/results/P84-gaussian-row-events.md"
+    },
+    {
+      "id": "P85",
+      "title": "Sparse triple sums with repeated labels",
+      "scope": "Separate a supported edge, an unsupported edge touching a supported cross entry and triples without any support.",
+      "lean_files": [
+        "ELU/Algebra/SparseTriple.lean"
+      ],
+      "result_card": "docs/results/P85-sparse-triple.md"
     }
   ]
 }

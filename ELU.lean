@@ -522,6 +522,8 @@ public import ELU.Probability.GaussianRowEvents
 
 public import ELU.Probability.GramCovarianceContraction
 
+public import ELU.Algebra.SparseTriple
+
 /-!
 # Econometrics Lean Utilities
 
