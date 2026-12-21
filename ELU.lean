@@ -778,6 +778,16 @@ public import ELU.Algebra.SignedTails
 
 public import ELU.Probability.GaussianPower
 
+public import ELU.Probability.EventBound
+
+public import ELU.Probability.StochasticOrder
+
+public import ELU.Probability.StochasticMoment
+
+public import ELU.Algebra.CalibratedChoice
+
+public import ELU.Probability.CalibratedRegret
+
 /-!
 # Econometrics Lean Utilities
 

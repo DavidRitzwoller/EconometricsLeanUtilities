@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1643,
-  "definition_count": 336,
+  "authored_theorem_count": 1666,
+  "definition_count": 339,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -6510,6 +6510,85 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/EventBound.lean",
+      "source_sha256": "d745b5933631663c46a3ad69bfd3f752b94e51bda9a17acd5388ed3d2eb85493",
+      "declarations": [
+        "ELU.EventBound.weaken",
+        "ELU.eventBound_of_eventually",
+        "ELU.EventBound.imp",
+        "ELU.EventBound.inter",
+        "ELU.EventBound.both",
+        "ELU.eventBound_all"
+      ],
+      "definitions": [
+        "ELU.EventBound"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/StochasticOrder.lean",
+      "source_sha256": "73996c84ec973791c7c6f6ee5e9eccefacd7b6f894d35449d4cc05878b0141c8",
+      "declarations": [
+        "ELU.isBigOp_iff",
+        "ELU.isBigOp_of_bound",
+        "ELU.IsBigOp.mono",
+        "ELU.IsBigOp.add",
+        "ELU.IsBigOp.mul",
+        "ELU.IsBigOp.uniform",
+        "ELU.IsBigOp.select"
+      ],
+      "definitions": [
+        "ELU.IsBigOp"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/StochasticMoment.lean",
+      "source_sha256": "4c95d162d1e07b208dd5a04c163ab3366b6ab14ac41e66835f3b5c42befea6c3",
+      "declarations": [
+        "ELU.eventBound_markov",
+        "ELU.eventBound_square",
+        "ELU.isBigOp_of_first",
+        "ELU.isBigOp_of_second"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/CalibratedChoice.lean",
+      "source_sha256": "4590f0ef59316dae1eac3b6222390308f64d8e496b6fa15a70f5ff5ff52e9201",
+      "declarations": [
+        "ELU.bias_and_scale_le",
+        "ELU.selected_scale_le",
+        "ELU.calibrated_regret",
+        "ELU.lastMin_mul",
+        "ELU.calibrated_relative_regret"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CalibratedRegret.lean",
+      "source_sha256": "69c87a0371f0895ba8c2d6977a4d56026ffc9c7d051c9375090b44bfb2e4d601",
+      "declarations": [
+        "ELU.calibrated_regret_order"
+      ],
+      "definitions": [
+        "ELU.ScoreCalibration"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -8135,6 +8214,27 @@
         "ELU/Probability/GaussianPower.lean"
       ],
       "result_card": "docs/results/P121-gaussian-power.md"
+    },
+    {
+      "id": "P122",
+      "title": "Stochastic order on varying sample spaces",
+      "scope": "Fixed-grid stochastic bounds, selection on the same data, products, and sufficient moment inequalities.",
+      "lean_files": [
+        "ELU/Probability/EventBound.lean",
+        "ELU/Probability/StochasticOrder.lean",
+        "ELU/Probability/StochasticMoment.lean"
+      ],
+      "result_card": "docs/results/P122-stochastic-order.md"
+    },
+    {
+      "id": "P123",
+      "title": "Regret bounds from calibrated finite scores",
+      "scope": "Simultaneous absolute bias and normalized loss bounds with an optimizer-specific deterministic scale.",
+      "lean_files": [
+        "ELU/Algebra/CalibratedChoice.lean",
+        "ELU/Probability/CalibratedRegret.lean"
+      ],
+      "result_card": "docs/results/P123-calibrated-choice.md"
     }
   ]
 }
