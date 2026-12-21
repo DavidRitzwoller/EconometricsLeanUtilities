@@ -1,8 +1,8 @@
-import ELU.Probability.GaussianRotation
-import ELU.Probability.GaussianGram
-import ELU.Probability.GaussianRegression
-import ELU.Probability.GaussianCentering
-import ELU.Probability.GaussianProduct
+import ELU.Probability.Gaussian.Arrays.GaussianRotation
+import ELU.Probability.Gaussian.Arrays.GaussianGram
+import ELU.Statistics.Regression.GaussianRegression
+import ELU.Probability.Gaussian.Arrays.GaussianCentering
+import ELU.Probability.Gaussian.Arrays.GaussianProduct
 
 open ELU MeasureTheory ProbabilityTheory Matrix
 

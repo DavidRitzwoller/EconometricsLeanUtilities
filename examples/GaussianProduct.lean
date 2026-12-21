@@ -1,4 +1,4 @@
-import ELU.Probability.GaussianProduct
+import ELU.Probability.Gaussian.Arrays.GaussianProduct
 
 open MeasureTheory ProbabilityTheory ELU
 

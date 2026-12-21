@@ -6,9 +6,9 @@ Authors: David Ritzwoller
 module
 
 
-public import ELU.Probability.GaussianCoefficients
-public import ELU.Probability.StandardCoupling
-public import ELU.Analysis.TensorTransfer
+public import ELU.Probability.Gaussian.Chaos.GaussianCoefficients
+public import ELU.Probability.Gaussian.Chaos.StandardCoupling
+public import ELU.Algebra.TensorProducts.TensorTransfer
 
 /-!
 # Gaussian chaos transfer

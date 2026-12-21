@@ -5,8 +5,8 @@ Authors: David Ritzwoller
 -/
 module
 
-public import ELU.Probability.GaussianCopies
-import ELU.Probability.AffineProductMoment
+public import ELU.Probability.Gaussian.Arrays.GaussianCopies
+import ELU.Probability.Moments.AffineProductMoment
 import Mathlib.Probability.Independence.Integration
 import Mathlib.MeasureTheory.Integral.Prod
 

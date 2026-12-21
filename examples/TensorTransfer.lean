@@ -1,4 +1,4 @@
-import ELU.Analysis.TensorTransfer
+import ELU.Algebra.TensorProducts.TensorTransfer
 
 open ELU Matrix
 

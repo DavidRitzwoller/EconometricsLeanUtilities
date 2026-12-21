@@ -1,5 +1,5 @@
-import ELU.Probability.ArrayEndpoints
-import ELU.Probability.ArrayLinear
+import ELU.Probability.Gaussian.Perturbation.Derivatives.ArrayEndpoints
+import ELU.Probability.Gaussian.Perturbation.Derivatives.ArrayLinear
 import Mathlib.Tactic.Linarith
 
 open ELU Matrix MeasureTheory Real

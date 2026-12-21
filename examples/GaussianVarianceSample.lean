@@ -1,4 +1,4 @@
-import ELU.Probability.GaussianVarianceMGF
+import ELU.Probability.Gaussian.Likelihood.GaussianVarianceMGF
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 

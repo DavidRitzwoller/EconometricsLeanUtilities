@@ -1,5 +1,5 @@
-import ELU.Probability.SharedGram
-import ELU.Probability.GaussianGramRate
+import ELU.Probability.Gaussian.GramMatrices.Tails.SharedGram
+import ELU.Probability.Gaussian.GramMatrices.Tails.GaussianGramRate
 import Mathlib.Tactic.FieldSimp
 
 open ELU MeasureTheory ProbabilityTheory Real Matrix Filter

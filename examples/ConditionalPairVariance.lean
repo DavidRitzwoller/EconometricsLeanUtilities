@@ -1,5 +1,5 @@
-import ELU.Probability.ConditionalEventCovariance
-import ELU.Probability.ConditionalPairVariance
+import ELU.Probability.Conditional.ConditionalEventCovariance
+import ELU.Probability.Conditional.ConditionalPairVariance
 
 open ELU MeasureTheory ProbabilityTheory
 

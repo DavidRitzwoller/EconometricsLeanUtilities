@@ -1,4 +1,4 @@
-import ELU.Probability.NullGramCDF
+import ELU.Asymptotics.NormalApproximation.NullGramCDF
 
 open ELU MeasureTheory ProbabilityTheory Real
 

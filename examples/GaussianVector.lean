@@ -1,4 +1,4 @@
-import ELU.Probability.GaussianVector
+import ELU.Probability.Gaussian.Arrays.GaussianVector
 import Mathlib.Tactic.FinCases
 
 open MeasureTheory ProbabilityTheory ELU Matrix

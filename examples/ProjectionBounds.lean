@@ -1,4 +1,4 @@
-import ELU.Probability.ProjectionBounds
+import ELU.Algebra.Projections.ProjectionBounds
 import Mathlib.Tactic.NormNum
 
 open ELU Matrix Real

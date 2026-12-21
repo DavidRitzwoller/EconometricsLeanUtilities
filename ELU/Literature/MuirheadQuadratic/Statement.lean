@@ -6,8 +6,8 @@ Authors: David Ritzwoller
 module
 
 
-public import ELU.Algebra.QuadraticDeterminant
-public import ELU.Probability.QuadraticSpectrum
+public import ELU.Probability.Gaussian.CharacteristicFunctions.QuadraticDeterminant
+public import ELU.Algebra.Matrices.QuadraticSpectrum
 
 /-!
 # Characteristic function of a Gaussian quadratic form

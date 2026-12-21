@@ -1,12 +1,14 @@
 # P48 · Directions in a subspace
 
+[Gaussian vectors and arrays](topics/arrays.md) · [`GaussianVector.direction`](../../ELU/Algebra/Projections/ProjectionDirection.lean)
+
 ## Statement and proof
 
-For a centered Gaussian with symmetric idempotent covariance of positive trace, [ProjectionDirection](../../ELU/Probability/ProjectionDirection.lean) gives almost sure unit length, membership in the range, and invariance under each reflection with normal in the range.
+For a centered Gaussian with symmetric idempotent covariance of positive trace, [ProjectionDirection](../../ELU/Algebra/Projections/ProjectionDirection.lean) gives almost sure unit length, membership in the range, and invariance under each reflection with normal in the range.
 
-1. Expand the rank-one [reflection matrix](../../ELU/Algebra/ReflectionMatrix.lean) and verify length preservation and invariance of the covariance by congruence. A zero normal gives the identity.
+1. Expand the rank-one [reflection matrix](../../ELU/Algebra/Projections/ReflectionMatrix.lean) and verify length preservation and invariance of the covariance by congruence. A zero normal gives the identity.
 2. By [P47](P47-gaussian-vector.md), projection preserves the law. Use idempotence for support and a coordinate of positive variance to rule out an atom at zero.
-3. Apply the measurable [unit direction map](../../ELU/Probability/UnitDirection.lean) to the reflected law. Its value at the origin is zero. Unit length also gives all finite coordinate moments.
+3. Apply the measurable [unit direction map](../../ELU/Probability/Gaussian/Moments/UnitDirection.lean) to the reflected law. Its value at the origin is zero. Unit length also gives all finite coordinate moments.
 
 ## Checks
 

@@ -1,5 +1,7 @@
 # L2 · Gaussian regression on a possibly singular vector
 
+[Regression and projections](topics/regression.md) · [`muirhead_coordinateRegression`](../../ELU/Literature/Muirhead/Theorem.lean)
+
 ## Source and scope
 
 Robb J. Muirhead (1982), [Aspects of Multivariate Statistical Theory](https://doi.org/10.1002/9780470316559), pp. 12–13, Theorem 1.2.11(a), equations (13)–(15). The checked edition allows a singular second block. We specialize to a projection in which each response coordinate uses one specified regressor coordinate. The theorem takes the identity in (15) directly. It requires neither inversion of the covariance matrix nor uniqueness of the coefficient matrix.

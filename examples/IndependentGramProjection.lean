@@ -1,5 +1,5 @@
-import ELU.Probability.IndependentGramProjection
-import ELU.Algebra.ResidualComplement
+import ELU.Statistics.Covariance.IndependentGramProjection
+import ELU.Algebra.Projections.ResidualComplement
 
 open ELU MeasureTheory ProbabilityTheory Matrix
 

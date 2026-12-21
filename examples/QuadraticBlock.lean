@@ -1,4 +1,4 @@
-import ELU.Probability.QuadraticBlock
+import ELU.Probability.Gaussian.QuadraticForms.QuadraticBlock
 
 open ELU MeasureTheory ProbabilityTheory Finset Matrix
 

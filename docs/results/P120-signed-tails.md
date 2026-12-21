@@ -1,8 +1,10 @@
 # P120 · Monotone scores and signed tails
 
+[Estimation and selection](topics/selection.md) · [`signed_tail_monotone`](../../ELU/Statistics/Selection/SignedTails.lean)
+
 ## Statement and proof blueprint
 
-[SignedTails](../../ELU/Algebra/SignedTails.lean) assigns real weights
+[SignedTails](../../ELU/Statistics/Selection/SignedTails.lean) assigns real weights
 to finitely many nonnegative levels. Suppose the sum of weights at
 levels at least t lies in [0,B] for every t ≥ 0. For every increasing
 score F starting at zero and bounded above by one, the sum of the

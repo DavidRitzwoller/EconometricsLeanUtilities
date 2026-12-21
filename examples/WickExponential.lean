@@ -1,5 +1,5 @@
-import ELU.Probability.WickExponential
-import ELU.Analysis.GramIsometry
+import ELU.Probability.Gaussian.Chaos.WickExponential
+import ELU.Probability.Gaussian.Chaos.GramIsometry
 
 open ELU Real MeasureTheory Matrix
 open scoped RealInnerProductSpace

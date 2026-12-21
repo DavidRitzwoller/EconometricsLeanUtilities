@@ -17,7 +17,7 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
-from scripts import check
+from scripts import catalog, check
 
 
 ROOT_SOURCE = "module\npublic import ELU.Sample\n"
@@ -345,17 +345,82 @@ class LibraryRegressionTests(unittest.TestCase):
 
 
 class DocumentationTests(unittest.TestCase):
-    def test_index_covers_registered_results_and_examples_exist(self) -> None:
-        root = Path(__file__).resolve().parents[1]
-        registry = json.loads((root / "registry/results.json").read_text())
-        index = root / "docs/results/README.md"
-        links = re.findall(r"\]\(([^)#]+)\)", index.read_text())
-        paths = {(index.parent / target).resolve() for target in links}
-        for path in paths:
-            self.assertTrue(path.is_file(), path)
-        for item in registry["results"]:
-            self.assertIn((root / item["result_card"]).resolve(), paths)
-        self.assertIn(f'rev = "v{registry["package_version"]}"', (root / "README.md").read_text())
+    def setUp(self) -> None:
+        self.root = Path(__file__).resolve().parents[1]
+        self.registry = json.loads((self.root / "registry/results.json").read_text())
+        self.previous = json.loads((self.root / "registry/compatibility.json").read_text())
+
+    def test_guide_links_cover_all_registered_results_and_examples(self) -> None:
+        index = self.root / "docs/results/README.md"
+        paths = set()
+        for guide in re.findall(r"\]\((topics/[^)#]+\.md)\)", index.read_text()):
+            subject = index.parent / guide
+            for link in re.findall(r"\]\((?!https?://)([^)#]+)(?:#[^)]+)?\)", subject.read_text()):
+                path = (subject.parent / link).resolve()
+                self.assertTrue(path.is_file(), path)
+                paths.add(path)
+        for item in self.registry["results"]:
+            self.assertIn((self.root / item["result_card"]).resolve(), paths)
+            for example in item["catalog"]["examples"]:
+                self.assertIn((self.root / example).resolve(), paths)
+        self.assertIn(f'rev = "v{self.registry["package_version"]}"',
+                      (self.root / "README.md").read_text())
+        catalog.check_catalog(self.root)
+
+    def test_released_inventory_protects_paths_and_names(self) -> None:
+        modules = self.previous["modules"]
+        self.assertEqual(len(modules), 88)
+        self.assertEqual(sum(len(m["declarations"]) for m in modules.values()), 389)
+        self.assertEqual(sum(len(m["definitions"]) for m in modules.values()), 103)
+        item = next(m for m in self.registry["modules"] if m["lean_file"] in modules
+                    and modules[m["lean_file"]]["declarations"])
+        path = item["lean_file"]
+        item["declarations"].remove(modules[path]["declarations"][0])
+        with self.assertRaisesRegex(RuntimeError, "Missing released declarations"):
+            catalog.check_compatibility(self.registry, self.previous)
+        item["lean_file"] = "ELU/Moved.lean"
+        with self.assertRaisesRegex(RuntimeError, "Missing released module"):
+            catalog.check_compatibility(self.registry, self.previous)
+
+    def test_retired_ids_are_reserved(self) -> None:
+        self.registry["results"].append({"id": next(iter(self.previous["reserved"]))})
+        with self.assertRaisesRegex(RuntimeError, "Retired result"):
+            catalog.check_compatibility(self.registry, self.previous)
+
+    def test_replay_rejects_old_module_artifacts(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "ELU/Area").mkdir(parents=True)
+            (root / "ELU/Area/Result.lean").touch()
+            cache = root / ".lake/build/lib/lean"
+            (cache / "ELU/Area").mkdir(parents=True)
+            (cache / "ELU.olean").touch()
+            (cache / "ELU/Area/Result.olean").touch()
+            check.check_replay_modules(root)
+            (cache / "ELU/Result.olean").touch()
+            with self.assertRaisesRegex(RuntimeError, "lake clean ELU"):
+                check.check_replay_modules(root)
+
+    def test_entry_and_example_must_belong_to_the_family(self) -> None:
+        item = self.registry["results"][0]
+        info = item["catalog"]
+        with self.assertRaisesRegex(RuntimeError, "entry must name"):
+            catalog.check_entry(item, {}, {}, self.root)
+        locations = {info["entry"]: item["lean_files"][0]}
+        info["examples"] = ["examples/Smoke.lean"]
+        with self.assertRaisesRegex(RuntimeError, "import this family"):
+            catalog.check_entry(item, locations, {}, self.root)
+
+    def test_subject_tables_cannot_go_stale(self) -> None:
+        item = self.registry["results"][0]
+        entry = item["catalog"]["entry"]
+        locations = {entry: next(m["lean_file"] for m in self.registry["modules"]
+                                 if entry in m["declarations"] + m["definitions"])}
+        table = catalog.tables([item], locations)
+        self.assertIn(item["title"], table)
+        self.assertIn(".lean#L", table)
+        item["title"] += " (new title)"
+        self.assertNotEqual(table, catalog.tables([item], locations))
 
 
 if __name__ == "__main__":

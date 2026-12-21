@@ -122,7 +122,8 @@
           "title",
           "scope",
           "lean_files",
-          "result_card"
+          "result_card",
+          "catalog"
         ],
         "properties": {
           "id": {
@@ -234,6 +235,42 @@
                 }
               }
             }
+          },
+          "catalog": {
+            "type": "object",
+            "required": [
+              "topic",
+              "role",
+              "entry",
+              "examples"
+            ],
+            "properties": {
+              "topic": {
+                "type": "string",
+                "pattern": "^[a-z][a-z-]*$"
+              },
+              "role": {
+                "enum": [
+                  "result",
+                  "support",
+                  "detail"
+                ]
+              },
+              "entry": {
+                "type": "string",
+                "pattern": "^ELU(?:\\.[A-Za-z_][A-Za-z0-9_']*)+$"
+              },
+              "examples": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^examples/(?:\\w+/)*\\w+\\.lean$"
+                }
+              }
+            },
+            "additionalProperties": false
           }
         }
       }

@@ -1,5 +1,5 @@
-import ELU.Probability.GaussianAtomless
-import ELU.Probability.GaussianProduct
+import ELU.Probability.Gaussian.Arrays.GaussianAtomless
+import ELU.Probability.Gaussian.Arrays.GaussianProduct
 
 open MeasureTheory ProbabilityTheory ELU
 

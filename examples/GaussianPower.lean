@@ -1,4 +1,4 @@
-import ELU.Probability.GaussianPower
+import ELU.Statistics.Selection.GaussianPower
 
 open ELU MeasureTheory ProbabilityTheory
 

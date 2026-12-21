@@ -1,28 +1,21 @@
-# P108 · Gaussian comparison across matching layers
+# P108 · Sums of symmetric covariance perturbations
 
-## Statement and proof blueprint
+[Finite sums, matrices and inequalities](topics/support.md) · [`layerCov_lower`](../../ELU/Algebra/Matrices/LayerCovariance.lean)
 
-A sum of s independent uniform matching perturbations of size θ ≥ 0
-has the identity as baseline and independent weights in [0,1].
-For mixtures with matched higher moments, every event discrepancy
-is at most s times the [one-layer cost](P106-matching-experiment.md)
-at θ/b for 0 < b ≤ 1−sθ, under the one-layer size bounds. The same bound holds with a
-common positive semidefinite covariance added to every component.
+## Statement
 
-[LayerCovariance](../../ELU/Algebra/LayerCovariance.lean) controls
-each quadratic form of a sum of Hermitian contractions, with no
-restriction on overlapping layers. Zero the selected weight to
-isolate the common background. [MatchingLayers](../../ELU/Probability/MatchingLayers.lean)
-applies the single-layer comparison for every fixed choice of the
-remaining draws. Use [P107](P107-layer-telescoping.md) to sum.
+Let $A_e$ be symmetric matrices with $|z^\top A_e z|\le\|z\|^2$ for all $z$. For $\theta\ge0$ and $0\le w_j\le1$, the matrix $I+\theta\sum_j w_j A_{v_j}$ has lower spectral bound $1-m\theta$, where $m$ is the number of terms. The labels may repeat.
 
-## Sources
+## Proof blueprint
 
-Native proof. Pinned Mathlib provides
-[matrix-vector multiplication of a sum](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Data/Matrix/Basic.lean#L1217),
-[dot products of sums](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Data/Matrix/Mul.lean#L168) and
-[conjugate transpose of sums](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean#L395).
+[LayerCovariance](../../ELU/Algebra/Matrices/LayerCovariance.lean) expands the quadratic form. Apply the triangle inequality to the sum and bound each summand by the common quadratic envelope. Subtracting a multiple of the identity up to the lower bound leaves a positive semidefinite matrix. The update identity changes one weight at a time.
 
-## Checks
+## Mathlib inputs
 
-See the [example](../../examples/MatchingLayers.lean). Run `python3 scripts/check.py dev examples/MatchingLayers.lean`. Native proof. Development API. Independent review pending.
+[matrix-vector multiplication of a sum](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Data/Matrix/Basic.lean#L1217) · [dot products of sums](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Data/Matrix/Mul.lean#L168) · [conjugate transpose of sums](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean#L395)
+
+## Example and review
+
+The [example](../../examples/LayerCovariance.lean) uses two possibly identical perturbations and subtracts three quarters of the identity. Run `python3 scripts/check.py dev examples/LayerCovariance.lean`.
+
+Native proof. Development API. Independent review pending.

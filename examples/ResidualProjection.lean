@@ -1,4 +1,4 @@
-import ELU.Algebra.ResidualProjection
+import ELU.Statistics.Regression.ResidualProjection
 import Mathlib.Tactic.NormNum
 
 open ELU

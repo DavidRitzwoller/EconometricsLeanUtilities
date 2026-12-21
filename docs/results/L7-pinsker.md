@@ -1,5 +1,7 @@
 # L7 · Pinsker for exponential densities
 
+[Statistical decision theory](topics/decision.md) · [`pinsker_exponential`](../../ELU/Literature/Pinsker/Theorem.lean)
+
 ## Source and scope
 
 Alexandre B. Tsybakov (2009), [Introduction to Nonparametric Estimation](https://doi.org/10.1007/978-0-387-79052-7), p. 88, Lemma 2.5(i), the first Pinsker inequality. This is the reference for the statement. The proof below uses exponential tests.

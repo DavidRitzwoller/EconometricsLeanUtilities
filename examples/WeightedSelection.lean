@@ -1,4 +1,4 @@
-import ELU.Probability.WeightedSelection
+import ELU.Probability.Conditional.WeightedSelection
 import Mathlib.MeasureTheory.Integral.Prod
 
 open ELU MeasureTheory ProbabilityTheory

@@ -1,4 +1,4 @@
-import ELU.Algebra.RowAggregation
+import ELU.Algebra.FiniteSums.RowAggregation
 import Mathlib.Tactic.NormNum
 
 open ELU Finset

@@ -1,6 +1,6 @@
-import ELU.Probability.SquareCharacteristic
-import ELU.Algebra.QuadraticDeterminant
-import ELU.Probability.QuadraticSpectrum
+import ELU.Probability.Gaussian.CharacteristicFunctions.SquareCharacteristic
+import ELU.Probability.Gaussian.CharacteristicFunctions.QuadraticDeterminant
+import ELU.Algebra.Matrices.QuadraticSpectrum
 
 open ELU Matrix MeasureTheory ProbabilityTheory
 

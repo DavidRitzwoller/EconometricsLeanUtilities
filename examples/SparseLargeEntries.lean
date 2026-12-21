@@ -1,5 +1,5 @@
-import ELU.Algebra.SparseLargeEntries
-import ELU.Probability.WeightedAffineBound
+import ELU.Algebra.FiniteSums.SparseLargeEntries
+import ELU.Algebra.FiniteSums.WeightedAffineBound
 import Mathlib.Tactic.NormNum
 
 open ELU Finset MeasureTheory

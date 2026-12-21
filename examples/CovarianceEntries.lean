@@ -1,4 +1,4 @@
-import ELU.Probability.CovarianceEntries
+import ELU.Algebra.Matrices.CovarianceEntries
 
 open ELU Matrix
 

@@ -1,5 +1,5 @@
-import ELU.Probability.ArrayTransformTaylor
-import ELU.Probability.QuadraticArrayLaw
+import ELU.Probability.Gaussian.CharacteristicFunctions.ArrayTransformTaylor
+import ELU.Probability.Gaussian.CharacteristicFunctions.QuadraticArrayLaw
 import Mathlib.Tactic.Linarith
 
 open ELU Matrix MeasureTheory ProbabilityTheory

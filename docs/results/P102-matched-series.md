@@ -1,5 +1,7 @@
 # P102 · Exponential series with matching higher moments
 
+[Statistical decision theory](topics/decision.md) · [`MatchedMoments.series_bound`](../../ELU/Analysis/Series/MatchedSeries.lean)
+
 ## Statement
 
 For two laws on [0,1] with mean gap 1/L² and equal moments of
@@ -11,11 +13,11 @@ of the exponential of t times two independent random variables.
 
 ## Proof blueprint and sources
 
-[GeometricGap](../../ELU/Analysis/GeometricGap.lean) removes the first
+[GeometricGap](../../ELU/Analysis/Series/GeometricGap.lean) removes the first
 L+1 terms and bounds both signs of the tail by the geometric series.
-[MatchedSeries](../../ELU/Probability/MatchedSeries.lean) cancels
+[MatchedSeries](../../ELU/Analysis/Series/MatchedSeries.lean) cancels
 the zeroth and matched moments and bounds each remaining higher
-moment difference by one. [MixedLaplaceSeries](../../ELU/Probability/MixedLaplaceSeries.lean)
+moment difference by one. [MixedLaplaceSeries](../../ELU/Analysis/Series/MixedLaplaceSeries.lean)
 expands the exponential and averages each order separately.
 
 Native proof using [P99](P99-matched-moments.md) and pinned Mathlib

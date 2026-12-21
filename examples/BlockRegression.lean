@@ -1,4 +1,4 @@
-import ELU.Probability.GaussianBlockRegression
+import ELU.Statistics.Regression.GaussianBlockRegression
 
 open ELU MeasureTheory ProbabilityTheory
 

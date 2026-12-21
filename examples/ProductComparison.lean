@@ -1,4 +1,4 @@
-import ELU.Analysis.ProductComparison
+import ELU.Analysis.Inequalities.ProductComparison
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith

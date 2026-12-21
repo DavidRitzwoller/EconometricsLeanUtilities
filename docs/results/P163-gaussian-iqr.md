@@ -1,14 +1,16 @@
 # P163 · Gaussian interquartile fit
 
+[Empirical distributions and quantiles](topics/empirical.md) · [`tendsto_gaussianIQRVariance`](../../ELU/Statistics/EmpiricalDistributions/GaussianIQR.lean)
+
 ## Statement
 
-[tendsto_gaussianIQRVariance](../../ELU/Probability/GaussianIQR.lean) proves relative consistency of the variance estimated by squaring the ratio of the empirical and standard Gaussian interquartile ranges. The sole distributional hypothesis is pointwise convergence of the empirical CDF at cutoffs multiplied by the true positive standard deviation. The index filter and finite nonempty family can vary. Each observation label has equal weight.
+[tendsto_gaussianIQRVariance](../../ELU/Statistics/EmpiricalDistributions/GaussianIQR.lean) proves relative consistency of the variance estimated by squaring the ratio of the empirical and standard Gaussian interquartile ranges. The sole distributional hypothesis is pointwise convergence of the empirical CDF at cutoffs multiplied by the true positive standard deviation. The index filter and finite nonempty family can vary. Each observation label has equal weight.
 
 ## Proof blueprint
 
-1. Define the [empirical CDF](../../ELU/Probability/EmpiricalCDF.lean) with a weak comparison and the [quantile](../../ELU/Probability/EmpiricalQuantile.lean) by an infimum. Measurability follows by testing a countable family of rational cutoffs.
-2. [Trap each normalized quantile](../../ELU/Probability/EmpiricalInversion.lean) between two points around the target. Strict increase gives a gap in probability at both points.
-3. Obtain the [Gaussian quartiles](../../ELU/Probability/GaussianQuartile.lean) by strict positivity of the density and symmetry. Take the difference, square and normalize.
+1. Define the [empirical CDF](../../ELU/Statistics/EmpiricalDistributions/EmpiricalCDF.lean) with a weak comparison and the [quantile](../../ELU/Statistics/EmpiricalDistributions/EmpiricalQuantile.lean) by an infimum. Measurability follows by testing a countable family of rational cutoffs.
+2. [Trap each normalized quantile](../../ELU/Statistics/EmpiricalDistributions/EmpiricalInversion.lean) between two points around the target. Strict increase gives a gap in probability at both points.
+3. Obtain the [Gaussian quartiles](../../ELU/Statistics/EmpiricalDistributions/GaussianQuartile.lean) by strict positivity of the density and symmetry. Take the difference, square and normalize.
 
 ## Sources
 

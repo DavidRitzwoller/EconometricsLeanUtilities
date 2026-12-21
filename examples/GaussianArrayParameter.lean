@@ -1,5 +1,5 @@
-import ELU.Probability.GaussianArrayParameter
-import ELU.Probability.EventCovarianceRange
+import ELU.Probability.Gaussian.Arrays.GaussianArrayParameter
+import ELU.Probability.Distributions.EventCovarianceRange
 
 open ELU Matrix
 

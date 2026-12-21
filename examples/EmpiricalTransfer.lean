@@ -1,4 +1,4 @@
-import ELU.Probability.EmpiricalMoments
+import ELU.Statistics.EmpiricalDistributions.EmpiricalMoments
 
 open ELU Filter ProbabilityTheory Real
 open scoped Topology

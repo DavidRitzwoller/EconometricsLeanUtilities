@@ -1,4 +1,4 @@
-import ELU.Probability.ScoreComponents
+import ELU.Probability.Gaussian.Perturbation.Derivatives.ScoreComponents
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 

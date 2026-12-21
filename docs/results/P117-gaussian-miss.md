@@ -1,8 +1,10 @@
 # P117 · Gaussian false negatives and logarithmic thresholds
 
+[Large and moderate deviations](topics/deviations.md) · [`gaussianReal_log_tail`](../../ELU/Asymptotics/Rates/GaussianMiss.lean)
+
 ## Statement and proof blueprint
 
-[GaussianMiss](../../ELU/Probability/GaussianMiss.lean) treats a Gaussian
+[GaussianMiss](../../ELU/Asymptotics/Rates/GaussianMiss.lean) treats a Gaussian
 with mean u and variance bounded by C > 0. At threshold δ ≥ 0
 the miss event has strict inequality. For 2δ ≤ |u| a miss forces a
 centered deviation of size at least |u|/2, so its probability is at
@@ -18,7 +20,7 @@ exponent absorbs the factor two.
 
 ## Sources
 
-Native proof using [gaussian_abs_tail](../../ELU/Probability/GaussianCoordinateTail.lean#L66)
+Native proof using [gaussian_abs_tail](../../ELU/Probability/Gaussian/Concentration/GaussianCoordinateTail.lean#L66)
 and Mathlib's [Gaussian translation](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Probability/Distributions/Gaussian/Real.lean#L370)
 and [variance identity](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Probability/Distributions/Gaussian/Real.lean#L572).
 

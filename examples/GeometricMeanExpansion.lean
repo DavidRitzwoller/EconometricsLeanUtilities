@@ -1,7 +1,7 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
-import ELU.Probability.ParameterPerturbation
-import ELU.Probability.WeightedRemainder
+import ELU.Analysis.Inequalities.ParameterPerturbation
+import ELU.Analysis.Inequalities.WeightedRemainder
 
 open ELU MeasureTheory Real
 

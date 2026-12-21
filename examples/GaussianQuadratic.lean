@@ -1,4 +1,4 @@
-import ELU.Probability.IndependentQuadratic
+import ELU.Probability.Gaussian.QuadraticForms.IndependentQuadratic
 
 open ELU MeasureTheory ProbabilityTheory Matrix Real
 

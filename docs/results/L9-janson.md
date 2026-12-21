@@ -1,5 +1,7 @@
 # L9 · Finite Gaussian chaos transfer
 
+[Gaussian chaos and covariance contractions](topics/chaos.md) · [`gaussian_chaos_transfer`](../../ELU/Literature/Janson/Theorem.lean)
+
 ## Source and scope
 
 Svante Janson (1997), *Gaussian Hilbert Spaces*, Cambridge Tracts in Mathematics 129. Chapters [2](https://doi.org/10.1017/CBO9780511526169.003) and [4](https://doi.org/10.1017/CBO9780511526169.005), Theorems 2.6 (p. 18), 4.5 (p. 45) and 4.9 (p. 46), in particular the pairing (4.5). This entry gives the scalar real pairing in finite dimensions. It does not assert a representation theorem for arbitrary Gaussian Hilbert spaces.

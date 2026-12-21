@@ -1,4 +1,4 @@
-import ELU.Probability.LabelTesting
+import ELU.Statistics.Decision.LabelTesting
 
 open MeasureTheory ELU
 

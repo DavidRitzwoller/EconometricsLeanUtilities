@@ -1,5 +1,7 @@
 # P14 · Variance of first-order weighted quadratic forms
 
+[Martingales and dependent sums](topics/dependent-sums.md) · [`FiniteOrder.first_order_variance`](../../ELU/Probability/FirstOrderVariance.lean)
+
 Import `ELU.Probability.FirstOrderVariance`. The public theorem is [first_order_variance](../../ELU/Probability/FirstOrderVariance.lean). The [example](../../examples/FirstOrderVariance.lean) takes the row equal to its own score. The resulting form pairs squared scores.
 
 ## Statement

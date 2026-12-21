@@ -1,4 +1,4 @@
-import ELU.Probability.ScaledCgf
+import ELU.Asymptotics.ModerateDeviations.ScaledCgf
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Tactic.FieldSimp
 

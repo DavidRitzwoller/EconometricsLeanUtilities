@@ -1,5 +1,7 @@
 # P129 · Dispersion of correlated Gaussian quadratic forms
 
+[Gaussian moments and quadratic forms](topics/gaussian-moments.md) · [`GaussianArray.quadratic_block`](../../ELU/Probability/Gaussian/QuadraticForms/QuadraticBlock.lean)
+
 ## Statement and proof blueprint
 
 Let a centered Gaussian array have covariance factors M and G.
@@ -9,15 +11,15 @@ column. Write v for its variance. The mean squared error of the
 block average about tr(AM) is at most Cv/m. The expected positive
 shortfall of the within-block variance below v/2 is at most 17Cv/m.
 
-[ColumnContraction](../../ELU/Probability/ColumnContraction.lean)
+[ColumnContraction](../../ELU/Algebra/Matrices/ColumnContraction.lean)
 constructs two standard vectors with diagonal cross-covariance
 and applies [L10](L10-veraar.md). A common square root handles
-singular M. [QuadraticContraction](../../ELU/Probability/QuadraticContraction.lean)
+singular M. [QuadraticContraction](../../ELU/Probability/Gaussian/QuadraticForms/QuadraticContraction.lean)
 uses [P128](P128-gaussian-quadratic-fourth.md) to bound the covariance
 of squared deviations by 16 Gᵢⱼ² v².
-[QuadraticBlock](../../ELU/Probability/QuadraticBlock.lean)
+[QuadraticBlock](../../ELU/Probability/Gaussian/QuadraticForms/QuadraticBlock.lean)
 sums these inequalities and the exact [P127](P127-gaussian-quadratic.md)
-covariances. [DispersionShortfall](../../ELU/Probability/DispersionShortfall.lean)
+covariances. [DispersionShortfall](../../ELU/Probability/Gaussian/QuadraticForms/DispersionShortfall.lean)
 bounds the expected deficit by the variance of the first empirical
 moment plus the variance of the second divided by v. Treat v = 0
 separately.

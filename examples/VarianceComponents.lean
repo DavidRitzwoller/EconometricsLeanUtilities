@@ -1,5 +1,5 @@
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
-import ELU.Probability.VarianceComponents
+import ELU.Probability.Conditional.VarianceComponents
 
 open MeasureTheory ProbabilityTheory ELU Real
 

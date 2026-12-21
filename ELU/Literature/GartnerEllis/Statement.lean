@@ -5,7 +5,7 @@ Authors: David Ritzwoller
 -/
 module
 
-public import ELU.Probability.ScaledCgf
+public import ELU.Asymptotics.ModerateDeviations.ScaledCgf
 
 /-!
 # Quadratic half-line case of the Gärtner–Ellis theorem

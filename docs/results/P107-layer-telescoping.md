@@ -1,5 +1,7 @@
 # P107 · Telescoping over finite product laws
 
+[Resampling and finite populations](topics/resampling.md) · [`product_telescoping`](../../ELU/Probability/Resampling/ProductResampling.lean)
+
 ## Statement and proof blueprint
 
 For each coordinate, assume that changing the law of its independent
@@ -8,11 +10,11 @@ uniform label and with every other draw and label fixed. The product
 experiment changes the expected test by at most the number of
 coordinates times a.
 
-[SwapCoordinate](../../ELU/Algebra/SwapCoordinate.lean) exchanges a
+[SwapCoordinate](../../ELU/Probability/Resampling/SwapCoordinate.lean) exchanges a
 coordinate with a fresh value by an involution. Check the product of
-the singleton masses after exchange. [ProductResampling](../../ELU/Probability/ProductResampling.lean)
+the singleton masses after exchange. [ProductResampling](../../ELU/Probability/Resampling/ProductResampling.lean)
 integrates the pointwise discrepancy and inducts over changed coordinates.
-[LayerTelescoping](../../ELU/Probability/LayerTelescoping.lean)
+[LayerTelescoping](../../ELU/Probability/Resampling/LayerTelescoping.lean)
 uses the involution again on the uniform labels.
 
 ## Sources

@@ -1,4 +1,4 @@
-import ELU.Probability.ConstantComparison
+import ELU.Probability.Gaussian.Arrays.ConstantComparison
 
 open ELU MeasureTheory Matrix
 

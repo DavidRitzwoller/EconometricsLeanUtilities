@@ -1,5 +1,5 @@
-import ELU.Probability.DiagonalGaussian
-import ELU.Analysis.LogVarianceGap
+import ELU.Probability.Gaussian.Likelihood.DiagonalGaussian
+import ELU.Analysis.Inequalities.LogVarianceGap
 
 open ELU MeasureTheory Real Matrix
 

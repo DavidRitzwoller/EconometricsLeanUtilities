@@ -1,4 +1,4 @@
-import ELU.Probability.NormalizedGaussian
+import ELU.Probability.Gaussian.Moments.NormalizedGaussian
 import Mathlib.Tactic.NormNum
 
 open ELU Matrix MeasureTheory ProbabilityTheory

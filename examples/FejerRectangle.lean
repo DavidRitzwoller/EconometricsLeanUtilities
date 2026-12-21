@@ -1,4 +1,4 @@
-import ELU.Probability.RectangleTest
+import ELU.Analysis.Fourier.RectangleTest
 
 open ELU MeasureTheory
 

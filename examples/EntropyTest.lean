@@ -1,4 +1,4 @@
-import ELU.Probability.EntropyTest
+import ELU.Probability.Distributions.EntropyTest
 import Mathlib.Tactic.Linarith
 
 open ELU MeasureTheory ProbabilityTheory Real

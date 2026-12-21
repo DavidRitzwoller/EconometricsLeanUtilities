@@ -1,4 +1,4 @@
-import ELU.Probability.GaussianProductModerate
+import ELU.Asymptotics.ModerateDeviations.GaussianProductModerate
 import Mathlib.Tactic.FieldSimp
 
 open ELU MeasureTheory ProbabilityTheory Filter Real

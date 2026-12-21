@@ -1,4 +1,4 @@
-import ELU.Probability.SampleMean
+import ELU.Statistics.Regression.SampleMean
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring

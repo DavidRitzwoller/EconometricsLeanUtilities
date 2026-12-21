@@ -1,4 +1,4 @@
-import ELU.Probability.CharacteristicComparison
+import ELU.Asymptotics.NormalApproximation.CharacteristicComparison
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Tactic.NormNum
 

@@ -1,4 +1,4 @@
-import ELU.Probability.ResidualGramTail
+import ELU.Statistics.Covariance.ResidualGramTail
 
 open ELU Matrix MeasureTheory ProbabilityTheory
 

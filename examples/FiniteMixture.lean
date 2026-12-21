@@ -1,4 +1,4 @@
-import ELU.Probability.FiniteMixture
+import ELU.Probability.Distributions.FiniteMixture
 
 open ELU MeasureTheory
 

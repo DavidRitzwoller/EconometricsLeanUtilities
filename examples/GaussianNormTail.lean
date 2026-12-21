@@ -1,5 +1,5 @@
-import ELU.Probability.GaussianNormTail
-import ELU.Probability.GaussianCoordinateTail
+import ELU.Probability.Gaussian.Concentration.GaussianNormTail
+import ELU.Probability.Gaussian.Concentration.GaussianCoordinateTail
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 

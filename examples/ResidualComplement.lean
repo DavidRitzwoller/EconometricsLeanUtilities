@@ -1,5 +1,5 @@
-import ELU.Algebra.ResidualComplement
-import ELU.Algebra.AbsoluteRowBound
+import ELU.Algebra.Projections.ResidualComplement
+import ELU.Algebra.Projections.AbsoluteRowBound
 
 open ELU Matrix
 

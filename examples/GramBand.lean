@@ -1,4 +1,4 @@
-import ELU.Probability.GramBand
+import ELU.Probability.Gaussian.GramMatrices.Tails.GramBand
 
 open MeasureTheory ProbabilityTheory Matrix Real ELU
 

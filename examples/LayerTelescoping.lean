@@ -1,4 +1,4 @@
-import ELU.Probability.LayerTelescoping
+import ELU.Probability.Resampling.LayerTelescoping
 
 open ELU Finset MeasureTheory
 open scoped BigOperators

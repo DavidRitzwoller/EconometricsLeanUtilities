@@ -1,4 +1,4 @@
-import ELU.Probability.WeightedLocalNorm
+import ELU.Analysis.Series.WeightedLocalNorm
 
 open ELU MeasureTheory Real
 

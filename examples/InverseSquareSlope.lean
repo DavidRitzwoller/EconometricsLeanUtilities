@@ -1,4 +1,4 @@
-import ELU.Analysis.InverseSquareSlope
+import ELU.Analysis.Differentiation.InverseSquareSlope
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 

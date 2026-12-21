@@ -1,5 +1,7 @@
 # L10 · Even Gaussian covariance contraction
 
+[Gaussian chaos and covariance contractions](topics/chaos.md) · [`even_gaussian_contraction`](../../ELU/Literature/Veraar/Theorem.lean)
+
 ## Source and scope
 
 Mark Veraar (2009), [Correlation inequalities and applications to vector-valued Gaussian random variables and fractional Brownian motion](https://doi.org/10.1007/s11118-009-9118-8), *Potential Analysis* 30, 341–370. Checked the [author version, p. 7](https://fa.ewi.tudelft.nl/~veraar/research/papers/Gebelein.pdf#page=7), Corollary 3.5, equation (3.9). This is the finite-dimensional real scalar case with standard marginal covariances.

@@ -1,4 +1,4 @@
-import ELU.Probability.TwoPriorRisk
+import ELU.Statistics.Decision.TwoPriorRisk
 import Mathlib.Tactic.NormNum
 
 open ELU MeasureTheory Real

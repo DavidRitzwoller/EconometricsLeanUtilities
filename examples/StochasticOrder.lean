@@ -1,5 +1,5 @@
-import ELU.Probability.StochasticOrder
-import ELU.Probability.MeasurableOptimizer
+import ELU.Asymptotics.StochasticOrder.StochasticOrder
+import ELU.Statistics.Selection.MeasurableOptimizer
 
 open ELU MeasureTheory Filter
 

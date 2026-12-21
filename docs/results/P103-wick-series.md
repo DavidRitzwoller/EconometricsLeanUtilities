@@ -1,22 +1,24 @@
 # P103 · Test bounds from Wick series
 
+[Gaussian chaos and covariance contractions](topics/chaos.md) · [`total_series_bound`](../../ELU/Probability/Gaussian/Chaos/TotalSeries.lean)
+
 ## Statement and proof blueprint
 
 Suppose a series of real linear forms gives the difference of two
 integrals on every Wick exponential. Assume the exponentials are in
 L² under both laws and every such series, whenever convergent on a
 white-noise L² input f, has sum bounded in magnitude by r‖f‖.
-[WickSeries](../../ELU/Probability/WickSeries.lean) proves the
+[WickSeries](../../ELU/Probability/Gaussian/Chaos/WickSeries.lean) proves the
 same bound on the difference of integrals for every f in all three
 L² spaces. For r ≥ 0 it bounds the discrepancy on each measurable
 event by r.
 
 Use the sum of the laws as the common dominating measure.
-[DominatedL2](../../ELU/Analysis/DominatedL2.lean) gives continuous
+[DominatedL2](../../ELU/Probability/Gaussian/Chaos/DominatedL2.lean) gives continuous
 restrictions to each L² space and continuous integral functionals.
 The Wick exponentials are total under the sum measure by
-[exponential totality](../../ELU/Probability/ExponentialTotal.lean).
-[TotalSeries](../../ELU/Analysis/TotalSeries.lean) sums on finite
+[exponential totality](../../ELU/Probability/Gaussian/Chaos/ExponentialTotal.lean).
+[TotalSeries](../../ELU/Probability/Gaussian/Chaos/TotalSeries.lean) sums on finite
 linear combinations, then passes the norm inequality to the closure.
 The event case uses an indicator of white L² norm at most one.
 

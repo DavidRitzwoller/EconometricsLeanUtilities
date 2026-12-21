@@ -11,6 +11,10 @@ Reuse the designated development branch for the current workstream. Consult [wor
 
 ## Check what changed
 
+Use the [subject guides](docs/results/README.md) and [layout](docs/ARCHITECTURE.md) to choose a home for reusable mathematics. Leave downstream choices of estimators, tuning sequences, index partitions and specialized probability calculations with the application. A lemma that supports a general library result can live in that result's family. Keep the released import paths and the identifiers in [the compatibility record](registry/compatibility.json) stable.
+
+For a new family add its card, source inventory and catalog fields, direct-import example, guide introduction and [identifier lookup](docs/results/IDENTIFIERS.md) entry. Run `python3 scripts/catalog.py --write` to update the tables. The inventory check validates them.
+
 Run `python3 scripts/check.py dev ELU.Algebra.LeastSquares examples/LeastSquares.lean` with the actual affected modules and examples. Use `--inventory-only` for inventory changes. Use `python3 scripts/check.py integration` for a candidate and `python3 scripts/check.py release` for full local release evidence. Plain `python3 scripts/check.py` still runs full acceptance. No check publishes anything.
 
 ## Cited theorems

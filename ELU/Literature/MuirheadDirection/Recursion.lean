@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import ELU.Literature.MuirheadDirection.Reflection
-import ELU.Analysis.QuadraticDerivative
+import ELU.Analysis.Differentiation.QuadraticDerivative
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

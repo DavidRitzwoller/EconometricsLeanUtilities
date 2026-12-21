@@ -1,4 +1,4 @@
-import ELU.Probability.ConditionalCrossing
+import ELU.Probability.Conditional.ConditionalCrossing
 import Mathlib.Tactic.Linarith
 
 open MeasureTheory ProbabilityTheory ELU

@@ -1,5 +1,7 @@
 # P13 · Finite-order bilinear inequality
 
+[Martingales and dependent sums](topics/dependent-sums.md) · [`FiniteOrder.finite_order_bilinear`](../../ELU/Probability/FiniteOrderBilinear.lean)
+
 Import `ELU.Probability.FiniteOrderBilinear`. The public theorem is [`ELU.FiniteOrder.finite_order_bilinear`](../../ELU/Probability/FiniteOrderBilinear.lean). The [example](../../examples/FiniteOrderBilinear.lean) uses a fourth-order product with absolute sum twelve and also checks zero weights.
 
 ## Statement

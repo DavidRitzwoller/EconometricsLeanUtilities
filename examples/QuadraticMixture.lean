@@ -1,7 +1,6 @@
-import ELU.Probability.IndicatorMatrix
-import ELU.Probability.QuadraticMixture
-import ELU.Probability.ContrastLoss
-import ELU.Probability.GridMoment
+import ELU.Statistics.Selection.IndicatorMatrix
+import ELU.Statistics.Selection.QuadraticMixture
+import ELU.Probability.Conditional.GridMoment
 
 open MeasureTheory ProbabilityTheory Matrix ELU
 
@@ -23,11 +22,3 @@ example {Ω I : Type*} [MeasurableSpace Ω] [Fintype I] [DecidableEq I]
   rw [ha.variance_decomposition h Matrix.PosSemidef.one hi]
   simp only [quadraticVariance, Matrix.mul_one, he, trace_diagonal, hk]
   simp [variance_eq_integral measurable_const.aemeasurable]
-
--- All contrasts can be dependent. For instance, the same common
--- random shock can be present in each of the auxiliary estimates.
-example {m : ℕ} (hm : 0 < m) (x y : ℝ) (q : Fin m → ℝ) (hq : ∀ i, 1 / 2 ≤ q i) :
-    (|y| + weightedRMS q (fun _ ↦ x - y)) ^ 2 ≤ 8 * x ^ 2 + 10 * y ^ 2 := by
-  refine (contrastLoss_bound hm (by norm_num) hq (fun _ ↦ x) y y).trans_eq ?_
-  rw [contrastLoss, sampleMean_const hm]
-  ring

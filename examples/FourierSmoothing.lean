@@ -1,4 +1,4 @@
-import ELU.Probability.CubicSmoothing
+import ELU.Asymptotics.NormalApproximation.CubicSmoothing
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

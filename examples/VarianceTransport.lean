@@ -1,4 +1,4 @@
-import ELU.Probability.VarianceTransport
+import ELU.Probability.Gaussian.Likelihood.VarianceTransport
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 

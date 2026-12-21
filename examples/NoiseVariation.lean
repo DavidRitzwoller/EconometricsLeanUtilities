@@ -1,4 +1,4 @@
-import ELU.Probability.NoiseVariation
+import ELU.Probability.Gaussian.Perturbation.Smoothing.NoiseVariation
 import Mathlib.Tactic.Linarith
 
 open ELU Real Matrix MeasureTheory

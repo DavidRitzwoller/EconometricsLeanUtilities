@@ -1,4 +1,4 @@
-import ELU.Probability.GaussianIQR
+import ELU.Statistics.EmpiricalDistributions.GaussianIQR
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Data.Fin.VecNotation

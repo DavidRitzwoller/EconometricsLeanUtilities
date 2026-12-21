@@ -1,6 +1,6 @@
-import ELU.Probability.PairVariance
-import ELU.Probability.SelectedGaussianProducts
-import ELU.Probability.GaussianBlocks
+import ELU.Probability.Conditional.PairVariance
+import ELU.Probability.Conditional.SelectedGaussianProducts
+import ELU.Probability.Gaussian.Arrays.GaussianBlocks
 import Mathlib.Tactic.Ring
 
 open MeasureTheory ProbabilityTheory ELU

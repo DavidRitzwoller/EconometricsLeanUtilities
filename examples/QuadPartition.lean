@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
-import ELU.Algebra.SharedPairSum
+import ELU.Algebra.FiniteSums.SharedPairSum
 
 open ELU Finset
 

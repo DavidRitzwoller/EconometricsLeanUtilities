@@ -1,6 +1,8 @@
 # P16 · Sample means and centered covariances
 
-[SampleMean](../../ELU/Probability/SampleMean.lean) uses the finite averages and centered vectors of [Centering](../../ELU/Algebra/Centering.lean). No independence, common mean, or nonsingularity condition is imposed.
+[Regression and projections](topics/regression.md) · [`variance_sampleMean`](../../ELU/Statistics/Regression/SampleMean.lean)
+
+[SampleMean](../../ELU/Statistics/Regression/SampleMean.lean) uses the finite averages and centered vectors of [Centering](../../ELU/Algebra/Centering.lean). No independence, common mean, or nonsingularity condition is imposed.
 
 ## Contract and proof
 
@@ -19,4 +21,4 @@ The mean of an empty vector is zero by the division convention. The entrywise fo
 
 These native identities apply [Mathlib's covariance identities](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Probability/Moments/Covariance.lean#L150-L257). The [example](../../examples/SampleMean.lean) uses perfectly dependent Gaussian observations. The mean retains the full variance and the centered covariance vanishes.
 
-Proofs written by Codex. Independent human review pending. The focused command is `python3 scripts/check.py dev ELU.Probability.SampleMean examples/SampleMean.lean`.
+Proofs written by Codex. Independent human review pending. The focused command is `python3 scripts/check.py dev ELU.Statistics.Regression.SampleMean examples/SampleMean.lean`.

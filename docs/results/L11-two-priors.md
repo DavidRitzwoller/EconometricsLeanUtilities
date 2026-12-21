@@ -1,5 +1,7 @@
 # L11 · Two fuzzy hypotheses in total variation
 
+[Statistical decision theory](topics/decision.md) · [`twoPriorLower`](../../ELU/Literature/TwoPriors/Theorem.lean)
+
 ## Source and scope
 
 Alexandre B. Tsybakov (2009), [Introduction to Nonparametric Estimation](https://doi.org/10.1007/978-0-387-79052-7), §2.7.4, Theorem 2.14(i) and Theorem 2.15(i), pp. 126–128. The proof follows equations (2.99)–(2.102). Only the total variation version is used.
@@ -13,7 +15,7 @@ The endpoint `ELU.twoPriorLower (Θ Ω : Type*) [MeasurableSpace Θ] [Measurable
 ## Proof blueprint
 
 1. The supremum of the error probabilities bounds each individual probability because every term is at most one.
-2. [prior_test_error](../../ELU/Literature/TwoPriors/Theorem.lean) applies [integral_on_good_bounds](../../ELU/Probability/SectionBounds.lean) on each good set. Measurability and the probability bound give integrability.
+2. [prior_test_error](../../ELU/Literature/TwoPriors/Theorem.lean) applies [integral_on_good_bounds](../../ELU/Asymptotics/ModerateDeviations/SectionBounds.lean) on each good set. Measurability and the probability bound give integrability.
 3. Test whether the estimate is at least $\zeta$. A wrong decision on either good set implies error at least $\Delta$. Add the two inequalities, replace the complementary event probability by one minus the event probability and use the total variation bound.
 4. The constant zero estimator is measurable, so the infimum is over a nonempty type. All mathematical inputs are discharged.
 

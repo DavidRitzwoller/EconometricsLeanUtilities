@@ -1,4 +1,4 @@
-import ELU.Probability.WickSeries
+import ELU.Probability.Gaussian.Chaos.WickSeries
 
 open ELU MeasureTheory
 

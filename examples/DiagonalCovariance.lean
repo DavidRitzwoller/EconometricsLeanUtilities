@@ -1,5 +1,5 @@
-import ELU.Probability.DiagonalCovariance
-import ELU.Probability.VariancePath
+import ELU.Probability.Gaussian.Perturbation.Derivatives.DiagonalCovariance
+import ELU.Probability.Gaussian.Likelihood.VariancePath
 import Mathlib.Tactic.Linarith
 
 open ELU Real MeasureTheory Set

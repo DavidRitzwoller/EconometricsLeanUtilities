@@ -1,4 +1,4 @@
-import ELU.Probability.MixedLaplaceSeries
+import ELU.Analysis.Series.MixedLaplaceSeries
 
 open ELU MeasureTheory Real
 

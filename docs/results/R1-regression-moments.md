@@ -1,5 +1,7 @@
 # Finite regression and conditional moments
 
+[Regression and projections](topics/regression.md) · [`fwl_minimizes`](../../ELU/Algebra/FWL.lean)
+
 ## Mathematical contract
 
 The regression interface concerns real observations indexed by `Fin n`, an intercept, and two scalar regressors. Centering removes the arithmetic sample mean. Residualization removes the centered first-regressor component from the centered second regressor. The exact FWL formulas give the three unique least-squares coefficients when both the centered first-regressor sum of squares and the residualized second-regressor sum of squares are strictly positive.

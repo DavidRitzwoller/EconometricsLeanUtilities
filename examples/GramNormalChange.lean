@@ -1,4 +1,4 @@
-import ELU.Probability.GramNormalChange
+import ELU.Probability.Gaussian.GramMatrices.Comparison.GramNormalChange
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 

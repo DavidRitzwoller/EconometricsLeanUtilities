@@ -1,5 +1,5 @@
-import ELU.Probability.CenteredCovariance
-import ELU.Probability.SpectralCubic
+import ELU.Algebra.Projections.CenteredCovariance
+import ELU.Algebra.Projections.SpectralCubic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 

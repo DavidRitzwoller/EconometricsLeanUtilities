@@ -1,5 +1,5 @@
-import ELU.Probability.WeightedGramModerate
-import ELU.Probability.GaussianProduct
+import ELU.Asymptotics.ModerateDeviations.WeightedGramModerate
+import ELU.Probability.Gaussian.Arrays.GaussianProduct
 
 open ELU MeasureTheory ProbabilityTheory Real Filter
 open scoped Topology

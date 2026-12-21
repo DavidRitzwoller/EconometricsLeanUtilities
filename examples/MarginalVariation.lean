@@ -1,5 +1,5 @@
-import ELU.Probability.MarginalScore
-import ELU.Probability.GramCovarianceContraction
+import ELU.Probability.Gaussian.Perturbation.PairedArrays.MarginalScore
+import ELU.Probability.Gaussian.Comparison.GramCovarianceContraction
 import Mathlib.Tactic.Linarith
 
 open ELU Real Matrix MeasureTheory

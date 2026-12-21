@@ -1,5 +1,5 @@
-import ELU.Probability.SelectionCost
-import ELU.Algebra.SparseExceptions
+import ELU.Statistics.Selection.SelectionVariance
+import ELU.Statistics.Selection.SparseExceptions
 
 open MeasureTheory ProbabilityTheory Matrix Finset ELU
 open scoped symmDiff

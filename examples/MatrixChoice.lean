@@ -1,5 +1,4 @@
-import ELU.Probability.IndicatorMatrix
-import ELU.Probability.BlockReplacement
+import ELU.Statistics.Selection.IndicatorMatrix
 
 open ELU MeasureTheory ProbabilityTheory Matrix
 

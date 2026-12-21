@@ -1,4 +1,4 @@
-import ELU.Probability.RootMeanSquare
+import ELU.Statistics.Decision.RootMeanSquare
 import Mathlib.Probability.Distributions.Gaussian.Real
 
 open MeasureTheory ProbabilityTheory

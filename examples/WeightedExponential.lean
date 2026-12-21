@@ -1,4 +1,4 @@
-import ELU.Probability.WeightedExponential
+import ELU.Analysis.Series.WeightedExponential
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 

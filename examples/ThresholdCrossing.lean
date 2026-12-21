@@ -1,4 +1,6 @@
-import ELU.Probability.ResidualSelection
+import ELU.Statistics.Selection.ThresholdCrossing
+import ELU.Probability.Gaussian.Concentration.GaussianBand
+import Mathlib.Tactic.Ring
 
 open ELU MeasureTheory ProbabilityTheory
 open scoped symmDiff

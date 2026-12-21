@@ -1,5 +1,5 @@
-import ELU.Probability.GaussianGramApproximation
-import ELU.Probability.GaussianProduct
+import ELU.Probability.Gaussian.GramMatrices.Comparison.GaussianGramApproximation
+import ELU.Probability.Gaussian.Arrays.GaussianProduct
 
 open ELU MeasureTheory ProbabilityTheory Real Finset
 

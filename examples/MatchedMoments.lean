@@ -1,4 +1,4 @@
-import ELU.Probability.MatchedSeparation
+import ELU.Analysis.Interpolation.MatchedSeparation
 
 open ELU MeasureTheory
 

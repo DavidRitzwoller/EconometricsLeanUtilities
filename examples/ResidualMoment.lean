@@ -1,6 +1,6 @@
-import ELU.Probability.ResidualMoment
-import ELU.Probability.GaussianProductNorm
-import ELU.Probability.CenteringSupport
+import ELU.Probability.Gaussian.Moments.ResidualMoment
+import ELU.Probability.Gaussian.Moments.GaussianProductNorm
+import ELU.Algebra.Projections.CenteringSupport
 import Mathlib.Tactic.NormNum
 
 open ELU Matrix MeasureTheory ProbabilityTheory Real Finset

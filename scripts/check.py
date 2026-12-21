@@ -17,6 +17,11 @@ import shutil
 import subprocess
 import sys
 
+if __package__:
+    from .catalog import check_catalog
+else:
+    from catalog import check_catalog
+
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN_VERSION = "leanprover/lean4:v4.37.0"
@@ -429,9 +434,20 @@ def run(*args: str, reject_lean_warnings: bool = False) -> None:
             raise RuntimeError("Lean emitted a warning or error diagnostic during direct compilation")
 
 
+def check_replay_modules(root: Path) -> None:
+    """Check exactly the local module prefix that LeanChecker will enumerate."""
+    expected = {p.relative_to(root).with_suffix(".olean") for p in (root / "ELU").rglob("*.lean")}
+    cache = root / ".lake/build/lib/lean"
+    actual = {p.relative_to(cache) for p in (cache / "ELU").rglob("*.olean")}
+    if expected != actual or not (cache / "ELU.olean").is_file():
+        raise RuntimeError("ELU build products differ from source modules. "
+                           "Use `lake clean ELU` and rebuild before replay.")
+
+
 def inventory() -> None:
     check_pins()
     check_inventory()
+    check_catalog(ROOT)
     print("PASS: inventory only. Lean compilation and proof auditing were not run.")
 
 
@@ -440,6 +456,7 @@ def acceptance(*, integration: bool) -> None:
     run(sys.executable, "-m", "unittest", "discover", "-s", "tests")
     check_pins()
     check_inventory()
+    check_catalog(ROOT)
     lake = shutil.which("lake")
     if lake is None:
         fallback = Path.home() / ".elan/bin/lake"
@@ -447,6 +464,7 @@ def acceptance(*, integration: bool) -> None:
             raise RuntimeError("Install elan and the pinned Lean toolchain before verification")
         lake = str(fallback)
     run(lake, "build", "--wfail")
+    check_replay_modules(ROOT)
     for diagnostic in sorted((ROOT / "scripts").rglob("*.lean")):
         run(lake, "env", "lean", "--json", "-DwarningAsError=true",
             str(diagnostic.relative_to(ROOT)), reject_lean_warnings=True)

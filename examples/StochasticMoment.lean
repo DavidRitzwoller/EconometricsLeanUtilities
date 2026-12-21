@@ -1,4 +1,4 @@
-import ELU.Probability.StochasticMoment
+import ELU.Asymptotics.StochasticOrder.StochasticMoment
 
 open ELU MeasureTheory Filter Real
 

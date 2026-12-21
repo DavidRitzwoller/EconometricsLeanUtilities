@@ -1,4 +1,4 @@
-import ELU.Probability.FejerLaw
+import ELU.Analysis.Fourier.FejerLaw
 import Mathlib.Tactic.Ring
 
 open ELU MeasureTheory ProbabilityTheory Real

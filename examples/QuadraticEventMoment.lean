@@ -1,5 +1,5 @@
-import ELU.Probability.GaussianChiControl
-import ELU.Probability.QuadraticEventMoment
+import ELU.Probability.Gaussian.Concentration.GaussianChiControl
+import ELU.Probability.Moments.QuadraticEventMoment
 import Mathlib.Tactic.Ring
 
 open ELU MeasureTheory Real

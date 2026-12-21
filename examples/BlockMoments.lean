@@ -1,4 +1,4 @@
-import ELU.Probability.BlockMoments
+import ELU.Probability.Moments.BlockMoments
 
 open ELU MeasureTheory Real
 

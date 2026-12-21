@@ -5,8 +5,8 @@ Authors: David Ritzwoller
 -/
 module
 
-public import ELU.Probability.ProjectionDirection
-public import ELU.Probability.PowerMomentDerivative
+public import ELU.Algebra.Projections.ProjectionDirection
+public import ELU.Analysis.Differentiation.PowerMomentDerivative
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

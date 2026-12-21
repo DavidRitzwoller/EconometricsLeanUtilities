@@ -1,4 +1,4 @@
-import ELU.Probability.ArrayProducts
+import ELU.Probability.Conditional.ArrayProducts
 
 open ELU MeasureTheory ProbabilityTheory
 

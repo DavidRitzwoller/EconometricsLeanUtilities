@@ -1,5 +1,7 @@
 # L8 · Gaussian total variation in relative coordinates
 
+[Gaussian comparison and perturbations](topics/comparison.md) · [`gaussian_tv_upper`](../../ELU/Literature/GaussianTV/Theorem.lean)
+
 ## Source and scope
 
 Luc Devroye, Abbas Mehrabian and Tommy Reddad (2023), [The total variation distance between high-dimensional Gaussians with the same mean](https://arxiv.org/pdf/1810.08693v7), Theorem 1.1, p. 2, and Proposition 2.1, p. 5. The proof of the upper bound is on pp. 7–8. We use only the upper bound for positive definite covariances after whitening and rotation.

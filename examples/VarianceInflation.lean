@@ -1,4 +1,4 @@
-import ELU.Probability.VarianceInflation
+import ELU.Probability.Gaussian.Likelihood.VarianceInflation
 
 open ELU MeasureTheory Real
 

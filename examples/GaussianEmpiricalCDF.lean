@@ -1,4 +1,4 @@
-import ELU.Probability.GaussianEmpiricalCDF
+import ELU.Statistics.EmpiricalDistributions.GaussianEmpiricalCDF
 
 open ELU MeasureTheory ProbabilityTheory
 

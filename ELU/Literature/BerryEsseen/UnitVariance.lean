@@ -6,8 +6,8 @@ Authors: David Ritzwoller
 module
 
 public import ELU.Literature.BerryEsseen.Statement
-public import ELU.Probability.CharacteristicComparison
-public import ELU.Probability.CubicSmoothing
+public import ELU.Asymptotics.NormalApproximation.CharacteristicComparison
+public import ELU.Asymptotics.NormalApproximation.CubicSmoothing
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

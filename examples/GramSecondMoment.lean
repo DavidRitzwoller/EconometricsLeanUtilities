@@ -1,4 +1,4 @@
-import ELU.Probability.GramProjection
+import ELU.Probability.Gaussian.GramMatrices.GramProjection
 
 open ELU Matrix MeasureTheory
 

@@ -7,7 +7,7 @@ module
 
 
 public import ELU.Literature.TwoPriors.Statement
-public import ELU.Probability.SectionBounds
+public import ELU.Asymptotics.ModerateDeviations.SectionBounds
 import Mathlib.Tactic.Linarith
 
 /-!

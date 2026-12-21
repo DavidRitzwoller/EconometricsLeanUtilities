@@ -1,8 +1,10 @@
 # P113 · Testing affine means with auxiliary labels
 
+[Statistical decision theory](topics/decision.md) · [`MatchedMoments.label_relative`](../../ELU/Statistics/Decision/LabelTesting.lean)
+
 ## Statement and proof
 
-[LabelTesting](../../ELU/Probability/LabelTesting.lean) proves
+[LabelTesting](../../ELU/Statistics/Decision/LabelTesting.lean) proves
 `MatchedMoments.label_lower` for a target equal to a positive intercept
 plus a positive slope times the sample average of s independent draws
 in [0,1]. The two priors use common uniform labels and an arbitrary

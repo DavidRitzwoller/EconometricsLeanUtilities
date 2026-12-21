@@ -1,4 +1,4 @@
-import ELU.Probability.ProbabilityLog
+import ELU.Asymptotics.StochasticOrder.ProbabilityLog
 
 open ELU Filter Real MeasureTheory
 open scoped Topology

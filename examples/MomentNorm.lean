@@ -1,5 +1,5 @@
-import ELU.Probability.MomentNorm
-import ELU.Probability.MaximumMoment
+import ELU.Probability.Moments.MomentNorm
+import ELU.Probability.Moments.MaximumMoment
 import Mathlib.Tactic.NormNum
 
 open ELU MeasureTheory

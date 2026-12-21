@@ -1,5 +1,7 @@
 # P10 · Gaussian Taylor bounds and concentration
 
+[Probability and moment inequalities](topics/inequalities.md) · [`gaussian_interval_concentration`](../../ELU/Probability/GaussianConcentration.lean)
+
 **Proved in Lean.** The estimates apply to real random variables. The constants are uniform in the threshold and are not optimized. The [examples](../../examples/GaussianBounds.lean) check a shifted Gaussian and a degenerate replacement. The [completed row](../../examples/Haeusler.lean) uses the actual Taylor coefficients in the replacement sum.
 
 ## Gaussian replacement

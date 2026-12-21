@@ -1,4 +1,4 @@
-import ELU.Probability.VarianceScoreBound
+import ELU.Probability.Gaussian.Likelihood.VarianceScoreBound
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Tactic.NormNum
 

@@ -1,5 +1,7 @@
 # Conditional Gaussian transfer
 
+[Normal approximation](topics/normal.md) · [`array_conditional_interval`](../../ELU/Probability/ConditionalCoverage.lean)
+
 For measurable real statistics X and Y and measurable information Z, write D(X) for the supremum over real thresholds of the conditional CDF error against the standard Gaussian. For each fixed positive δ we prove almost surely
 
     D(X) ≤ D(Y) + P(|X − Y| > δ | Z) + δ / √(2π).

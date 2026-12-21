@@ -1,17 +1,21 @@
-# P137 · Quadratic mixtures and weighted contrasts
+# P137 · Variance of a quadratic mixture and grid bounds
+
+[Estimation and selection](topics/selection.md) · [`grid_square_bound`](../../ELU/Probability/Conditional/GridMoment.lean)
 
 ## Statement
 
-[MatrixChoice.variance_decomposition](../../ELU/Probability/QuadraticMixture.lean) splits the variance of a quadratic form into the variance of the trace and the expected conditional quadratic variance. The matrix is a finite-valued measurable symmetric choice independent of a centered Gaussian vector.
-
-[expected_contrastLoss](../../ELU/Probability/ContrastLoss.lean) controls a scalar error and weighted contrasts against a common reference under separate second-moment bounds. The deterministic inequality uses a positive common lower bound on the denominators. [grid_moment_bound](../../ELU/Probability/GridMoment.lean) gives one multiplier over a fixed finite grid and permits a prescribed multiplier for a second component.
+For a finite-valued symmetric matrix independent of a centered Gaussian vector, the variance of its quadratic form equals the variance of the covariance-weighted trace plus the mean of the fixed-matrix quadratic variance. A separate grid lemma turns pointwise expectation bounds on nonnegative quantities into a simultaneous probability bound on a fixed finite nonempty grid.
 
 ## Proof blueprint
 
-Use the finite-choice formulas and [the second-moment identity](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Probability/Moments/Variance.lean#L251) for the Gaussian calculation. Bound a squared contrast by twice the sum of squared terms, then exchange the finite average and expectation. The grid result combines Markov's inequality with the finite union bound. The grid size remains fixed but the dimension in the contrast may vary.
+[QuadraticMixture](../../ELU/Statistics/Selection/QuadraticMixture.lean) expands the first two moments by finite choice, then subtracts the square of the mean. [GridMoment](../../ELU/Probability/Conditional/GridMoment.lean) applies the moment bound at each grid point and sums the resulting exceptional probabilities.
 
-The proofs are internal. The example specializes the variance decomposition to random coordinate selection and checks the weighted bound when all auxiliary contrasts coincide.
+## Mathlib inputs
 
-## Checks
+[the second-moment identity](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Probability/Moments/Variance.lean#L251)
 
-See the [example](../../examples/QuadraticMixture.lean). Run `python3 scripts/check.py dev examples/QuadraticMixture.lean`. Native proof. Development API. Independent review pending.
+## Example and review
+
+The [example](../../examples/QuadraticMixture.lean) shows why an independent mask of fixed size contributes no variation in the trace under identity covariance. Run `python3 scripts/check.py dev examples/QuadraticMixture.lean`.
+
+Native proof. Development API. Independent review pending.

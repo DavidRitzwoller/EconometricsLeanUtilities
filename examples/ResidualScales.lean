@@ -1,4 +1,4 @@
-import ELU.Probability.ResidualScales
+import ELU.Algebra.Matrices.ResidualScales
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 

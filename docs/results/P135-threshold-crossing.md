@@ -1,17 +1,21 @@
-# P135 · Crossings under two block regressions
+# P135 · Disagreement between two threshold rules
+
+[Estimation and selection](topics/selection.md) · [`relative_threshold_crossing`](../../ELU/Statistics/Selection/ThresholdCrossing.lean)
 
 ## Statement
 
-[GaussianArray.residual_selection_comparison](../../ELU/Probability/ResidualSelection.lean) bounds the probability of different decisions for any two regressor blocks. The normalized thresholds may differ through the number of remaining columns. The theorem states both the uniform and the relative bound with explicit width and tail parameters. It assumes unit diagonal entries and positive conditioning bounds, a cutoff between zero and one quarter, and a log-tail parameter at least one. The two row indices may coincide.
+Under a finite measure, the disagreement between $\{|X|\ge\delta\}$ and $\{|Y|\ge a\}$ is covered by the band $\{||X|-\delta|\le w\}$ and the exceptional set $\{|Y-X|+|a-\delta|>w\}$. For two perturbed rules, a relative band bound with $0\le\alpha\le1/4$ gives the minimum of an absolute bound and a bound involving the second rule's exceedance probability.
 
 ## Proof blueprint
 
-1. [ScreenPerturbation](../../ELU/Probability/ScreenPerturbation.lean) accounts for the change in the Gram entry using P134 and for the change in normalization directly.
-2. [CommonGramBand](../../ELU/Probability/CommonGramBand.lean) applies P133 off the diagonal. On the diagonal use the lower norm tail, or the probability bound by one if the width is large.
-3. [ThresholdCrossing](../../ELU/Probability/ThresholdCrossing.lean) covers the symmetric difference by the band and the perturbation event. Apply the [triangle inequality for the measure of a symmetric difference](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/MeasureTheory/Measure/Real.lean#L277-L285). Absorb the contribution from replacing the common tail by the second tail using α ≤ 1/4.
+[ThresholdCrossing](../../ELU/Statistics/Selection/ThresholdCrossing.lean) first uses the reverse triangle inequality for the two absolute values. Compare each perturbed rule to the reference rule and combine the two symmetric differences. In the relative term replace the reference probability by the second exceedance probability plus its disagreement cost.
 
-The comparison does not require independence of the two decisions. This is a native finite-sample proof.
+## Mathlib inputs
 
-## Checks
+[triangle inequality for the measure of a symmetric difference](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/MeasureTheory/Measure/Real.lean#L277-L285)
 
-See the [example](../../examples/ThresholdCrossing.lean). Run `python3 scripts/check.py dev examples/ThresholdCrossing.lean`. Native proof. Development API. Independent review pending.
+## Example and review
+
+The [example](../../examples/ThresholdCrossing.lean) compares a rounded normal observation with the original at a common threshold. Run `python3 scripts/check.py dev examples/ThresholdCrossing.lean`.
+
+Native proof. Development API. Independent review pending.

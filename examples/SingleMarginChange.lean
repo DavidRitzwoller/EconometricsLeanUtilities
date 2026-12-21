@@ -1,4 +1,4 @@
-import ELU.Probability.SingleMarginChange
+import ELU.Probability.Gaussian.Perturbation.PairedArrays.SingleMarginChange
 import Mathlib.Tactic.Linarith
 
 open ELU Matrix Real MeasureTheory

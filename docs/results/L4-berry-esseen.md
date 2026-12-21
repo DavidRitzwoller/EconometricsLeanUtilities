@@ -1,5 +1,7 @@
 # L4 · Berry–Esseen for independent summands
 
+[Normal approximation](topics/normal.md) · [`berryEsseen`](../../ELU/Literature/BerryEsseen/Theorem.lean)
+
 ## Source and scope
 
 William Feller, [*An Introduction to Probability Theory and Its Applications*, volume II, second edition](https://www.wiley.com/en-ie/an-introduction-to-probability-theory-and-its-applications-volume-2-2nd-edition-p-9780471257097), Wiley, 1971, Chapter XVI, Section 5, Theorem 2, pp. 544–545, equations (5.13)–(5.26). The text credits the unequal-distribution theorem to Esseen. We checked the second edition and follow Feller's characteristic function proof. The target uses a universal constant in place of Feller's numerical value 6.

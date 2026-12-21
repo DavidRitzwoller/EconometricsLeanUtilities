@@ -1,8 +1,10 @@
 # P144 · Squared transforms and determinant bounds
 
+[Gaussian moments and quadratic forms](topics/gaussian-moments.md) · [`gaussian_square_characteristic`](../../ELU/Probability/Gaussian/CharacteristicFunctions/SquareCharacteristic.lean)
+
 ## Statement
 
-[gaussian_square_characteristic](../../ELU/Probability/SquareCharacteristic.lean) computes the square of the complex transform of a squared standard Gaussian variable for any real frequency. [quadraticDet_eq_prod](../../ELU/Algebra/QuadraticDeterminant.lean) expresses the determinant of the characteristic pencil as a product. The squared modulus is at least one plus four times the trace of the square of the matrix product.
+[gaussian_square_characteristic](../../ELU/Probability/Gaussian/CharacteristicFunctions/SquareCharacteristic.lean) computes the square of the complex transform of a squared standard Gaussian variable for any real frequency. [quadraticDet_eq_prod](../../ELU/Probability/Gaussian/CharacteristicFunctions/QuadraticDeterminant.lean) expresses the determinant of the characteristic pencil as a product. The squared modulus is at least one plus four times the trace of the square of the matrix product.
 
 ## Proof blueprint
 

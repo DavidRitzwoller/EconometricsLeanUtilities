@@ -1,4 +1,4 @@
-import ELU.Probability.AffineProductMoment
+import ELU.Probability.Moments.AffineProductMoment
 
 open MeasureTheory ProbabilityTheory ELU Finset
 

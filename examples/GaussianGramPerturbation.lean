@@ -1,4 +1,4 @@
-import ELU.Probability.GaussianGramPerturbation
+import ELU.Probability.Gaussian.GramMatrices.Comparison.GaussianGramPerturbation
 
 open ELU Real
 

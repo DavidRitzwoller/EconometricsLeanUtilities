@@ -7,7 +7,7 @@ module
 
 
 public import ELU.Literature.MuirheadQuadratic.Statement
-public import ELU.Probability.SquareCharacteristic
+public import ELU.Probability.Gaussian.CharacteristicFunctions.SquareCharacteristic
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Tactic.Ring
 

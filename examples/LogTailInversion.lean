@@ -1,4 +1,4 @@
-import ELU.Probability.LogTailInversion
+import ELU.Asymptotics.ModerateDeviations.LogTailInversion
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 

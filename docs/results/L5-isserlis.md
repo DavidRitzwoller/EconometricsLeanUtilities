@@ -1,5 +1,7 @@
 # L5 · Isserlis’ formula
 
+[Gaussian moments and quadratic forms](topics/gaussian-moments.md) · [`isserlis`](../../ELU/Literature/Isserlis/Theorem.lean)
+
 ## Source and scope
 
 Leon Isserlis (1918), [On a formula for the product-moment coefficient of any order of a normal frequency distribution in any number of variables](https://doi.org/10.1093/biomet/12.1-2.134), Biometrika 12, 134–139. Original attribution and publication details checked. For the exact mathematical formulation we checked Hans Munthe-Kaas, Olivier Verdier and Gilles Vilmart, [A short proof of Isserlis’ theorem](https://www.unige.ch/~vilmart/paper_isserlis.pdf), March 7, 2025, p. 1, Theorem 1, equation (1). The Lean proof uses a rotation of two copies and induction.

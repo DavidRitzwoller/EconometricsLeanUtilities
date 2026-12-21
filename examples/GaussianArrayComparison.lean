@@ -1,5 +1,5 @@
-import ELU.Probability.GaussianArrayComparison
-import ELU.Algebra.RelativeCovariance
+import ELU.Probability.Gaussian.Comparison.GaussianArrayComparison
+import ELU.Probability.Gaussian.Likelihood.RelativeCovariance
 import Mathlib.Tactic.Linarith
 
 open ELU Matrix MeasureTheory Real

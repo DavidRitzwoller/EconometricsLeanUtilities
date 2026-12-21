@@ -1,4 +1,4 @@
-import ELU.Probability.GaussianProductExpansion
+import ELU.Probability.Gaussian.Moments.GaussianProductExpansion
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 

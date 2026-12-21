@@ -1,4 +1,4 @@
-import ELU.Probability.SampleCovariance
+import ELU.Statistics.Covariance.SampleCovariance
 open ELU MeasureTheory ProbabilityTheory
 
 -- In an orthogonal two-column design the variance is the row

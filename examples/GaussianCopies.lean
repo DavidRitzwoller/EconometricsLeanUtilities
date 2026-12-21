@@ -1,4 +1,4 @@
-import ELU.Probability.GaussianCopies
+import ELU.Probability.Gaussian.Arrays.GaussianCopies
 
 open MeasureTheory ProbabilityTheory ELU
 

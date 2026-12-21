@@ -1,4 +1,4 @@
-import ELU.Analysis.LogSquareBound
+import ELU.Analysis.Inequalities.LogSquareBound
 import Mathlib.Tactic.NormNum
 
 open ELU Real Filter

@@ -1,4 +1,4 @@
-import ELU.Probability.CalibratedRegret
+import ELU.Statistics.Selection.CalibratedRegret
 import Mathlib.Tactic.Linarith
 
 open ELU

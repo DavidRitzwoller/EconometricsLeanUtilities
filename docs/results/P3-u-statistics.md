@@ -1,5 +1,7 @@
 # Order-two U-statistics
 
+[Martingales and dependent sums](topics/dependent-sums.md) · [`hoeffding_order_two`](../../ELU/Probability/Hoeffding.lean)
+
 For n ≥ 2, average f(Xᵢ, Xⱼ) over the n(n−1) ordered distinct pairs. If f is symmetric this is the usual unordered average. For directed f, symmetrizing by addition doubles the average. The totalized definition at smaller sample sizes carries no statistical claim.
 
 ## Projections

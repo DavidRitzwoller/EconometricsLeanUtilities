@@ -1,8 +1,10 @@
 # P47 · Centered Gaussian vectors
 
+[Gaussian vectors and arrays](topics/arrays.md) · [`GaussianVector`](../../ELU/Probability/Gaussian/Arrays/GaussianVector.lean)
+
 ## Statement and proof
 
-[GaussianVector](../../ELU/Probability/GaussianVector.lean) records a joint Gaussian law on finitely many real coordinates, their zero means and their covariance matrix. A rectangular matrix maps the covariance by congruence. Covariance equality implies equality of laws even for singular matrices and different underlying probability spaces.
+[GaussianVector](../../ELU/Probability/Gaussian/Arrays/GaussianVector.lean) records a joint Gaussian law on finitely many real coordinates, their zero means and their covariance matrix. A rectangular matrix maps the covariance by congruence. Covariance equality implies equality of laws even for singular matrices and different underlying probability spaces.
 
 1. Embed a vector as a one-column Gaussian array, use the linear image theorem and extract the column.
 2. Apply the result to a one-row matrix. Identify the resulting scalar Gaussian by its mean and variance.

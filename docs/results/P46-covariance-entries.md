@@ -1,8 +1,10 @@
 # P46 · Covariance entries and changes of product variance
 
+[Gaussian vectors and arrays](topics/arrays.md) · [`product_variance_factor_ratio`](../../ELU/Algebra/Matrices/CovarianceEntries.lean)
+
 ## Statement and proof
 
-[CovarianceEntries](../../ELU/Probability/CovarianceEntries.lean) bounds the absolute value of a covariance by the average of the two diagonal entries.
+[CovarianceEntries](../../ELU/Algebra/Matrices/CovarianceEntries.lean) bounds the absolute value of a covariance by the average of the two diagonal entries.
 
 1. Evaluate the quadratic form on the sum and difference of coordinate vectors using [Mathlib positive semidefiniteness](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/LinearAlgebra/Matrix/PosDef.lean). This includes a repeated index.
 2. For distinct indices subtract a scalar multiple of the identity using a lower quadratic bound and the double sum identity in [P21](P21-gaussian-contrasts.md).

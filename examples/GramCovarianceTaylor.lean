@@ -1,4 +1,4 @@
-import ELU.Probability.GramCovarianceTaylor
+import ELU.Probability.Gaussian.GramMatrices.Comparison.GramCovarianceTaylor
 import Mathlib.Tactic.Linarith
 
 open ELU Real Matrix

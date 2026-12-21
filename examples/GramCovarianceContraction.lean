@@ -1,4 +1,4 @@
-import ELU.Probability.GramCovarianceContraction
+import ELU.Probability.Gaussian.Comparison.GramCovarianceContraction
 
 open ELU Matrix Finset
 

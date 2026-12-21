@@ -1,4 +1,4 @@
-import ELU.Analysis.SignedWordChange
+import ELU.Algebra.TensorProducts.SignedWordChange
 
 open ELU Matrix Finset
 

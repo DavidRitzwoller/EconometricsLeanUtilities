@@ -1,5 +1,5 @@
-import ELU.Probability.GaussianBlockComparison
-import ELU.Probability.GaussianFourthSum
+import ELU.Probability.Gaussian.Comparison.GaussianBlockComparison
+import ELU.Probability.Gaussian.Moments.GaussianFourthSum
 
 open ELU MeasureTheory Matrix
 

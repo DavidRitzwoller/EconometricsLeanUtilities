@@ -1,5 +1,5 @@
-import ELU.Probability.PowerMomentDerivative
-import ELU.Analysis.QuadraticDerivative
+import ELU.Analysis.Differentiation.PowerMomentDerivative
+import ELU.Analysis.Differentiation.QuadraticDerivative
 import Mathlib.Tactic.NormNum
 
 open ELU Matrix MeasureTheory

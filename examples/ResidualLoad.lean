@@ -1,4 +1,4 @@
-import ELU.Probability.RemovedCovariance
+import ELU.Statistics.Regression.RemovedCovariance
 import Mathlib.Tactic.Linarith
 
 open Matrix ELU

@@ -1,5 +1,5 @@
-import ELU.Probability.GaussianProductFourth
-import ELU.Probability.SquaredWeight
+import ELU.Probability.Gaussian.Moments.GaussianProductFourth
+import ELU.Probability.Moments.SquaredWeight
 
 open ELU MeasureTheory
 

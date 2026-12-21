@@ -1,8 +1,10 @@
 # P124 · Weighted root mean squares
 
+[Estimation and selection](topics/selection.md) · [`weightedRMS_stable`](../../ELU/Statistics/Decision/WeightedRMS.lean)
+
 ## Statement and proof blueprint
 
-[WeightedRMS](../../ELU/Analysis/WeightedRMS.lean) studies the square
+[WeightedRMS](../../ELU/Statistics/Decision/WeightedRMS.lean) studies the square
 root of the sample average of xᵢ²/qᵢ. For nonnegative denominators
 this is the Euclidean norm of the vector with coordinates xᵢ/√qᵢ
 divided by the square root of the sample size. A common positive
@@ -18,6 +20,10 @@ mean. Expand the square and use zero sum of centered entries.
 
 Native proof using the [Euclidean norm formula](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Analysis/InnerProductSpace/PiL2.lean#L163)
 and [finite centering](../../ELU/Algebra/Centering.lean#L50).
+
+## Related calculation
+
+For real $x,y,a,b$ with $b\ge0$, `sqrt_sq_add_transfer` also gives $\sqrt{x^2+a}\le\sqrt{y^2+b}+|x-y|+\sqrt{\max(0,a-b)}$. Bound $|x|$ by $|y|+|x-y|$, use $|y|\le\sqrt{y^2+b}$ and square the nonnegative upper bound.
 
 ## Checks
 

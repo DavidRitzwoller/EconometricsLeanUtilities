@@ -1,34 +1,17 @@
 # P131 · Independent finite selection of quadratic forms
 
-## Statement and proof blueprint
+[Estimation and selection](topics/selection.md) · [`MatrixChoice.quadratic_mean`](../../ELU/Statistics/Selection/MatrixChoice.lean)
 
-[FiniteChoice](../../ELU/Probability/FiniteChoice.lean)
-expands an integral over the finite image of a random input.
-[MatrixChoice](../../ELU/Probability/MatrixChoice.lean) applies the
-identity to the Gaussian quadratic moments in [P127](P127-gaussian-quadratic.md).
-[IndicatorMatrix](../../ELU/Probability/IndicatorMatrix.lean)
-checks finite range for binary entries by encoding a Boolean array.
+## Statement
 
-[QuadraticChange](../../ELU/Probability/QuadraticChange.lean)
-identifies the integrated squared difference of independently
-selected forms with the expected sum of squared trace difference
-and conditional difference variance. Here the difference matrix
-is independent of the Gaussian input.
+A measurable symmetric random matrix with finite range, chosen independently of a centered Gaussian vector, gives a quadratic form with expectation equal to the expected covariance-weighted trace. The family includes second moments, squared changes, block calculations and a finite-range construction for binary entries.
 
-[RandomQuadraticBlock](../../ELU/Probability/RandomQuadraticBlock.lean)
-integrates [P129](P129-quadratic-block.md) at a random common matrix.
-[BlockReplacement](../../ELU/Probability/BlockReplacement.lean)
-then applies [P130](P130-cyclic-blocks.md). If each observation
-replacement and the reference matrix change cost at most R in
-expectation, the expected loss is at most 8R plus 72C/m times
-the expected conditional variance of a single common form.
-Only the common matrix is assumed independent of the block.
+## Proof blueprint
 
-## Sources
+[FiniteChoice](../../ELU/Probability/Conditional/FiniteChoice.lean) partitions an integral by the values of the independent matrix. [MatrixChoice](../../ELU/Statistics/Selection/MatrixChoice.lean) applies the fixed-matrix Gaussian formulas on those events. [IndicatorMatrix](../../ELU/Statistics/Selection/IndicatorMatrix.lean) encodes a binary matrix by a Boolean array. [QuadraticChange](../../ELU/Statistics/Selection/QuadraticChange.lean) applies the same formulas to differences. [RandomQuadraticBlock](../../ELU/Statistics/Selection/RandomQuadraticBlock.lean) uses one independently chosen matrix for a block of correlated Gaussian vectors.
 
-Native argument using [the independent selection identity](../../ELU/Probability/IndependentSelection.lean#L29)
-and [the fourth moment bound](P128-gaussian-quadratic-fourth.md).
+## Example and review
 
-## Checks
+The [example](../../examples/MatrixChoice.lean) computes the mean sum of squares selected by an independent diagonal mask. Run `python3 scripts/check.py dev examples/MatrixChoice.lean`.
 
-See the [example](../../examples/MatrixChoice.lean). Run `python3 scripts/check.py dev examples/MatrixChoice.lean`. Native proof. Development API. Independent review pending.
+Native proof. Development API. Independent review pending.

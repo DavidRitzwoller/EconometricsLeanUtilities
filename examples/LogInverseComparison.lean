@@ -1,4 +1,4 @@
-import ELU.Analysis.LogInverseComparison
+import ELU.Asymptotics.Rates.LogInverseComparison
 
 open ELU Real Filter Topology
 

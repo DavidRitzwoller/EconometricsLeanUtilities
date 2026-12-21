@@ -1,4 +1,4 @@
-import ELU.Probability.MeasurableOptimizer
+import ELU.Statistics.Selection.MeasurableOptimizer
 import Mathlib.Tactic.NormNum
 
 open ELU

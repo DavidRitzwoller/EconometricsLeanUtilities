@@ -1,5 +1,7 @@
 # P165 · Empirical distributions of sparsely dependent pairs
 
+[Empirical distributions and quantiles](topics/empirical.md) · [`empiricalCDF_variance_bound`](../../ELU/Statistics/EmpiricalDistributions/SparseEmpiricalCDF.lean)
+
 ## Statement
 
 For a square array of random scores on a finite nonempty set of size `n`, count all ordered pairs at a fixed weak cutoff. Suppose each row of a deterministic matrix has at most `s` nonzero off-diagonal entries. If the distribution functions at zero entries of the matrix differ from a given probability by at most `e`, the expected empirical distribution differs by at most `e + (s+1)/n`. If two scores are independent whenever the four cross entries vanish, the variance is at most `4(s+1)/n`. Measurable transforms of row inner products of centered Gaussian arrays with factored covariance satisfy the latter independence condition.
@@ -10,7 +12,7 @@ Expand both moments by [summing over products](https://github.com/leanprover-com
 
 ## Declarations
 
-[Pair identities](../../ELU/Probability/PairEmpiricalCDF.lean), [sparse bounds](../../ELU/Probability/SparseEmpiricalCDF.lean) and [Gaussian specialization](../../ELU/Probability/GaussianEmpiricalCDF.lean).
+[Pair identities](../../ELU/Statistics/EmpiricalDistributions/PairEmpiricalCDF.lean), [sparse bounds](../../ELU/Statistics/EmpiricalDistributions/SparseEmpiricalCDF.lean) and [Gaussian specialization](../../ELU/Statistics/EmpiricalDistributions/GaussianEmpiricalCDF.lean).
 
 ## Checks
 

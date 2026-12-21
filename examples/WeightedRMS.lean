@@ -1,4 +1,4 @@
-import ELU.Analysis.WeightedRMS
+import ELU.Statistics.Decision.WeightedRMS
 
 open ELU Real
 

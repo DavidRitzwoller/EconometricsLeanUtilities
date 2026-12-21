@@ -7,7 +7,7 @@ module
 
 
 public import ELU.Literature.Pinsker.Statement
-public import ELU.Probability.EntropyTest
+public import ELU.Probability.Distributions.EntropyTest
 import Mathlib.Tactic.Linarith
 
 /-!

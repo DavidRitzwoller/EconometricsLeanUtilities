@@ -1,5 +1,7 @@
 # P11 · Finite martingale isometry and maximal inequalities
 
+[Martingales and dependent sums](topics/dependent-sums.md) · [`doob_maximal_second`](../../ELU/Probability/MartingaleMaximal.lean)
+
 **Proved in Lean.** Import [MartingaleMaximal](../../ELU/Probability/MartingaleMaximal.lean) for the conditional or unconditional second-moment inequality. The [examples](../../examples/GaussianBounds.lean) use a standard Gaussian increment. A [completed sign row](../../examples/Haeusler.lean) exercises the unconditional result.
 
 ## Contract

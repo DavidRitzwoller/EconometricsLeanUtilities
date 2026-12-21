@@ -1,12 +1,14 @@
 # P162 · Log ratios under probabilistic comparison
 
+[Convergence and stochastic order](topics/convergence.md) · [`probability_log_inv_ratio`](../../ELU/Asymptotics/StochasticOrder/ProbabilityLog.lean)
+
 ## Statement
 
-[probability_log_inv_ratio](../../ELU/Probability/ProbabilityLog.lean) proves convergence of the ratio of the logarithms of two reciprocals in probability when the positive benchmark tends to zero and the observation belongs to a fixed multiplicative interval around it with probability tending to one. Only the benchmark must diverge on the logarithmic scale of its reciprocal. The random variable can take arbitrary values outside the comparison event.
+[probability_log_inv_ratio](../../ELU/Asymptotics/StochasticOrder/ProbabilityLog.lean) proves convergence of the ratio of the logarithms of two reciprocals in probability when the positive benchmark tends to zero and the observation belongs to a fixed multiplicative interval around it with probability tending to one. Only the benchmark must diverge on the logarithmic scale of its reciprocal. The random variable can take arbitrary values outside the comparison event.
 
 ## Proof blueprint
 
-The [probability filter](../../ELU/Probability/ProbabilityFilter.lean) allows arbitrary index filters and varying sample spaces. It recovers the natural-number filter of [P2](P2-conditional-transfer.md) and the usual tail definition for real observations. On the comparison event the [logarithmic bounds](../../ELU/Analysis/ComparableLog.lean) differ from one by constants divided by a diverging logarithm.
+The [probability filter](../../ELU/Asymptotics/StochasticOrder/ProbabilityFilter.lean) allows arbitrary index filters and varying sample spaces. It recovers the natural-number filter of [P2](P2-conditional-transfer.md) and the usual tail definition for real observations. On the comparison event the [logarithmic bounds](../../ELU/Asymptotics/Rates/ComparableLog.lean) differ from one by constants divided by a diverging logarithm.
 
 ## Sources
 

@@ -1,5 +1,5 @@
-import ELU.Probability.GaussianProductThird
-import ELU.Probability.GaussianPairProduct
+import ELU.Probability.Gaussian.Moments.GaussianProductThird
+import ELU.Probability.Gaussian.Arrays.GaussianPairProduct
 import Mathlib.Tactic.NormNum
 
 open MeasureTheory ProbabilityTheory ELU Real

@@ -1,4 +1,4 @@
-import ELU.Probability.TailThreshold
+import ELU.Probability.Distributions.TailThreshold
 import Mathlib.Probability.Distributions.Gaussian.Real
 
 open MeasureTheory ProbabilityTheory Set

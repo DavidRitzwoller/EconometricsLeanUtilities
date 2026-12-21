@@ -1,4 +1,4 @@
-import ELU.Algebra.PairContractions
+import ELU.Algebra.FiniteSums.PairContractions
 import Mathlib.Tactic.Ring
 
 open ELU Finset

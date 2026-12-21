@@ -1,4 +1,4 @@
-import ELU.Probability.PairAverageSupport
+import ELU.Probability.Conditional.PairAverageSupport
 
 open ELU MeasureTheory Finset
 

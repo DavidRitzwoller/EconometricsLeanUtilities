@@ -1,4 +1,4 @@
-import ELU.Algebra.ComplementCancellation
+import ELU.Algebra.FiniteSums.ComplementCancellation
 import ELU.Algebra.Centering
 
 open ELU

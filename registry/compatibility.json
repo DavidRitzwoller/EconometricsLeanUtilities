@@ -1,0 +1,1026 @@
+{
+  "version": "0.2.1",
+  "commit": "1c651490e73a8eb28e69778e9ff9f364395c9946",
+  "result_ids": [
+    "L1",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "R1"
+  ],
+  "modules": {
+    "ELU/Algebra/Centering.lean": {
+      "declarations": [
+        "ELU.sampleMean_eq_expect",
+        "ELU.center_eq_balance",
+        "ELU.sum_center",
+        "ELU.sampleMean_center",
+        "ELU.center_idempotent",
+        "ELU.sampleMean_add",
+        "ELU.sampleMean_const",
+        "ELU.center_add_const"
+      ],
+      "definitions": [
+        "ELU.sampleMean",
+        "ELU.center"
+      ]
+    },
+    "ELU/Algebra/FWL.lean": {
+      "declarations": [
+        "ELU.sum_residualize_mul_residualize",
+        "ELU.fwl_residual_eq",
+        "ELU.fwl_normal_sum",
+        "ELU.fwl_normal_treatment",
+        "ELU.fwl_normal_exposure",
+        "ELU.regression_coefficients_eq_zero",
+        "ELU.fwl_minimizes",
+        "ELU.fwl_loss_eq_iff",
+        "ELU.fwl_minimizer_iff",
+        "ELU.fwl_exposure_iff"
+      ],
+      "definitions": [
+        "ELU.fwlExposure",
+        "ELU.fwlTreatment",
+        "ELU.fwlIntercept"
+      ]
+    },
+    "ELU/Algebra/FiniteSums.lean": {
+      "declarations": [
+        "ELU.initial_segment_telescope"
+      ],
+      "definitions": []
+    },
+    "ELU/Algebra/LeastSquares.lean": {
+      "declarations": [
+        "ELU.regressionLoss_eq_of_normal",
+        "ELU.regressionLoss_min_of_normal",
+        "ELU.regressionLoss_eq_iff_of_normal"
+      ],
+      "definitions": [
+        "ELU.regressionLoss"
+      ]
+    },
+    "ELU/Algebra/Residualization.lean": {
+      "declarations": [
+        "ELU.sum_residualize",
+        "ELU.sum_residualize_mul_center",
+        "ELU.sum_residualize_mul_treatment",
+        "ELU.sum_residualize_mul_exposure",
+        "ELU.sum_sq_residualize"
+      ],
+      "definitions": [
+        "ELU.residualize"
+      ]
+    },
+    "ELU/Algebra/ScoreIdentity.lean": {
+      "declarations": [
+        "ELU.sum_residualize_mul_referenceResidual",
+        "ELU.fwlExposure_sub_eq_score",
+        "ELU.olsExposure_sub_eq_score",
+        "ELU.fwlExposure_sub_eq_normalized_score",
+        "ELU.olsExposure_sub_eq_normalized_score"
+      ],
+      "definitions": [
+        "ELU.referenceResidual"
+      ]
+    },
+    "ELU/Analysis/TaylorCubic.lean": {
+      "declarations": [
+        "ELU.taylor_cubic_remainder"
+      ],
+      "definitions": []
+    },
+    "ELU/Literature/Haeusler/Barrier.lean": {
+      "declarations": [
+        "ELU.fifth_power_balance",
+        "ELU.haeusler_exact_of_barriers",
+        "ELU.haeusler_of_barriers"
+      ],
+      "definitions": [
+        "ELU.HaeuslerBarriers"
+      ]
+    },
+    "ELU/Literature/Haeusler/Blocks.lean": {
+      "declarations": [
+        "ELU.varianceBlockIndex_measurable",
+        "ELU.variance_block_mass",
+        "ELU.haeusler_variance_blocks"
+      ],
+      "definitions": [
+        "ELU.varianceBlockIndex"
+      ]
+    },
+    "ELU/Literature/Haeusler/Clock.lean": {
+      "declarations": [
+        "ELU.localizedThird_young",
+        "ELU.clock_transfer",
+        "ELU.clock_step"
+      ],
+      "definitions": [
+        "ELU.clockWeight"
+      ]
+    },
+    "ELU/Literature/Haeusler/Completion.lean": {
+      "declarations": [
+        "ELU.haeusler_append",
+        "ELU.haeusler_bounded_of_exact",
+        "ELU.haeusler_of_exact",
+        "ELU.haeusler_uniform_of_exact"
+      ],
+      "definitions": [
+        "ELU.HaeuslerExact"
+      ]
+    },
+    "ELU/Literature/Haeusler/Localization.lean": {
+      "declarations": [
+        "ELU.clockPotential_integrable",
+        "ELU.clock_expected_step",
+        "ELU.clock_endpoints",
+        "ELU.clock_localization"
+      ],
+      "definitions": [
+        "ELU.clockPotential"
+      ]
+    },
+    "ELU/Literature/Haeusler/Reduction.lean": {
+      "declarations": [
+        "ELU.haeusler_of_bounded"
+      ],
+      "definitions": [
+        "ELU.HaeuslerBounded"
+      ]
+    },
+    "ELU/Literature/Haeusler/Signs.lean": {
+      "declarations": [
+        "ELU.haeusler_blocks_of_jumps",
+        "ELU.haeusler_of_jumps"
+      ],
+      "definitions": [
+        "ELU.HaeuslerJumps"
+      ]
+    },
+    "ELU/Literature/Haeusler/Smoothing.lean": {
+      "declarations": [
+        "ELU.replacement_scale",
+        "ELU.haeusler_telescope",
+        "ELU.haeusler_jumps_of_remainders",
+        "ELU.haeusler_uniform_of_remainders"
+      ],
+      "definitions": [
+        "ELU.replacementState",
+        "ELU.replacementError",
+        "ELU.HaeuslerRemainders"
+      ]
+    },
+    "ELU/Literature/Haeusler/Statement.lean": {
+      "declarations": [],
+      "definitions": [
+        "ELU.HaeuslerFourth"
+      ]
+    },
+    "ELU/Literature/Haeusler/Stopping.lean": {
+      "declarations": [
+        "ELU.varianceCrossed_measurable",
+        "ELU.variance_crossing_bounds",
+        "ELU.haeusler_stopping"
+      ],
+      "definitions": [
+        "ELU.varianceCrossed"
+      ]
+    },
+    "ELU/Literature/Haeusler/Taylor.lean": {
+      "declarations": [
+        "ELU.localizedThird_split",
+        "ELU.localizedThird_integrable",
+        "ELU.replacementError_taylor",
+        "ELU.haeusler_taylor_bound",
+        "ELU.haeusler_remainders_of_localized",
+        "ELU.haeusler_uniform_of_localized"
+      ],
+      "definitions": [
+        "ELU.localizedThird",
+        "ELU.HaeuslerLocalized"
+      ]
+    },
+    "ELU/Literature/Haeusler/Theorem.lean": {
+      "declarations": [
+        "ELU.clock_optimize",
+        "ELU.haeusler_localized",
+        "ELU.haeusler_fourth"
+      ],
+      "definitions": []
+    },
+    "ELU/Literature/Haeusler/Truncation.lean": {
+      "declarations": [
+        "ELU.haeusler_absorb",
+        "ELU.haeusler_exact_of_blocks",
+        "ELU.haeusler_of_blocks",
+        "ELU.signVariance_bounds"
+      ],
+      "definitions": [
+        "ELU.HaeuslerBlocks",
+        "ELU.signVariance"
+      ]
+    },
+    "ELU/Probability/ArrayFilter.lean": {
+      "declarations": [
+        "ELU.eventually_arrayProbability",
+        "ELU.arrayProbability_neBot",
+        "ELU.arrayProbability_index",
+        "ELU.tendsto_arrayProbability_iff",
+        "ELU.array_tendsto_zero_iff_filter"
+      ],
+      "definitions": [
+        "ELU.arrayProbability"
+      ]
+    },
+    "ELU/Probability/BoundedCompletion.lean": {
+      "declarations": [
+        "ELU.boundedDifferences_snoc",
+        "ELU.capped_sign_step",
+        "ELU.capped_sign_extension",
+        "ELU.bounded_completion"
+      ],
+      "definitions": [
+        "ELU.BoundedDifferences"
+      ]
+    },
+    "ELU/Probability/ConditionalApproximation.lean": {
+      "declarations": [
+        "ELU.array_conditional_gaussian_iff_tails",
+        "ELU.kernelCdfDistance_const_self"
+      ],
+      "definitions": [
+        "ELU.ArrayConditionalGaussianApproximation"
+      ]
+    },
+    "ELU/Probability/ConditionalCoverage.lean": {
+      "declarations": [
+        "ELU.arrayProbability_map",
+        "ELU.array_conditional_gaussian_map",
+        "ELU.array_conditional_interval"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/ConditionalExpectation.lean": {
+      "declarations": [
+        "ELU.condexp_sampleMean",
+        "ELU.condexp_center",
+        "ELU.condexp_sub_condexp",
+        "ELU.condexp_cauchySchwarz"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/ConditionalInterval.lean": {
+      "declarations": [
+        "ELU.conditional_abs_eq",
+        "ELU.conditional_event_le_add",
+        "ELU.conditional_interval_bound"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/ConditionalLaw.lean": {
+      "declarations": [
+        "ELU.measurable_kernel_cdf",
+        "ELU.measurable_rationalKernelCdfDistance",
+        "ELU.abs_cdf_sub_cdf_le_one",
+        "ELU.rationalKernelCdfDistance_mem_unitInterval",
+        "ELU.kernelCdfDistance_eq_rational",
+        "ELU.measurable_kernelCdfDistance",
+        "ELU.conditional_cdf_ae_eq",
+        "ELU.conditional_cdf_ae_eq_all_rat",
+        "ELU.measurable_conditional_gaussian_distance"
+      ],
+      "definitions": [
+        "ELU.rationalKernelCdfDistance",
+        "ELU.kernelCdfDistance"
+      ]
+    },
+    "ELU/Probability/ConditionalMeanLaw.lean": {
+      "declarations": [
+        "ELU.exists_common_condExp",
+        "ELU.iid_reindex_law",
+        "ELU.condExp_independent_input"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/ConditionalRareEvents.lean": {
+      "declarations": [
+        "ELU.conditional_event_tail_le",
+        "ELU.array_conditional_rare_events"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/ConditionalTransfer.lean": {
+      "declarations": [
+        "ELU.array_conditional_gaussian_transfer",
+        "ELU.array_conditional_gaussian_transfer_scaled"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/ConditionalVariance.lean": {
+      "declarations": [
+        "ELU.integral_condexp_error_mul",
+        "ELU.integral_sq_sub_eq_condexp_decomposition",
+        "ELU.integral_condVar_eq_error_sq"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/Convergence.lean": {
+      "declarations": [
+        "ELU.array_tendsto_zero_zero",
+        "ELU.array_tendsto_zero_const",
+        "ELU.array_tendsto_zero_iff_tendstoInMeasure",
+        "ELU.array_tendsto_zero_of_rare_disagreement",
+        "ELU.array_tendsto_zero_div_of_scaled_lower_bound"
+      ],
+      "definitions": [
+        "ELU.ArrayTendstoInProbabilityZero"
+      ]
+    },
+    "ELU/Probability/ConvolutionSmoothing.lean": {
+      "declarations": [
+        "ELU.convolution_cdf",
+        "ELU.gaussian_remove_noise",
+        "ELU.centeredGaussian_cdf",
+        "ELU.gaussian_remove_smoothing",
+        "ELU.integral_gaussianResidual"
+      ],
+      "definitions": [
+        "ELU.gaussianHeat",
+        "ELU.gaussianResidual"
+      ]
+    },
+    "ELU/Probability/EfronStein.lean": {
+      "declarations": [
+        "ELU.resample_orthogonal",
+        "ELU.replacementEnergy_centered",
+        "ELU.efronStein_conditional"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/FiniteOrder/ActiveSum.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.Atom.smul",
+        "ELU.FiniteOrder.active_site_mass",
+        "ELU.FiniteOrder.active_sum_mass",
+        "ELU.FiniteOrder.active_columns",
+        "ELU.FiniteOrder.active_mixed"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/FiniteOrder/BilinearBounds.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.Bound.mono",
+        "ELU.FiniteOrder.Bound.congr",
+        "ELU.FiniteOrder.Bound.add",
+        "ELU.FiniteOrder.Bound.smul",
+        "ELU.FiniteOrder.Bound.sum",
+        "ELU.FiniteOrder.paired_symm",
+        "ELU.FiniteOrder.form_symm",
+        "ELU.FiniteOrder.paired_bound",
+        "ELU.FiniteOrder.dot_bound",
+        "ELU.FiniteOrder.root_mono"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Bound",
+        "ELU.FiniteOrder.paired"
+      ]
+    },
+    "ELU/Probability/FiniteOrder/ConditionalOrthogonality.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.Separate.square",
+        "ELU.FiniteOrder.Separate.smul",
+        "ELU.FiniteOrder.Separate.weighted",
+        "ELU.FiniteOrder.Separate.mass_le"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Separate"
+      ]
+    },
+    "ELU/Probability/FiniteOrder/ConditionalProductBound.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.condEnergy_sqrt",
+        "ELU.FiniteOrder.conditional_l1",
+        "ELU.FiniteOrder.square_factor",
+        "ELU.FiniteOrder.Separate.dot"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.condEnergy"
+      ]
+    },
+    "ELU/Probability/FiniteOrder/CoordinateEnergy.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.mass_nn",
+        "ELU.FiniteOrder.mass_zero",
+        "ELU.FiniteOrder.mass_smul",
+        "ELU.FiniteOrder.energy_nn",
+        "ELU.FiniteOrder.integral_abs_mul",
+        "ELU.FiniteOrder.integral_abs_dot",
+        "ELU.FiniteOrder.mass_sum",
+        "ELU.FiniteOrder.Atom.orthogonal",
+        "ELU.FiniteOrder.atom_mass"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.mass",
+        "ELU.FiniteOrder.energy"
+      ]
+    },
+    "ELU/Probability/FiniteOrder/CoordinateExpansion.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.atom_zero",
+        "ELU.FiniteOrder.Atom.add",
+        "ELU.FiniteOrder.Atom.expands",
+        "ELU.FiniteOrder.Expands.add",
+        "ELU.FiniteOrder.Sample.expand",
+        "ELU.FiniteOrder.LocalSum.expand"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Components",
+        "ELU.FiniteOrder.Expands",
+        "ELU.FiniteOrder.LocalSum"
+      ]
+    },
+    "ELU/Probability/FiniteOrder/CoordinateProjection.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.coordinate",
+        "ELU.FiniteOrder.info_mono",
+        "ELU.FiniteOrder.info_others",
+        "ELU.FiniteOrder.Sample.le",
+        "ELU.FiniteOrder.Sample.erase",
+        "ELU.FiniteOrder.Sample.erase_zero"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.info",
+        "ELU.FiniteOrder.others",
+        "ELU.FiniteOrder.Sample",
+        "ELU.FiniteOrder.Atom"
+      ]
+    },
+    "ELU/Probability/FiniteOrder/FixedPartition.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.double_weight",
+        "ELU.FiniteOrder.double_single",
+        "ELU.FiniteOrder.single_single",
+        "ELU.FiniteOrder.fixed_partition"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.cut"
+      ]
+    },
+    "ELU/Probability/FiniteOrder/LeaveOneOutExpansion.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.LocalSum.lp",
+        "ELU.FiniteOrder.omitted_lp",
+        "ELU.FiniteOrder.omitted_expansion",
+        "ELU.FiniteOrder.leave_one_out"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.omitted",
+        "ELU.FiniteOrder.cost"
+      ]
+    },
+    "ELU/Probability/FiniteOrder/PartitionInterpolation.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.weight_sum",
+        "ELU.FiniteOrder.hit_weight",
+        "ELU.FiniteOrder.monomial",
+        "ELU.FiniteOrder.hit_coefficient",
+        "ELU.FiniteOrder.coefficient_bound"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.colorProb",
+        "ELU.FiniteOrder.weight",
+        "ELU.FiniteOrder.Hit",
+        "ELU.FiniteOrder.lagrange",
+        "ELU.FiniteOrder.factor",
+        "ELU.FiniteOrder.coefficient",
+        "ELU.FiniteOrder.variation"
+      ]
+    },
+    "ELU/Probability/FiniteOrder/PartitionReconstruction.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.cut_apply",
+        "ELU.FiniteOrder.keep_iff",
+        "ELU.FiniteOrder.keep_pair",
+        "ELU.FiniteOrder.component_recovery",
+        "ELU.FiniteOrder.pair_recovery",
+        "ELU.FiniteOrder.partition_recovery",
+        "ELU.FiniteOrder.centered_bilinear"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Keep"
+      ]
+    },
+    "ELU/Probability/FiniteOrder/PartitionSlices.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.Active.lp",
+        "ELU.FiniteOrder.Active.total_lp",
+        "ELU.FiniteOrder.Active.support",
+        "ELU.FiniteOrder.Active.center",
+        "ELU.FiniteOrder.Active.single_meas",
+        "ELU.FiniteOrder.Active.double_meas",
+        "ELU.FiniteOrder.single_color",
+        "ELU.FiniteOrder.double_color",
+        "ELU.FiniteOrder.Active.single_sep",
+        "ELU.FiniteOrder.Active.double_sep",
+        "ELU.FiniteOrder.Active.single_energy",
+        "ELU.FiniteOrder.Active.double_energy"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Active",
+        "ELU.FiniteOrder.total",
+        "ELU.FiniteOrder.background",
+        "ELU.FiniteOrder.OneSite",
+        "ELU.FiniteOrder.TwoSites",
+        "ELU.FiniteOrder.select",
+        "ELU.FiniteOrder.single",
+        "ELU.FiniteOrder.double"
+      ]
+    },
+    "ELU/Probability/FiniteOrder/SeparateBilinear.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.form_int",
+        "ELU.FiniteOrder.separate_bilinear"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Weights",
+        "ELU.FiniteOrder.form"
+      ]
+    },
+    "ELU/Probability/FiniteOrderBilinear.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.mean_weight",
+        "ELU.FiniteOrder.mean_bound",
+        "ELU.FiniteOrder.bilinear",
+        "ELU.FiniteOrder.finite_order_bilinear"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.bilinearConstant",
+        "ELU.FiniteOrder.hollow"
+      ]
+    },
+    "ELU/Probability/FiniteSampling.lean": {
+      "declarations": [
+        "ELU.finite_draws_tail"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/FirstOrder/Additive.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.mass_pos",
+        "ELU.FiniteOrder.mean_sq_le_mass",
+        "ELU.FiniteOrder.Site.top",
+        "ELU.FiniteOrder.Site.away",
+        "ELU.FiniteOrder.row_top",
+        "ELU.FiniteOrder.rest_top",
+        "ELU.FiniteOrder.rest_meas",
+        "ELU.FiniteOrder.row_split",
+        "ELU.FiniteOrder.project_mul",
+        "ELU.FiniteOrder.factor_mul",
+        "ELU.FiniteOrder.row_mean",
+        "ELU.FiniteOrder.mass_split",
+        "ELU.FiniteOrder.row_mass_split",
+        "ELU.FiniteOrder.row_mass"
+      ],
+      "definitions": [
+        "ELU.FiniteOrder.Site",
+        "ELU.FiniteOrder.rowSum",
+        "ELU.FiniteOrder.rest"
+      ]
+    },
+    "ELU/Probability/FirstOrder/ArrayVariance.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.variance_of_constant_ae",
+        "ELU.FiniteOrder.variance_omitted_const",
+        "ELU.FiniteOrder.variance_matrix"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/FirstOrder/Fourth.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.top_sq",
+        "ELU.FiniteOrder.mass_cap",
+        "ELU.FiniteOrder.mass_factor",
+        "ELU.FiniteOrder.centered_fourth",
+        "ELU.FiniteOrder.row_fourth"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/FirstOrder/LocalVariance.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.LocalSum.single",
+        "ELU.FiniteOrder.LocalSum.add",
+        "ELU.FiniteOrder.LocalSum.sum",
+        "ELU.FiniteOrder.LocalSum.scale",
+        "ELU.FiniteOrder.LocalSum.project",
+        "ELU.FiniteOrder.mass_add_bound",
+        "ELU.FiniteOrder.variance_shift_le",
+        "ELU.FiniteOrder.variance_by_omission"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/FirstOrder/PairBounds.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.mass_congr_ae",
+        "ELU.FiniteOrder.site_coefficient_bound",
+        "ELU.FiniteOrder.scaled_rest_bound",
+        "ELU.FiniteOrder.triple_bound",
+        "ELU.FiniteOrder.projection_bound",
+        "ELU.FiniteOrder.pair_mass"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/FirstOrder/Products.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.local_row_mul",
+        "ELU.FiniteOrder.product_local",
+        "ELU.FiniteOrder.project_site_row"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/FirstOrder/Projection.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.project_triple",
+        "ELU.FiniteOrder.project_pair",
+        "ELU.FiniteOrder.project_site_rest",
+        "ELU.FiniteOrder.project_linear",
+        "ELU.FiniteOrder.pair_constant"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/FirstOrder/Weighted.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.weighted_mass",
+        "ELU.FiniteOrder.weight_cost",
+        "ELU.FiniteOrder.entry_cost",
+        "ELU.FiniteOrder.omitted_cost",
+        "ELU.FiniteOrder.weighted_variance"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/FirstOrderVariance.lean": {
+      "declarations": [
+        "ELU.FiniteOrder.first_order_collect_cost",
+        "ELU.FiniteOrder.first_order_variance"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/FourthMomentTransfer.lean": {
+      "declarations": [
+        "ELU.gaussian_transfer_event",
+        "ELU.gaussian_transfer_second",
+        "ELU.gaussian_transfer_fourth"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/GaussianConcentration.lean": {
+      "declarations": [
+        "ELU.gaussian_interval_concentration",
+        "ELU.gaussian_inverse_quadratic",
+        "ELU.gaussian_inverse_quadratic_cond"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/GaussianInterval.lean": {
+      "declarations": [
+        "ELU.stdGaussian_cdf_neg",
+        "ELU.exists_stdGaussian_critical",
+        "ELU.kernel_symmetric_error"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/GaussianScale.lean": {
+      "declarations": [
+        "ELU.gaussian_density_weight",
+        "ELU.gaussian_interval_scale",
+        "ELU.gaussian_scale_error"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/GaussianSmoothing.lean": {
+      "declarations": [
+        "ELU.stdGaussian_cdf_increment",
+        "ELU.conditional_cdf_le_of_event",
+        "ELU.conditional_gaussian_smoothing"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/GaussianTaylor.lean": {
+      "declarations": [
+        "ELU.gaussian_cdf_deriv",
+        "ELU.gaussian_density_deriv",
+        "ELU.gaussian_density_second_deriv",
+        "ELU.gaussian_peak_le_one",
+        "ELU.gaussian_density_decay",
+        "ELU.gaussian_third_decay",
+        "ELU.gaussianLinear_bounded",
+        "ELU.gaussianQuadratic_bounded",
+        "ELU.gaussianResidual_taylor",
+        "ELU.gaussianResidual_local"
+      ],
+      "definitions": [
+        "ELU.gaussianLinear",
+        "ELU.gaussianQuadratic"
+      ]
+    },
+    "ELU/Probability/GaussianVariance.lean": {
+      "declarations": [
+        "ELU.gaussian_argument_deriv",
+        "ELU.gaussianHeat_deriv",
+        "ELU.gaussianHeatRate_deriv",
+        "ELU.gaussianHeatRate_bound",
+        "ELU.integral_gaussianResidual_bound"
+      ],
+      "definitions": [
+        "ELU.gaussianHeatRate"
+      ]
+    },
+    "ELU/Probability/Haeusler.lean": {
+      "declarations": [
+        "ELU.haeusler_of_history",
+        "ELU.haeusler_at_scale"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/HalfMean.lean": {
+      "declarations": [
+        "ELU.half_mean_lower"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/Hoeffding.lean": {
+      "declarations": [
+        "ELU.offDiag_sum_endpoints",
+        "ELU.offDiag_real_card",
+        "ELU.hoeffding_order_two",
+        "ELU.hoeffding_second_degenerate",
+        "ELU.ordered_pair_covariance_sum"
+      ],
+      "definitions": [
+        "ELU.uStatisticTwo",
+        "ELU.hoeffdingFirst",
+        "ELU.hoeffdingSecond"
+      ]
+    },
+    "ELU/Probability/IndependentVariance.lean": {
+      "declarations": [
+        "ELU.condVar_eq_variance_of_indep",
+        "ELU.between_comparison_of_indep"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/MartingaleApproximation.lean": {
+      "declarations": [
+        "ELU.haeusler_distance",
+        "ELU.conditional_distance_of_sections",
+        "ELU.array_gaussian_of_sections"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/MartingaleFourth.lean": {
+      "declarations": [
+        "ELU.fourth_step",
+        "ELU.sum_square_lp",
+        "ELU.fourth_potential",
+        "ELU.martingale_fourth_realized",
+        "ELU.predictable_mask",
+        "ELU.martingale_fourth_predictable"
+      ],
+      "definitions": [
+        "ELU.predictableTotal"
+      ]
+    },
+    "ELU/Probability/MartingaleIsometry.lean": {
+      "declarations": [
+        "ELU.integral_predictable_mul",
+        "ELU.martingale_weighted_isometry",
+        "ELU.martingale_weighted_innovation"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/MartingaleMaximal.lean": {
+      "declarations": [
+        "ELU.partialSumMax_nonneg",
+        "ELU.abs_sum_le_partialSumMax",
+        "ELU.doob_step",
+        "ELU.doob_pathwise",
+        "ELU.partialSumMax_measurable",
+        "ELU.partialSumMax_memLp",
+        "ELU.condExp_predictable_sum",
+        "ELU.doob_maximal_second_cond",
+        "ELU.doob_maximal_second"
+      ],
+      "definitions": [
+        "ELU.partialSumMax",
+        "ELU.doobMultiplier"
+      ]
+    },
+    "ELU/Probability/MartingaleTruncation.lean": {
+      "declarations": [
+        "ELU.martingale_sum_second",
+        "ELU.recenteredCut_estimates",
+        "ELU.martingale_recenteredCut",
+        "ELU.recenteredCut_fourth"
+      ],
+      "definitions": [
+        "ELU.recenteredCut"
+      ]
+    },
+    "ELU/Probability/MixedReplacement.lean": {
+      "declarations": [
+        "ELU.mixedResample_memLp",
+        "ELU.replacementMoment_swap",
+        "ELU.mixedResample_product",
+        "ELU.blockDiff_le_energy"
+      ],
+      "definitions": [
+        "ELU.blockDiff",
+        "ELU.mixedResample",
+        "ELU.replacementMoment"
+      ]
+    },
+    "ELU/Probability/PermutationMoments.lean": {
+      "declarations": [
+        "ELU.permLinear_swap",
+        "ELU.permLinear_exchange",
+        "ELU.permLinear_diagonal",
+        "ELU.permLinear_second_sum",
+        "ELU.permLinear_cube_step",
+        "ELU.permLinear_fourth_sum",
+        "ELU.permLinear_moments"
+      ],
+      "definitions": [
+        "ELU.permLinear"
+      ]
+    },
+    "ELU/Probability/PredictableVariance.lean": {
+      "declarations": [
+        "ELU.incrementPast_history",
+        "ELU.incrementPast_le",
+        "ELU.incrementPast_center",
+        "ELU.squareInnovation_lp",
+        "ELU.squareInnovation_cross",
+        "ELU.squareInnovation_energy",
+        "ELU.predictableEnergy_compare"
+      ],
+      "definitions": [
+        "ELU.incrementPast",
+        "ELU.PriorHistory",
+        "ELU.incrementVariance",
+        "ELU.incrementFourth",
+        "ELU.predictableError",
+        "ELU.squareInnovation",
+        "ELU.predictableEnergy"
+      ]
+    },
+    "ELU/Probability/QuadraticForm.lean": {
+      "declarations": [
+        "ELU.product_memLp_two",
+        "ELU.covariance_shared_product",
+        "ELU.covariance_product_zero",
+        "ELU.variance_product_centered",
+        "ELU.quadraticValue_moments",
+        "ELU.quadraticValue_gram",
+        "ELU.quadraticValue_tail",
+        "ELU.independent_event_le"
+      ],
+      "definitions": [
+        "ELU.quadraticValue"
+      ]
+    },
+    "ELU/Probability/QuadraticMGF.lean": {
+      "declarations": [
+        "ELU.bounded_quad_step",
+        "ELU.quadCenter_exp_integrable",
+        "ELU.quadCenter_mgf"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/QuadraticTail.lean": {
+      "declarations": [
+        "ELU.quadraticValue_exp_one",
+        "ELU.quadraticValue_exp_tail",
+        "ELU.quadraticValue_exp_scale"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/QuadraticUpdate.lean": {
+      "declarations": [
+        "ELU.quadUpdate_symm",
+        "ELU.quadUpdate_rows",
+        "ELU.quadUpdate_mass",
+        "ELU.quadCenter_insert",
+        "ELU.quadCenter_update"
+      ],
+      "definitions": [
+        "ELU.quadUpdate",
+        "ELU.quadMass",
+        "ELU.quadCenter"
+      ]
+    },
+    "ELU/Probability/Replacement.lean": {
+      "declarations": [
+        "ELU.exchangeBlock_preserving",
+        "ELU.independent_copies_law",
+        "ELU.resample_law",
+        "ELU.resample_memLp",
+        "ELU.exchangeBlock_integral",
+        "ELU.replacementEnergy_swap",
+        "ELU.replacementEnergy_union_le",
+        "ELU.replacementEnergy_le_sum"
+      ],
+      "definitions": [
+        "ELU.replaceBlock",
+        "ELU.exchangeBlock",
+        "ELU.resample",
+        "ELU.replacementEnergy"
+      ]
+    },
+    "ELU/Probability/ThirdEfronStein.lean": {
+      "declarations": [
+        "ELU.replacement_telescope",
+        "ELU.replacement_telescope_three",
+        "ELU.efronStein_third",
+        "ELU.efronStein_third_of_pairs"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/TripleProjection.lean": {
+      "declarations": [
+        "ELU.orderedTriples_sum",
+        "ELU.orderedTriples_pair",
+        "ELU.triple_orthogonal",
+        "ELU.triple_permutations",
+        "ELU.triple_sum_second",
+        "ELU.triple_projection_second"
+      ],
+      "definitions": [
+        "ELU.orderedTriples"
+      ]
+    },
+    "ELU/Probability/UStatistic.lean": {
+      "declarations": [
+        "ELU.hoeffding_overlap",
+        "ELU.uStatisticTwo_moments",
+        "ELU.uStatisticTwo_symmetrize"
+      ],
+      "definitions": []
+    },
+    "ELU/Probability/VarianceBarrier.lean": {
+      "declarations": [
+        "ELU.predictable_cancel",
+        "ELU.varianceBarrier_expectation"
+      ],
+      "definitions": [
+        "ELU.VarianceBarrier"
+      ]
+    },
+    "ELU/Probability/VarianceCompletion.lean": {
+      "declarations": [
+        "ELU.condExp_first_history",
+        "ELU.gapStep_properties"
+      ],
+      "definitions": [
+        "ELU.gapStep"
+      ]
+    },
+    "ELU/Probability/WeightedProjection.lean": {
+      "declarations": [
+        "ELU.weighted_cross_integral",
+        "ELU.weighted_centered_sum_second"
+      ],
+      "definitions": []
+    }
+  },
+  "reserved": {
+    "P85": "docs/results/P85-sparse-triple.md",
+    "P97": "docs/results/P97-cross-interaction.md",
+    "P104": "docs/results/P104-matching-laplace.md",
+    "P114": "docs/results/P114-matching-minimax.md",
+    "P116": "docs/results/P116-matching-convergence.md",
+    "P125": "docs/results/P125-penalty-gap.md",
+    "P143": "docs/results/P143-gram-selection-bound.md",
+    "P147": "docs/results/P147-gram-pair-taylor.md",
+    "P149": "docs/results/P149-shared-cosine.md",
+    "P150": "docs/results/P150-shared-gram-transfer.md",
+    "P155": "docs/results/P155-single-rectangle.md",
+    "P156": "docs/results/P156-pair-rectangle.md",
+    "P157": "docs/results/P157-pair-rectangle-rate.md",
+    "P158": "docs/results/P158-gram-pair-rectangle.md",
+    "P159": "docs/results/P159-quad-rate.md",
+    "P160": "docs/results/P160-positional-rate.md",
+    "P161": "docs/results/P161-gram-four-rate.md"
+  }
+}

@@ -1,4 +1,4 @@
-import ELU.Probability.GaussianMiss
+import ELU.Asymptotics.Rates.GaussianMiss
 
 open ELU MeasureTheory ProbabilityTheory Real
 

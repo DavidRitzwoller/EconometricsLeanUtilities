@@ -1,10 +1,10 @@
-import ELU.Probability.SharedTriple
+import ELU.Algebra.FiniteSums.WeightedTriple
 
-open ELU Matrix Finset
+open ELU Finset
 
 -- Restrict a centered weighted sum to distinct indices. Use total
 -- absolute row mass even when the covariance has no sparse support.
-example {I : Type*} [Fintype I] [DecidableEq I] (A : Matrix I I ℝ) {D : ℝ}
+example {I : Type*} [Fintype I] [DecidableEq I] (A : I → I → ℝ) {D : ℝ}
     (hs : ∀ i, ∑ j, |A i j| ≤ D) (hd : ∀ i, A i i = 1)
     (x a : I → ℝ) (hx : ∑ i, x i = 0) (f : I → I → I → ℝ)
     (ha : ∀ i j k, |(x i * x j) * (x i * x k) * a i| ≤ 1)

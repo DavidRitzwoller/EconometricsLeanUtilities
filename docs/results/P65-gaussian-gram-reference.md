@@ -1,15 +1,19 @@
-# P65 · Two Gram tails and a random reference comparison
+# P65 · Comparison on an event of large probability
 
-## Statement and proof
+[Gaussian comparison and perturbations](topics/comparison.md) · [`good_event_comparison`](../../ELU/Probability/Gaussian/GramMatrices/Comparison/GoodEventComparison.lean)
 
-Write $H(a,c/a)$ for the tail in [P61](P61-gaussian-gram-perturbation.md). Assume that the mean tail with random scale and covariance is at most $P\ge e^{-L}$, $L\ge1$. Suppose $ER^2\le r^2$ for $r>0$. On $R\le 2r$ require $|a-1|+|c|\le D\le1/2$, where $16D(\sqrt{dL}+L)\le1$. Then $H(1,0)+e^{-L}\le3eP$.
+## Statement
 
-1. [GoodEventComparison](../../ELU/Probability/GoodEventComparison.lean) integrates a pointwise comparison, adding the constant times $R^2/(4r^2)$ to cover the exceptional event.
-2. [GaussianGramReference](../../ELU/Probability/GaussianGramReference.lean) applies the probability transport bound from P61 on the good event.
-3. [GaussianGramDifference](../../ELU/Probability/GaussianGramDifference.lean) subtracts the Taylor expansions at a common independent reference. For radii $2D$ and $2(D+s)$, the deterministic part of the exponential contributes at most $e$ if $32D(\sqrt{dL}+L)\le1$. Only the exponential in $s$ then remains inside a weighted expectation.
+On a probability space let $X\ge0$ and $R^2$ be integrable. Suppose $E X\le p$, $E R^2\le r^2$, $0\le b\le p$, $a,k\ge0$ and $r>0$. If $a\le k(X+b)$ whenever $R\le2r$, then $a\le3pk$.
 
-The examples give a probability lower bound from a second moment and apply the comparison to a random correlation.
+The separate lemma in [GaussianGramDifference](../../ELU/Probability/Gaussian/GramMatrices/Comparison/GaussianGramDifference.lean) compares two Gaussian Gram tails under local changes of scale and covariance. Its error retains the dependence on the two perturbation sizes and the reference probability.
 
-## Checks
+## Proof blueprint
 
-See the [example](../../examples/GoodEventComparison.lean). Run `python3 scripts/check.py dev examples/GoodEventComparison.lean`. Native proof. Development API. Independent review pending.
+[GoodEventComparison](../../ELU/Probability/Gaussian/GramMatrices/Comparison/GoodEventComparison.lean) adds $a R^2/(4r^2)$ to the pointwise upper bound to cover the exceptional event. Integrate and absorb the resulting $a/4$. The local tail comparison expands both probabilities at the same unit scale and zero covariance using [P61](P61-gaussian-gram-perturbation.md).
+
+## Example and review
+
+The [example](../../examples/GoodEventComparison.lean) uses a second moment to lower-bound the mass below a cutoff. Run `python3 scripts/check.py dev examples/GoodEventComparison.lean`.
+
+Native proof. Development API. Independent review pending.

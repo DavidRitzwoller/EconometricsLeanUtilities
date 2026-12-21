@@ -1,5 +1,5 @@
 import ELU.Literature.Pinsker.Theorem
-import ELU.Probability.DiagonalGaussian
+import ELU.Probability.Gaussian.Likelihood.DiagonalGaussian
 
 open ELU MeasureTheory Real
 

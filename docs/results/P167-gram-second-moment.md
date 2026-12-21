@@ -1,5 +1,7 @@
 # P167 · Gaussian Gram matrix second moment
 
+[Gaussian vectors and arrays](topics/arrays.md) · [`GaussianArray.rowGram_second_moment`](../../ELU/Probability/Gaussian/GramMatrices/GramSecondMoment.lean)
+
 ## Statement
 
 Let `G` be the unnormalized row Gram matrix of a centered Gaussian array with row and column covariance factors `A` and `B`. The expectation of the matrix square is
@@ -13,7 +15,11 @@ Use the [Gaussian array representation](P20-gaussian-array.md), [Wick pairings f
 
 ## Declarations
 
-[Second moment](../../ELU/Probability/GramSecondMoment.lean), [congruences](../../ELU/Probability/GramCongruence.lean), [projection error](../../ELU/Probability/GramProjection.lean).
+[Second moment](../../ELU/Probability/Gaussian/GramMatrices/GramSecondMoment.lean), [congruences](../../ELU/Probability/Gaussian/GramMatrices/GramCongruence.lean), [projection error](../../ELU/Probability/Gaussian/GramMatrices/GramProjection.lean).
+
+## Related calculation
+
+The unnormalized statistic `rowGram` is defined separately in [RowGram](../../ELU/Algebra/Matrices/RowGram.lean). Each entry is the sum of the products of the two row coordinates over the column index. Computing this statistic requires neither a probability law nor a regression.
 
 ## Checks
 

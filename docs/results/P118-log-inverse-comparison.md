@@ -1,8 +1,10 @@
 # P118 · Logarithms of inverse scales
 
+[Convergence and stochastic order](topics/convergence.md) · [`tendsto_sq_log_inv_of_le`](../../ELU/Asymptotics/Rates/LogInverseComparison.lean)
+
 ## Statement and proof blueprint
 
-[LogInverseComparison](../../ELU/Analysis/LogInverseComparison.lean)
+[LogInverseComparison](../../ELU/Asymptotics/Rates/LogInverseComparison.lean)
 proves that v² log(1/v) ≤ w² log(1/w) for 0 < v ≤ w ≤ exp(−1).
 Apply the logarithm-over-argument comparison to the reciprocals
 and multiply by the other factor. This gives the same convergence

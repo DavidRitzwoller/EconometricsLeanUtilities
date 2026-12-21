@@ -1,8 +1,10 @@
 # P115 · Logarithmic integer orders
 
+[Convergence and stochastic order](topics/convergence.md) · [`tendsto_logOrder_pow_div`](../../ELU/Asymptotics/Rates/LogarithmicOrder.lean)
+
 ## Statement and proof blueprint
 
-[LogarithmicOrder](../../ELU/Analysis/LogarithmicOrder.lean) sets
+[LogarithmicOrder](../../ELU/Asymptotics/Rates/LogarithmicOrder.lean) sets
 L = ⌈C log(2+s)⌉ for a positive real coefficient. For s ≥ 2 and
 log s ≥ 1, L ≤ (2C+1) log s by 2+s ≤ s² and rounding up.
 Consequently Lᵏ/s tends to zero for every fixed natural k. For

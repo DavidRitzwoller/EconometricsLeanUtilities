@@ -1,6 +1,6 @@
 module
 
-import ELU
+import ELU.Algebra.FWL
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.NormNum
 

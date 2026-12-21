@@ -5,8 +5,8 @@ Authors: David Ritzwoller
 -/
 module
 
-public import ELU.Probability.GaussianVector
-public import ELU.Probability.UnitDirection
+public import ELU.Probability.Gaussian.Arrays.GaussianVector
+public import ELU.Probability.Gaussian.Moments.UnitDirection
 
 /-!
 # Rank-one moments of the direction of a projected Gaussian

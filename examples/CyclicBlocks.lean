@@ -1,4 +1,4 @@
-import ELU.Probability.BlockAveraging
+import ELU.Statistics.Selection.BlockAveraging
 
 open ELU MeasureTheory
 

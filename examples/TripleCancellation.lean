@@ -1,4 +1,4 @@
-import ELU.Algebra.TripleCancellation
+import ELU.Algebra.FiniteSums.TripleCancellation
 import Mathlib.Tactic.Ring
 
 open ELU Finset

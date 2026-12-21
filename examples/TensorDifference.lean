@@ -1,4 +1,4 @@
-import ELU.Analysis.TensorDifference
+import ELU.Algebra.TensorProducts.TensorDifference
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

@@ -1,5 +1,7 @@
 # P168 · Independent random Gram projection
 
+[Gaussian vectors and arrays](topics/arrays.md) · [`GaussianArray.empiricalMSE_projection_rate`](../../ELU/Statistics/Covariance/GramProjectionRate.lean)
+
 ## Statement
 
 Given two independent inputs and a nonnegative measurable loss, suppose that for almost every first input the section in the second is integrable and its integral is bounded by the same constant. Then the joint loss is integrable with the same expectation bound. In particular, the [fixed projection bound](P167-gram-second-moment.md) holds for a projection chosen independently of the Gaussian array, subject to the same bounds almost surely. For the [empirical mean squared error](P164-empirical-transfer.md) of row scores averaged over columns, divide by the squared numbers of rows and columns.
@@ -12,8 +14,8 @@ Use the product law and [the criterion for product integrability](https://github
 
 ## Declarations
 
-[Independent losses](../../ELU/Probability/IndependentNonnegative.lean), [normalized Gram matrices](../../ELU/Probability/IndependentGramProjection.lean), [rate](../../ELU/Probability/GramProjectionRate.lean).
+[Independent losses](../../ELU/Probability/Moments/IndependentNonnegative.lean), [normalized Gram matrices](../../ELU/Statistics/Covariance/IndependentGramProjection.lean), [rate](../../ELU/Statistics/Covariance/GramProjectionRate.lean).
 
 ## Checks
 
-See the [example](../../examples/IndependentGramProjection.lean), [rate](../../ELU/Probability/GramProjectionRate.lean). Run `python3 scripts/check.py dev examples/IndependentGramProjection.lean`. Native proof. Development API. Independent review pending.
+See the [example](../../examples/IndependentGramProjection.lean), [rate](../../ELU/Statistics/Covariance/GramProjectionRate.lean). Run `python3 scripts/check.py dev examples/IndependentGramProjection.lean`. Native proof. Development API. Independent review pending.

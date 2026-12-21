@@ -1,4 +1,4 @@
-import ELU.Analysis.LogarithmicOrder
+import ELU.Asymptotics.Rates.LogarithmicOrder
 
 open ELU Real Filter Topology
 

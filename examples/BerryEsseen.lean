@@ -1,5 +1,5 @@
 import ELU.Literature.BerryEsseen.Theorem
-import ELU.Probability.GaussianProduct
+import ELU.Probability.Gaussian.Arrays.GaussianProduct
 import Mathlib.Tactic.NormNum
 
 open ELU MeasureTheory ProbabilityTheory Real

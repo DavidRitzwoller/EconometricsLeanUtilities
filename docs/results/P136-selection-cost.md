@@ -1,18 +1,21 @@
-# P136 · Cost of a change of selection matrix
+# P136 · Variance and changes of binary matrices
+
+[Estimation and selection](topics/selection.md) · [`SelectionMatrix.expected_change`](../../ELU/Statistics/Selection/SelectionVariance.lean)
 
 ## Statement
 
-[SelectionMatrix.expected_cost](../../ELU/Probability/SelectionCost.lean) bounds the mean quadratic cost of the difference of symmetric binary matrices by four times a common bound on the two trace variances, a squared bound on the difference in expected traces and twice the squared operator bound times the expected number of disagreements. Entry events need not be independent.
+For two binary selection matrices, the mean quadratic variance of their difference is bounded by twice the squared operator bound times the sum of entrywise disagreement probabilities. The statement allows dependence between decisions. Related estimates treat traces, lower spectral bounds and sparse exceptions.
 
 ## Proof blueprint
 
-- The [trace identities](../../ELU/Probability/SelectionMatrix.lean) follow by expanding the finite sum using [variance of a sum](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Probability/Moments/Variance.lean#L313-L317) and indicator covariance. Sum over the four possible edges for sparse dependence.
-- [QuadraticSpectralBounds](../../ELU/Probability/QuadraticSpectralBounds.lean) controls the trace of the square by the Frobenius norm. Its lower bound factors a positive covariance through a symmetric square root, then applies the inverse bound twice.
-- For binary entries the squared change is the indicator of the symmetric difference. [SelectionVariance](../../ELU/Probability/SelectionVariance.lean) integrates the spectral upper bound. Use the mean-square change identity for the two traces to finish.
-- [SparseExceptions](../../ELU/Algebra/SparseExceptions.lean) applies a uniform upper bound on a sparse support and a sharper bound on its complement. It also works for signed functions.
+[SelectionMatrix](../../ELU/Statistics/Selection/SelectionMatrix.lean) expands the covariance-weighted trace and its variance. [QuadraticSpectralBounds](../../ELU/Algebra/Matrices/QuadraticSpectralBounds.lean) controls the quadratic variance by a Frobenius norm. [SelectionVariance](../../ELU/Statistics/Selection/SelectionVariance.lean) uses the identity between a squared binary change and the indicator of a symmetric difference. [SparseExceptions](../../ELU/Statistics/Selection/SparseExceptions.lean) sums the bounds on and off an exceptional support.
 
-This is an internal derivation. The example applies the bound to isotropic quadratic variance under a sparse set of uncontrolled entries.
+## Mathlib inputs
 
-## Checks
+[variance of a sum](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Probability/Moments/Variance.lean#L313-L317)
 
-See the [example](../../examples/SelectionCost.lean). Run `python3 scripts/check.py dev examples/SelectionCost.lean`. Native proof. Development API. Independent review pending.
+## Example and review
+
+The [example](../../examples/SelectionCost.lean) applies the bound with identity covariance and a sparse graph of uncontrolled entries. Run `python3 scripts/check.py dev examples/SelectionCost.lean`.
+
+Native proof. Development API. Independent review pending.

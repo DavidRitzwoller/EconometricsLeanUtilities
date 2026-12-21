@@ -1,4 +1,4 @@
-import ELU.Algebra.SignedTails
+import ELU.Statistics.Selection.SignedTails
 import Mathlib.Tactic.NormNum
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Linarith

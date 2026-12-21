@@ -4,1159 +4,651 @@ No license is granted for this project.
 -/
 module
 
-public import ELU.Probability.Convergence
-public import ELU.Probability.ArrayFilter
-public import ELU.Probability.ConditionalLaw
-public import ELU.Probability.ConditionalApproximation
-public import ELU.Probability.ConditionalRareEvents
-public import ELU.Probability.GaussianSmoothing
-public import ELU.Probability.ConditionalTransfer
-public import ELU.Probability.GaussianInterval
-public import ELU.Probability.ConditionalInterval
-public import ELU.Probability.ConditionalCoverage
-public import ELU.Probability.Hoeffding
-public import ELU.Probability.UStatistic
-public import ELU.Probability.TripleProjection
-public import ELU.Probability.WeightedProjection
-public import ELU.Probability.FiniteOrder.CoordinateProjection
-public import ELU.Probability.FiniteOrder.CoordinateExpansion
-public import ELU.Probability.FiniteOrder.CoordinateEnergy
-public import ELU.Probability.FiniteOrder.ConditionalOrthogonality
-public import ELU.Probability.FiniteOrder.ConditionalProductBound
-public import ELU.Probability.FiniteOrder.SeparateBilinear
-public import ELU.Probability.FiniteOrder.PartitionInterpolation
-public import ELU.Probability.FiniteOrder.PartitionSlices
-public import ELU.Probability.FiniteOrder.BilinearBounds
-public import ELU.Probability.FiniteOrder.FixedPartition
-public import ELU.Probability.FiniteOrder.PartitionReconstruction
-public import ELU.Probability.FiniteOrder.ActiveSum
-public import ELU.Probability.FiniteOrder.LeaveOneOutExpansion
-public import ELU.Probability.FiniteOrderBilinear
-public import ELU.Probability.FirstOrder.LocalVariance
-public import ELU.Probability.FirstOrder.ArrayVariance
-public import ELU.Probability.FirstOrder.Additive
-public import ELU.Probability.FirstOrder.Products
-public import ELU.Probability.FirstOrder.Fourth
-public import ELU.Probability.FirstOrder.Projection
-public import ELU.Probability.FirstOrder.PairBounds
-public import ELU.Probability.FirstOrder.Weighted
-public import ELU.Probability.FirstOrderVariance
-public import ELU.Probability.Replacement
-public import ELU.Probability.EfronStein
-public import ELU.Probability.MixedReplacement
-public import ELU.Probability.ThirdEfronStein
-public import ELU.Probability.QuadraticForm
-public import ELU.Probability.QuadraticUpdate
-public import ELU.Probability.QuadraticMGF
-public import ELU.Probability.QuadraticTail
-public import ELU.Probability.PermutationMoments
-public import ELU.Probability.FiniteSampling
-public import ELU.Probability.HalfMean
-public import ELU.Probability.ConditionalMeanLaw
-public import ELU.Probability.PredictableVariance
-public import ELU.Probability.MartingaleFourth
-public import ELU.Probability.FourthMomentTransfer
-public import ELU.Literature.Haeusler.Statement
-public import ELU.Literature.Haeusler.Stopping
-public import ELU.Literature.Haeusler.Reduction
-public import ELU.Probability.VarianceCompletion
-public import ELU.Literature.Haeusler.Completion
-public import ELU.Probability.VarianceBarrier
-public import ELU.Literature.Haeusler.Barrier
-public import ELU.Probability.MartingaleTruncation
-public import ELU.Literature.Haeusler.Truncation
-public import ELU.Probability.BoundedCompletion
-public import ELU.Probability.ConvolutionSmoothing
-public import ELU.Literature.Haeusler.Signs
-public import ELU.Literature.Haeusler.Smoothing
-public import ELU.Literature.Haeusler.Blocks
-public import ELU.Algebra.FiniteSums
-public import ELU.Analysis.TaylorCubic
-public import ELU.Probability.GaussianTaylor
-public import ELU.Probability.GaussianVariance
-public import ELU.Probability.GaussianConcentration
-public import ELU.Probability.MartingaleMaximal
-public import ELU.Literature.Haeusler.Taylor
-public import ELU.Probability.MartingaleIsometry
-public import ELU.Literature.Haeusler.Clock
-public import ELU.Literature.Haeusler.Localization
-public import ELU.Literature.Haeusler.Theorem
-public import ELU.Probability.Haeusler
-public import ELU.Probability.GaussianScale
-public import ELU.Probability.MartingaleApproximation
-
+-- Algebra (released paths)
 public import ELU.Algebra.Centering
-public import ELU.Algebra.Residualization
-public import ELU.Algebra.LeastSquares
 public import ELU.Algebra.FWL
+public import ELU.Algebra.FiniteSums
+public import ELU.Algebra.LeastSquares
+public import ELU.Algebra.Residualization
 public import ELU.Algebra.ScoreIdentity
-public import ELU.Probability.ConditionalExpectation
-public import ELU.Probability.ConditionalVariance
-public import ELU.Probability.IndependentVariance
 
-public import ELU.Probability.RootMeanSquare
+-- Algebra / FiniteSums
+public import ELU.Algebra.FiniteSums.ComplementCancellation
+public import ELU.Algebra.FiniteSums.CrossSupport
+public import ELU.Algebra.FiniteSums.FiniteAbsMax
+public import ELU.Algebra.FiniteSums.PairContractions
+public import ELU.Algebra.FiniteSums.QuadAverage
+public import ELU.Algebra.FiniteSums.QuadCancellation
+public import ELU.Algebra.FiniteSums.QuadCross
+public import ELU.Algebra.FiniteSums.QuadIntegral
+public import ELU.Algebra.FiniteSums.QuadPartition
+public import ELU.Algebra.FiniteSums.RowAggregation
+public import ELU.Algebra.FiniteSums.SharedPairSum
+public import ELU.Algebra.FiniteSums.SparseLargeEntries
+public import ELU.Algebra.FiniteSums.SparseWeights
+public import ELU.Algebra.FiniteSums.TripleCancellation
+public import ELU.Algebra.FiniteSums.WeightedAffineBound
+public import ELU.Algebra.FiniteSums.WeightedTriple
 
-public import ELU.Probability.SampleMean
+-- Algebra / Matrices
+public import ELU.Algebra.Matrices.ArrayCopies
+public import ELU.Algebra.Matrices.ArraySpectralPath
+public import ELU.Algebra.Matrices.CenteredFrobenius
+public import ELU.Algebra.Matrices.ColumnContraction
+public import ELU.Algebra.Matrices.CovarianceEntries
+public import ELU.Algebra.Matrices.FrobeniusCongruence
+public import ELU.Algebra.Matrices.LayerCovariance
+public import ELU.Algebra.Matrices.PrincipalDeletion
+public import ELU.Algebra.Matrices.QuadraticSpectralBounds
+public import ELU.Algebra.Matrices.QuadraticSpectrum
+public import ELU.Algebra.Matrices.ResidualScales
+public import ELU.Algebra.Matrices.RowGram
+public import ELU.Algebra.Matrices.SpectralBounds
+public import ELU.Algebra.Matrices.WeightBounds
 
-public import ELU.Probability.TailThreshold
+-- Algebra / Permutations
+public import ELU.Algebra.Permutations.ColoredWords
+public import ELU.Algebra.Permutations.Matching
+public import ELU.Algebra.Permutations.OrbitWeights
+public import ELU.Algebra.Permutations.PairedWords
+public import ELU.Algebra.Permutations.PermutationCoefficient
+public import ELU.Algebra.Permutations.PermutationPower
+public import ELU.Algebra.Permutations.RunEnds
+public import ELU.Algebra.Permutations.UniformMatching
 
-public import ELU.Probability.GaussianProduct
+-- Algebra / Projections
+public import ELU.Algebra.Projections.AbsoluteRowBound
+public import ELU.Algebra.Projections.CenteredCovariance
+public import ELU.Algebra.Projections.CenteredQuadratic
+public import ELU.Algebra.Projections.CenteringSupport
+public import ELU.Algebra.Projections.DirectionNorm
+public import ELU.Algebra.Projections.FrobeniusProjection
+public import ELU.Algebra.Projections.MeanProjection
+public import ELU.Algebra.Projections.ProjectedCovariance
+public import ELU.Algebra.Projections.ProjectedSquareRoot
+public import ELU.Algebra.Projections.ProjectionBounds
+public import ELU.Algebra.Projections.ProjectionDirection
+public import ELU.Algebra.Projections.ReflectionMatrix
+public import ELU.Algebra.Projections.ResidualComplement
+public import ELU.Algebra.Projections.ResidualCovariance
+public import ELU.Algebra.Projections.SpectralCubic
 
-public import ELU.Literature.Muirhead.Statement
+-- Algebra / TensorProducts
+public import ELU.Algebra.TensorProducts.ExponentialTensor
+public import ELU.Algebra.TensorProducts.HilbertBlocks
+public import ELU.Algebra.TensorProducts.InsertionBound
+public import ELU.Algebra.TensorProducts.InsertionInteraction
+public import ELU.Algebra.TensorProducts.MatrixBoundSum
+public import ELU.Algebra.TensorProducts.MatrixContraction
+public import ELU.Algebra.TensorProducts.RepeatedOperator
+public import ELU.Algebra.TensorProducts.SignedInsertion
+public import ELU.Algebra.TensorProducts.SignedTensorChange
+public import ELU.Algebra.TensorProducts.SignedWordChange
+public import ELU.Algebra.TensorProducts.TensorDifference
+public import ELU.Algebra.TensorProducts.TensorTransfer
+public import ELU.Algebra.TensorProducts.WordDifference
+public import ELU.Algebra.TensorProducts.WordInsertion
+public import ELU.Algebra.TensorProducts.WordInsertionChange
+public import ELU.Algebra.TensorProducts.WordInteraction
+public import ELU.Algebra.TensorProducts.WordOperator
+public import ELU.Algebra.TensorProducts.WordPrepend
 
-public import ELU.Literature.Muirhead.Theorem
+-- Analysis (released paths)
+public import ELU.Analysis.TaylorCubic
 
-public import ELU.Probability.Atomless
+-- Analysis / Differentiation
+public import ELU.Analysis.Differentiation.DeterminantBounds
+public import ELU.Analysis.Differentiation.DeterminantSlope
+public import ELU.Analysis.Differentiation.ExponentialTiltDerivative
+public import ELU.Analysis.Differentiation.InverseSquareSlope
+public import ELU.Analysis.Differentiation.PowerMomentDerivative
+public import ELU.Analysis.Differentiation.QuadraticDerivative
+public import ELU.Analysis.Differentiation.ScoreRule
+public import ELU.Analysis.Differentiation.SegmentChange
 
-public import ELU.Probability.GaussianAtomless
+-- Analysis / Fourier
+public import ELU.Analysis.Fourier.CharacteristicSine
+public import ELU.Analysis.Fourier.CharacteristicTaylor
+public import ELU.Analysis.Fourier.CosineRectangle
+public import ELU.Analysis.Fourier.FejerBox
+public import ELU.Analysis.Fourier.FejerCellTransform
+public import ELU.Analysis.Fourier.FejerComparison
+public import ELU.Analysis.Fourier.FejerFrequency
+public import ELU.Analysis.Fourier.FejerKernel
+public import ELU.Analysis.Fourier.FejerLaw
+public import ELU.Analysis.Fourier.FejerPrimitive
+public import ELU.Analysis.Fourier.FejerSmoothing
+public import ELU.Analysis.Fourier.FourierSmoothing
+public import ELU.Analysis.Fourier.RectangleTest
 
-public import ELU.Algebra.ResidualProjection
+-- Analysis / Inequalities
+public import ELU.Analysis.Inequalities.EndpointTaylor
+public import ELU.Analysis.Inequalities.GeometricMeanExpansion
+public import ELU.Analysis.Inequalities.LogQuadratic
+public import ELU.Analysis.Inequalities.LogSquareBound
+public import ELU.Analysis.Inequalities.LogVarianceGap
+public import ELU.Analysis.Inequalities.ParameterPerturbation
+public import ELU.Analysis.Inequalities.ProductComparison
+public import ELU.Analysis.Inequalities.WeightedRemainder
 
-public import ELU.Probability.GaussianArray
+-- Analysis / Interpolation
+public import ELU.Analysis.Interpolation.Lobatto
+public import ELU.Analysis.Interpolation.LobattoMoments
+public import ELU.Analysis.Interpolation.MatchedMoments
+public import ELU.Analysis.Interpolation.MatchedSeparation
+public import ELU.Analysis.Interpolation.SignedWeights
 
-public import ELU.Probability.GaussianCentering
+-- Analysis / Series
+public import ELU.Analysis.Series.FourthSeries
+public import ELU.Analysis.Series.GeometricGap
+public import ELU.Analysis.Series.MatchedSeries
+public import ELU.Analysis.Series.MixedLaplaceSeries
+public import ELU.Analysis.Series.MomentSeries
+public import ELU.Analysis.Series.NonnegativeSeries
+public import ELU.Analysis.Series.ShiftedMomentSeries
+public import ELU.Analysis.Series.WeightedExponential
+public import ELU.Analysis.Series.WeightedExponentialFourth
+public import ELU.Analysis.Series.WeightedLocalBound
+public import ELU.Analysis.Series.WeightedLocalNorm
+public import ELU.Analysis.Series.WeightedShiftedExp
 
-public import ELU.Probability.GaussianRegression
+-- Asymptotics / ModerateDeviations
+public import ELU.Asymptotics.ModerateDeviations.ConditionalLogRate
+public import ELU.Asymptotics.ModerateDeviations.CubicCgf
+public import ELU.Asymptotics.ModerateDeviations.ExponentialTilt
+public import ELU.Asymptotics.ModerateDeviations.GaussianProductModerate
+public import ELU.Asymptotics.ModerateDeviations.LogRate
+public import ELU.Asymptotics.ModerateDeviations.LogTailInversion
+public import ELU.Asymptotics.ModerateDeviations.ModerateAbsolute
+public import ELU.Asymptotics.ModerateDeviations.ModerateCgf
+public import ELU.Asymptotics.ModerateDeviations.ModerateLevel
+public import ELU.Asymptotics.ModerateDeviations.ModerateTails
+public import ELU.Asymptotics.ModerateDeviations.ScaledCgf
+public import ELU.Asymptotics.ModerateDeviations.SectionBounds
+public import ELU.Asymptotics.ModerateDeviations.WeightedGramModerate
 
-public import ELU.Probability.GaussianRotation
+-- Asymptotics / NormalApproximation
+public import ELU.Asymptotics.NormalApproximation.CharacteristicComparison
+public import ELU.Asymptotics.NormalApproximation.CharacteristicEnvelope
+public import ELU.Asymptotics.NormalApproximation.CubicSmoothing
+public import ELU.Asymptotics.NormalApproximation.GaussianEnvelope
+public import ELU.Asymptotics.NormalApproximation.NoiseTail
+public import ELU.Asymptotics.NormalApproximation.NullGramCDF
+public import ELU.Asymptotics.NormalApproximation.WeightedBerryEsseen
 
-public import ELU.Probability.GaussianGram
+-- Asymptotics / Rates
+public import ELU.Asymptotics.Rates.ComparableLog
+public import ELU.Asymptotics.Rates.GaussianLogThreshold
+public import ELU.Asymptotics.Rates.GaussianMiss
+public import ELU.Asymptotics.Rates.LogInverseComparison
+public import ELU.Asymptotics.Rates.LogarithmicOrder
+public import ELU.Asymptotics.Rates.ProductScale
 
-public import ELU.Probability.ResidualCovariance
+-- Asymptotics / StochasticOrder
+public import ELU.Asymptotics.StochasticOrder.EventBound
+public import ELU.Asymptotics.StochasticOrder.ProbabilityFilter
+public import ELU.Asymptotics.StochasticOrder.ProbabilityLog
+public import ELU.Asymptotics.StochasticOrder.ProbabilityPullback
+public import ELU.Asymptotics.StochasticOrder.StochasticMoment
+public import ELU.Asymptotics.StochasticOrder.StochasticOrder
 
-public import ELU.Probability.GaussianContrasts
-
-public import ELU.Probability.LogTailInversion
-
-public import ELU.Probability.ExponentialTilt
-
-public import ELU.Probability.ScaledCgf
-
-public import ELU.Literature.GartnerEllis.Statement
-
-public import ELU.Literature.GartnerEllis.LowerBound
-
-public import ELU.Literature.GartnerEllis.Theorem
-
-public import ELU.Analysis.LogQuadratic
-
-public import ELU.Probability.GaussianProductMGF
-
-public import ELU.Probability.GaussianProductExpansion
-
-public import ELU.Probability.CubicCgf
-
-public import ELU.Probability.ModerateCgf
-
-public import ELU.Probability.ModerateTails
-
-public import ELU.Probability.GaussianProductModerate
-
-public import ELU.Probability.GaussianPair
-
-public import ELU.Probability.GaussianPairProduct
-
-public import ELU.Probability.WeightedGram
-
-public import ELU.Probability.WeightedGramModerate
-
-public import ELU.Probability.SpectralBounds
-
-public import ELU.Probability.WeightBounds
-
-public import ELU.Probability.ResidualScales
-
-public import ELU.Probability.LogRate
-
-public import ELU.Probability.ModerateLevel
-
-public import ELU.Probability.ModerateAbsolute
-
-public import ELU.Probability.GramCenterBound
-
-public import ELU.Probability.SectionBounds
-
-public import ELU.Probability.ConditionalLogRate
-
-public import ELU.Probability.GaussianSquareTail
-
-public import ELU.Probability.IndependentSquares
-
-public import ELU.Probability.GaussianNormTail
-
-public import ELU.Probability.GaussianCoordinateTail
-
-public import ELU.Probability.CenteredQuadratic
-
-public import ELU.Probability.CenteredCovariance
-
-public import ELU.Probability.SpectralCubic
-
-public import ELU.Probability.ProjectedCovariance
-
-public import ELU.Probability.ProjectionBounds
-
-public import ELU.Probability.GaussianLogThreshold
-
-public import ELU.Probability.IndependentSelection
-
-public import ELU.Probability.ArrayProducts
-
-public import ELU.Algebra.RowAggregation
-
-public import ELU.Analysis.LogSquareBound
-
+-- Literature / BerryEsseen
 public import ELU.Literature.BerryEsseen.Statement
-
-public import ELU.Analysis.ProductComparison
-
-public import ELU.Probability.ThirdMoment
-
-public import ELU.Probability.CharacteristicTaylor
-
-public import ELU.Analysis.GaussianEnvelope
-
-public import ELU.Probability.CharacteristicEnvelope
-
-public import ELU.Probability.CharacteristicComparison
-
-public import ELU.Analysis.FejerKernel
-
-public import ELU.Analysis.FejerPrimitive
-
-public import ELU.Probability.FejerLaw
-
-public import ELU.Probability.NoiseTail
-
-public import ELU.Probability.CharacteristicSine
-
-public import ELU.Probability.FejerSmoothing
-
-public import ELU.Probability.FejerComparison
-
-public import ELU.Probability.FourierSmoothing
-
-public import ELU.Probability.CubicSmoothing
-
+public import ELU.Literature.BerryEsseen.Theorem
 public import ELU.Literature.BerryEsseen.UnitVariance
 
-public import ELU.Literature.BerryEsseen.Theorem
-
-public import ELU.Probability.AllMoments
-
-public import ELU.Probability.AffineProductMoment
-
-public import ELU.Probability.GaussianCopies
-
-public import ELU.Literature.Isserlis.Statement
-
-public import ELU.Literature.Isserlis.Recursion
-
-public import ELU.Literature.Isserlis.Theorem
-
-public import ELU.Probability.GaussianMoments
-
-public import ELU.Probability.GaussianPairMoments
-
-public import ELU.Probability.ProductThirdMoment
-
-public import ELU.Probability.GaussianProductThird
-
-public import ELU.Probability.CdfTail
-
-public import ELU.Probability.CdfStandardization
-
-public import ELU.Probability.GaussianLocationScale
-
-public import ELU.Probability.WeightedBerryEsseen
-
-public import ELU.Probability.GaussianGramApproximation
-
-public import ELU.Probability.CovarianceEntries
-
-public import ELU.Probability.GaussianVector
-
-public import ELU.Algebra.ReflectionMatrix
-
-public import ELU.Probability.UnitDirection
-
-public import ELU.Probability.ProjectionDirection
-
-public import ELU.Analysis.QuadraticDerivative
-
-public import ELU.Probability.PowerMomentDerivative
-
-public import ELU.Literature.MuirheadDirection.Statement
-
-public import ELU.Literature.MuirheadDirection.Reflection
-
-public import ELU.Literature.MuirheadDirection.Recursion
-
-public import ELU.Literature.MuirheadDirection.Theorem
-
-public import ELU.Algebra.ProjectedSquareRoot
-
-public import ELU.Probability.DirectionMomentBound
-
-public import ELU.Probability.NormalizedGaussian
-
-public import ELU.Probability.MomentNorm
-
-public import ELU.Probability.ThreeProductBound
-
-public import ELU.Probability.GaussianProductNorm
-
-public import ELU.Probability.DirectionNorm
-
-public import ELU.Probability.ResidualDirection
-
-public import ELU.Probability.CenteringSupport
-
-public import ELU.Probability.ResidualMoment
-
-public import ELU.Probability.MaximumMoment
-
-public import ELU.Probability.GaussianGramLaw
-
-public import ELU.Probability.GaussianGramTail
-
-public import ELU.Probability.WeightedSelection
-
-public import ELU.Analysis.GeometricMeanExpansion
-
-public import ELU.Probability.ParameterPerturbation
-
-public import ELU.Probability.WeightedRemainder
-
-public import ELU.Algebra.ComplementCancellation
-
-public import ELU.Probability.ProductDensity
-
-public import ELU.Probability.GaussianVarianceDensity
-
-public import ELU.Probability.GaussianVarianceSample
-
-public import ELU.Probability.GaussianVarianceMGF
-
-public import ELU.Probability.LocalQuadraticMGF
-
-public import ELU.Probability.GaussianChiControl
-
-public import ELU.Probability.QuadraticEventMoment
-
-public import ELU.Probability.ExponentialTiltDerivative
-
-public import ELU.Probability.VarianceTilt
-
-public import ELU.Probability.VarianceScore
-
-public import ELU.Probability.ScoreRule
-
-public import ELU.Probability.VarianceEvent
-
-public import ELU.Probability.VarianceScoreBound
-
-public import ELU.Analysis.SegmentChange
-
-public import ELU.Probability.VariancePath
-
-public import ELU.Probability.VarianceTransport
-
-public import ELU.Probability.GaussianPairRotation
-
-public import ELU.Probability.GaussianGramRotation
-
-public import ELU.Probability.GaussianGramScale
-
-public import ELU.Probability.GaussianGramPerturbation
-
-public import ELU.Probability.GramVarianceChange
-
-public import ELU.Probability.GramNormalChange
-
-public import ELU.Algebra.SparseLargeEntries
-
-public import ELU.Probability.WeightedAffineBound
-
-public import ELU.Analysis.MomentSeries
-
-public import ELU.Probability.NonnegativeSeries
-
-public import ELU.Probability.WeightedExponential
-
-public import ELU.Probability.WeightedLocalBound
-
-public import ELU.Probability.GaussianGramDifference
-
-public import ELU.Probability.GoodEventComparison
-
-public import ELU.Probability.GaussianGramReference
-
-public import ELU.Probability.VarianceComponents
-
-public import ELU.Probability.EventCovariance
-
-public import ELU.Probability.SelectedGaussianProducts
-
-public import ELU.Probability.GaussianBlocks
-
-public import ELU.Probability.PairVariance
-
-public import ELU.Algebra.CrossSupport
-
-public import ELU.Algebra.PairContractions
-
-public import ELU.Probability.PairAverage
-
-public import ELU.Probability.PairAverageSupport
-
-public import ELU.Probability.GaussianProductFourth
-
-public import ELU.Probability.SquaredWeight
-
-public import ELU.Analysis.FourthSeries
-
-public import ELU.Probability.WeightedExponentialFourth
-
-public import ELU.Probability.WeightedLocalNorm
-
-public import ELU.Probability.EntropyTest
-
-public import ELU.Analysis.LogVarianceGap
-
-public import ELU.Probability.DiagonalGaussian
-
-public import ELU.Algebra.FrobeniusCongruence
-
-public import ELU.Algebra.RelativeCovariance
-
-public import ELU.Probability.GaussianArrayLaw
-
-public import ELU.Probability.EventCovarianceDistance
-
-public import ELU.Probability.GaussianArrayComparison
-
-public import ELU.Literature.Pinsker.Statement
-
-public import ELU.Literature.Pinsker.Theorem
-
+-- Literature / GartnerEllis
+public import ELU.Literature.GartnerEllis.LowerBound
+public import ELU.Literature.GartnerEllis.Statement
+public import ELU.Literature.GartnerEllis.Theorem
+
+-- Literature / GaussianTV
 public import ELU.Literature.GaussianTV.Statement
-
 public import ELU.Literature.GaussianTV.Theorem
 
-public import ELU.Probability.ConditionalPairVariance
+-- Literature / Haeusler
+public import ELU.Literature.Haeusler.Barrier
+public import ELU.Literature.Haeusler.Blocks
+public import ELU.Literature.Haeusler.Clock
+public import ELU.Literature.Haeusler.Completion
+public import ELU.Literature.Haeusler.Localization
+public import ELU.Literature.Haeusler.Reduction
+public import ELU.Literature.Haeusler.Signs
+public import ELU.Literature.Haeusler.Smoothing
+public import ELU.Literature.Haeusler.Statement
+public import ELU.Literature.Haeusler.Stopping
+public import ELU.Literature.Haeusler.Taylor
+public import ELU.Literature.Haeusler.Theorem
+public import ELU.Literature.Haeusler.Truncation
 
-public import ELU.Probability.ConditionalEventCovariance
+-- Literature / Isserlis
+public import ELU.Literature.Isserlis.Recursion
+public import ELU.Literature.Isserlis.Statement
+public import ELU.Literature.Isserlis.Theorem
 
-public import ELU.Algebra.PrincipalPerturbation
-
-public import ELU.Probability.GaussianPrincipalLaw
-
-public import ELU.Probability.GaussianBlockComparison
-
-public import ELU.Probability.GaussianFourthSum
-
-public import ELU.Probability.GaussianArrayParameter
-
-public import ELU.Probability.EventCovarianceRange
-
-public import ELU.Probability.FiniteAbsMax
-
-public import ELU.Probability.BlockClipping
-
-public import ELU.Analysis.ShiftedMomentSeries
-
-public import ELU.Probability.WeightedShiftedExp
-
-public import ELU.Probability.BlockMoments
-
-public import ELU.Algebra.QuadAverage
-
-public import ELU.Algebra.QuadPartition
-
-public import ELU.Algebra.SharedPairSum
-
-public import ELU.Probability.GramBlockMarginals
-
-public import ELU.Algebra.EqualPairBound
-
-public import ELU.Probability.LaplaceUniqueness
-
-public import ELU.Probability.ExponentialTotal
-
-public import ELU.Probability.WickExponential
-
-public import ELU.Analysis.GramIsometry
-
-public import ELU.Analysis.ExponentialTensor
-
-public import ELU.Analysis.MatrixContraction
-
-public import ELU.Analysis.WordOperator
-
-public import ELU.Analysis.HilbertBlocks
-
-public import ELU.Analysis.TensorTransfer
-
-public import ELU.Probability.GaussianCoefficients
-
-public import ELU.Probability.StandardCoupling
-
+-- Literature / Janson
 public import ELU.Literature.Janson.Statement
-
 public import ELU.Literature.Janson.Theorem
 
-public import ELU.Literature.Veraar.Statement
-
-public import ELU.Literature.Veraar.Theorem
-
-public import ELU.Algebra.BlockWhitening
-
-public import ELU.Algebra.RepeatedOperator
-
-public import ELU.Probability.GaussianEventVector
-
-public import ELU.Probability.GaussianRowCoupling
-
-public import ELU.Probability.GaussianRowEvents
-
-public import ELU.Probability.GramCovarianceContraction
-
-public import ELU.Algebra.SparseTriple
-
-public import ELU.Probability.DiagonalChi
-
-public import ELU.Probability.DiagonalScore
-
-public import ELU.Probability.DiagonalEnvelope
-
-public import ELU.Probability.DiagonalDerivative
-
-public import ELU.Probability.DiagonalEvent
-
-public import ELU.Probability.DiagonalScale
-
-public import ELU.Probability.DiagonalBounds
-
-public import ELU.Probability.DiagonalCovariance
-
-public import ELU.Probability.ArrayScore
-
-public import ELU.Probability.RowSign
-
-public import ELU.Probability.ArrayLinear
-
-public import ELU.Probability.ArraySpectralPath
-
-public import ELU.Probability.ArrayTaylor
-
-public import ELU.Probability.GramCovarianceTaylor
-
-public import ELU.Algebra.TripleCancellation
-
-public import ELU.Analysis.MatrixBoundSum
-
-public import ELU.Analysis.WordPrepend
-
-public import ELU.Analysis.WordDifference
-
-public import ELU.Analysis.WordInteraction
-
-public import ELU.Analysis.TensorDifference
-
-public import ELU.Probability.GaussianEventTransfer
-
-public import ELU.Algebra.PairedCovariance
-
-public import ELU.Algebra.SpectralLower
-
-public import ELU.Algebra.CrossEntries
-
-public import ELU.Probability.PairedStandardization
-
-public import ELU.Probability.PairedEvents
-
-public import ELU.Probability.CrossChange
-
-public import ELU.Probability.CrossEstimates
-
-public import ELU.Algebra.PairedLower
-
-public import ELU.Analysis.EndpointTaylor
-
-public import ELU.Probability.DiagonalEndpoints
-
-public import ELU.Probability.ArrayEndpoints
-
-public import ELU.Probability.ScoreLinear
-
-public import ELU.Probability.CanonicalArray
-
-public import ELU.Probability.ArrayNoise
-
-public import ELU.Probability.SecondBound
-
-public import ELU.Probability.NoiseEvent
-
-public import ELU.Probability.NoiseMoments
-
-public import ELU.Probability.NoiseVariation
-
-public import ELU.Probability.GaussianFunctional
-
-public import ELU.Probability.PairedFunctional
-
-public import ELU.Probability.PairedNoise
-
-public import ELU.Probability.PairedConvolution
-
-public import ELU.Probability.FunctionalDifference
-
-public import ELU.Probability.FunctionalVariation
-
-public import ELU.Probability.MarginalVariation
-
-public import ELU.Probability.MarginalScore
-
-public import ELU.Probability.ScoreReflection
-
-public import ELU.Probability.PairedReflection
-
-public import ELU.Probability.PairSign
-
-public import ELU.Probability.ScoreComponents
-
-public import ELU.Algebra.CovarianceSplit
-
-public import ELU.Probability.MarginalEndpoints
-
-public import ELU.Probability.SingleCrossScore
-
-public import ELU.Probability.SingleMarginChange
-
-public import ELU.Algebra.QuadCross
-
-public import ELU.Algebra.QuadCancellation
-
-public import ELU.Algebra.SparseCompletion
-
-public import ELU.Algebra.ExcludedCross
-
-public import ELU.Algebra.SparseCrossRate
-
-public import ELU.Probability.QuadIntegral
-
-public import ELU.Algebra.QuadInteraction
-
-public import ELU.Algebra.InteractionAverage
-
-public import ELU.Literature.TwoPriors.Statement
-
-public import ELU.Literature.TwoPriors.Theorem
-
-public import ELU.Probability.RelativeRMSE
-
-public import ELU.Probability.TwoPriorRisk
-
-public import ELU.Analysis.Lobatto
-
-public import ELU.Analysis.LobattoMoments
-
-public import ELU.Probability.SignedWeights
-
-public import ELU.Probability.MatchedMoments
-
-public import ELU.Probability.MatchedSeparation
-
-public import ELU.Algebra.OrbitWeights
-
-public import ELU.Algebra.RunEnds
-
-public import ELU.Algebra.ColoredWords
-
-public import ELU.Algebra.PermutationPower
-
-public import ELU.Analysis.PairedWords
-
-public import ELU.Analysis.PermutationCoefficient
-
-public import ELU.Algebra.Matching
-
-public import ELU.Algebra.UniformMatching
-
-public import ELU.Analysis.MatchCoefficient
-
-public import ELU.Analysis.MatchingTrace
-
-public import ELU.Analysis.GeometricGap
-
-public import ELU.Probability.MatchedSeries
-
-public import ELU.Probability.MixedLaplaceSeries
-
-public import ELU.Analysis.DominatedL2
-
-public import ELU.Analysis.TotalSeries
-
-public import ELU.Probability.WickSeries
-
-public import ELU.Probability.MatchingChaos
-
-public import ELU.Probability.MatchingLaplace
-
-public import ELU.Probability.FiniteMixture
-
-public import ELU.Probability.MixtureComparison
-
-public import ELU.Probability.ArrayCopies
-
-public import ELU.Probability.ResidualMatch
-
-public import ELU.Probability.FlatArrayLaw
-
-public import ELU.Probability.MatchingExperiment
-
-public import ELU.Probability.MatchingBackground
-
-public import ELU.Algebra.SwapCoordinate
-
-public import ELU.Probability.ProductResampling
-
-public import ELU.Probability.LayerTelescoping
-
-public import ELU.Algebra.LayerCovariance
-
-public import ELU.Probability.MatchingLayers
-
-public import ELU.Analysis.VarianceIncrease
-
-public import ELU.Probability.VarianceInflation
-
-public import ELU.Probability.ShiftedArray
-
-public import ELU.Probability.ConstantNoise
-
-public import ELU.Probability.ConstantComparison
-
-public import ELU.Probability.MatchingRowSum
-
-public import ELU.Probability.MatchingMask
-
-public import ELU.Probability.LabelPrior
-
-public import ELU.Probability.MatchingPrior
-
-public import ELU.Probability.MatchingDistance
-
-public import ELU.Algebra.PrincipalDeletion
-
-public import ELU.Probability.MatchingPrincipal
-
-public import ELU.Probability.ShiftedRestriction
-
-public import ELU.Probability.RestrictedExperiment
-
-public import ELU.Probability.LabelTesting
-
-public import ELU.Probability.MatchingMinimax
-
-public import ELU.Analysis.LogarithmicOrder
-
-public import ELU.Probability.MatchingAmplitude
-
-public import ELU.Probability.MatchingConvergence
-
-public import ELU.Probability.GaussianMiss
-
-public import ELU.Analysis.LogInverseComparison
-
-public import ELU.Algebra.FiniteOptimizer
-
-public import ELU.Probability.MeasurableOptimizer
-
-public import ELU.Algebra.SignedTails
-
-public import ELU.Probability.GaussianPower
-
-public import ELU.Probability.EventBound
-
-public import ELU.Probability.StochasticOrder
-
-public import ELU.Probability.StochasticMoment
-
-public import ELU.Algebra.CalibratedChoice
-
-public import ELU.Probability.CalibratedRegret
-
-public import ELU.Analysis.WeightedRMS
-
-public import ELU.Analysis.PenaltyGap
-
-public import ELU.Analysis.PenaltyCalibration
-
-public import ELU.Algebra.SampleCorrelation
-
-public import ELU.Probability.GaussianInnerProduct
-
-public import ELU.Probability.SampleCovariance
-
-public import ELU.Algebra.WickTrace
-
-public import ELU.Probability.GaussianQuadratic
-
-public import ELU.Probability.IndependentQuadratic
-
-public import ELU.Probability.IndependentFourth
-
-public import ELU.Probability.GaussianSquareFourth
-
-public import ELU.Probability.QuadraticSpectrum
-
-public import ELU.Probability.GaussianQuadraticFourth
-
-public import ELU.Probability.ColumnContraction
-
-public import ELU.Probability.QuadraticContraction
-
-public import ELU.Probability.DispersionShortfall
-
-public import ELU.Probability.QuadraticBlock
-
-public import ELU.Probability.BlockComparison
-
-public import ELU.Probability.CyclicBlocks
-
-public import ELU.Probability.BlockAveraging
-
-public import ELU.Probability.FiniteChoice
-
-public import ELU.Probability.MatrixChoice
-
-public import ELU.Probability.RandomQuadraticBlock
-
-public import ELU.Probability.QuadraticChange
-
-public import ELU.Probability.IndicatorMatrix
-
-public import ELU.Probability.BlockReplacement
-
-public import ELU.Algebra.BlockRegression
-
-public import ELU.Probability.IndependentColumnMaps
-
-public import ELU.Probability.BlockResidual
-
-public import ELU.Probability.GaussianBlockRegression
-
-public import ELU.Probability.GaussianRelativeInterval
-
-public import ELU.Probability.GaussianBand
-
-public import ELU.Probability.SectionComparison
-
-public import ELU.Probability.ConditionalGaussianBand
-
-public import ELU.Probability.GramBand
-
-public import ELU.Algebra.RegressionBound
-
-public import ELU.Algebra.ResidualGramChange
-
-public import ELU.Probability.RegressionCoordinates
-
-public import ELU.Probability.ResidualGramTail
-
-public import ELU.Probability.ThresholdCrossing
-
-public import ELU.Probability.ScreenPerturbation
-
-public import ELU.Probability.CommonGramBand
-
-public import ELU.Probability.ResidualSelection
-
-public import ELU.Algebra.SparseExceptions
-
-public import ELU.Probability.SelectionMatrix
-
-public import ELU.Probability.QuadraticSpectralBounds
-
-public import ELU.Probability.SelectionVariance
-
-public import ELU.Probability.SelectionCost
-
-public import ELU.Probability.QuadraticMixture
-
-public import ELU.Probability.ContrastLoss
-
-public import ELU.Probability.GridMoment
-
-public import ELU.Probability.CenteredFrobenius
-
-public import ELU.Probability.SelectionCount
-
-public import ELU.Probability.SelectionRows
-
-public import ELU.Probability.SelectionTails
-
-public import ELU.Probability.SelectionEnergy
-
-public import ELU.Probability.GaussianGramRate
-
-public import ELU.Probability.SharedGram
-
-public import ELU.Probability.ConditionalDifference
-
-public import ELU.Probability.EventDifference
-
-public import ELU.Probability.ConditionalCrossing
-
-public import ELU.Probability.QuadraticLevelTail
-
-public import ELU.Probability.WeightedProductTail
-
-public import ELU.Probability.GramEntryTail
-
-public import ELU.Probability.CrossGramTail
-
-public import ELU.Probability.ProjectedGramTail
-
-public import ELU.Probability.ResidualLoad
-
-public import ELU.Probability.RemovedCovariance
-
-public import ELU.Probability.ResidualLoadMoment
-
-public import ELU.Probability.GramDiagonalTail
-
-public import ELU.Probability.GramWidthBound
-
-public import ELU.Probability.GramSelectionBound
-
-public import ELU.Algebra.QuadraticDeterminant
-
-public import ELU.Probability.SquareCharacteristic
-
+-- Literature / Muirhead
+public import ELU.Literature.Muirhead.Statement
+public import ELU.Literature.Muirhead.Theorem
+
+-- Literature / MuirheadDirection
+public import ELU.Literature.MuirheadDirection.Recursion
+public import ELU.Literature.MuirheadDirection.Reflection
+public import ELU.Literature.MuirheadDirection.Statement
+public import ELU.Literature.MuirheadDirection.Theorem
+
+-- Literature / MuirheadQuadratic
 public import ELU.Literature.MuirheadQuadratic.Statement
-
 public import ELU.Literature.MuirheadQuadratic.Theorem
 
-public import ELU.Analysis.InverseSquareSlope
-
-public import ELU.Analysis.DeterminantSlope
-
-public import ELU.Analysis.DeterminantBounds
-
-public import ELU.Analysis.QuadraticPencil
-
-public import ELU.Analysis.PencilSlopeBound
-
-public import ELU.Probability.QuadraticCharacteristic
-
-public import ELU.Probability.ArrayCharacteristic
-
-public import ELU.Probability.ArraySlopeBound
-
-public import ELU.Probability.ArrayTransformTaylor
-
-public import ELU.Probability.QuadraticArrayLaw
-
-public import ELU.Probability.ArrayTransformDecay
-
-public import ELU.Algebra.GramPairMatrix
-
-public import ELU.Algebra.GramPairTrace
-
-public import ELU.Probability.GramPairSymbol
-
-public import ELU.Probability.GramPairScale
-
-public import ELU.Probability.GramPairEnvelope
-
-public import ELU.Probability.GramPairTaylor
-
-public import ELU.Probability.FejerBox
-
-public import ELU.Probability.FejerCellTransform
-
-public import ELU.Probability.FejerFrequency
-
-public import ELU.Probability.CosineRectangle
-
-public import ELU.Probability.RectangleTest
-
-public import ELU.Probability.GramPairCosine
-
-public import ELU.Probability.GramCosineTaylor
-
-public import ELU.Probability.GramCosineChord
-
-public import ELU.Probability.GramSign
-
-public import ELU.Probability.SharedReference
-
-public import ELU.Probability.SharedCosine
-
-public import ELU.Probability.GramSquareEvent
-
-public import ELU.Probability.SharedMargins
-
-public import ELU.Probability.SharedCovariance
-
-public import ELU.Probability.GramEndpoint
-
-public import ELU.Probability.GramEndpointBound
-
-public import ELU.Probability.SharedGramTransfer
-
-public import ELU.Algebra.WeightedTriple
-
-public import ELU.Probability.SharedTriple
-
-public import ELU.Analysis.WordInsertion
-
-public import ELU.Analysis.WordInsertionChange
-
-public import ELU.Analysis.InsertionInteraction
-
-public import ELU.Analysis.InsertionBound
-
-public import ELU.Analysis.SignedInsertion
-
-public import ELU.Analysis.SignedWordChange
-
-public import ELU.Analysis.SignedTensorChange
-
-public import ELU.Probability.SignedEventChange
-
-public import ELU.Probability.SignedBlocks
-
-public import ELU.Probability.SignedBlockEvents
-
-public import ELU.Probability.CrossSigns
-
-public import ELU.Probability.EntrySigns
-
-public import ELU.Probability.IdentityInteraction
-
-public import ELU.Probability.FunctionalTransfer
-
-public import ELU.Probability.CrossFunctional
-
-public import ELU.Probability.MarginalCross
-
-public import ELU.Probability.MarginalCorner
-
-public import ELU.Probability.MarginalRectangle
-
-public import ELU.Probability.MarginalCrossChange
-
-public import ELU.Probability.PairNeighborhood
-
-public import ELU.Probability.SingleRectangle
-
-public import ELU.Probability.PairIncrement
-
-public import ELU.Probability.PairEnvelope
-
-public import ELU.Probability.PairRectangle
-
-public import ELU.Algebra.RectangleRate
-
-public import ELU.Probability.PairRectangleRate
-
-public import ELU.Probability.GramPairBlock
-
-public import ELU.Probability.GramEntryRectangle
-
-public import ELU.Probability.UnitPairGeometry
-
-public import ELU.Probability.GramPairRectangle
-
-public import ELU.Algebra.RepeatedCompletion
-
-public import ELU.Algebra.WithinCross
-
-public import ELU.Algebra.PositionalSum
-
-public import ELU.Algebra.QuadRemainder
-
-public import ELU.Algebra.QuadRate
-
-public import ELU.Probability.PositionalIntegral
-
-public import ELU.Probability.QuadMoments
-
-public import ELU.Probability.PositionalRate
-
-public import ELU.Probability.LocalGram
-
-public import ELU.Probability.ClippedGramEntry
-
-public import ELU.Probability.GramCompletion
-
-public import ELU.Probability.GramFourBound
-
-public import ELU.Probability.GramFourRate
-
-public import ELU.Probability.ProbabilityFilter
-
-public import ELU.Analysis.ComparableLog
-
-public import ELU.Probability.ProbabilityLog
-
-public import ELU.Probability.EmpiricalCDF
-
-public import ELU.Probability.EmpiricalQuantile
-
-public import ELU.Probability.EmpiricalInversion
-
-public import ELU.Probability.GaussianQuartile
-
-public import ELU.Probability.GaussianIQR
-
-public import ELU.Probability.ProbabilityMoment
-
-public import ELU.Probability.EmpiricalComparison
-
-public import ELU.Probability.EmpiricalTransfer
-
-public import ELU.Probability.EmpiricalMoments
-
-public import ELU.Probability.PairEmpiricalCDF
-
-public import ELU.Probability.SparseEmpiricalCDF
-
-public import ELU.Probability.GaussianEmpiricalCDF
-
-public import ELU.Algebra.AbsoluteRowBound
-
-public import ELU.Algebra.FrobeniusProjection
-
-public import ELU.Algebra.ResidualComplement
-
-public import ELU.Probability.GramSecondMoment
-
-public import ELU.Probability.GramCongruence
-
-public import ELU.Probability.GramProjection
-
-public import ELU.Probability.IndependentNonnegative
-
-public import ELU.Probability.IndependentGramProjection
-
-public import ELU.Probability.GramProjectionRate
-
-public import ELU.Probability.NullGramCDF
-
-public import ELU.Analysis.ProductScale
-
-public import ELU.Probability.ProbabilityPullback
-
-public import ELU.Probability.LogProductScale
+-- Literature / Pinsker
+public import ELU.Literature.Pinsker.Statement
+public import ELU.Literature.Pinsker.Theorem
+
+-- Literature / TwoPriors
+public import ELU.Literature.TwoPriors.Statement
+public import ELU.Literature.TwoPriors.Theorem
+
+-- Literature / Veraar
+public import ELU.Literature.Veraar.Statement
+public import ELU.Literature.Veraar.Theorem
+
+-- Probability (released paths)
+public import ELU.Probability.ArrayFilter
+public import ELU.Probability.BoundedCompletion
+public import ELU.Probability.ConditionalApproximation
+public import ELU.Probability.ConditionalCoverage
+public import ELU.Probability.ConditionalExpectation
+public import ELU.Probability.ConditionalInterval
+public import ELU.Probability.ConditionalLaw
+public import ELU.Probability.ConditionalMeanLaw
+public import ELU.Probability.ConditionalRareEvents
+public import ELU.Probability.ConditionalTransfer
+public import ELU.Probability.ConditionalVariance
+public import ELU.Probability.Convergence
+public import ELU.Probability.ConvolutionSmoothing
+public import ELU.Probability.EfronStein
+public import ELU.Probability.FiniteOrderBilinear
+public import ELU.Probability.FiniteSampling
+public import ELU.Probability.FirstOrderVariance
+public import ELU.Probability.FourthMomentTransfer
+public import ELU.Probability.GaussianConcentration
+public import ELU.Probability.GaussianInterval
+public import ELU.Probability.GaussianScale
+public import ELU.Probability.GaussianSmoothing
+public import ELU.Probability.GaussianTaylor
+public import ELU.Probability.GaussianVariance
+public import ELU.Probability.Haeusler
+public import ELU.Probability.HalfMean
+public import ELU.Probability.Hoeffding
+public import ELU.Probability.IndependentVariance
+public import ELU.Probability.MartingaleApproximation
+public import ELU.Probability.MartingaleFourth
+public import ELU.Probability.MartingaleIsometry
+public import ELU.Probability.MartingaleMaximal
+public import ELU.Probability.MartingaleTruncation
+public import ELU.Probability.MixedReplacement
+public import ELU.Probability.PermutationMoments
+public import ELU.Probability.PredictableVariance
+public import ELU.Probability.QuadraticForm
+public import ELU.Probability.QuadraticMGF
+public import ELU.Probability.QuadraticTail
+public import ELU.Probability.QuadraticUpdate
+public import ELU.Probability.Replacement
+public import ELU.Probability.ThirdEfronStein
+public import ELU.Probability.TripleProjection
+public import ELU.Probability.UStatistic
+public import ELU.Probability.VarianceBarrier
+public import ELU.Probability.VarianceCompletion
+public import ELU.Probability.WeightedProjection
+
+-- Probability / Conditional
+public import ELU.Probability.Conditional.ArrayProducts
+public import ELU.Probability.Conditional.ConditionalCrossing
+public import ELU.Probability.Conditional.ConditionalDifference
+public import ELU.Probability.Conditional.ConditionalEventCovariance
+public import ELU.Probability.Conditional.ConditionalPairVariance
+public import ELU.Probability.Conditional.EventCovariance
+public import ELU.Probability.Conditional.EventDifference
+public import ELU.Probability.Conditional.FiniteChoice
+public import ELU.Probability.Conditional.GridMoment
+public import ELU.Probability.Conditional.IndependentSelection
+public import ELU.Probability.Conditional.PairAverage
+public import ELU.Probability.Conditional.PairAverageSupport
+public import ELU.Probability.Conditional.PairVariance
+public import ELU.Probability.Conditional.SelectedGaussianProducts
+public import ELU.Probability.Conditional.VarianceComponents
+public import ELU.Probability.Conditional.WeightedSelection
+
+-- Probability / Distributions
+public import ELU.Probability.Distributions.Atomless
+public import ELU.Probability.Distributions.CdfStandardization
+public import ELU.Probability.Distributions.CdfTail
+public import ELU.Probability.Distributions.EntropyTest
+public import ELU.Probability.Distributions.EventCovarianceDistance
+public import ELU.Probability.Distributions.EventCovarianceRange
+public import ELU.Probability.Distributions.FiniteMixture
+public import ELU.Probability.Distributions.MixtureComparison
+public import ELU.Probability.Distributions.TailThreshold
+
+-- Probability / FiniteOrder
+public import ELU.Probability.FiniteOrder.ActiveSum
+public import ELU.Probability.FiniteOrder.BilinearBounds
+public import ELU.Probability.FiniteOrder.ConditionalOrthogonality
+public import ELU.Probability.FiniteOrder.ConditionalProductBound
+public import ELU.Probability.FiniteOrder.CoordinateEnergy
+public import ELU.Probability.FiniteOrder.CoordinateExpansion
+public import ELU.Probability.FiniteOrder.CoordinateProjection
+public import ELU.Probability.FiniteOrder.FixedPartition
+public import ELU.Probability.FiniteOrder.LeaveOneOutExpansion
+public import ELU.Probability.FiniteOrder.PartitionInterpolation
+public import ELU.Probability.FiniteOrder.PartitionReconstruction
+public import ELU.Probability.FiniteOrder.PartitionSlices
+public import ELU.Probability.FiniteOrder.SeparateBilinear
+
+-- Probability / FirstOrder
+public import ELU.Probability.FirstOrder.Additive
+public import ELU.Probability.FirstOrder.ArrayVariance
+public import ELU.Probability.FirstOrder.Fourth
+public import ELU.Probability.FirstOrder.LocalVariance
+public import ELU.Probability.FirstOrder.PairBounds
+public import ELU.Probability.FirstOrder.Products
+public import ELU.Probability.FirstOrder.Projection
+public import ELU.Probability.FirstOrder.Weighted
+
+-- Probability / Gaussian / Arrays
+public import ELU.Probability.Gaussian.Arrays.ConstantComparison
+public import ELU.Probability.Gaussian.Arrays.ConstantNoise
+public import ELU.Probability.Gaussian.Arrays.FlatArrayLaw
+public import ELU.Probability.Gaussian.Arrays.GaussianArray
+public import ELU.Probability.Gaussian.Arrays.GaussianArrayLaw
+public import ELU.Probability.Gaussian.Arrays.GaussianArrayParameter
+public import ELU.Probability.Gaussian.Arrays.GaussianAtomless
+public import ELU.Probability.Gaussian.Arrays.GaussianBlocks
+public import ELU.Probability.Gaussian.Arrays.GaussianCentering
+public import ELU.Probability.Gaussian.Arrays.GaussianContrasts
+public import ELU.Probability.Gaussian.Arrays.GaussianCopies
+public import ELU.Probability.Gaussian.Arrays.GaussianGram
+public import ELU.Probability.Gaussian.Arrays.GaussianLocationScale
+public import ELU.Probability.Gaussian.Arrays.GaussianPair
+public import ELU.Probability.Gaussian.Arrays.GaussianPairProduct
+public import ELU.Probability.Gaussian.Arrays.GaussianPrincipalLaw
+public import ELU.Probability.Gaussian.Arrays.GaussianProduct
+public import ELU.Probability.Gaussian.Arrays.GaussianRotation
+public import ELU.Probability.Gaussian.Arrays.GaussianVector
+public import ELU.Probability.Gaussian.Arrays.ShiftedArray
+public import ELU.Probability.Gaussian.Arrays.ShiftedRestriction
+
+-- Probability / Gaussian / Chaos
+public import ELU.Probability.Gaussian.Chaos.DominatedL2
+public import ELU.Probability.Gaussian.Chaos.ExponentialTotal
+public import ELU.Probability.Gaussian.Chaos.GaussianCoefficients
+public import ELU.Probability.Gaussian.Chaos.GramIsometry
+public import ELU.Probability.Gaussian.Chaos.LaplaceUniqueness
+public import ELU.Probability.Gaussian.Chaos.ProjectedChaos
+public import ELU.Probability.Gaussian.Chaos.StandardCoupling
+public import ELU.Probability.Gaussian.Chaos.TotalSeries
+public import ELU.Probability.Gaussian.Chaos.WickExponential
+public import ELU.Probability.Gaussian.Chaos.WickSeries
+
+-- Probability / Gaussian / CharacteristicFunctions
+public import ELU.Probability.Gaussian.CharacteristicFunctions.ArrayCharacteristic
+public import ELU.Probability.Gaussian.CharacteristicFunctions.ArraySlopeBound
+public import ELU.Probability.Gaussian.CharacteristicFunctions.ArrayTransformDecay
+public import ELU.Probability.Gaussian.CharacteristicFunctions.ArrayTransformTaylor
+public import ELU.Probability.Gaussian.CharacteristicFunctions.PencilSlopeBound
+public import ELU.Probability.Gaussian.CharacteristicFunctions.QuadraticArrayLaw
+public import ELU.Probability.Gaussian.CharacteristicFunctions.QuadraticCharacteristic
+public import ELU.Probability.Gaussian.CharacteristicFunctions.QuadraticDeterminant
+public import ELU.Probability.Gaussian.CharacteristicFunctions.QuadraticPencil
+public import ELU.Probability.Gaussian.CharacteristicFunctions.SignCovariance
+public import ELU.Probability.Gaussian.CharacteristicFunctions.SquareCharacteristic
+
+-- Probability / Gaussian / Comparison
+public import ELU.Probability.Gaussian.Comparison.BlockWhitening
+public import ELU.Probability.Gaussian.Comparison.GaussianArrayComparison
+public import ELU.Probability.Gaussian.Comparison.GaussianBlockComparison
+public import ELU.Probability.Gaussian.Comparison.GaussianEventTransfer
+public import ELU.Probability.Gaussian.Comparison.GaussianRowCoupling
+public import ELU.Probability.Gaussian.Comparison.GaussianRowEvents
+public import ELU.Probability.Gaussian.Comparison.GramCovarianceContraction
+public import ELU.Probability.Gaussian.Comparison.PrincipalPerturbation
+
+-- Probability / Gaussian / Concentration
+public import ELU.Probability.Gaussian.Concentration.ConditionalGaussianBand
+public import ELU.Probability.Gaussian.Concentration.GaussianBand
+public import ELU.Probability.Gaussian.Concentration.GaussianChiControl
+public import ELU.Probability.Gaussian.Concentration.GaussianCoordinateTail
+public import ELU.Probability.Gaussian.Concentration.GaussianInnerProduct
+public import ELU.Probability.Gaussian.Concentration.GaussianNormTail
+public import ELU.Probability.Gaussian.Concentration.GaussianSquareTail
+public import ELU.Probability.Gaussian.Concentration.IndependentSquares
+public import ELU.Probability.Gaussian.Concentration.QuadraticLevelTail
+public import ELU.Probability.Gaussian.Concentration.WeightedProductTail
+
+-- Probability / Gaussian / GramMatrices
+public import ELU.Probability.Gaussian.GramMatrices.GaussianGramLaw
+public import ELU.Probability.Gaussian.GramMatrices.GramBlockMarginals
+public import ELU.Probability.Gaussian.GramMatrices.GramCenterBound
+public import ELU.Probability.Gaussian.GramMatrices.GramCongruence
+public import ELU.Probability.Gaussian.GramMatrices.GramProjection
+public import ELU.Probability.Gaussian.GramMatrices.GramSecondMoment
+public import ELU.Probability.Gaussian.GramMatrices.WeightedGram
+
+-- Probability / Gaussian / GramMatrices / Comparison
+public import ELU.Probability.Gaussian.GramMatrices.Comparison.GaussianGramApproximation
+public import ELU.Probability.Gaussian.GramMatrices.Comparison.GaussianGramDifference
+public import ELU.Probability.Gaussian.GramMatrices.Comparison.GaussianGramPerturbation
+public import ELU.Probability.Gaussian.GramMatrices.Comparison.GaussianGramRotation
+public import ELU.Probability.Gaussian.GramMatrices.Comparison.GaussianGramScale
+public import ELU.Probability.Gaussian.GramMatrices.Comparison.GaussianPairRotation
+public import ELU.Probability.Gaussian.GramMatrices.Comparison.GoodEventComparison
+public import ELU.Probability.Gaussian.GramMatrices.Comparison.GramCovarianceTaylor
+public import ELU.Probability.Gaussian.GramMatrices.Comparison.GramNormalChange
+public import ELU.Probability.Gaussian.GramMatrices.Comparison.GramVarianceChange
+
+-- Probability / Gaussian / GramMatrices / Tails
+public import ELU.Probability.Gaussian.GramMatrices.Tails.CrossGramTail
+public import ELU.Probability.Gaussian.GramMatrices.Tails.GaussianGramRate
+public import ELU.Probability.Gaussian.GramMatrices.Tails.GaussianGramTail
+public import ELU.Probability.Gaussian.GramMatrices.Tails.GaussianRelativeInterval
+public import ELU.Probability.Gaussian.GramMatrices.Tails.GramBand
+public import ELU.Probability.Gaussian.GramMatrices.Tails.GramEntryTail
+public import ELU.Probability.Gaussian.GramMatrices.Tails.ProjectedGramTail
+public import ELU.Probability.Gaussian.GramMatrices.Tails.SectionComparison
+public import ELU.Probability.Gaussian.GramMatrices.Tails.SharedGram
+
+-- Probability / Gaussian / Likelihood
+public import ELU.Probability.Gaussian.Likelihood.DiagonalGaussian
+public import ELU.Probability.Gaussian.Likelihood.GaussianVarianceDensity
+public import ELU.Probability.Gaussian.Likelihood.GaussianVarianceMGF
+public import ELU.Probability.Gaussian.Likelihood.GaussianVarianceSample
+public import ELU.Probability.Gaussian.Likelihood.ProductDensity
+public import ELU.Probability.Gaussian.Likelihood.RelativeCovariance
+public import ELU.Probability.Gaussian.Likelihood.VarianceEvent
+public import ELU.Probability.Gaussian.Likelihood.VarianceIncrease
+public import ELU.Probability.Gaussian.Likelihood.VarianceInflation
+public import ELU.Probability.Gaussian.Likelihood.VariancePath
+public import ELU.Probability.Gaussian.Likelihood.VarianceScore
+public import ELU.Probability.Gaussian.Likelihood.VarianceScoreBound
+public import ELU.Probability.Gaussian.Likelihood.VarianceTilt
+public import ELU.Probability.Gaussian.Likelihood.VarianceTransport
+
+-- Probability / Gaussian / Moments
+public import ELU.Probability.Gaussian.Moments.DirectionMomentBound
+public import ELU.Probability.Gaussian.Moments.GaussianFourthSum
+public import ELU.Probability.Gaussian.Moments.GaussianMoments
+public import ELU.Probability.Gaussian.Moments.GaussianPairMoments
+public import ELU.Probability.Gaussian.Moments.GaussianProductExpansion
+public import ELU.Probability.Gaussian.Moments.GaussianProductFourth
+public import ELU.Probability.Gaussian.Moments.GaussianProductMGF
+public import ELU.Probability.Gaussian.Moments.GaussianProductNorm
+public import ELU.Probability.Gaussian.Moments.GaussianProductThird
+public import ELU.Probability.Gaussian.Moments.NormalizedGaussian
+public import ELU.Probability.Gaussian.Moments.ProductThirdMoment
+public import ELU.Probability.Gaussian.Moments.ResidualDirection
+public import ELU.Probability.Gaussian.Moments.ResidualMoment
+public import ELU.Probability.Gaussian.Moments.UnitDirection
+
+-- Probability / Gaussian / Perturbation / Derivatives
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.ArrayEndpoints
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.ArrayLinear
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.ArrayScore
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.ArrayTaylor
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.DiagonalBounds
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.DiagonalChi
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.DiagonalCovariance
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.DiagonalDerivative
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.DiagonalEndpoints
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.DiagonalEnvelope
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.DiagonalEvent
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.DiagonalScale
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.DiagonalScore
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.PairSign
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.PairedReflection
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.RowSign
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.ScoreComponents
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.ScoreLinear
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.ScoreReflection
+
+-- Probability / Gaussian / Perturbation / PairedArrays
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.CovarianceSplit
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.CrossChange
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.CrossEntries
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.CrossEstimates
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.FunctionalDifference
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.FunctionalTransfer
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.FunctionalVariation
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.GaussianEventVector
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.GaussianFunctional
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.MarginalEndpoints
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.MarginalScore
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.MarginalVariation
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.PairedConvolution
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.PairedCovariance
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.PairedEvents
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.PairedFunctional
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.PairedLower
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.PairedNoise
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.PairedStandardization
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.SignedEventChange
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.SingleCrossScore
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.SingleMarginChange
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.SpectralLower
+
+-- Probability / Gaussian / Perturbation / Smoothing
+public import ELU.Probability.Gaussian.Perturbation.Smoothing.ArrayNoise
+public import ELU.Probability.Gaussian.Perturbation.Smoothing.CanonicalArray
+public import ELU.Probability.Gaussian.Perturbation.Smoothing.NoiseEvent
+public import ELU.Probability.Gaussian.Perturbation.Smoothing.NoiseMoments
+public import ELU.Probability.Gaussian.Perturbation.Smoothing.NoiseVariation
+public import ELU.Probability.Gaussian.Perturbation.Smoothing.SecondBound
+
+-- Probability / Gaussian / QuadraticForms
+public import ELU.Probability.Gaussian.QuadraticForms.DispersionShortfall
+public import ELU.Probability.Gaussian.QuadraticForms.GaussianQuadratic
+public import ELU.Probability.Gaussian.QuadraticForms.GaussianQuadraticFourth
+public import ELU.Probability.Gaussian.QuadraticForms.GaussianSquareFourth
+public import ELU.Probability.Gaussian.QuadraticForms.IndependentFourth
+public import ELU.Probability.Gaussian.QuadraticForms.IndependentQuadratic
+public import ELU.Probability.Gaussian.QuadraticForms.QuadraticBlock
+public import ELU.Probability.Gaussian.QuadraticForms.QuadraticContraction
+public import ELU.Probability.Gaussian.QuadraticForms.WickTrace
+
+-- Probability / Moments
+public import ELU.Probability.Moments.AffineProductMoment
+public import ELU.Probability.Moments.AllMoments
+public import ELU.Probability.Moments.BlockClipping
+public import ELU.Probability.Moments.BlockMoments
+public import ELU.Probability.Moments.IndependentNonnegative
+public import ELU.Probability.Moments.LocalQuadraticMGF
+public import ELU.Probability.Moments.MaximumMoment
+public import ELU.Probability.Moments.MomentNorm
+public import ELU.Probability.Moments.QuadraticEventMoment
+public import ELU.Probability.Moments.SquaredWeight
+public import ELU.Probability.Moments.ThirdMoment
+public import ELU.Probability.Moments.ThreeProductBound
+
+-- Probability / Resampling
+public import ELU.Probability.Resampling.LayerTelescoping
+public import ELU.Probability.Resampling.ProductResampling
+public import ELU.Probability.Resampling.SwapCoordinate
+
+-- Statistics / Covariance
+public import ELU.Statistics.Covariance.GramProjectionRate
+public import ELU.Statistics.Covariance.IndependentGramProjection
+public import ELU.Statistics.Covariance.RegressionBound
+public import ELU.Statistics.Covariance.RegressionCoordinates
+public import ELU.Statistics.Covariance.ResidualGramChange
+public import ELU.Statistics.Covariance.ResidualGramTail
+public import ELU.Statistics.Covariance.SampleCorrelation
+public import ELU.Statistics.Covariance.SampleCovariance
+
+-- Statistics / Decision
+public import ELU.Statistics.Decision.LabelPrior
+public import ELU.Statistics.Decision.LabelTesting
+public import ELU.Statistics.Decision.RelativeRMSE
+public import ELU.Statistics.Decision.RootMeanSquare
+public import ELU.Statistics.Decision.TwoPriorRisk
+public import ELU.Statistics.Decision.WeightedRMS
+
+-- Statistics / EmpiricalDistributions
+public import ELU.Statistics.EmpiricalDistributions.EmpiricalCDF
+public import ELU.Statistics.EmpiricalDistributions.EmpiricalComparison
+public import ELU.Statistics.EmpiricalDistributions.EmpiricalInversion
+public import ELU.Statistics.EmpiricalDistributions.EmpiricalMoments
+public import ELU.Statistics.EmpiricalDistributions.EmpiricalQuantile
+public import ELU.Statistics.EmpiricalDistributions.EmpiricalTransfer
+public import ELU.Statistics.EmpiricalDistributions.GaussianEmpiricalCDF
+public import ELU.Statistics.EmpiricalDistributions.GaussianIQR
+public import ELU.Statistics.EmpiricalDistributions.GaussianQuartile
+public import ELU.Statistics.EmpiricalDistributions.PairEmpiricalCDF
+public import ELU.Statistics.EmpiricalDistributions.ProbabilityMoment
+public import ELU.Statistics.EmpiricalDistributions.SparseEmpiricalCDF
+
+-- Statistics / Regression
+public import ELU.Statistics.Regression.BlockRegression
+public import ELU.Statistics.Regression.BlockResidual
+public import ELU.Statistics.Regression.GaussianBlockRegression
+public import ELU.Statistics.Regression.GaussianRegression
+public import ELU.Statistics.Regression.IndependentColumnMaps
+public import ELU.Statistics.Regression.RemovedCovariance
+public import ELU.Statistics.Regression.ResidualLoad
+public import ELU.Statistics.Regression.ResidualLoadMoment
+public import ELU.Statistics.Regression.ResidualProjection
+public import ELU.Statistics.Regression.SampleMean
+
+-- Statistics / Selection
+public import ELU.Statistics.Selection.BlockAveraging
+public import ELU.Statistics.Selection.BlockComparison
+public import ELU.Statistics.Selection.CalibratedChoice
+public import ELU.Statistics.Selection.CalibratedRegret
+public import ELU.Statistics.Selection.CyclicBlocks
+public import ELU.Statistics.Selection.FiniteOptimizer
+public import ELU.Statistics.Selection.GaussianPower
+public import ELU.Statistics.Selection.IndicatorMatrix
+public import ELU.Statistics.Selection.MatrixChoice
+public import ELU.Statistics.Selection.MeasurableOptimizer
+public import ELU.Statistics.Selection.QuadraticChange
+public import ELU.Statistics.Selection.QuadraticMixture
+public import ELU.Statistics.Selection.RandomQuadraticBlock
+public import ELU.Statistics.Selection.SelectionCount
+public import ELU.Statistics.Selection.SelectionMatrix
+public import ELU.Statistics.Selection.SelectionRows
+public import ELU.Statistics.Selection.SelectionTails
+public import ELU.Statistics.Selection.SelectionVariance
+public import ELU.Statistics.Selection.SignedTails
+public import ELU.Statistics.Selection.SparseExceptions
+public import ELU.Statistics.Selection.ThresholdCrossing
 
 /-!
 # Econometrics Lean Utilities
 
-The public interfaces provide finite regression algebra, conditional moments,
-convergence, conditional laws and the fourth-moment martingale CLT.
+This module imports the complete library. The subject guides in
+`docs/results/README.md` give selective imports, mathematical assumptions
+and examples. The source groups above separate algebra, analysis, asymptotics,
+named results from the literature, probability and statistics.
 -/

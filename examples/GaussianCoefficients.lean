@@ -1,5 +1,5 @@
-import ELU.Probability.GaussianCoefficients
-import ELU.Probability.StandardCoupling
+import ELU.Probability.Gaussian.Chaos.GaussianCoefficients
+import ELU.Probability.Gaussian.Chaos.StandardCoupling
 
 open ELU Real MeasureTheory Matrix
 open scoped RealInnerProductSpace

@@ -1,8 +1,10 @@
 # P88 · Centered sums over sparse triples
 
+[Finite sums, matrices and inequalities](topics/support.md) · [`sparse_triple_cancellation`](../../ELU/Algebra/FiniteSums/TripleCancellation.lean)
+
 ## Statement and proof
 
-[TripleCancellation](../../ELU/Algebra/TripleCancellation.lean) considers a matrix on $n$ indices with nonzero diagonal and at most $s$ other supported entries per row. Suppose $|f|\le P$, $|g|\le Q$ and $g$ sums to zero on all ordered triples. On triples with all three connecting entries zero assume $|f-g|\le R$. The sum of $f$ on distinct ordered triples has absolute value at most
+[TripleCancellation](../../ELU/Algebra/FiniteSums/TripleCancellation.lean) considers a matrix on $n$ indices with nonzero diagonal and at most $s$ other supported entries per row. Suppose $|f|\le P$, $|g|\le Q$ and $g$ sums to zero on all ordered triples. On triples with all three connecting entries zero assume $|f-g|\le R$. The sum of $f$ on distinct ordered triples has absolute value at most
 $$
 3 n^2(s+1)(P+Q)+n^3 R.
 $$

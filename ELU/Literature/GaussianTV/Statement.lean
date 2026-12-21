@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 
-public import ELU.Probability.DiagonalGaussian
+public import ELU.Probability.Gaussian.Likelihood.DiagonalGaussian
 
 /-!
 # Total variation bound in the diagonal coordinates

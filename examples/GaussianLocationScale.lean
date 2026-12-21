@@ -1,4 +1,4 @@
-import ELU.Probability.GaussianLocationScale
+import ELU.Probability.Gaussian.Arrays.GaussianLocationScale
 import Mathlib.Tactic.NormNum
 
 open MeasureTheory ProbabilityTheory ELU Real Set

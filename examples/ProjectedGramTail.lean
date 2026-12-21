@@ -1,4 +1,4 @@
-import ELU.Probability.ProjectedGramTail
+import ELU.Probability.Gaussian.GramMatrices.Tails.ProjectedGramTail
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

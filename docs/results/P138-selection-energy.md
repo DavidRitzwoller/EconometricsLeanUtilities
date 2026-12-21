@@ -1,17 +1,21 @@
-# P138 · Lower bound for the variance after centering a selection matrix
+# P138 · Concentration of binary matrix counts
+
+[Estimation and selection](topics/selection.md) · [`SelectionMatrix.count_tail`](../../ELU/Statistics/Selection/SelectionTails.lean)
 
 ## Statement
 
-[SelectionMatrix.energy_tail](../../ELU/Probability/SelectionEnergy.lean) treats a symmetric matrix of event indicators. Off a graph of degree at most s, each inclusion probability is p. Selections on pairs with no connecting graph edge are uncorrelated. On triples with no graph edge, joint inclusions at a common vertex have probability at most εp/64 + Kr.
-
-If (s+1)/n ≤ 2r and 0 < ε ≤ 1, then with probability at least 1−ε either p ≤ (512+64K)r/ε or twice the variance of the selected, centered Gaussian quadratic form is at least c²n²p. Here c is the lower bound on the original covariance. The coefficient in the latter bound is independent of ε.
+Suppose an $n\times n$ symmetric matrix of event indicators has inclusion probability $p\in(0,1]$ off an exceptional array with at most $s$ nonzero off-diagonal entries per row. Assume that event covariances vanish when all four cross entries are zero. For $0<\varepsilon\le1$ and $s+1\le n\varepsilon p/256$ the probability of fewer than $n^2p/2$ selected entries is at most $\varepsilon/2$. The row bound has additional joint inclusion hypotheses.
 
 ## Proof blueprint
 
-[Count](../../ELU/Probability/SelectionCount.lean) both orders of each pair. Sum absolute covariances by the neighbors of each fixed pair. Expand the [squared row totals](../../ELU/Probability/SelectionRows.lean) over triples, charging the exceptional triples to their three possible edges. Apply [Chebyshev](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Probability/Moments/Variance.lean#L422) and [Markov](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean#L1185) in [SelectionTails](../../ELU/Probability/SelectionTails.lean). [Double centering](../../ELU/Probability/CenteredFrobenius.lean) loses at most twice the sum of squared row counts divided by n. Use the lower spectral bound before projection.
+[SelectionCount](../../ELU/Statistics/Selection/SelectionCount.lean) sums the covariance expansion over the exceptional neighbors of each pair. [SelectionRows](../../ELU/Statistics/Selection/SelectionRows.lean) expands sums of squared row totals. [SelectionTails](../../ELU/Statistics/Selection/SelectionTails.lean) applies Chebyshev's inequality to the total and Markov's inequality to the row statistic. [CenteredFrobenius](../../ELU/Algebra/Matrices/CenteredFrobenius.lean) gives the separate deterministic cost of double centering.
 
-The derivation is internal. The example specializes to identity covariance and a graph without off-diagonal edges.
+## Mathlib inputs
 
-## Checks
+[Chebyshev](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Probability/Moments/Variance.lean#L422) · [Markov](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean#L1185)
 
-See the [example](../../examples/SelectionEnergy.lean). Run `python3 scripts/check.py dev examples/SelectionEnergy.lean`. Native proof. Development API. Independent review pending.
+## Example and review
+
+The [example](../../examples/SelectionTails.lean) uses uncorrelated selections on disjoint pairs with unrestricted diagonal probabilities. Run `python3 scripts/check.py dev examples/SelectionTails.lean`.
+
+Native proof. Development API. Independent review pending.

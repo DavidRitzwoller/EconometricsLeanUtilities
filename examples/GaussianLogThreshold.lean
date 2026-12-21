@@ -1,4 +1,4 @@
-import ELU.Probability.GaussianLogThreshold
+import ELU.Asymptotics.Rates.GaussianLogThreshold
 import Mathlib.Tactic.NormNum
 
 open ELU MeasureTheory ProbabilityTheory Real Filter

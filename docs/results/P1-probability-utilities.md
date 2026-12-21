@@ -1,5 +1,7 @@
 # Probability representation utilities
 
+[Convergence and stochastic order](topics/convergence.md) · [`array_tendsto_zero_iff_tendstoInMeasure`](../../ELU/Probability/Convergence.lean)
+
 ## Mathematical contract
 
 The convergence interface describes real random variables on probability spaces that may vary with the sample size. Convergence to zero means that each variable is almost everywhere measurable and each positive absolute-tail probability tends to zero. Checked results cover deterministic sequences, comparison with Mathlib convergence in measure on a fixed space, vanishing-probability disagreement, and division by a random denominator with an explicit scaled positive lower bound. The scaled remainder must converge to zero as an assumption of the division lemma.

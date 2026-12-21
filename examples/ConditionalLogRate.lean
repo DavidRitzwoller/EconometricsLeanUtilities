@@ -1,7 +1,7 @@
-import ELU.Probability.ConditionalLogRate
-import ELU.Probability.ModerateAbsolute
-import ELU.Probability.GaussianPairProduct
-import ELU.Probability.GramCenterBound
+import ELU.Asymptotics.ModerateDeviations.ConditionalLogRate
+import ELU.Asymptotics.ModerateDeviations.ModerateAbsolute
+import ELU.Probability.Gaussian.Arrays.GaussianPairProduct
+import ELU.Probability.Gaussian.GramMatrices.GramCenterBound
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 open ELU Filter Real MeasureTheory ProbabilityTheory

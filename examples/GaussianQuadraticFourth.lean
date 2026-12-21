@@ -1,4 +1,4 @@
-import ELU.Probability.GaussianQuadraticFourth
+import ELU.Probability.Gaussian.QuadraticForms.GaussianQuadraticFourth
 open ELU MeasureTheory ProbabilityTheory Matrix
 
 -- A difference of squared lengths needs no positivity assumption on

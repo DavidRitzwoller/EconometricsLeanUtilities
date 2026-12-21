@@ -1,5 +1,7 @@
 # L1 · Haeusler’s fourth-moment martingale bound
 
+[Martingales and dependent sums](topics/dependent-sums.md) · [`haeusler_fourth`](../../ELU/Literature/Haeusler/Theorem.lean)
+
 **Proved in Lean.** [`ELU.haeusler_fourth`](../../ELU/Literature/Haeusler/Theorem.lean) supplies a common nonnegative constant for the [fourth-moment inequality](../../ELU/Literature/Haeusler/Statement.lean). The original row may have unbounded jumps and random predictable variation. The [P9 adapters](P9-martingale-approximation.md) expose the result to applications. Independent mathematical and human review remain pending.
 
 ## Source and scope

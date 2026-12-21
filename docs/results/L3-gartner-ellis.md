@@ -1,5 +1,7 @@
 # L3 · Gärtner–Ellis for a quadratic limit
 
+[Large and moderate deviations](topics/deviations.md) · [`quadraticGartnerEllis`](../../ELU/Literature/GartnerEllis/Theorem.lean)
+
 ## Source and scope
 
 Amir Dembo and Ofer Zeitouni, [Large Deviations Techniques and Applications](https://doi.org/10.1007/978-3-642-03311-7), second edition, corrected printing (2010), pp. 43–45, Assumption 2.3.2, Theorem 2.3.6(c) and Remark (a). The proof follows the upper bound and the exposed point argument for the lower bound on pp. 48–50, in particular (2.3.13)–(2.3.15). This entry covers the two unit half-lines for the scalar quadratic limit. It does not claim the full large deviation principle.

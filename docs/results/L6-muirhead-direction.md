@@ -1,5 +1,7 @@
 # L6 · Projected Gaussian direction moments
 
+[Gaussian moments and quadratic forms](topics/gaussian-moments.md) · [`muirhead_direction_moments`](../../ELU/Literature/MuirheadDirection/Theorem.lean)
+
 ## Source and scope
 
 Robb J. Muirhead (1982), [Aspects of Multivariate Statistical Theory](https://doi.org/10.1002/9780470316559), pp. 38–39, Theorems 1.5.6 and 1.5.7(ii). We checked the original statements and proofs. The first gives a uniform direction for a spherical law with no atom at zero. The second identifies a quadratic form in that direction for a symmetric idempotent matrix of rank $k$. We prove the moment consequence for $k=1$ for a standard Gaussian in the range of a finite orthogonal projection. The proof uses the orthogonal invariance in the argument for Theorem 1.5.6.

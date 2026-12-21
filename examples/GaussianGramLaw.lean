@@ -1,5 +1,5 @@
-import ELU.Probability.GaussianGramTail
-import ELU.Probability.GaussianVector
+import ELU.Probability.Gaussian.GramMatrices.Tails.GaussianGramTail
+import ELU.Probability.Gaussian.Arrays.GaussianVector
 
 open ELU MeasureTheory ProbabilityTheory Finset
 

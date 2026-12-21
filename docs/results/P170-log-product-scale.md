@@ -1,17 +1,21 @@
-# P170 · Ratio consistency with a logarithmic factor
+# P170 · Ratios of product scales and changes of probability space
+
+[Convergence and stochastic order](topics/convergence.md) · [`tendsto_sqrt_product_ratio`](../../ELU/Asymptotics/Rates/ProductScale.lean)
 
 ## Statement
 
-Suppose a deterministic sequence is asymptotic to `√(a u log(1/v))` with a positive multiplier, positive reference sequences and a diverging logarithm. Replacing `u` by a ratio-consistent estimate and `v` by a statistic between fixed positive multiples with probability tending to one gives a ratio-consistent estimate of the original sequence. The two estimates may depend on the same data. The second can use other information on the same probability space.
+Suppose $a,u,v$ are eventually positive and $x/u\to1$, $y/v\to1$ and $z/\sqrt{auv}\to1$ along a filter. Then $\sqrt{axy}/z\to1$. Separately, a family of measure-preserving maps transfers convergence in the probability filter to a new realization of a measurable statistic.
 
-## Proof and sources
+## Proof blueprint
 
-Pull back convergence of the first statistic with [preservation of event probabilities](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Dynamics/Ergodic/MeasurePreserving.lean#L151). Use [the log ratio](P162-probability-log.md), multiply the limits, take [a square root](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Analysis/Real/Sqrt.lean#L461) and cancel the eventually nonzero common scale. The theorem uses Lean's real square root on all inputs. The estimates have positive arguments with probability tending to one.
+[ProductScale](../../ELU/Asymptotics/Rates/ProductScale.lean) multiplies the two ratios, takes a square root and divides by the convergent reference ratio. [ProbabilityPullback](../../ELU/Asymptotics/StochasticOrder/ProbabilityPullback.lean) uses equality of event probabilities under the maps.
 
-## Declarations
+## Mathlib inputs
 
-[Product ratio](../../ELU/Analysis/ProductScale.lean), [change of sample space](../../ELU/Probability/ProbabilityPullback.lean) and [probability limit](../../ELU/Probability/LogProductScale.lean).
+[preservation of event probabilities](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Dynamics/Ergodic/MeasurePreserving.lean#L151) · [a square root](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Analysis/Real/Sqrt.lean#L461)
 
-## Checks
+## Example and review
 
-See the [example](../../examples/LogProductScale.lean). Run `python3 scripts/check.py dev examples/LogProductScale.lean`. Native proof. Development API. Independent review pending.
+The [example](../../examples/ProductScale.lean) derives ratio consistency for a geometric mean of two estimates. Run `python3 scripts/check.py dev examples/ProductScale.lean`.
+
+Native proof. Development API. Independent review pending.

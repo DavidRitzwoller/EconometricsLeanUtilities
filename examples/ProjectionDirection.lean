@@ -1,4 +1,4 @@
-import ELU.Probability.ProjectionDirection
+import ELU.Algebra.Projections.ProjectionDirection
 import Mathlib.Tactic.Ring
 
 open ELU Matrix MeasureTheory ProbabilityTheory

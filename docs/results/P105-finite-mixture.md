@@ -1,13 +1,15 @@
 # P105 · Finite mixtures under common randomization
 
+[Resampling and finite populations](topics/resampling.md) · [`layer_average_compare`](../../ELU/Probability/Distributions/MixtureComparison.lean)
+
 ## Statement and proof blueprint
 
-[FiniteMixture](../../ELU/Probability/FiniteMixture.lean) gives a
+[FiniteMixture](../../ELU/Probability/Distributions/FiniteMixture.lean) gives a
 probability measure for a finite family of laws weighted by a PMF.
 A uniform outer label and an independent finite draw give a nested
 mixture. Its integrals and event probabilities are the averages of the
 component integrals and probabilities.
-[MixtureComparison](../../ELU/Probability/MixtureComparison.lean)
+[MixtureComparison](../../ELU/Probability/Distributions/MixtureComparison.lean)
 integrates any pointwise bound on the difference of these averages over
 a common random input.
 

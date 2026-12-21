@@ -1,6 +1,6 @@
-import ELU.Probability.CrossEstimates
-import ELU.Probability.GramCovarianceContraction
-import ELU.Algebra.PairedLower
+import ELU.Probability.Gaussian.Perturbation.PairedArrays.CrossEstimates
+import ELU.Probability.Gaussian.Comparison.GramCovarianceContraction
+import ELU.Probability.Gaussian.Perturbation.PairedArrays.PairedLower
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

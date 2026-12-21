@@ -1,4 +1,4 @@
-import ELU.Analysis.PermutationCoefficient
+import ELU.Algebra.Permutations.PermutationCoefficient
 
 open ELU Real
 

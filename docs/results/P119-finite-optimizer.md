@@ -1,13 +1,15 @@
 # P119 · Greatest finite optimizers
 
+[Estimation and selection](topics/selection.md) · [`measurable_lastMin`](../../ELU/Statistics/Selection/MeasurableOptimizer.lean)
+
 ## Statement and proof blueprint
 
-[FiniteOptimizer](../../ELU/Algebra/FiniteOptimizer.lean) defines
+[FiniteOptimizer](../../ELU/Statistics/Selection/FiniteOptimizer.lean) defines
 `lastMax` and `lastMin` for real scores on any nonempty finite linear
 order. The maximizing index wins all comparisons weakly and all
 comparisons against larger indices strictly. The converse gives a
 characterization of each fiber. Negating scores proves the minimum
-version. [MeasurableOptimizer](../../ELU/Probability/MeasurableOptimizer.lean)
+version. [MeasurableOptimizer](../../ELU/Statistics/Selection/MeasurableOptimizer.lean)
 writes the fibers as intersections of measurable sets when each
 score is measurable.
 

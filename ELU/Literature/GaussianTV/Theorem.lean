@@ -8,7 +8,7 @@ module
 
 public import ELU.Literature.GaussianTV.Statement
 import ELU.Literature.Pinsker.Theorem
-import ELU.Analysis.LogVarianceGap
+import ELU.Analysis.Inequalities.LogVarianceGap
 import Mathlib.Tactic.Linarith
 
 /-!
