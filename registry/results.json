@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1166,
+  "authored_theorem_count": 1171,
   "definition_count": 230,
   "modules": [
     {
@@ -4723,8 +4723,9 @@
     },
     {
       "lean_file": "ELU/Probability/GramCovarianceTaylor.lean",
-      "source_sha256": "a9100502e8f740efa3b78d15a03541a5514d47ec2aa8698985a2c41a2b4aa90f",
+      "source_sha256": "4653f7ee4efeb02c9d08b0af2508f10004f3a52139477916a83aae75a358f330",
       "declarations": [
+        "ELU.weightedGramCov_submatrix",
         "ELU.gramCovWeight_bound",
         "ELU.identity_segment_entry",
         "ELU.weightedGramCov_remainder",
@@ -4733,6 +4734,20 @@
       "definitions": [
         "ELU.gramCovWeight"
       ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/TripleCancellation.lean",
+      "source_sha256": "ef9d006c8178951917bacb486ca128b8f674d5f923ef800da11de0ffe78e6e01",
+      "declarations": [
+        "ELU.sum_centered_triple",
+        "ELU.triple_support_sum",
+        "ELU.triple_support_cost",
+        "ELU.sparse_triple_cancellation"
+      ],
+      "definitions": [],
       "source_provenance": {
         "kind": "native"
       }
@@ -5957,6 +5972,15 @@
         "ELU/Probability/GramCovarianceTaylor.lean"
       ],
       "result_card": "docs/results/P87-gram-covariance-taylor.md"
+    },
+    {
+      "id": "P88",
+      "title": "Centered sums over sparse triples",
+      "scope": "An unrestricted linear correction with zero total bounds the sum over distinct triples by two uniform bounds on a sparse complement and a remainder on unsupported triples.",
+      "lean_files": [
+        "ELU/Algebra/TripleCancellation.lean"
+      ],
+      "result_card": "docs/results/P88-triple-cancellation.md"
     }
   ]
 }

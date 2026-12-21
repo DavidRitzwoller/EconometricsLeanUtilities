@@ -552,6 +552,8 @@ public import ELU.Probability.ArrayTaylor
 
 public import ELU.Probability.GramCovarianceTaylor
 
+public import ELU.Algebra.TripleCancellation
+
 /-!
 # Econometrics Lean Utilities
 

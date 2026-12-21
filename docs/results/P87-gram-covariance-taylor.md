@@ -8,7 +8,7 @@ If every eigenvalue of $H$ has absolute value at most $r\le3/4$ and the probabil
 $$
 374(4r)^2(\sqrt{mdL}+L)^2q,\qquad L\ge1,\quad e^{-L}\le q.
 $$
-The [Gram event specialization](../../ELU/Probability/GramCovarianceTaylor.lean) compares two endpoints with entries within $\epsilon$ of identity by taking $r=m\epsilon$. Only the first pair needs distinct indices. The weights, weak absolute threshold and ordering of the rows are fixed.
+The [Gram event specialization](../../ELU/Probability/GramCovarianceTaylor.lean) compares two endpoints with entries within $\epsilon$ of identity by taking $r=m\epsilon$. Only the first pair needs distinct indices. The weights, weak absolute threshold and ordering of the rows are fixed. The submatrix identity permits a common relabeling, including repeated rows, by restricting a single Gaussian sample.
 
 ## Proof
 

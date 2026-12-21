@@ -25,6 +25,17 @@ namespace ELU
 variable {I : Type*} [Fintype I] [DecidableEq I] {d : ℕ}
   {A B : Matrix I I ℝ} {i j : I} {r q R δ : ℝ} {w : Fin d → ℝ}
 
+/-- Relabel or duplicate the rows of a positive semidefinite covariance
+without changing the corresponding Gram events. -/
+theorem weightedGramCov_submatrix {K J : Type*} [Fintype K] [DecidableEq K] [Fintype J]
+    (ha : A.PosSemidef) (f : K → I) (w : J → ℝ) (δ : ℝ) (i j k l : K) :
+    weightedGramCov w δ (A.submatrix f f) i j k l =
+      weightedGramCov w δ A (f i) (f j) (f k) (f l) := by
+  classical
+  have h := gaussianArray_sample J ha
+  rw [(h.restrictRows f).weightedGramCov_eq (ha.submatrix f), h.weightedGramCov_eq ha]
+  rfl
+
 /-- Coefficients of the diagonal perturbation at the identity. -/
 noncomputable def gramCovWeight (w : Fin d → ℝ) (δ : ℝ) (i j k l : I) : I → ℝ :=
   arrayCovWeight (weightedGramEvent w δ i j) (weightedGramEvent w δ k l)
