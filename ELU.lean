@@ -420,6 +420,42 @@ public import ELU.Probability.WeightedExponentialFourth
 
 public import ELU.Probability.WeightedLocalNorm
 
+public import ELU.Probability.EntropyTest
+
+public import ELU.Analysis.LogVarianceGap
+
+public import ELU.Probability.DiagonalGaussian
+
+public import ELU.Algebra.FrobeniusCongruence
+
+public import ELU.Algebra.RelativeCovariance
+
+public import ELU.Probability.GaussianArrayLaw
+
+public import ELU.Probability.EventCovarianceDistance
+
+public import ELU.Probability.GaussianArrayComparison
+
+public import ELU.Literature.Pinsker.Statement
+
+public import ELU.Literature.Pinsker.Theorem
+
+public import ELU.Literature.GaussianTV.Statement
+
+public import ELU.Literature.GaussianTV.Theorem
+
+public import ELU.Probability.ConditionalPairVariance
+
+public import ELU.Probability.ConditionalEventCovariance
+
+public import ELU.Algebra.PrincipalPerturbation
+
+public import ELU.Probability.GaussianPrincipalLaw
+
+public import ELU.Probability.GaussianBlockComparison
+
+public import ELU.Probability.GaussianFourthSum
+
 /-!
 # Econometrics Lean Utilities
 

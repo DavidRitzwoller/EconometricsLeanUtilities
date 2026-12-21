@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 912,
-  "definition_count": 170,
+  "authored_theorem_count": 959,
+  "definition_count": 180,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -3730,6 +3730,248 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/EntropyTest.lean",
+      "source_sha256": "d5f069fd55a272d81763a24c0622557c91a55f28c53d3172e075a54d551fd494",
+      "declarations": [
+        "ELU.exp_likelihood_cancel",
+        "ELU.entropy_test_bound",
+        "ELU.subgaussian_entropy_test"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/LogVarianceGap.lean",
+      "source_sha256": "aa6fb5894be963d012bcf56446fb3591acfbfa21723e798c2a1de79cd9600d67",
+      "declarations": [
+        "ELU.logVarianceGap_deriv",
+        "ELU.logVarianceGap_chord",
+        "ELU.variance_divergence_le_square"
+      ],
+      "definitions": [
+        "ELU.logVarianceGap"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/DiagonalGaussian.lean",
+      "source_sha256": "6a5bd29a40dae5f641edfe65a1c143fe5b680130701ff2945cbf9d8cb7ec0a02",
+      "declarations": [
+        "ELU.gaussianVector_diagonal",
+        "ELU.measurable_diagonalLogRatio",
+        "ELU.diagonalNormal_change",
+        "ELU.diagonalNormal_second",
+        "ELU.diagonalNormal_terms_integrable",
+        "ELU.diagonalLogRatio_integrable",
+        "ELU.diagonalLogRatio_mean"
+      ],
+      "definitions": [
+        "ELU.diagonalNormal",
+        "ELU.diagonalLogRatio"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/FrobeniusCongruence.lean",
+      "source_sha256": "a8a331dfc6e02c2f39a0393c787b69cdcffeb491052e6b0e34dcf1984603c9b9",
+      "declarations": [
+        "ELU.sum_sq_left_mul_scaled",
+        "ELU.sum_sq_right_mul_scaled",
+        "ELU.sum_sq_congruence_scaled",
+        "ELU.sum_sq_eigenvalues_sub_one"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/RelativeCovariance.lean",
+      "source_sha256": "17d2306df22471219db8f3d27f8bef3ffc595e30733256b9e6cd5e276b4f9083",
+      "declarations": [
+        "ELU.covariance_root_pair",
+        "ELU.relative_covariance_factors"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianArrayLaw.lean",
+      "source_sha256": "d27e818164617ca6241e4a465d5d0844dd0d964733003366499bb9dde017315e",
+      "declarations": [
+        "ELU.GaussianArray.vector",
+        "ELU.GaussianArray.identDistrib",
+        "ELU.gaussianArray_independent",
+        "ELU.measurable_arrayFactor",
+        "ELU.GaussianArray.factor_law"
+      ],
+      "definitions": [
+        "ELU.arrayFactor"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/EventCovarianceDistance.lean",
+      "source_sha256": "421adbf3203130814bcb1dd96e5517c6b5ad7652febb5874071802e0cfc07ca5",
+      "declarations": [
+        "ELU.eventCov_distance",
+        "ELU.eventCov_distance_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianArrayComparison.lean",
+      "source_sha256": "a9120bf9a415ea0030a5a93e0951d260f173452ef03d6ef80a1458dc2c2d7d61",
+      "declarations": [
+        "ELU.GaussianArray.event_distance",
+        "ELU.GaussianArray.eventCov_distance"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Pinsker/Statement.lean",
+      "source_sha256": "d264d7c107283b96a9b8c43954af98b27e473b716b67b7f98ff3f698c06e9f57",
+      "declarations": [],
+      "definitions": [
+        "ELU.ExponentialPinsker"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Pinsker/Theorem.lean",
+      "source_sha256": "0065b07a099ed2e61948278089f243e545d52647e82c6c76b7ac2dd383c7a21e",
+      "declarations": [
+        "ELU.pinsker_exponential"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/GaussianTV/Statement.lean",
+      "source_sha256": "05801980b73d8b5b2493af1e1c5b6e4c0a501ab76f7bd58c03746a52f0404e0c",
+      "declarations": [],
+      "definitions": [
+        "ELU.GaussianTVUpper"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/GaussianTV/Theorem.lean",
+      "source_sha256": "bc8c5a5313877ca14f432911e00465aee23f65e966d841406ab3e4aa991acde5",
+      "declarations": [
+        "ELU.gaussian_tv_upper"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalPairVariance.lean",
+      "source_sha256": "16d40fc5d7f2e866eef6c55680b44e37971828117617f7368582012c1874cde7",
+      "declarations": [
+        "ELU.conditional_covariance_integral",
+        "ELU.mean_condVar_pairAverage"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalEventCovariance.lean",
+      "source_sha256": "8d9521fb9fda6200fa858a129b4316ae32bf4a5a796514634de38b2b296fc09f",
+      "declarations": [
+        "ELU.conditional_event_covariance"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/PrincipalPerturbation.lean",
+      "source_sha256": "360b1b490c6c54d30387e2f742545e0ec189dba966ebcc16818c39e22c6befe7",
+      "declarations": [
+        "ELU.principal_quadratic_lower",
+        "ELU.quadratic_lower_perturbation",
+        "ELU.frobenius_of_entry_bound"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianPrincipalLaw.lean",
+      "source_sha256": "d5760804727686b3eedeaa0afc150a79579596ef44c4d1463c4f5a3160a0179a",
+      "declarations": [
+        "ELU.GaussianArray.restrictRows",
+        "ELU.eventCov_map",
+        "ELU.centeredArrayLaw_probability",
+        "ELU.gaussianArray_sample",
+        "ELU.GaussianArray.law"
+      ],
+      "definitions": [
+        "ELU.arraySample",
+        "ELU.centeredArrayLaw"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianBlockComparison.lean",
+      "source_sha256": "4fce7368a0a6dd1b03730f92391e15ef86565b4c1d19ee7aabffa5769beb1e69",
+      "declarations": [
+        "ELU.centeredArrayLaw_eventCov",
+        "ELU.measurableSet_weightedGramEvent",
+        "ELU.abs_weightedGramCov_le_one",
+        "ELU.GaussianArray.weightedGramCov_eq"
+      ],
+      "definitions": [
+        "ELU.weightedGramEvent",
+        "ELU.weightedGramCov"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianFourthSum.lean",
+      "source_sha256": "7655a422e91a62427e76c2cdfae4c0757e43079d3cc71e03a6c4b62941a481ea",
+      "declarations": [
+        "ELU.GaussianVector.fourth_sum",
+        "ELU.GaussianVector.fourth_weighted_sum"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -4681,6 +4923,102 @@
         "ELU/Probability/WeightedLocalNorm.lean"
       ],
       "result_card": "docs/results/P71-weighted-local-norm.md"
+    },
+    {
+      "id": "P72",
+      "title": "Entropy bounds for exponential tests",
+      "scope": "Expectation comparison from an integrable log likelihood and an exponential moment, with a sub-Gaussian specialization.",
+      "lean_files": [
+        "ELU/Probability/EntropyTest.lean"
+      ],
+      "result_card": "docs/results/P72-entropy-test.md"
+    },
+    {
+      "id": "P73",
+      "title": "Diagonal Gaussian likelihood and divergence",
+      "scope": "Independent centered normal coordinates, their change of variance, divergence from the standard normal and the scalar quadratic bound.",
+      "lean_files": [
+        "ELU/Analysis/LogVarianceGap.lean",
+        "ELU/Probability/DiagonalGaussian.lean"
+      ],
+      "result_card": "docs/results/P73-diagonal-gaussian.md"
+    },
+    {
+      "id": "P74",
+      "title": "Gaussian array comparison",
+      "scope": "Simultaneous factors, repeated eigenvalues and event probability and covariance bounds for independent copies.",
+      "lean_files": [
+        "ELU/Algebra/FrobeniusCongruence.lean",
+        "ELU/Algebra/RelativeCovariance.lean",
+        "ELU/Probability/GaussianArrayLaw.lean",
+        "ELU/Probability/EventCovarianceDistance.lean",
+        "ELU/Probability/GaussianArrayComparison.lean"
+      ],
+      "result_card": "docs/results/P74-gaussian-array-comparison.md"
+    },
+    {
+      "id": "L7",
+      "title": "Pinsker for exponential densities",
+      "scope": "Event formulation for probabilities related by a positive exponential density with integrable log likelihood.",
+      "lean_files": [
+        "ELU/Literature/Pinsker/Statement.lean",
+        "ELU/Literature/Pinsker/Theorem.lean"
+      ],
+      "result_card": "docs/results/L7-pinsker.md",
+      "literature": {
+        "source": "Alexandre B. Tsybakov (2009), Introduction to Nonparametric Estimation",
+        "url": "https://doi.org/10.1007/978-0-387-79052-7",
+        "locator": "p. 88, Lemma 2.5(i), first Pinsker inequality.",
+        "specialization": "Event formulation for probabilities related by a positive exponential density with integrable log likelihood.",
+        "target": "ELU.ExponentialPinsker",
+        "example": "examples/Pinsker.lean",
+        "proof_status": "closed",
+        "proof_endpoint": "ELU.pinsker_exponential",
+        "review": "pending"
+      }
+    },
+    {
+      "id": "L8",
+      "title": "Gaussian total variation in relative coordinates",
+      "scope": "Centered positive definite diagonal laws with identity reference covariance. Event form of the upper bound with constant three halves.",
+      "lean_files": [
+        "ELU/Literature/GaussianTV/Statement.lean",
+        "ELU/Literature/GaussianTV/Theorem.lean"
+      ],
+      "result_card": "docs/results/L8-gaussian-tv.md",
+      "literature": {
+        "source": "Luc Devroye, Abbas Mehrabian and Tommy Reddad (2023), The total variation distance between high-dimensional Gaussians with the same mean",
+        "url": "https://arxiv.org/abs/1810.08693v7",
+        "locator": "Theorem 1.1, p. 2, Proposition 2.1, p. 5, proof of upper bound, pp. 7–8.",
+        "specialization": "Centered positive definite diagonal laws with identity reference covariance. Event form of the upper bound with constant three halves.",
+        "target": "ELU.GaussianTVUpper",
+        "example": "examples/GaussianTV.lean",
+        "proof_status": "closed",
+        "proof_endpoint": "ELU.gaussian_tv_upper",
+        "review": "pending"
+      }
+    },
+    {
+      "id": "P75",
+      "title": "Conditional pair variance",
+      "scope": "Total variance for a pair average and conditional covariance of weighted events given an independent input.",
+      "lean_files": [
+        "ELU/Probability/ConditionalPairVariance.lean",
+        "ELU/Probability/ConditionalEventCovariance.lean"
+      ],
+      "result_card": "docs/results/P75-conditional-pair-variance.md"
+    },
+    {
+      "id": "P76",
+      "title": "Gaussian blocks and fourth moments",
+      "scope": "Principal perturbations, sample laws on row blocks, weighted Gram events and absolute sums of mixed fourth moments.",
+      "lean_files": [
+        "ELU/Algebra/PrincipalPerturbation.lean",
+        "ELU/Probability/GaussianPrincipalLaw.lean",
+        "ELU/Probability/GaussianBlockComparison.lean",
+        "ELU/Probability/GaussianFourthSum.lean"
+      ],
+      "result_card": "docs/results/P76-gaussian-blocks-comparison.md"
     }
   ]
 }

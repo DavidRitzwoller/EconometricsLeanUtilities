@@ -81,6 +81,11 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Conditional expectations and norms of pair averages](P69-pair-average.md) | [Conditional centering and diagonal support](../../examples/PairAverage.lean) |
 | [Gaussian products with squared weights](P70-squared-weight.md) | [Repeated Gaussian coordinate](../../examples/SquaredWeight.lean) |
 | [Local exponential comparison in second moment norm](P71-weighted-local-norm.md) | [Quadratic remainder with random scale](../../examples/WeightedLocalNorm.lean) |
+| [Entropy bounds for exponential tests](P72-entropy-test.md) | [Mean shifts and divergence](../../examples/EntropyTest.lean) |
+| [Diagonal Gaussian likelihood and divergence](P73-diagonal-gaussian.md) | [Two variances and the lower cutoff](../../examples/DiagonalGaussian.lean) |
+| [Gaussian array comparison](P74-gaussian-array-comparison.md) | [Variance perturbation in four observations](../../examples/GaussianArrayComparison.lean) |
+| [Conditional pair variance](P75-conditional-pair-variance.md) | [Bernoulli variance given an independent input](../../examples/ConditionalPairVariance.lean) |
+| [Gaussian blocks and fourth moments](P76-gaussian-blocks-comparison.md) | [A two-row comparison and a product moment sum](../../examples/GaussianBlocksComparison.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 
