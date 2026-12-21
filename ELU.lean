@@ -262,6 +262,16 @@ public import ELU.Probability.ProductThirdMoment
 
 public import ELU.Probability.GaussianProductThird
 
+public import ELU.Probability.CdfTail
+
+public import ELU.Probability.CdfStandardization
+
+public import ELU.Probability.GaussianLocationScale
+
+public import ELU.Probability.WeightedBerryEsseen
+
+public import ELU.Probability.GaussianGramApproximation
+
 /-!
 # Econometrics Lean Utilities
 

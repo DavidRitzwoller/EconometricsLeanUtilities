@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 653,
+  "authored_theorem_count": 671,
   "definition_count": 134,
   "modules": [
     {
@@ -2622,6 +2622,74 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/CdfTail.lean",
+      "source_sha256": "063ed963b9e14dc00b5de53cc44be1de56e0d701003244fec2a47a5aef1a6d9b",
+      "declarations": [
+        "ELU.tendsto_cdf_Iio",
+        "ELU.strict_cdf_error",
+        "ELU.abs_tail_eq_cdf",
+        "ELU.abs_tail_error_of_cdf"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CdfStandardization.lean",
+      "source_sha256": "a2eb2e4273c635b21813c4d522e793e8fc4523653d0275295f5cc29d7e187e26",
+      "declarations": [
+        "ELU.cdf_standardize",
+        "ELU.gaussian_cdf_standardize",
+        "ELU.gaussian_cdf_error_of_standardized",
+        "ELU.gaussian_tail_error_of_standardized"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianLocationScale.lean",
+      "source_sha256": "5ed49ab92c4f4158cf3117fd15aaa87d68e5f7d25c588d2689bfe5e770ae9a8f",
+      "declarations": [
+        "ELU.gaussian_cdf_lipschitz",
+        "ELU.gaussian_cdf_log_scale",
+        "ELU.gaussian_cdf_location_scale",
+        "ELU.gaussian_tail_location_scale",
+        "ELU.abs_log_sqrt_ratio_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/WeightedBerryEsseen.lean",
+      "source_sha256": "bc44678f1a436fd0b1aa1ee1c8ca62ca64c0a04fbbf8f2c46ebbc7bba733c9ef",
+      "declarations": [
+        "ELU.weighted_third_sum_le",
+        "ELU.BerryEsseen.weighted"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianGramApproximation.lean",
+      "source_sha256": "b048e256eb508bf5e084d6ef3497301eb5478848177add69707717e73e1c74dd",
+      "declarations": [
+        "ELU.standardize_weighted_average",
+        "ELU.GaussianArray.gram_cdf_error",
+        "ELU.GaussianArray.gram_tail_error"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -3251,6 +3319,27 @@
         "ELU/Probability/GaussianProductThird.lean"
       ],
       "result_card": "docs/results/P43-gaussian-product-third.md"
+    },
+    {
+      "id": "P44",
+      "title": "Distribution functions and two-sided tail comparison",
+      "scope": "Left limits for arbitrary laws, Gaussian standardization, and uniform perturbation of the mean and log standard deviation.",
+      "lean_files": [
+        "ELU/Probability/CdfTail.lean",
+        "ELU/Probability/CdfStandardization.lean",
+        "ELU/Probability/GaussianLocationScale.lean"
+      ],
+      "result_card": "docs/results/P44-gaussian-location-scale.md"
+    },
+    {
+      "id": "P45",
+      "title": "Normal approximation for weighted Gram entries",
+      "scope": "Berry–Esseen for weighted independent sums and a uniform two-sided Gaussian approximation for weighted Gram entries.",
+      "lean_files": [
+        "ELU/Probability/WeightedBerryEsseen.lean",
+        "ELU/Probability/GaussianGramApproximation.lean"
+      ],
+      "result_card": "docs/results/P45-gaussian-gram-approximation.md"
     }
   ]
 }
