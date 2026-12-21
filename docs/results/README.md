@@ -83,6 +83,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Local exponential comparison in second moment norm](P71-weighted-local-norm.md) | [Quadratic remainder with random scale](../../examples/WeightedLocalNorm.lean) |
 | [Entropy bounds for exponential tests](P72-entropy-test.md) | [Mean shifts and divergence](../../examples/EntropyTest.lean) |
 | [Diagonal Gaussian likelihood and divergence](P73-diagonal-gaussian.md) | [Two variances and the lower cutoff](../../examples/DiagonalGaussian.lean) |
+| [Pinsker for exponential densities](L7-pinsker.md) | [Comparison to unit variance](../../examples/Pinsker.lean) |
+| [Gaussian total variation](L8-gaussian-tv.md) | [One variance changes](../../examples/GaussianTV.lean) |
 | [Gaussian array comparison](P74-gaussian-array-comparison.md) | [Variance perturbation in four observations](../../examples/GaussianArrayComparison.lean) |
 | [Conditional pair variance](P75-conditional-pair-variance.md) | [Bernoulli variance given an independent input](../../examples/ConditionalPairVariance.lean) |
 | [Gaussian blocks and fourth moments](P76-gaussian-blocks-comparison.md) | [A two-row comparison and a product moment sum](../../examples/GaussianBlocksComparison.lean) |
