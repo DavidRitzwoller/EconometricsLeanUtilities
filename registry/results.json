@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1979,
-  "definition_count": 402,
+  "authored_theorem_count": 2041,
+  "definition_count": 424,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -7988,6 +7988,243 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/GramPairCosine.lean",
+      "source_sha256": "92a8085804657e86dc83dbf0466d79359cc2f6cee609bdefaa1307be81ab1f14",
+      "declarations": [
+        "ELU.measurable_gramComponent",
+        "ELU.gramPairSymbol_value",
+        "ELU.GaussianArray.gramPair_real",
+        "ELU.GaussianArray.gramCosine_eq",
+        "ELU.gramCosine_eq",
+        "ELU.measurable_gramCosine"
+      ],
+      "definitions": [
+        "ELU.gramComponent",
+        "ELU.gramCosine"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramCosineTaylor.lean",
+      "source_sha256": "a88285c32dbcdf1b9d22e29d17a7f1c42cb98a97cdc1b1dd5df638314a975787",
+      "declarations": [
+        "ELU.gramCosineSlope_apply",
+        "ELU.abs_average_re",
+        "ELU.gramCosine_taylor",
+        "ELU.gramDenominator_integrable_bound",
+        "ELU.gramCosine_decay"
+      ],
+      "definitions": [
+        "ELU.gramCosineSlope"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramCosineChord.lean",
+      "source_sha256": "218bad8ca9e02fcc445c6c8b7b4994936d1fdeb26b13f81baeaff9f7b6ecd6fd",
+      "declarations": [
+        "ELU.InCovBall.chord",
+        "ELU.gramCosine_chord",
+        "ELU.measurable_gramCosineSlope",
+        "ELU.gramChordConstant_nonneg",
+        "ELU.gramCosineSlope_bound"
+      ],
+      "definitions": [
+        "ELU.gramChordConstant"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramSign.lean",
+      "source_sha256": "eb49a58021a9a81f4b5c2444b8f78b291246aedc03716dcd698a577dd39d729f",
+      "declarations": [
+        "ELU.signCov_apply",
+        "ELU.signCov_eq",
+        "ELU.signCov_psd",
+        "ELU.abs_signCov_sub",
+        "ELU.InCovBall.sign",
+        "ELU.cos_gramComponent_sign",
+        "ELU.gramCosine_sign"
+      ],
+      "definitions": [
+        "ELU.signCov"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SharedReference.lean",
+      "source_sha256": "91960451ab06879a47a619324e403d852f92dfad3223bda5ea45bd0a0be96915",
+      "declarations": [
+        "ELU.sharedReference_gram",
+        "ELU.sharedReference_identity",
+        "ELU.sharedSigns_sq",
+        "ELU.sharedSigns_preserve",
+        "ELU.SharedMixed.sum",
+        "ELU.SharedMixed.average"
+      ],
+      "definitions": [
+        "ELU.sharedTuple",
+        "ELU.sharedReference",
+        "ELU.sharedSigns",
+        "ELU.SharedMixed"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SharedCosine.lean",
+      "source_sha256": "1dac3bfe64c981811a374063d1b882d081d8817824078903e50a1828262c6de9",
+      "declarations": [
+        "ELU.SharedStep.signed",
+        "ELU.sharedCosine_change",
+        "ELU.rectangleTest_gramSquare",
+        "ELU.sharedGramSquare_change"
+      ],
+      "definitions": [
+        "ELU.SharedStep",
+        "ELU.gramSquare"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramSquareEvent.lean",
+      "source_sha256": "cbda7468958e38d697ee4877d87aa2b4d0b60717c8dea280cd5ca23af5a22918",
+      "declarations": [
+        "ELU.eventCov_compl_compl",
+        "ELU.weightedGramEvent_compl",
+        "ELU.weightedGramCov_square"
+      ],
+      "definitions": [
+        "ELU.gramMargin"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SharedMargins.lean",
+      "source_sha256": "f60c037db8d32a3facb04ba69b42cdf3a1d6fb8245eee2dcad192df50b48ecc8",
+      "declarations": [
+        "ELU.GramMargins.mixed",
+        "ELU.gramMargin_change",
+        "ELU.GramMargins.identity"
+      ],
+      "definitions": [
+        "ELU.GramMargins"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SharedCovariance.lean",
+      "source_sha256": "6a395fc426f4a10fbed8d2b63c19e6ac91816ca738ab1d431f6722e3bb184abd",
+      "declarations": [
+        "ELU.sharedGramCost_nonneg",
+        "ELU.weightedGramCov_nonpos_threshold",
+        "ELU.SharedEndpoints.margin_product",
+        "ELU.sharedGramCov_change"
+      ],
+      "definitions": [
+        "ELU.SharedEndpoints",
+        "ELU.sharedGramCost"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramEndpoint.lean",
+      "source_sha256": "7023a4b2d7929ac4fb6091f3d571a1a78e68d61ae11510eec76866e6cb26f691",
+      "declarations": [
+        "ELU.gramEndpoint_psd",
+        "ELU.gramEndpoint_apply",
+        "ELU.gramRows_mix",
+        "ELU.GaussianArray.gramEndpoint_cov",
+        "ELU.GaussianArray.gramEndpoint_difference",
+        "ELU.gramEndpoint_one",
+        "ELU.gramEndpoint_mixed"
+      ],
+      "definitions": [
+        "ELU.gramRows",
+        "ELU.gramEndpoint"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramEndpointBound.lean",
+      "source_sha256": "de13af75aeac4651ffa7c70f383093ed1c7dcb865b64c59ce39a09b940d7cce4",
+      "declarations": [
+        "ELU.RemovalBound.selected",
+        "ELU.GramRemoval.change",
+        "ELU.GramRemoval.between",
+        "ELU.gramEndpoint_margins",
+        "ELU.GramRemoval.shared"
+      ],
+      "definitions": [
+        "ELU.GramRemoval"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SharedGramTransfer.lean",
+      "source_sha256": "2f895f71b8ae1900febf2bbc43408b53c0efba97fa732df1d32400d8df377cce",
+      "declarations": [
+        "ELU.sharedCost_nonneg",
+        "ELU.sharedGram_transfer"
+      ],
+      "definitions": [
+        "ELU.gramDifference",
+        "ELU.removalCov",
+        "ELU.sharedCost"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/WeightedTriple.lean",
+      "source_sha256": "2c9fe1af7f3e9a48901ed4c67756801f0dcdbe89f2cbbaa4cb65f90714941282",
+      "declarations": [
+        "ELU.tripleMass_nonneg",
+        "ELU.tripleMass_repeat",
+        "ELU.tripleMass_sum",
+        "ELU.weighted_triple_cancellation"
+      ],
+      "definitions": [
+        "ELU.tripleMass"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SharedTriple.lean",
+      "source_sha256": "285bcfc9cbe145d82f1cbaaccc985c6e8fa0b6f621610be0925fe8dfd69fab5b",
+      "declarations": [
+        "ELU.sharedTriple_close"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -9951,6 +10188,44 @@
         "ELU/Probability/RectangleTest.lean"
       ],
       "result_card": "docs/results/P148-rectangle-comparison.md"
+    },
+    {
+      "id": "P149",
+      "title": "Mixed change of two Gram probabilities with a common row",
+      "scope": "An expansion at a singular three-row reference, with a uniform coefficient on the mixed change of the shared row covariance and a product remainder.",
+      "lean_files": [
+        "ELU/Probability/GramPairCosine.lean",
+        "ELU/Probability/GramCosineTaylor.lean",
+        "ELU/Probability/GramCosineChord.lean",
+        "ELU/Probability/GramSign.lean",
+        "ELU/Probability/SharedReference.lean",
+        "ELU/Probability/SharedCosine.lean"
+      ],
+      "result_card": "docs/results/P149-shared-cosine.md"
+    },
+    {
+      "id": "P150",
+      "title": "Change of two threshold indicators with one row in common",
+      "scope": "Global expansion in the covariance of the removed row with a bound depending on the size of the original correlations, the removed covariances, and a crossing bound.",
+      "lean_files": [
+        "ELU/Probability/GramSquareEvent.lean",
+        "ELU/Probability/SharedMargins.lean",
+        "ELU/Probability/SharedCovariance.lean",
+        "ELU/Probability/GramEndpoint.lean",
+        "ELU/Probability/GramEndpointBound.lean",
+        "ELU/Probability/SharedGramTransfer.lean"
+      ],
+      "result_card": "docs/results/P150-shared-gram-transfer.md"
+    },
+    {
+      "id": "P151",
+      "title": "Weighted cancellation over distinct triples",
+      "scope": "Cancellation of a centered correction under an absolute row sum bound, with an explicit cost for excluded triples and a distance estimate to the duplicated reference.",
+      "lean_files": [
+        "ELU/Algebra/WeightedTriple.lean",
+        "ELU/Probability/SharedTriple.lean"
+      ],
+      "result_card": "docs/results/P151-weighted-triple.md"
     }
   ]
 }

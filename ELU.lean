@@ -984,6 +984,34 @@ public import ELU.Probability.CosineRectangle
 
 public import ELU.Probability.RectangleTest
 
+public import ELU.Probability.GramPairCosine
+
+public import ELU.Probability.GramCosineTaylor
+
+public import ELU.Probability.GramCosineChord
+
+public import ELU.Probability.GramSign
+
+public import ELU.Probability.SharedReference
+
+public import ELU.Probability.SharedCosine
+
+public import ELU.Probability.GramSquareEvent
+
+public import ELU.Probability.SharedMargins
+
+public import ELU.Probability.SharedCovariance
+
+public import ELU.Probability.GramEndpoint
+
+public import ELU.Probability.GramEndpointBound
+
+public import ELU.Probability.SharedGramTransfer
+
+public import ELU.Algebra.WeightedTriple
+
+public import ELU.Probability.SharedTriple
+
 /-!
 # Econometrics Lean Utilities
 
