@@ -17,11 +17,16 @@ import shutil
 import subprocess
 import sys
 
+if __package__:
+    from .catalog import check_catalog
+else:
+    from catalog import check_catalog
+
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN_VERSION = "leanprover/lean4:v4.37.0"
 MATHLIB_REVISION = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
-# These released modules have a historical source and cannot be relabeled native.
+# Preserve the source records and code fingerprints of extracted modules.
 EXTRACTED_MODULES = {
     f"ELU/{area}/{name}.lean"
     for area, names in (
@@ -232,7 +237,7 @@ def check_literature(registry: dict) -> None:
 
 
 def code_digest(source: str) -> str:
-    """Compare released code independently of documentation and blank lines."""
+    """Fingerprint Lean code independently of documentation and blank lines."""
     lines = lean_code(source, mask_strings=False).splitlines()
     return sha256_bytes("\n".join(line.rstrip() for line in lines if line.strip()).encode())
 
@@ -245,8 +250,8 @@ def check_registered_modules(registry: dict, library_files: list[Path], codes: d
     checks the full registered names and the originating module.
     A new declaration style must extend both this inventory and the compiled
     audit. Generated declarations are covered separately by the compiled audit.
-    Historical modules refer to the first ELU release containing them. Reviewed
-    fingerprints allow offline checks without prior Git objects or other repositories.
+    Extracted modules carry a source path and two hashes. Check the code
+    fingerprint directly against the local file, allowing comments to change.
     """
     records = registry.get("modules")
     if not isinstance(records, list) or not records:
@@ -286,20 +291,17 @@ def check_registered_modules(registry: dict, library_files: list[Path], codes: d
         provenance = record.get("source_provenance", {})
         if provenance == {"kind": "native"}:
             if relative in EXTRACTED_MODULES:
-                raise RuntimeError(f"Historical extraction cannot be relabeled native: {relative}")
+                raise RuntimeError(f"An extracted module cannot be relabeled native: {relative}")
             continue
         if (not isinstance(provenance, dict)
-                or set(provenance) != {"kind", "commit", "lean_file", "source_sha256", "code_sha256"}
-                or provenance.get("kind") != "released"
+                or set(provenance) != {"kind", "lean_file", "source_sha256", "code_sha256"}
+                or provenance.get("kind") != "extracted"
                 or provenance.get("lean_file") != relative
-                or not isinstance(provenance.get("commit"), str)
-                or not re.fullmatch(r"[0-9a-f]{40}", provenance["commit"])
-                or provenance["commit"] == "0" * 40
                 or not isinstance(provenance.get("source_sha256"), str)
                 or not re.fullmatch(r"[0-9a-f]{64}", provenance["source_sha256"])):
             raise RuntimeError(f"Unreviewed extraction provenance for {relative}")
         if provenance["code_sha256"] != code_digest(data.decode()):
-            raise RuntimeError(f"Code differs from the released baseline in {relative}")
+            raise RuntimeError(f"Code fingerprint mismatch in {relative}")
     if len(set(all_names)) != len(all_names):
         raise RuntimeError("Duplicate authored declaration across registry modules")
     if (registry.get("authored_theorem_count") != theorem_count
@@ -429,31 +431,46 @@ def run(*args: str, reject_lean_warnings: bool = False) -> None:
             raise RuntimeError("Lean emitted a warning or error diagnostic during direct compilation")
 
 
+def check_replay_modules(root: Path, *, before_build: bool = False) -> None:
+    """Check exactly the local module prefix that LeanChecker will enumerate."""
+    expected = {p.relative_to(root).with_suffix(".olean") for p in (root / "ELU").rglob("*.lean")}
+    cache = root / ".lake/build/lib/lean"
+    actual = {p.relative_to(cache) for p in (cache / "ELU").rglob("*.olean")}
+    if before_build and actual <= expected:
+        return
+    if expected != actual or not (cache / "ELU.olean").is_file():
+        raise RuntimeError("ELU build products differ from source modules. "
+                           "Use `lake clean ELU` and rebuild before replay.")
+
+
 def inventory() -> None:
     check_pins()
     check_inventory()
+    check_catalog(ROOT)
     print("PASS: inventory only. Lean compilation and proof auditing were not run.")
 
 
 def acceptance(*, integration: bool) -> None:
-    # ELU has no paper dependency or historical adapter replay to skip.
     run(sys.executable, "-m", "unittest", "discover", "-s", "tests")
     check_pins()
     check_inventory()
+    check_catalog(ROOT)
     lake = shutil.which("lake")
     if lake is None:
         fallback = Path.home() / ".elan/bin/lake"
         if not fallback.is_file():
             raise RuntimeError("Install elan and the pinned Lean toolchain before verification")
         lake = str(fallback)
+    check_replay_modules(ROOT, before_build=True)
     run(lake, "build", "--wfail")
+    check_replay_modules(ROOT)
     for diagnostic in sorted((ROOT / "scripts").rglob("*.lean")):
         run(lake, "env", "lean", "--json", "-DwarningAsError=true",
             str(diagnostic.relative_to(ROOT)), reject_lean_warnings=True)
     for example in sorted((ROOT / "examples").rglob("*.lean")):
         run(lake, "env", "lean", "--json", "-DwarningAsError=true",
             str(example.relative_to(ROOT)), reject_lean_warnings=True)
-    run(lake, "env", "leanchecker", "ELU")
+    run(lake, "env", sys.executable, "scripts/replay.py", "ELU")
     print("PASS: ELU library checks completed for the registered authored declarations.", flush=True)
     print(
         "Examples check the registered interfaces. Kernel replay checks ELU "

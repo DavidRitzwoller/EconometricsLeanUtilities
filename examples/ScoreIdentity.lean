@@ -1,6 +1,6 @@
 module
 
-import ELU
+import ELU.Algebra.ScoreIdentity
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum

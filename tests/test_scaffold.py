@@ -17,7 +17,7 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
-from scripts import check
+from scripts import catalog, check
 
 
 ROOT_SOURCE = "module\npublic import ELU.Sample\n"
@@ -33,7 +33,7 @@ class LibraryRegressionTests(unittest.TestCase):
         self.write("scripts/Audit.lean", "import ELU\n")
         self.write("examples/Smoke.lean", "import ELU\nexample (x : ℝ) : x + 0 = x := add_zero x\n")
         self.registry = {
-            "schema_version": 2, "stage": "library", "package_version": "0.2.0",
+            "schema_version": 2, "stage": "library", "package_version": "1.2.3",
             "authored_theorem_count": 1, "definition_count": 1,
             "modules": [], "results": [{"id": "fixture", "lean_files": ["ELU/Sample.lean"],
                 "result_card": "docs/results/fixture.md"}],
@@ -49,14 +49,13 @@ class LibraryRegressionTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
 
-    def register_module(self, relative: str, source: str, declarations=None, definitions=None,
-                        commit="1111111111111111111111111111111111111111") -> None:
+    def register_module(self, relative: str, source: str, declarations=None, definitions=None) -> None:
         self.write(relative, source)
         self.registry["modules"].append({
             "lean_file": relative, "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
             "declarations": declarations or [], "definitions": definitions or [],
             "source_provenance": {
-                "kind": "released", "commit": commit, "lean_file": relative,
+                "kind": "extracted", "lean_file": relative,
                 "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
                 "code_sha256": check.code_digest(source),
             },
@@ -164,7 +163,7 @@ class LibraryRegressionTests(unittest.TestCase):
         self.write("ELU/Sample.lean", changed)
         self.registry["modules"][0]["source_sha256"] = hashlib.sha256(changed.encode()).hexdigest()
         self.write_registry(self.registry)
-        with self.assertRaisesRegex(RuntimeError, "differs from the released baseline"):
+        with self.assertRaisesRegex(RuntimeError, "Code fingerprint mismatch"):
             self.validate()
 
     def test_wrong_authored_names_kinds_and_counts_are_rejected(self) -> None:
@@ -182,11 +181,12 @@ class LibraryRegressionTests(unittest.TestCase):
             self.validate()
 
     def test_wrong_origin_and_missing_result_card_are_rejected(self) -> None:
-        self.registry["modules"][0]["source_provenance"]["commit"] = "0" * 40
+        origin = self.registry["modules"][0]["source_provenance"]
+        origin["kind"] = "other"
         self.write_registry(self.registry)
         with self.assertRaisesRegex(RuntimeError, "Unreviewed extraction provenance"):
             self.validate()
-        self.registry["modules"][0]["source_provenance"]["commit"] = "1111111111111111111111111111111111111111"
+        origin["kind"] = "extracted"
         self.registry["results"][0]["result_card"] = "docs/results/missing.md"
         self.write_registry(self.registry)
         with self.assertRaisesRegex(RuntimeError, "Result card path"):
@@ -200,12 +200,12 @@ class LibraryRegressionTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "declaration inventory mismatch"):
             self.validate()
 
-    def add_second_source_revision(self) -> None:
+    def add_second_module(self) -> None:
         source = ("module\npublic import ELU.Sample\nnamespace ELU\n"
                   "def secondValue : Nat := value + 1\n"
                   "theorem secondValue_eq : secondValue = 2 := rfl\nend ELU\n")
         self.register_module("ELU/Second.lean", source, ["ELU.secondValue_eq"],
-                             ["ELU.secondValue"], "2222222222222222222222222222222222222222")
+                             ["ELU.secondValue"])
         self.registry["authored_theorem_count"] = 2
         self.registry["definition_count"] = 2
         self.write_registry(self.registry)
@@ -235,7 +235,7 @@ class LibraryRegressionTests(unittest.TestCase):
                 self.validate()
 
     def test_native_module_shares_inventory_and_source_checks(self) -> None:
-        self.add_second_source_revision()
+        self.add_second_module()
         module = self.registry["modules"][1]
         module["source_provenance"] = {"kind": "native"}
         self.write_registry(self.registry)
@@ -259,7 +259,7 @@ class LibraryRegressionTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "Unreviewed extraction provenance"):
                     self.validate()
 
-    def test_released_extraction_cannot_be_relabeled_native(self) -> None:
+    def test_extracted_module_cannot_be_relabeled_native(self) -> None:
         self.register_module("ELU/Algebra/FWL.lean", "module\nnamespace ELU\nend ELU\n")
         self.write("ELU.lean", ROOT_SOURCE + "public import ELU.Algebra.FWL\n")
         self.registry["modules"][-1]["source_provenance"] = {"kind": "native"}
@@ -274,12 +274,12 @@ class LibraryRegressionTests(unittest.TestCase):
                 {"name": "mathlib", "type": "git", "rev": check.MATHLIB_REVISION}
             ],
         }))
-        for version in ["0.2.1", "0.3.0", "1.0.0", "1.0", "foo", "01.2.3"]:
+        for version in ["0.9.4", "1.0.0", "12.10.12", "1.0", "foo", "01.2.3"]:
             with self.subTest(version=version):
                 self.write("lakefile.toml", f'name = "ELU"\nversion = "{version}"\n'
                            f'[[require]]\nname = "mathlib"\nrev = "{check.MATHLIB_REVISION}"\n')
                 self.write_registry(dict(self.registry, package_version=version))
-                if version in ["0.2.1", "0.3.0", "1.0.0"]:
+                if version in ["0.9.4", "1.0.0", "12.10.12"]:
                     check.check_pins()
                     self.write_registry(self.registry)
                     with self.assertRaisesRegex(RuntimeError, "differs from lakefile"):
@@ -288,37 +288,37 @@ class LibraryRegressionTests(unittest.TestCase):
                     with self.assertRaisesRegex(RuntimeError, "numeric"):
                         check.check_pins()
 
-    def test_release_fingerprint_preserves_strings_and_ignores_documentation(self) -> None:
+    def test_code_fingerprint_preserves_strings_and_ignores_documentation(self) -> None:
         code = 'def s := "a /- value -/"'
         self.assertEqual(check.code_digest(code), check.code_digest("/- docs -/\n" + code))
         self.assertNotEqual(check.code_digest(code), check.code_digest(code.replace("a ", "b ")))
 
-    def test_multiple_exact_source_revisions_preserve_each_original_record(self) -> None:
+    def test_distinct_modules_retain_their_own_source_records(self) -> None:
         first = json.loads(json.dumps(self.registry["modules"][0]))
-        self.add_second_source_revision()
+        self.add_second_module()
         self.assertEqual(self.registry["modules"][0], first)
-        self.assertNotEqual(first["source_provenance"]["commit"],
-                            self.registry["modules"][1]["source_provenance"]["commit"])
+        self.assertNotEqual(first["source_provenance"]["source_sha256"],
+                            self.registry["modules"][1]["source_provenance"]["source_sha256"])
         self.assertIn("2 authored theorems and 2 definitions/structures", self.validate())
 
-    def test_floating_short_and_invalid_source_revisions_are_rejected(self) -> None:
-        for revision in ["main", "v0.2.0", "abcdef0", "", None, "F" * 40, "0" * 40]:
-            with self.subTest(revision=revision):
-                self.registry["modules"][0]["source_provenance"]["commit"] = revision
+    def test_extracted_modules_require_valid_source_hashes(self) -> None:
+        for digest in ["", "abcd", None, "a" * 63, "G" * 64]:
+            with self.subTest(digest=digest):
+                self.registry["modules"][0]["source_provenance"]["source_sha256"] = digest
                 self.write_registry(self.registry)
                 with self.assertRaisesRegex(RuntimeError, "Unreviewed extraction provenance"):
                     self.validate()
 
-    def test_each_source_revision_uses_its_own_historical_hash(self) -> None:
-        self.add_second_source_revision()
+    def test_each_extraction_uses_its_own_code_fingerprint(self) -> None:
+        self.add_second_module()
         self.registry["modules"][1]["source_provenance"]["code_sha256"] = (
             self.registry["modules"][0]["source_provenance"]["code_sha256"])
         self.write_registry(self.registry)
-        with self.assertRaisesRegex(RuntimeError, "differs from the released baseline in ELU/Second"):
+        with self.assertRaisesRegex(RuntimeError, "Code fingerprint mismatch in ELU/Second"):
             self.validate()
 
-    def test_cross_revision_source_path_cannot_be_substituted(self) -> None:
-        self.add_second_source_revision()
+    def test_extraction_source_path_cannot_be_substituted(self) -> None:
+        self.add_second_module()
         self.registry["modules"][1]["source_provenance"]["lean_file"] = "ELU/Sample.lean"
         self.write_registry(self.registry)
         with self.assertRaisesRegex(RuntimeError, "Unreviewed extraction provenance for ELU/Second"):
@@ -345,17 +345,97 @@ class LibraryRegressionTests(unittest.TestCase):
 
 
 class DocumentationTests(unittest.TestCase):
-    def test_index_covers_registered_results_and_examples_exist(self) -> None:
-        root = Path(__file__).resolve().parents[1]
-        registry = json.loads((root / "registry/results.json").read_text())
-        index = root / "docs/results/README.md"
-        links = re.findall(r"\]\(([^)#]+)\)", index.read_text())
-        paths = {(index.parent / target).resolve() for target in links}
-        for path in paths:
-            self.assertTrue(path.is_file(), path)
-        for item in registry["results"]:
-            self.assertIn((root / item["result_card"]).resolve(), paths)
-        self.assertIn(f'rev = "v{registry["package_version"]}"', (root / "README.md").read_text())
+    def setUp(self) -> None:
+        self.root = Path(__file__).resolve().parents[1]
+        self.registry = json.loads((self.root / "registry/results.json").read_text())
+        self.protected = json.loads((self.root / "registry/compatibility.json").read_text())
+
+    def test_guide_links_cover_all_registered_results_and_examples(self) -> None:
+        index = self.root / "docs/results/README.md"
+        paths = set()
+        for guide in re.findall(r"\]\((topics/[^)#]+\.md)\)", index.read_text()):
+            subject = index.parent / guide
+            for link in re.findall(r"\]\((?!https?://)([^)#]+)(?:#[^)]+)?\)", subject.read_text()):
+                path = (subject.parent / link).resolve()
+                self.assertTrue(path.is_file(), path)
+                paths.add(path)
+        for item in self.registry["results"]:
+            self.assertIn((self.root / item["result_card"]).resolve(), paths)
+            for example in item["catalog"]["examples"]:
+                self.assertIn((self.root / example).resolve(), paths)
+        readme = (self.root / "README.md").read_text()
+        self.assertIn('git = "https://github.com/DavidRitzwoller/EconometricsLeanUtilities.git"', readme)
+        self.assertIn('rev = "COMMIT"', readme)
+        self.assertIn((self.root / "lean-toolchain").read_text().strip().split(":v")[-1], readme)
+        catalog.check_catalog(self.root)
+
+    def test_public_inventory_protects_paths_and_names(self) -> None:
+        modules = self.protected["modules"]
+        self.assertEqual(len(modules), 88)
+        self.assertEqual(sum(len(m["declarations"]) for m in modules.values()), 389)
+        self.assertEqual(sum(len(m["definitions"]) for m in modules.values()), 103)
+        item = next(m for m in self.registry["modules"] if m["lean_file"] in modules
+                    and modules[m["lean_file"]]["declarations"])
+        path = item["lean_file"]
+        item["declarations"].remove(modules[path]["declarations"][0])
+        with self.assertRaisesRegex(RuntimeError, "Missing protected declarations"):
+            catalog.check_compatibility(self.registry, self.protected)
+        item["lean_file"] = "ELU/Moved.lean"
+        with self.assertRaisesRegex(RuntimeError, "Missing protected module"):
+            catalog.check_compatibility(self.registry, self.protected)
+
+    def test_reserved_ids_cannot_be_assigned(self) -> None:
+        self.registry["results"].append({"id": next(iter(self.protected["reserved"]))})
+        with self.assertRaisesRegex(RuntimeError, "Reserved result"):
+            catalog.check_compatibility(self.registry, self.protected)
+
+    def test_development_guide_link(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").touch()
+            (root / "AGENTS.md").write_text("[Missing](docs/Missing.md)\n")
+            with self.assertRaisesRegex(RuntimeError, "Missing local link in AGENTS.md"):
+                catalog.check_links(root)
+
+    def test_replay_rejects_old_module_artifacts(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "ELU/Area").mkdir(parents=True)
+            (root / "ELU/Area/Result.lean").touch()
+            check.check_replay_modules(root, before_build=True)
+            with self.assertRaisesRegex(RuntimeError, "lake clean ELU"):
+                check.check_replay_modules(root)
+            cache = root / ".lake/build/lib/lean"
+            (cache / "ELU/Area").mkdir(parents=True)
+            (cache / "ELU.olean").touch()
+            (cache / "ELU/Area/Result.olean").touch()
+            check.check_replay_modules(root)
+            (cache / "ELU/Result.olean").touch()
+            with self.assertRaisesRegex(RuntimeError, "lake clean ELU"):
+                check.check_replay_modules(root, before_build=True)
+            with self.assertRaisesRegex(RuntimeError, "lake clean ELU"):
+                check.check_replay_modules(root)
+
+    def test_entry_and_example_must_belong_to_the_family(self) -> None:
+        item = self.registry["results"][0]
+        info = item["catalog"]
+        with self.assertRaisesRegex(RuntimeError, "entry must name"):
+            catalog.check_entry(item, {}, {}, self.root)
+        locations = {info["entry"]: item["lean_files"][0]}
+        info["examples"] = ["examples/Smoke.lean"]
+        with self.assertRaisesRegex(RuntimeError, "import this family"):
+            catalog.check_entry(item, locations, {}, self.root)
+
+    def test_subject_tables_cannot_go_stale(self) -> None:
+        item = self.registry["results"][0]
+        entry = item["catalog"]["entry"]
+        locations = {entry: next(m["lean_file"] for m in self.registry["modules"]
+                                 if entry in m["declarations"] + m["definitions"])}
+        table = catalog.tables([item], locations)
+        self.assertIn(item["title"], table)
+        self.assertIn(".lean#L", table)
+        item["title"] += " (new title)"
+        self.assertNotEqual(table, catalog.tables([item], locations))
 
 
 if __name__ == "__main__":

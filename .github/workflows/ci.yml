@@ -3,6 +3,8 @@ name: Lean verification
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       level:
@@ -12,8 +14,8 @@ on:
         options: [integration, release]
 
 concurrency:
-  group: verify-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: true
+  group: verify-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -21,11 +23,18 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 300
     env:
       LEAN_NUM_THREADS: 1
     steps:
+      - name: Make room for Mathlib and Lean build products
+        if: runner.environment == 'github-hosted'
+        run: |
+          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet
+          df -h "$GITHUB_WORKSPACE"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Install pinned Lean and retrieve mathlib cache
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
@@ -41,4 +50,6 @@ jobs:
         run: python3 scripts/check.py "$LEVEL"
       - name: Include release evidence in the job log
         if: inputs.level == 'release'
-        run: head -n 4 ".lake/verification-$GITHUB_SHA.txt"
+        run: |
+          head -n 4 ".lake/verification-$GITHUB_SHA.txt"
+          sha256sum ".lake/verification-$GITHUB_SHA.txt"

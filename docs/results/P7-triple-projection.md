@@ -1,5 +1,7 @@
 # Directed order-three projections
 
+[Martingales and dependent sums](topics/dependent-sums.md) · [`triple_projection_second`](../../ELU/Probability/TripleProjection.lean)
+
 [TripleProjection](../../ELU/Probability/TripleProjection.lean) sums over ordered triples of distinct indices. For n ≥ 2, each directed pair in the last two positions occurs exactly n − 2 times. This count includes the empty sum at n = 2.
 
 For each site specify a subfield of the ambient probability space that omits that site. The triple and pair must be measurable in every field omitting a site outside their indices. Conditional on the field omitting the first site, the conditional expectation of the triple must equal the pair. In each of the other two fields at the sites of the triple, their conditional expectations must agree. Equalities hold almost surely.

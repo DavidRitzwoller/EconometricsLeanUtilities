@@ -1,5 +1,7 @@
 # P10 · Gaussian Taylor bounds and concentration
 
+[Probability and moment inequalities](topics/inequalities.md) · [`gaussian_interval_concentration`](../../ELU/Probability/GaussianConcentration.lean)
+
 **Proved in Lean.** The estimates apply to real random variables. The constants are uniform in the threshold and are not optimized. The [examples](../../examples/GaussianBounds.lean) check a shifted Gaussian and a degenerate replacement. The [completed row](../../examples/Haeusler.lean) uses the actual Taylor coefficients in the replacement sum.
 
 ## Gaussian replacement
@@ -28,4 +30,4 @@ For an earlier $\mathcal G$-measurable observation $X$, assume $(Y-X)^2$ is inte
 
 E. Bolthausen (1982), *Exact Convergence Rates in Some Martingale Central Limit Theorems*, Annals of Probability 10, pp. 675–676, Lemmas 1–2. Lemma 1 compares two CDF errors using a uniform conditional second moment. Lemma 2 at $k=0$ controls an integrable function of bounded variation. X. Fan, *Exact rates of convergence in some martingale central limit theorems*, Lemmas 3.4–3.5, restates the relevant estimates. ELU proves the inverse quadratic case directly, with different constants. The conditional result supplies this case of Haeusler (1988), (2.20), once the application verifies its hypotheses. Neither general lemma is claimed.
 
-Native implementation and source comparison by Codex. Independent review, human review and release verification are pending.
+Native implementation and source comparison by Codex. Independent human review is pending.

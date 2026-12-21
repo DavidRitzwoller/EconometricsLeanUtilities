@@ -1,5 +1,7 @@
 # Conditional Efron–Stein
 
+[Resampling and finite populations](topics/resampling.md) · [`efronStein_conditional`](../../ELU/Probability/EfronStein.lean)
+
 [ELU.efronStein_conditional](../../ELU/Probability/EfronStein.lean) takes a finite independent family X of measurable observations, a measurable real response Y = f(X) in L², and a set s of coordinates to replace. The marginal laws may differ. The measurable statistic T must reveal each coordinate outside s and be unchanged by replacing any single coordinate in s. Write Z = T(X).
 
     E[(Y − E[Y | Z])²] ≤ ½ Σᵢ∈s E[(Y − f(X⁽ⁱ⁾))²].

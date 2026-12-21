@@ -1,5 +1,7 @@
 # Quadratic forms
 
+[Gaussian moments and quadratic forms](topics/gaussian-moments.md) · [`quadraticValue_exp_tail`](../../ELU/Probability/QuadraticTail.lean)
+
 For a finite family of independent measurable centered real observations with common second moment v and square-integrable squares, let Q = Σᵢⱼ Aᵢⱼ Xᵢ Xⱼ for a fixed symmetric matrix A. The observations may have different fourth moments.
 
 [ELU.quadraticValue_moments](../../ELU/Probability/QuadraticForm.lean) gives Q in L², E[Q] = v tr(A) and

@@ -1,5 +1,7 @@
 # Permutation moments and sampling
 
+[Resampling and finite populations](topics/resampling.md) · [`permLinear_moments`](../../ELU/Probability/PermutationMoments.lean)
+
 Let π have uniform singleton masses on the permutations of n positions. Let a and w be deterministic real vectors, each summing to zero, and let |wᵢ| ≤ K. For n ≥ 2 write X = Σᵢ aᵢ w_{π(i)}. [permLinear_moments](../../ELU/Probability/PermutationMoments.lean) proves
 
     E X = 0

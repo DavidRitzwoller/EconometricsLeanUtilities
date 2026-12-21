@@ -43,28 +43,24 @@ theorem convolution_cdf (ν μ : Measure ℝ) [IsProbabilityMeasure ν] [IsProba
   exact Eventually.of_forall fun z ↦ by
     simp [A,Set.indicator,le_sub_iff_add_le']
 
-/-- If an independent perturbation has second moment at most 4d², a uniform
-error R for the smoothed distributions implies error at most 2R + 16d
-before smoothing. The comparison uses no density assumption on μ or ν. -/
-theorem gaussian_remove_noise (μ ν : Measure ℝ) [IsProbabilityMeasure μ]
+/-- Remove noise using an integrable nonnegative penalty with mean
+at most one half and value at least two outside the central interval.
+The noise need not have a finite moment. -/
+theorem gaussian_remove_noise_of_penalty (μ ν : Measure ℝ) [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] {d R : ℝ} (hd : 0 < d)
-    (hi : Integrable (fun y ↦ y ^ 2) ν) (hm : (∫ y, y ^ 2 ∂ν) ≤ 4 * d ^ 2)
+    {p : ℝ → ℝ} (hi : Integrable p ν) (hp : ∀ y, 0 ≤ p y)
+    (hlarge : ∀ y, ¬ |y| ≤ 4 * d → 2 ≤ p y) (hm : (∫ y, p y ∂ν) ≤ 1 / 2)
     (hs : ∀ t, |cdf (ν ∗ μ) t - cdf (ν ∗ gaussianReal 0 1) t| ≤ R) (x : ℝ) :
-    |cdf μ x - cdf (gaussianReal 0 1) x| ≤ 2*R + 16*d := by
+    |cdf μ x - cdf (gaussianReal 0 1) x| ≤ 2 * R + 16 * d := by
   let γ := gaussianReal 0 1
   let E := fun t ↦ cdf μ t - cdf γ t
   let D := ⨆ t, |E t|
   have hD (t) : |E t| ≤ D :=
     le_ciSup (f := fun s ↦ |E s|) ⟨1,by rintro _ ⟨z,rfl⟩; exact abs_cdf_sub_cdf_le_one _ _ _⟩ t
   have hn : 0 ≤ D := (abs_nonneg _).trans (hD 0)
-  let c := D / (8*d^2)
-  have hc : 0 ≤ c := by unfold c; positivity
-  have ht (y : ℝ) (hy : ¬ |y| ≤ 4*d) : 2*D ≤ c * y^2 := by
-    have hy' := pow_le_pow_left₀ (by positivity : 0 ≤ 4*d) (le_of_not_ge hy) 2
-    rw [sq_abs] at hy'
-    refine le_trans ?_ (mul_le_mul_of_nonneg_left hy' hc)
-    unfold c
-    exact le_of_eq (by field_simp; ring)
+  have ht (y : ℝ) (hy : ¬ |y| ≤ 4 * d) : 2 * D ≤ D * p y := by
+    rw [mul_comm]
+    exact mul_le_mul_of_nonneg_left (hlarge y hy) hn
   have ha (a b : ℝ) (hab : a ≤ b) (hba : b-a ≤ 8*d) : E a ≤ E b + 8*d := by
     have hg : (b-a) / Real.sqrt (2 * Real.pi) ≤ 8*d :=
       (div_le_self (sub_nonneg.mpr hab)
@@ -83,39 +79,60 @@ theorem gaussian_remove_noise (μ ν : Measure ℝ) [IsProbabilityMeasure μ]
     unfold E
     rw [integral_sub (ic μ t) (ic γ t),← convolution_cdf,← convolution_cdf]
     exact hs t
-  have penalty : c * (∫ y, y^2 ∂ν) ≤ D/2 := by
-    refine (mul_le_mul_of_nonneg_left hm hc).trans ?_
-    unfold c
-    exact le_of_eq (by field_simp; ring)
+  have penalty : D * (∫ y, p y ∂ν) ≤ D / 2 :=
+    (mul_le_mul_of_nonneg_left hm hn).trans_eq (by ring)
   have bound : D ≤ R + 8*d + D/2 := by
     apply ciSup_le
     intro t
     have aux (s σ : ℝ) (hσ : σ = 1 ∨ σ = -1)
-        (hp : ∀ y, σ * E t ≤ σ * E (s-y) + 8*d + c*y^2) :
+        (hp : ∀ y, σ * E t ≤ σ * E (s-y) + 8*d + D * p y) :
         σ * E t ≤ R + 8*d + D/2 := by
       have H := integral_mono (integrable_const (μ := ν) (σ * E t))
-        ((((ie s).const_mul σ).add (integrable_const (8*d))).add (hi.const_mul c)) hp
-      rw [integral_add' (((ie s).const_mul σ).add (integrable_const (8*d))) (hi.const_mul c),
+        ((((ie s).const_mul σ).add (integrable_const (8*d))).add (hi.const_mul D)) hp
+      rw [integral_add' (((ie s).const_mul σ).add (integrable_const (8*d))) (hi.const_mul D),
         integral_add' ((ie s).const_mul σ) (integrable_const (8*d)),
         integral_const,integral_const_mul,integral_const_mul,integral_const,
         probReal_univ,one_smul,one_smul] at H
-      rw [integral_const_mul c (fun y : ℝ ↦ y ^ 2)] at H
+      rw [integral_const_mul D p] at H
       rcases hσ with rfl | rfl <;> linarith only [H,penalty,abs_le.mp (se s)]
     have hu := aux (t+4*d) 1 (Or.inl rfl) (by
       intro y
       by_cases hy : |y| ≤ 4*d
       · have he := ha t (t+4*d-y) (by linarith [abs_le.mp hy]) (by linarith [abs_le.mp hy])
-        linarith only [he,mul_nonneg hc (sq_nonneg y)]
+        linarith only [he,mul_nonneg hn (hp y)]
       · linarith only [hd,ht y hy,abs_le.mp (hD t),abs_le.mp (hD (t+4*d-y))])
     have hl := aux (t-4*d) (-1) (Or.inr rfl) (by
       intro y
       by_cases hy : |y| ≤ 4*d
       · have he := ha (t-4*d-y) t (by linarith [abs_le.mp hy]) (by linarith [abs_le.mp hy])
-        linarith only [he,mul_nonneg hc (sq_nonneg y)]
+        linarith only [he,mul_nonneg hn (hp y)]
       · linarith only [hd,ht y hy,abs_le.mp (hD t),abs_le.mp (hD (t-4*d-y))])
     exact abs_le.mpr ⟨by linarith only [hl],by linarith only [hu]⟩
   exact (hD x).trans (by linarith only [bound])
 
+
+/-- If an independent perturbation has second moment at most 4d², a uniform
+error R for the smoothed distributions implies error at most 2R + 16d
+before smoothing. The comparison uses no density assumption on μ or ν. -/
+theorem gaussian_remove_noise (μ ν : Measure ℝ) [IsProbabilityMeasure μ]
+    [IsProbabilityMeasure ν] {d R : ℝ} (hd : 0 < d)
+    (hi : Integrable (fun y ↦ y ^ 2) ν) (hm : (∫ y, y ^ 2 ∂ν) ≤ 4 * d ^ 2)
+    (hs : ∀ t, |cdf (ν ∗ μ) t - cdf (ν ∗ gaussianReal 0 1) t| ≤ R) (x : ℝ) :
+    |cdf μ x - cdf (gaussianReal 0 1) x| ≤ 2*R + 16*d := by
+  let c := 1 / (8 * d ^ 2)
+  have hc : 0 ≤ c := by unfold c; positivity
+  refine gaussian_remove_noise_of_penalty μ ν hd (hi.const_mul c)
+    (fun y ↦ mul_nonneg hc (sq_nonneg y)) ?_ ?_ hs x
+  · intro y hy
+    have hy' := pow_le_pow_left₀ (by positivity : 0 ≤ 4 * d) (le_of_not_ge hy) 2
+    rw [sq_abs] at hy'
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left hy' hc)
+    unfold c
+    exact le_of_eq (by field_simp; ring)
+  · rw [integral_const_mul]
+    refine (mul_le_mul_of_nonneg_left hm hc).trans_eq ?_
+    unfold c
+    field_simp; ring
 
 /-- CDF of a centered Gaussian at positive variance, in standard units. -/
 theorem centeredGaussian_cdf {w : ℝ≥0} (hw : 0 < (w : ℝ)) (x : ℝ) :

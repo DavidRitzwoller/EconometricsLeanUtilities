@@ -1,5 +1,7 @@
 # Common conditional means
 
+[Conditioning and independent inputs](topics/conditional.md) · [`condExp_independent_input`](../../ELU/Probability/ConditionalMeanLaw.lean)
+
 [ELU.exists_common_condExp](../../ELU/Probability/ConditionalMeanLaw.lean) starts with a probability law ν on a state space, a measurable statistic T and a measurable ν-integrable real response f. It constructs one measurable g such that, for every measurable V with law ν,
 
     g(T(V)) = E[f(V) | T(V)] almost surely.

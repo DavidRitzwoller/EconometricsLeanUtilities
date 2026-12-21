@@ -5,11 +5,25 @@ Use this catalog for a cited theorem that a paper would otherwise take as a math
 | Entry | Source and scope | Lean target | Proof status |
 |---|---|---|---|
 | [L1 · Haeusler](results/L1-haeusler.md) | Mourrat, Theorem 1.1 at $p=2$ | [HaeuslerFourth](../ELU/Literature/Haeusler/Statement.lean) | [Proved at p = 2](../ELU/Literature/Haeusler/Theorem.lean), independent review pending |
+| [L2 · Muirhead](results/L2-muirhead.md) | Theorem 1.2.11(a), coordinate regression | [GaussianCoordinateRegression](../ELU/Literature/Muirhead/Statement.lean) | [Proved for specified coefficients](../ELU/Literature/Muirhead/Theorem.lean), independent review pending |
+| [L3 · Gärtner–Ellis](results/L3-gartner-ellis.md) | Dembo and Zeitouni, Theorem 2.3.6(c), Remark (a) | [QuadraticGartnerEllis](../ELU/Literature/GartnerEllis/Statement.lean) | [Proved for the quadratic limit and unit half-lines](../ELU/Literature/GartnerEllis/Theorem.lean), independent review pending |
+| [L4 · Berry–Esseen](results/L4-berry-esseen.md) | Feller, volume II, XVI.5, Theorem 2 | [BerryEsseen](../ELU/Literature/BerryEsseen/Statement.lean) | [Proved at a uniform absolute constant](../ELU/Literature/BerryEsseen/Theorem.lean), independent review pending |
+| [L5 · Isserlis](results/L5-isserlis.md) | Isserlis (1918), as stated by Munthe-Kaas, Verdier and Vilmart, Theorem 1 | [Isserlis](../ELU/Literature/Isserlis/Statement.lean) | [Proved at every order](../ELU/Literature/Isserlis/Theorem.lean), independent review pending |
+| [L6 · Muirhead](results/L6-muirhead-direction.md) | Theorems 1.5.6 and 1.5.7(ii), rank-one moments | [GaussianDirectionMoments](../ELU/Literature/MuirheadDirection/Statement.lean) | [Moment product proved](../ELU/Literature/MuirheadDirection/Theorem.lean), independent review pending |
+| [L7 · Tsybakov](results/L7-pinsker.md) | Lemma 2.5(i), event bound | [ExponentialPinsker](../ELU/Literature/Pinsker/Statement.lean) | [Proved for the stated specialization](../ELU/Literature/Pinsker/Theorem.lean), independent review pending |
+| [L8 · Devroye, Mehrabian and Reddad](results/L8-gaussian-tv.md) | Theorem 1.1, diagonal upper bound | [GaussianTVUpper](../ELU/Literature/GaussianTV/Statement.lean) | [Proved for the stated specialization](../ELU/Literature/GaussianTV/Theorem.lean), independent review pending |
+| [L9 · Janson](results/L9-janson.md) | Theorems 2.6, 4.5 and 4.9, real finite dimensions | [GaussianChaosTransfer](../ELU/Literature/Janson/Statement.lean) | [Proved for the stated specialization](../ELU/Literature/Janson/Theorem.lean), independent review pending |
+| [L10 · Veraar](results/L10-veraar.md) | Corollary 3.5, equation (3.9) | [EvenGaussianContraction](../ELU/Literature/Veraar/Statement.lean) | [Proved for the stated specialization](../ELU/Literature/Veraar/Theorem.lean), independent review pending |
+| [L11 · Tsybakov](results/L11-two-priors.md) | Theorem 2.15(i), equation (2.102) | [TwoPriorLower](../ELU/Literature/TwoPriors/Statement.lean) | [Proved for the stated specialization](../ELU/Literature/TwoPriors/Theorem.lean), independent review pending |
+| [L12 · Muirhead](results/L12-muirhead-quadratic.md) | Proof of Theorem 1.4.2, equation (1) | [GaussianQuadraticTransform](../ELU/Literature/MuirheadQuadratic/Statement.lean) | [Proved for the stated specialization](../ELU/Literature/MuirheadQuadratic/Theorem.lean), independent review pending |
 
 ## Finding reusable inputs
 
 | Need | Import or entry point | Scope |
 |---|---|---|
+| Joint Gaussian independence | `Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence` | `HasGaussianLaw.indepFun_of_covariance_eval` uses characteristic functions for zero cross-covariance |
+| Finite product laws | [P18](results/P18-gaussian-product.md) | Gaussian families and covariances of coordinate transforms |
+| Exponential change of measure | [P23](results/P23-scaled-cgf.md) | Mathlib tilted measures, Chernoff bounds and the shifted cumulant formula |
 | Doob threshold inequality | `Mathlib.Probability.Martingale.OptionalStopping` | `MeasureTheory.maximal_ineq` for nonnegative submartingales |
 | Weighted martingale isometry | [P11](results/P11-martingale-maximal.md) | Second moments on a subset, tested against a bounded predictable weight |
 | Doob second-moment inequality | [P11](results/P11-martingale-maximal.md) | Absolute partial sums, including conditioning on initial information |
