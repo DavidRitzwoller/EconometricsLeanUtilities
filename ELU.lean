@@ -926,6 +926,12 @@ public import ELU.Probability.RemovedCovariance
 
 public import ELU.Probability.ResidualLoadMoment
 
+public import ELU.Probability.GramDiagonalTail
+
+public import ELU.Probability.GramWidthBound
+
+public import ELU.Probability.GramSelectionBound
+
 /-!
 # Econometrics Lean Utilities
 

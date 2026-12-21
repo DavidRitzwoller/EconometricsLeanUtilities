@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1878,
-  "definition_count": 368,
+  "authored_theorem_count": 1885,
+  "definition_count": 369,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -7542,6 +7542,45 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/GramDiagonalTail.lean",
+      "source_sha256": "7bf06a6aeb060a53de7c9b62fd0923bd40239bdd8f3a43b5c0a8f240928ee7c5",
+      "declarations": [
+        "ELU.GaussianArray.gram_diagonal_miss",
+        "ELU.GaussianArray.gram_diagonal_change"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramWidthBound.lean",
+      "source_sha256": "1cf26bcd9269a1d07e52efcef6a398ffef2bcc5e036926608d67f5b224bbad19",
+      "declarations": [
+        "ELU.quadraticLevel_le",
+        "ELU.gramWidth_pos",
+        "ELU.gramWidth_scaled"
+      ],
+      "definitions": [
+        "ELU.gramMultiplier"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramSelectionBound.lean",
+      "source_sha256": "4050512febb27ad35db07862141e4c700215316a54bee42c18c8b33c7fb6fe4d",
+      "declarations": [
+        "ELU.GaussianArray.gram_selection_linear",
+        "ELU.GaussianArray.gram_selection_quadratic"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -9409,6 +9448,17 @@
         "ELU/Probability/ResidualLoadMoment.lean"
       ],
       "result_card": "docs/results/P142-residual-load.md"
+    },
+    {
+      "id": "P143",
+      "title": "Linear and quadratic bounds for Gram selection changes",
+      "scope": "Uniform off-diagonal threshold crossings and small-threshold diagonal crossings after a change of row factors.",
+      "lean_files": [
+        "ELU/Probability/GramDiagonalTail.lean",
+        "ELU/Probability/GramWidthBound.lean",
+        "ELU/Probability/GramSelectionBound.lean"
+      ],
+      "result_card": "docs/results/P143-gram-selection-bound.md"
     }
   ]
 }
