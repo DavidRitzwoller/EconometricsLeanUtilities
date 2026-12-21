@@ -71,6 +71,11 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Likelihood differentiation of a Gaussian event](P59-variance-event.md) | [Transferring variance between two samples](../../examples/VarianceEvent.lean) |
 | [Transport of Gaussian event probabilities](P60-variance-transport.md) | [A rare event under opposite changes](../../examples/VarianceTransport.lean) |
 | [Perturbation of a two-sided Gaussian Gram tail](P61-gaussian-gram-perturbation.md) | [A pure change in correlation](../../examples/GaussianGramPerturbation.lean) |
+| [Normal comparison for perturbed Gram entries](P62-gram-normal-change.md) | [Two singular covariance matrices](../../examples/GramNormalChange.lean) |
+| [Sparse rows with separate large-entry bounds](P63-sparse-large-entries.md) | [A squared row and a weighted response](../../examples/SparseLargeEntries.lean) |
+| [Exponential remainders from weighted moment growth](P64-weighted-exponential.md) | [A perturbation that is its own weight](../../examples/WeightedExponential.lean) |
+| [Two Gram tails and a random reference comparison](P65-gaussian-gram-reference.md) | [A fluctuating correlation](../../examples/GoodEventComparison.lean) |
+| [A conditional standard deviation comparison](P66-variance-components.md) | [An oracle with a matching conditional mean](../../examples/VarianceComponents.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

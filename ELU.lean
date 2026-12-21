@@ -370,6 +370,30 @@ public import ELU.Probability.GaussianGramScale
 
 public import ELU.Probability.GaussianGramPerturbation
 
+public import ELU.Probability.GramVarianceChange
+
+public import ELU.Probability.GramNormalChange
+
+public import ELU.Algebra.SparseLargeEntries
+
+public import ELU.Probability.WeightedAffineBound
+
+public import ELU.Analysis.MomentSeries
+
+public import ELU.Probability.NonnegativeSeries
+
+public import ELU.Probability.WeightedExponential
+
+public import ELU.Probability.WeightedLocalBound
+
+public import ELU.Probability.GaussianGramDifference
+
+public import ELU.Probability.GoodEventComparison
+
+public import ELU.Probability.GaussianGramReference
+
+public import ELU.Probability.VarianceComponents
+
 /-!
 # Econometrics Lean Utilities
 

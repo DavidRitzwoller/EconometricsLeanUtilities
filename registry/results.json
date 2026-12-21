@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 840,
-  "definition_count": 165,
+  "authored_theorem_count": 869,
+  "definition_count": 166,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -3398,6 +3398,157 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/GramVarianceChange.lean",
+      "source_sha256": "d7cc1e6224f4aa1a53f53d85c5ea199ffe260d8b0ba7192a065cde363ead264d",
+      "declarations": [
+        "ELU.gram_factor_lower",
+        "ELU.gram_factor_change",
+        "ELU.log_sqrt_scale_change",
+        "ELU.gram_location_change"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramNormalChange.lean",
+      "source_sha256": "eaa6a006c7dd3278bed5963fceb15c623efb97ce2a68c1cfa350f53dd1901980",
+      "declarations": [
+        "ELU.gramNormalTail_change",
+        "ELU.GaussianArray.gramTail_normal",
+        "ELU.GaussianArray.gramTail_change"
+      ],
+      "definitions": [
+        "ELU.gramNormalTail"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/SparseLargeEntries.lean",
+      "source_sha256": "fcf236a306733d36ff50728a2dfc7dac8bef2ad44a0dafdfcfd49fad48f5dda2",
+      "declarations": [
+        "ELU.large_entry_count",
+        "ELU.sparse_large_row",
+        "ELU.sparse_large_sum"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/WeightedAffineBound.lean",
+      "source_sha256": "efded14cf50879c4395b4cf4afe591caacb96ea9792e1efb5b4934a9cb80e621",
+      "declarations": [
+        "ELU.weighted_affine_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/MomentSeries.lean",
+      "source_sha256": "598d2f1fbc200c953100d628d8f09faea9f2ab460dfbfc98bcf6573e89d54aa7",
+      "declarations": [
+        "ELU.shifted_index_sq",
+        "ELU.moment_series_term",
+        "ELU.moment_series_term_two"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/NonnegativeSeries.lean",
+      "source_sha256": "b9302624fa35cae76622ddd4b5403ec9152c3cb77b6e2c8c2913ffcd7c630340",
+      "declarations": [
+        "ELU.integrable_nonnegative_series",
+        "ELU.integral_geometric_series_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/WeightedExponential.lean",
+      "source_sha256": "573e08fe2e0129266d1b8ba80933295e6854dcb2d36ab4db291e5b3206304d4f",
+      "declarations": [
+        "ELU.integral_weighted_exp",
+        "ELU.weighted_quadratic_moment",
+        "ELU.weighted_exponential_remainder"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/WeightedLocalBound.lean",
+      "source_sha256": "71c6553e44b0ec09786d6f138465a312ea157d8ca4cba507d480f73d4d3d5f24",
+      "declarations": [
+        "ELU.affine_tail_cubic",
+        "ELU.weighted_local_bound"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianGramDifference.lean",
+      "source_sha256": "f2734bc0756dada09cc002a9c0ad291a80c8939447e59a8e223c0cdc4f6fb516",
+      "declarations": [
+        "ELU.gaussianGramTail_linear_change",
+        "ELU.gaussianGramTail_local_change"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GoodEventComparison.lean",
+      "source_sha256": "375fbfaa2c224539d5ef8cd29c187859a6c3e641ae71195a0bff3c56d0bac3ed",
+      "declarations": [
+        "ELU.good_event_comparison"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianGramReference.lean",
+      "source_sha256": "d2654d6b1eeb65532e2b2710152a2417077ef0db53d453e0666fb61dca41968f",
+      "declarations": [
+        "ELU.gaussianGramTail_reference"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/VarianceComponents.lean",
+      "source_sha256": "70676a9ce987f791510c01eb6e4402b7435813e8d6822dcc3495394bb43316a8",
+      "declarations": [
+        "ELU.lpNorm_two_eq_sqrt_integral",
+        "ELU.sqrt_variance_comparison",
+        "ELU.mean_condVar_nonneg",
+        "ELU.sqrt_variance_components"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -4244,6 +4395,58 @@
         "ELU/Probability/GaussianGramPerturbation.lean"
       ],
       "result_card": "docs/results/P61-gaussian-gram-perturbation.md"
+    },
+    {
+      "id": "P62",
+      "title": "Normal comparison for perturbed Gram entries",
+      "scope": "Weighted Gaussian product tail changes up to perfect correlation via mean and variance stability and Berry–Esseen.",
+      "lean_files": [
+        "ELU/Probability/GramVarianceChange.lean",
+        "ELU/Probability/GramNormalChange.lean"
+      ],
+      "result_card": "docs/results/P62-gram-normal-change.md"
+    },
+    {
+      "id": "P63",
+      "title": "Sparse rows with separate large-entry bounds",
+      "scope": "Weighted expectation bounds and a sparse sum with a second budget for entries above a fixed cutoff.",
+      "lean_files": [
+        "ELU/Algebra/SparseLargeEntries.lean",
+        "ELU/Probability/WeightedAffineBound.lean"
+      ],
+      "result_card": "docs/results/P63-sparse-large-entries.md"
+    },
+    {
+      "id": "P64",
+      "title": "Exponential remainders from weighted moment growth",
+      "scope": "Integrability and bounds for local quadratic errors with an exponential factor and an affine bound outside the neighborhood.",
+      "lean_files": [
+        "ELU/Analysis/MomentSeries.lean",
+        "ELU/Probability/NonnegativeSeries.lean",
+        "ELU/Probability/WeightedExponential.lean",
+        "ELU/Probability/WeightedLocalBound.lean"
+      ],
+      "result_card": "docs/results/P64-weighted-exponential.md"
+    },
+    {
+      "id": "P65",
+      "title": "Two Gram tails and a random reference comparison",
+      "scope": "Local Taylor difference around a common independent reference and recovery of a reference bound from a random-parameter mean.",
+      "lean_files": [
+        "ELU/Probability/GaussianGramDifference.lean",
+        "ELU/Probability/GoodEventComparison.lean",
+        "ELU/Probability/GaussianGramReference.lean"
+      ],
+      "result_card": "docs/results/P65-gaussian-gram-reference.md"
+    },
+    {
+      "id": "P66",
+      "title": "A conditional standard deviation comparison",
+      "scope": "Variance reduction into an oracle term, a conditional mean difference and an expected conditional variance.",
+      "lean_files": [
+        "ELU/Probability/VarianceComponents.lean"
+      ],
+      "result_card": "docs/results/P66-variance-components.md"
     }
   ]
 }
