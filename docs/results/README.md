@@ -69,6 +69,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Likelihoods for Gaussian variance changes](P57-gaussian-variance-sample.md) | [Reciprocal changes](../../examples/GaussianVarianceSample.lean) |
 | [Event moments from a local quadratic MGF](P58-quadratic-event-moment.md) | [Energy on a rare event](../../examples/QuadraticEventMoment.lean) |
 | [Likelihood differentiation of a Gaussian event](P59-variance-event.md) | [Transferring variance between two samples](../../examples/VarianceEvent.lean) |
+| [Transport of Gaussian event probabilities](P60-variance-transport.md) | [A rare event under opposite changes](../../examples/VarianceTransport.lean) |
+| [Perturbation of a two-sided Gaussian Gram tail](P61-gaussian-gram-perturbation.md) | [A pure change in correlation](../../examples/GaussianGramPerturbation.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

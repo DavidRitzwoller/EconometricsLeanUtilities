@@ -356,6 +356,20 @@ public import ELU.Probability.VarianceEvent
 
 public import ELU.Probability.VarianceScoreBound
 
+public import ELU.Analysis.SegmentChange
+
+public import ELU.Probability.VariancePath
+
+public import ELU.Probability.VarianceTransport
+
+public import ELU.Probability.GaussianPairRotation
+
+public import ELU.Probability.GaussianGramRotation
+
+public import ELU.Probability.GaussianGramScale
+
+public import ELU.Probability.GaussianGramPerturbation
+
 /-!
 # Econometrics Lean Utilities
 

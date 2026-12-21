@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 807,
-  "definition_count": 161,
+  "authored_theorem_count": 840,
+  "definition_count": 165,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -3289,6 +3289,115 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Analysis/SegmentChange.lean",
+      "source_sha256": "058c5d94af1f024b662ccececa60bb7137df5dfcb1d8cb6b95eaf62a476046b8",
+      "declarations": [
+        "ELU.segment_change",
+        "ELU.segment_remainder",
+        "ELU.segment_relative_change"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/VariancePath.lean",
+      "source_sha256": "10953c631dcc4fdce7ec07cd43e7bd55eac13172a131fd9e56ce02d3e6ea84a1",
+      "declarations": [
+        "ELU.variancePath_zero",
+        "ELU.variancePath_one",
+        "ELU.hasDerivAt_variancePath",
+        "ELU.variancePath_deriv",
+        "ELU.varianceStep_of_lower",
+        "ELU.varianceProb_range",
+        "ELU.scoreMean_uniform"
+      ],
+      "definitions": [
+        "ELU.variancePath",
+        "ELU.VarianceStep"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/VarianceTransport.lean",
+      "source_sha256": "7e32c3adcbc224b53edf27cf70116f076aa259f1e2ddd6019c0ea5ba4c86881a",
+      "declarations": [
+        "ELU.varianceProb_change",
+        "ELU.varianceProb_transport_path",
+        "ELU.varianceProb_transport",
+        "ELU.varianceProb_remainder"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianPairRotation.lean",
+      "source_sha256": "e246ec7e47dfd2cb10f7b95243d9ca460d4d3b3119cefd8e86f908bb763b02e7",
+      "declarations": [
+        "ELU.normalPair_gaussianPair",
+        "ELU.normalPair_rotate",
+        "ELU.normalPair_difference_law"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianGramRotation.lean",
+      "source_sha256": "2b645eb5e5dc61890b0afd1611a692f66593664323d750dff0e879fdddb3a237",
+      "declarations": [
+        "ELU.measurableSet_gramEvent",
+        "ELU.diagonalGram_identDistrib",
+        "ELU.gaussianGramTail_eq_varianceProb",
+        "ELU.gramEvent_symm"
+      ],
+      "definitions": [
+        "ELU.diagonalGram",
+        "ELU.gramEvent"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianGramScale.lean",
+      "source_sha256": "30dc24363e41b6e46cfb3f6b11a3fbf810e72d85c5f410aa9b160022612c7695",
+      "declarations": [
+        "ELU.gaussianGramTail_covariance",
+        "ELU.gaussianGramTail_independent",
+        "ELU.gaussianGramTail_scale_deriv",
+        "ELU.gramEvent_score_symm",
+        "ELU.gramEvent_score_scale",
+        "ELU.gaussianGramTail_scale_bound",
+        "ELU.gaussianGramTail_scale_rare"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianGramPerturbation.lean",
+      "source_sha256": "c3c0665b41292e48acf9a25c8318e06213c80e8d3739e8bc0b51ba509aa50641",
+      "declarations": [
+        "ELU.gram_variance_steps",
+        "ELU.gaussianGramTail_change",
+        "ELU.gram_variance_steps_unit",
+        "ELU.gaussianGramTail_transport",
+        "ELU.gaussianGramTail_remainder"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -4112,6 +4221,29 @@
         "ELU/Probability/VarianceScoreBound.lean"
       ],
       "result_card": "docs/results/P59-variance-event.md"
+    },
+    {
+      "id": "P60",
+      "title": "Transport of Gaussian event probabilities",
+      "scope": "Bounds for a finite change of two variances, including relative event probabilities and a second-order remainder.",
+      "lean_files": [
+        "ELU/Analysis/SegmentChange.lean",
+        "ELU/Probability/VariancePath.lean",
+        "ELU/Probability/VarianceTransport.lean"
+      ],
+      "result_card": "docs/results/P60-variance-transport.md"
+    },
+    {
+      "id": "P61",
+      "title": "Perturbation of a two-sided Gaussian Gram tail",
+      "scope": "Fixed-event representation, first-order scale effect and quadratic error under simultaneous scale and covariance changes.",
+      "lean_files": [
+        "ELU/Probability/GaussianPairRotation.lean",
+        "ELU/Probability/GaussianGramRotation.lean",
+        "ELU/Probability/GaussianGramScale.lean",
+        "ELU/Probability/GaussianGramPerturbation.lean"
+      ],
+      "result_card": "docs/results/P61-gaussian-gram-perturbation.md"
     }
   ]
 }
