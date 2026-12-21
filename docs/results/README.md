@@ -122,6 +122,9 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Finite mixtures under common randomization](P105-finite-mixture.md) | [Fair binary mixture](../../examples/FiniteMixture.lean) |
 | [Gaussian matching experiment](P106-matching-experiment.md) | [Adding an arbitrary independent covariance](../../examples/MatchingExperiment.lean) |
 | [Telescoping over finite product laws](P107-layer-telescoping.md) | [Exact equality after label averaging](../../examples/LayerTelescoping.lean) |
+| [Gaussian comparison across matching layers](P108-matching-layers.md) | [Two layers with possible repetition](../../examples/MatchingLayers.lean) |
+| [Increasing the variances of independent normals](P109-variance-inflation.md) | [A growing baseline variance](../../examples/VarianceInflation.lean) |
+| [Gaussian means and the constant direction](P110-constant-noise.md) | [Unit-variance shared means](../../examples/ConstantNoise.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1536,
-  "definition_count": 314,
+  "authored_theorem_count": 1564,
+  "definition_count": 318,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -6096,6 +6096,111 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/LayerCovariance.lean",
+      "source_sha256": "5d7d1c93c584ea91d4c94f62b6309a93d8b0f218a43b5aa8557519536e328fb1",
+      "declarations": [
+        "ELU.layerCov_hermitian",
+        "ELU.layerCov_update",
+        "ELU.layerCov_quadratic",
+        "ELU.layerCov_bounds",
+        "ELU.layerCov_lower",
+        "ELU.SpectralLower.sub_identity_psd"
+      ],
+      "definitions": [
+        "ELU.layerCov"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MatchingLayers.lean",
+      "source_sha256": "9470044cb7df26251e5896f6557b67873b95412bfee97635c51b0bf5a5f946a8",
+      "declarations": [
+        "ELU.residualLayer_lower",
+        "ELU.matchingLayers_common",
+        "ELU.matchingLayers_event"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/VarianceIncrease.lean",
+      "source_sha256": "a37c949165ae71bf1d30f31e350e8c9a16ec1da377626cb71c0e2581487e833c",
+      "declarations": [
+        "ELU.log_gap_nonneg_increase"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/VarianceInflation.lean",
+      "source_sha256": "ba08b50b106900260981196913b169b96083ddb28e320437061a04574267f780",
+      "declarations": [
+        "ELU.diagonalLogRatio_mean_general",
+        "ELU.variance_increase_event",
+        "ELU.diffuse_variance_event"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ShiftedArray.lean",
+      "source_sha256": "eb00bd2102cfb3d093aaaef2bb30e6dbef71fa25f42dab78916902414a0c44b4",
+      "declarations": [
+        "ELU.measurable_constantColumns",
+        "ELU.shiftedArrayLaw_gaussian",
+        "ELU.shiftedArrayLaw_real",
+        "ELU.shiftedArrayLaw_mean",
+        "ELU.shiftedArrayLaw_cov",
+        "ELU.measurable_shiftedArrayLaw"
+      ],
+      "definitions": [
+        "ELU.constantColumns",
+        "ELU.shiftedArrayLaw"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConstantNoise.lean",
+      "source_sha256": "243505969aeff92af3d487379242b9eca551791adfb8ba4a674febbcc988345a",
+      "declarations": [
+        "ELU.meanProjection_psd",
+        "ELU.meanPrior_probability",
+        "ELU.gaussianArray_constantColumns",
+        "ELU.meanPrior_law",
+        "ELU.centeredArrayLaw_add_real",
+        "ELU.shiftedArrayLaw_integrated"
+      ],
+      "definitions": [
+        "ELU.meanPrior"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConstantComparison.lean",
+      "source_sha256": "9fd8dc8a0c330d8a6417e5ad3a9b2d090497515b889920f8c52a8b2ec44592c3",
+      "declarations": [
+        "ELU.remove_constant_psd",
+        "ELU.integrable_array_section",
+        "ELU.constant_noise_distance"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -7582,6 +7687,37 @@
         "ELU/Probability/LayerTelescoping.lean"
       ],
       "result_card": "docs/results/P107-layer-telescoping.md"
+    },
+    {
+      "id": "P108",
+      "title": "Gaussian comparison across matching layers",
+      "scope": "Spectral control and uniform event discrepancy when each weight of a random matching sum changes its law.",
+      "lean_files": [
+        "ELU/Algebra/LayerCovariance.lean",
+        "ELU/Probability/MatchingLayers.lean"
+      ],
+      "result_card": "docs/results/P108-matching-layers.md"
+    },
+    {
+      "id": "P109",
+      "title": "Increasing the variances of independent normals",
+      "scope": "Exact log likelihood mean and a Pinsker comparison with a sharp quadratic divergence bound for increased variances.",
+      "lean_files": [
+        "ELU/Analysis/VarianceIncrease.lean",
+        "ELU/Probability/VarianceInflation.lean"
+      ],
+      "result_card": "docs/results/P109-variance-inflation.md"
+    },
+    {
+      "id": "P110",
+      "title": "Gaussian means and the constant direction",
+      "scope": "Measurable shifted Gaussian arrays, exact integrated mean priors, and uniform replacement of a variance along constant directions.",
+      "lean_files": [
+        "ELU/Probability/ShiftedArray.lean",
+        "ELU/Probability/ConstantNoise.lean",
+        "ELU/Probability/ConstantComparison.lean"
+      ],
+      "result_card": "docs/results/P110-constant-noise.md"
     }
   ]
 }

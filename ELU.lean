@@ -724,6 +724,20 @@ public import ELU.Probability.ProductResampling
 
 public import ELU.Probability.LayerTelescoping
 
+public import ELU.Algebra.LayerCovariance
+
+public import ELU.Probability.MatchingLayers
+
+public import ELU.Analysis.VarianceIncrease
+
+public import ELU.Probability.VarianceInflation
+
+public import ELU.Probability.ShiftedArray
+
+public import ELU.Probability.ConstantNoise
+
+public import ELU.Probability.ConstantComparison
+
 /-!
 # Econometrics Lean Utilities
 
