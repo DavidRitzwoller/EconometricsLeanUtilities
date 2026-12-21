@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1850,
-  "definition_count": 361,
+  "authored_theorem_count": 1857,
+  "definition_count": 362,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -7392,6 +7392,45 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalDifference.lean",
+      "source_sha256": "7a22ea0505d5dd057c5020a5edea5a4d29fe0d0674b213249f613a0aa575de77",
+      "declarations": [
+        "ELU.integral_sq_sub_conditional",
+        "ELU.conditional_covariance_difference"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/EventDifference.lean",
+      "source_sha256": "243b5022071ddd5ea45d285576b7e8341ba71af929a8cdb3c85c8d43d56605da",
+      "declarations": [
+        "ELU.eventDifferenceCov_comm",
+        "ELU.eventDifferenceCov_indicator",
+        "ELU.eventCov_change_left",
+        "ELU.eventDifferenceCov_le"
+      ],
+      "definitions": [
+        "ELU.eventDifferenceCov"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalCrossing.lean",
+      "source_sha256": "676f817dfdb23b545b075374fa22debf1767b3b76b45d8c75779e6665afebc97",
+      "declarations": [
+        "ELU.conditional_selection_difference"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -9224,6 +9263,17 @@
         "ELU/Probability/SharedGram.lean"
       ],
       "result_card": "docs/results/P139-shared-gram.md"
+    },
+    {
+      "id": "P140",
+      "title": "Conditional covariance of changes in weighted selections",
+      "scope": "Transfer mean-square and covariance bounds to changes of decisions that use a common sample.",
+      "lean_files": [
+        "ELU/Probability/ConditionalDifference.lean",
+        "ELU/Probability/EventDifference.lean",
+        "ELU/Probability/ConditionalCrossing.lean"
+      ],
+      "result_card": "docs/results/P140-conditional-crossing.md"
     }
   ]
 }

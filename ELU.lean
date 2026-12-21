@@ -904,6 +904,12 @@ public import ELU.Probability.GaussianGramRate
 
 public import ELU.Probability.SharedGram
 
+public import ELU.Probability.ConditionalDifference
+
+public import ELU.Probability.EventDifference
+
+public import ELU.Probability.ConditionalCrossing
+
 /-!
 # Econometrics Lean Utilities
 
