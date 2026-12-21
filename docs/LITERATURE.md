@@ -12,6 +12,8 @@ Use this catalog for a cited theorem that a paper would otherwise take as a math
 | [L6 · Muirhead](results/L6-muirhead-direction.md) | Theorems 1.5.6 and 1.5.7(ii), rank-one moments | [GaussianDirectionMoments](../ELU/Literature/MuirheadDirection/Statement.lean) | [Moment product proved](../ELU/Literature/MuirheadDirection/Theorem.lean), independent review pending |
 | [L7 · Tsybakov](results/L7-pinsker.md) | Lemma 2.5(i), event bound | [ExponentialPinsker](../ELU/Literature/Pinsker/Statement.lean) | [Proved for the stated specialization](../ELU/Literature/Pinsker/Theorem.lean), independent review pending |
 | [L8 · Devroye, Mehrabian and Reddad](results/L8-gaussian-tv.md) | Theorem 1.1, diagonal upper bound | [GaussianTVUpper](../ELU/Literature/GaussianTV/Statement.lean) | [Proved for the stated specialization](../ELU/Literature/GaussianTV/Theorem.lean), independent review pending |
+| [L9 · Janson](results/L9-janson.md) | Theorems 2.6, 4.5 and 4.9, real finite dimensions | [GaussianChaosTransfer](../ELU/Literature/Janson/Statement.lean) | [Proved for the stated specialization](../ELU/Literature/Janson/Theorem.lean), independent review pending |
+| [L10 · Veraar](results/L10-veraar.md) | Corollary 3.5, equation (3.9) | [EvenGaussianContraction](../ELU/Literature/Veraar/Statement.lean) | [Proved for the stated specialization](../ELU/Literature/Veraar/Theorem.lean), independent review pending |
 
 ## Finding reusable inputs
 

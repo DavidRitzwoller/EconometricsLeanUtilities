@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1006,
-  "definition_count": 187,
+  "authored_theorem_count": 1098,
+  "definition_count": 213,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -4150,6 +4150,347 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/LaplaceUniqueness.lean",
+      "source_sha256": "3d1fbfa3757714b857f5939ddd791688b092a4ca5c2801391b7c610e417ea0a5",
+      "declarations": [
+        "ELU.measure_eq_of_laplace",
+        "ELU.ae_zero_of_laplace"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ExponentialTotal.lean",
+      "source_sha256": "eaf34acbca673c683bac5f917c562188505393ba20712456693cbfeee78c45db",
+      "declarations": [
+        "ELU.exponential_total"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/WickExponential.lean",
+      "source_sha256": "93729afe9d6fd325d01511bed6c44efce47d4bbc16ade906511c020259dc1fe1",
+      "declarations": [
+        "ELU.GaussianVector.linear_nonneg",
+        "ELU.GaussianVector.laplace",
+        "ELU.measurable_wickExp",
+        "ELU.wickExp_integral",
+        "ELU.wickExp_mul_integral",
+        "ELU.wickExp_memLp",
+        "ELU.wickVector_ae",
+        "ELU.wickVector_inner",
+        "ELU.wickVector_total"
+      ],
+      "definitions": [
+        "ELU.whiteGaussian",
+        "ELU.wickExp",
+        "ELU.wickVector"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/GramIsometry.lean",
+      "source_sha256": "6917b72bbe3118cb00bc7da11225366f07f4bc72e5ae71e8fe9be17318d5599a",
+      "declarations": [
+        "ELU.dense_linearCombination",
+        "ELU.isometry_of_total_gram",
+        "ELU.total_ext"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/ExponentialTensor.lean",
+      "source_sha256": "6728dca96557479529f5ce158f91653cd4f123fae6605d777032d41f124495fe",
+      "declarations": [
+        "ELU.purePower_inner",
+        "ELU.purePower_neg",
+        "ELU.hasSum_purePower_inner",
+        "ELU.exponentialTensor_apply",
+        "ELU.exponentialTensor_inner"
+      ],
+      "definitions": [
+        "ELU.WordSpace",
+        "ELU.purePower",
+        "ELU.TensorSeries",
+        "ELU.exponentialTensor"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/MatrixContraction.lean",
+      "source_sha256": "67e62f67ab475252dfa829b665785476837d5db239ccecacfd86653fe2bba537",
+      "declarations": [
+        "ELU.EuclideanBound.mono",
+        "ELU.EuclideanBound.mul",
+        "ELU.euclideanBound_of_sum_sq",
+        "ELU.EuclideanBound.dot_sq",
+        "ELU.coordinateOperator_apply",
+        "ELU.EuclideanBound.norm_le",
+        "ELU.EuclideanBound.transpose"
+      ],
+      "definitions": [
+        "ELU.EuclideanBound",
+        "ELU.coordinateOperator"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/WordOperator.lean",
+      "source_sha256": "09185a18b538b5b85b9f395cbc59609f5da9fcb144d251a3ef086a3d23adeb26",
+      "declarations": [
+        "ELU.sum_words_succ",
+        "ELU.wordMatrix_cons",
+        "ELU.wordMatrix_bound",
+        "ELU.wordMatrix_purePower",
+        "ELU.tensorPower_bound"
+      ],
+      "definitions": [
+        "ELU.wordMatrix"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/HilbertBlocks.lean",
+      "source_sha256": "d876e75e3eb607288d9d50d774b68d12e276d8e0bbfea805978ef8646a4ba27c",
+      "declarations": [
+        "ELU.hilbert_energy",
+        "ELU.hilbert_norm_le",
+        "ELU.hilbert_mem",
+        "ELU.hilbertBlocks_apply"
+      ],
+      "definitions": [
+        "ELU.hilbertBlocks"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/TensorTransfer.lean",
+      "source_sha256": "852030b5c86771d6ec6f371ad6764b161f8e22b0c9037473bf1834c773e28e65",
+      "declarations": [
+        "ELU.tensorPowerMap_le",
+        "ELU.tensorTransfer_apply",
+        "ELU.tensorTransfer_exp",
+        "ELU.tensorTransfer_norm_le"
+      ],
+      "definitions": [
+        "ELU.tensorPowerMap",
+        "ELU.tensorTransfer"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianCoefficients.lean",
+      "source_sha256": "2f176b254c893bcea08531d7872d72e2580470abeb23dd5e9711b1cb986d850a",
+      "declarations": [
+        "ELU.exists_gaussianTransform",
+        "ELU.gaussianTransform_wick",
+        "ELU.gaussianCoeff_wick",
+        "ELU.gaussianCoeff_parseval",
+        "ELU.gaussianCoeff_zero",
+        "ELU.whiteGaussian_neg",
+        "ELU.whiteReflection_wick",
+        "ELU.gaussianCoeff_reflection",
+        "ELU.gaussianCoeff_odd"
+      ],
+      "definitions": [
+        "ELU.WhiteL2",
+        "ELU.gaussianTransform",
+        "ELU.gaussianCoeff",
+        "ELU.whiteReflection"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/StandardCoupling.lean",
+      "source_sha256": "48bc2aeae58613f628a2b49d3b97d3da07082644b520dc454e3589146614c801",
+      "declarations": [
+        "ELU.GaussianVector.restrict",
+        "ELU.StandardCoupling.fst",
+        "ELU.StandardCoupling.snd",
+        "ELU.coupling_quadratic",
+        "ELU.StandardCoupling.bound",
+        "ELU.StandardCoupling.wick",
+        "ELU.StandardCoupling.swap",
+        "ELU.standardCoupling_self"
+      ],
+      "definitions": [
+        "ELU.StandardCoupling"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Janson/Statement.lean",
+      "source_sha256": "4ddba4a886307f719000913b94ec5ecddbf6efc1464f12cfbda627de8706da54",
+      "declarations": [],
+      "definitions": [
+        "ELU.gaussianPullback",
+        "ELU.GaussianChaosTransfer"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Janson/Theorem.lean",
+      "source_sha256": "0dc9035008f1afc1c873dda1c5f6f1f69c576d2b5501575b0e3df70a8824957c",
+      "declarations": [
+        "ELU.gaussianPullback_ae",
+        "ELU.StandardCoupling.exponential_pairing",
+        "ELU.StandardCoupling.pairing",
+        "ELU.gaussian_chaos_transfer"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Veraar/Statement.lean",
+      "source_sha256": "745e183bfccb4009d367c6659df954f4d16e2347840d8edd7d8cf6dbfa99d507",
+      "declarations": [],
+      "definitions": [
+        "ELU.EvenGaussianContraction"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/Veraar/Theorem.lean",
+      "source_sha256": "0969508e36927e9c1915ea36a201acd32949f6829551d7f081ac30972bafd45c",
+      "declarations": [
+        "ELU.StandardCoupling.even_right",
+        "ELU.even_gaussian_contraction"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/BlockWhitening.lean",
+      "source_sha256": "a24a322ee3a23e635f50fb76ced9c4878093c327b7ffc35309bc94187d3801bd",
+      "declarations": [
+        "ELU.rowSelection_apply",
+        "ELU.rowSelection_mul",
+        "ELU.block_whitening",
+        "ELU.whitened_cross_bound"
+      ],
+      "definitions": [
+        "ELU.rowSelection"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/RepeatedOperator.lean",
+      "source_sha256": "3d07ea009b429346709183901fc2cc6e20e94bf4c3609721b4810846b4c0410e",
+      "declarations": [
+        "ELU.repeatMatrix_one",
+        "ELU.repeatMatrix_transpose",
+        "ELU.repeatMatrix_mulVec",
+        "ELU.repeatMatrix_mul",
+        "ELU.EuclideanBound.repeat"
+      ],
+      "definitions": [
+        "ELU.repeatMatrix"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianEventVector.lean",
+      "source_sha256": "01a8ed3eb63344b220795e91ea604e17a9e787dbed6804b9049cf98890f4e9c6",
+      "declarations": [
+        "ELU.whiteIndicator_ae",
+        "ELU.unit_indicator_integral",
+        "ELU.whiteIndicator_mean",
+        "ELU.whiteIndicator_even",
+        "ELU.whiteIndicator_pullback",
+        "ELU.coupled_eventCov",
+        "ELU.whiteIndicator_norm",
+        "ELU.StandardCoupling.event_bound"
+      ],
+      "definitions": [
+        "ELU.whiteIndicator"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianRowCoupling.lean",
+      "source_sha256": "cd0d401fcd2eafd980c63b58ae893b2b0712997a3434feaae4bdf05e6c6583ae",
+      "declarations": [
+        "ELU.rowVector_eq",
+        "ELU.measurable_rowVector",
+        "ELU.GaussianArray.rowCoupling"
+      ],
+      "definitions": [
+        "ELU.rowVector"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianRowEvents.lean",
+      "source_sha256": "45bf6ad2fb13b5d3ab5037ba2768abe5959f2e126030ed05995d2cd2ed3e3dab",
+      "declarations": [
+        "ELU.measurable_restoreRows",
+        "ELU.restoreRows_neg",
+        "ELU.restoreRows_rowVector",
+        "ELU.whiten_selected",
+        "ELU.GaussianArray.even_rows"
+      ],
+      "definitions": [
+        "ELU.restoreRows"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramCovarianceContraction.lean",
+      "source_sha256": "5ecde6e2920fb84f10caba3f66cde1d1c858b0e1c3dfcb66a495589b3ca098cd",
+      "declarations": [
+        "ELU.weightedGramEvent_even",
+        "ELU.weightedGramCov_cross",
+        "ELU.sum_pair_sq_le",
+        "ELU.weightedGramCov_diagonal"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -5241,6 +5582,97 @@
         "ELU/Algebra/EqualPairBound.lean"
       ],
       "result_card": "docs/results/P80-gram-block-marginals.md"
+    },
+    {
+      "id": "P81",
+      "title": "Exponential vectors and Laplace uniqueness",
+      "scope": "Real Laplace transforms of finite measures, density in square mean and Gram isometry for standard Gaussian exponential vectors.",
+      "lean_files": [
+        "ELU/Probability/LaplaceUniqueness.lean",
+        "ELU/Probability/ExponentialTotal.lean",
+        "ELU/Probability/WickExponential.lean",
+        "ELU/Analysis/GramIsometry.lean"
+      ],
+      "result_card": "docs/results/P81-wick-exponential.md"
+    },
+    {
+      "id": "P82",
+      "title": "Tensor powers of Euclidean contractions",
+      "scope": "Factorial normalization, slotwise operator bounds, direct sums and contraction after removing low degrees.",
+      "lean_files": [
+        "ELU/Analysis/ExponentialTensor.lean",
+        "ELU/Analysis/MatrixContraction.lean",
+        "ELU/Analysis/WordOperator.lean",
+        "ELU/Analysis/HilbertBlocks.lean",
+        "ELU/Analysis/TensorTransfer.lean"
+      ],
+      "result_card": "docs/results/P82-tensor-transfer.md"
+    },
+    {
+      "id": "P83",
+      "title": "Homogeneous Gaussian coefficients",
+      "scope": "Parseval, degree zero, reflection, and Gaussian couplings with possibly singular joint covariance.",
+      "lean_files": [
+        "ELU/Probability/GaussianCoefficients.lean",
+        "ELU/Probability/StandardCoupling.lean"
+      ],
+      "result_card": "docs/results/P83-gaussian-coefficients.md"
+    },
+    {
+      "id": "L9",
+      "title": "Finite Gaussian chaos transfer",
+      "scope": "Parseval, cross moment pairing and tensor power bounds for real L2 functions of finite standard Gaussian vectors.",
+      "lean_files": [
+        "ELU/Literature/Janson/Statement.lean",
+        "ELU/Literature/Janson/Theorem.lean"
+      ],
+      "result_card": "docs/results/L9-janson.md",
+      "literature": {
+        "source": "Svante Janson (1997), Gaussian Hilbert Spaces, Cambridge Tracts in Mathematics 129",
+        "url": "https://doi.org/10.1017/CBO9780511526169",
+        "locator": "Theorems 2.6 (p. 18), 4.5 (p. 45), 4.9 (p. 46), equation (4.5)",
+        "specialization": "Parseval, cross moment pairing and tensor power bounds for real L2 functions of finite standard Gaussian vectors.",
+        "target": "ELU.GaussianChaosTransfer",
+        "example": "examples/Janson.lean",
+        "proof_status": "closed",
+        "proof_endpoint": "ELU.gaussian_chaos_transfer",
+        "review": "pending"
+      }
+    },
+    {
+      "id": "L10",
+      "title": "Even Gaussian covariance contraction",
+      "scope": "Even bound for real centered functions of finite standard jointly Gaussian vectors. Either function may be even.",
+      "lean_files": [
+        "ELU/Literature/Veraar/Statement.lean",
+        "ELU/Literature/Veraar/Theorem.lean"
+      ],
+      "result_card": "docs/results/L10-veraar.md",
+      "literature": {
+        "source": "Mark Veraar (2009), Correlation inequalities and applications to vector-valued Gaussian random variables and fractional Brownian motion, Potential Analysis 30, 341–370",
+        "url": "https://doi.org/10.1007/s11118-009-9118-8",
+        "locator": "Corollary 3.5, equation (3.9), author version p. 7",
+        "specialization": "Even bound for real centered functions of finite standard jointly Gaussian vectors. Either function may be even.",
+        "target": "ELU.EvenGaussianContraction",
+        "example": "examples/Veraar.lean",
+        "proof_status": "closed",
+        "proof_endpoint": "ELU.even_gaussian_contraction",
+        "review": "pending"
+      }
+    },
+    {
+      "id": "P84",
+      "title": "Contraction of even Gaussian row events",
+      "scope": "Whitening and contraction on possibly overlapping row groups, with bounds for weighted Gram indicators independent of the number of columns.",
+      "lean_files": [
+        "ELU/Algebra/BlockWhitening.lean",
+        "ELU/Algebra/RepeatedOperator.lean",
+        "ELU/Probability/GaussianEventVector.lean",
+        "ELU/Probability/GaussianRowCoupling.lean",
+        "ELU/Probability/GaussianRowEvents.lean",
+        "ELU/Probability/GramCovarianceContraction.lean"
+      ],
+      "result_card": "docs/results/P84-gaussian-row-events.md"
     }
   ]
 }

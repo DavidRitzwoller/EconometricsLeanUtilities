@@ -480,6 +480,48 @@ public import ELU.Probability.GramBlockMarginals
 
 public import ELU.Algebra.EqualPairBound
 
+public import ELU.Probability.LaplaceUniqueness
+
+public import ELU.Probability.ExponentialTotal
+
+public import ELU.Probability.WickExponential
+
+public import ELU.Analysis.GramIsometry
+
+public import ELU.Analysis.ExponentialTensor
+
+public import ELU.Analysis.MatrixContraction
+
+public import ELU.Analysis.WordOperator
+
+public import ELU.Analysis.HilbertBlocks
+
+public import ELU.Analysis.TensorTransfer
+
+public import ELU.Probability.GaussianCoefficients
+
+public import ELU.Probability.StandardCoupling
+
+public import ELU.Literature.Janson.Statement
+
+public import ELU.Literature.Janson.Theorem
+
+public import ELU.Literature.Veraar.Statement
+
+public import ELU.Literature.Veraar.Theorem
+
+public import ELU.Algebra.BlockWhitening
+
+public import ELU.Algebra.RepeatedOperator
+
+public import ELU.Probability.GaussianEventVector
+
+public import ELU.Probability.GaussianRowCoupling
+
+public import ELU.Probability.GaussianRowEvents
+
+public import ELU.Probability.GramCovarianceContraction
+
 /-!
 # Econometrics Lean Utilities
 

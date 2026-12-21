@@ -92,6 +92,12 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Exponential moments of clipped blocks](P78-block-moments.md) | [Endpoint values and the fourth power](../../examples/BlockMoments.lean) |
 | [Sums over two ordered pairs](P79-quad-partition.md) | [Two labels and reversed pairs](../../examples/QuadPartition.lean) |
 | [Gram block marginals and equal pairs](P80-gram-block-marginals.md) | [An independent pair and a diagonal matrix](../../examples/GramBlockMarginals.lean) |
+| [Exponential vectors and Laplace uniqueness](P81-wick-exponential.md) | [Orthogonality to every tilt](../../examples/WickExponential.lean) |
+| [Tensor powers of Euclidean contractions](P82-tensor-transfer.md) | [Averaging two coordinates](../../examples/TensorTransfer.lean) |
+| [Homogeneous Gaussian coefficients](P83-gaussian-coefficients.md) | [Tilt and reflected tilt](../../examples/GaussianCoefficients.lean) |
+| [Finite Gaussian chaos transfer](L9-janson.md) | [Identical vectors](../../examples/Janson.lean) |
+| [Even Gaussian covariance contraction](L10-veraar.md) | [A symmetrized tilt](../../examples/Veraar.lean) |
+| [Contraction of even Gaussian row events](P84-gaussian-row-events.md) | [A diagonal pair on independent rows](../../examples/GramCovarianceContraction.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 
