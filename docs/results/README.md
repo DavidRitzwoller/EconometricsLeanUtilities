@@ -113,6 +113,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Cross weights and sparse completions of ordered pairs](P96-sparse-cross-sums.md) | [Restriction after cancellation](../../examples/SparseCrossRate.lean) |
 | [Interaction sums for a two by two cross block](P97-cross-interaction.md) | [Entrywise perturbation](../../examples/InteractionAverage.lean) |
 | [Relative minimax risk and testing](P98-relative-rmse.md) | [Indistinguishable positive targets](../../examples/TwoPriorRisk.lean) |
+| [Positive laws with matched higher moments](P99-matched-moments.md) | [Two orders and separation after sampling](../../examples/MatchedMoments.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

@@ -658,6 +658,16 @@ public import ELU.Probability.RelativeRMSE
 
 public import ELU.Probability.TwoPriorRisk
 
+public import ELU.Analysis.Lobatto
+
+public import ELU.Analysis.LobattoMoments
+
+public import ELU.Probability.SignedWeights
+
+public import ELU.Probability.MatchedMoments
+
+public import ELU.Probability.MatchedSeparation
+
 /-!
 # Econometrics Lean Utilities
 

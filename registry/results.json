@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1404,
-  "definition_count": 273,
+  "authored_theorem_count": 1417,
+  "definition_count": 277,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -5570,6 +5570,76 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Analysis/Lobatto.lean",
+      "source_sha256": "ade59a283743203f20e432f423e1192aa397353d5769e7e0f573041f88ce5168",
+      "declarations": [
+        "ELU.lobatto_mem",
+        "ELU.lobatto_derivative",
+        "ELU.lobattoWeight_sign",
+        "ELU.lobattoWeight_mass"
+      ],
+      "definitions": [
+        "ELU.lobatto",
+        "ELU.lobattoWeight"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/LobattoMoments.lean",
+      "source_sha256": "b411d6d7976f75e802795b47716bebc16b2c6e54dbbcf58b784f36c7747e87cb",
+      "declarations": [
+        "ELU.lobattoSigned_abs",
+        "ELU.lobattoSigned_moment",
+        "ELU.lobattoSigned_zero"
+      ],
+      "definitions": [
+        "ELU.lobattoSigned"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SignedWeights.lean",
+      "source_sha256": "9c82a2c73ffef38b034a68a13838f40a0a21baeaacbc2eaa4657c23b56230baf",
+      "declarations": [
+        "ELU.pmf_of_real_weights",
+        "ELU.signedWeight_pair"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MatchedMoments.lean",
+      "source_sha256": "a846ace9af1037392ce4309890befb316074ee39eb54b0a31aa107c4f0af648a",
+      "declarations": [
+        "ELU.lobatto_pair",
+        "ELU.positive_moment_pair"
+      ],
+      "definitions": [
+        "ELU.MatchedMoments"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MatchedSeparation.lean",
+      "source_sha256": "b2223f00a7c1f1036efdce896bcb2f4866906804ecbd7612c3217a0e81728403",
+      "declarations": [
+        "ELU.unit_draws_good",
+        "ELU.MatchedMoments.separation"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -6951,6 +7021,19 @@
         "ELU/Probability/TwoPriorRisk.lean"
       ],
       "result_card": "docs/results/P98-relative-rmse.md"
+    },
+    {
+      "id": "P99",
+      "title": "Positive laws with matched higher moments",
+      "scope": "Two probability laws on the unit interval with first moment gap 1/L², equal moments from two to L and explicit separation of independent sample means.",
+      "lean_files": [
+        "ELU/Analysis/Lobatto.lean",
+        "ELU/Analysis/LobattoMoments.lean",
+        "ELU/Probability/SignedWeights.lean",
+        "ELU/Probability/MatchedMoments.lean",
+        "ELU/Probability/MatchedSeparation.lean"
+      ],
+      "result_card": "docs/results/P99-matched-moments.md"
     }
   ]
 }
