@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1440,
-  "definition_count": 288,
+  "authored_theorem_count": 1462,
+  "definition_count": 297,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -5740,6 +5740,81 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/Matching.lean",
+      "source_sha256": "589124b006d8f55819c92709b7ed8b5f033bc8ce351461da5c5666068c9e34de",
+      "declarations": [
+        "ELU.pairPartner_left",
+        "ELU.pairPartner_right",
+        "ELU.pairPartner_involutive",
+        "ELU.pairPartner_ne",
+        "ELU.pairPartner_trans",
+        "ELU.pairPartner_bound",
+        "ELU.matchMatrix_apply",
+        "ELU.matchMatrix_diag",
+        "ELU.matchMatrix_symm",
+        "ELU.matchMatrix_row",
+        "ELU.matchMatrix_mul"
+      ],
+      "definitions": [
+        "ELU.Pairing",
+        "ELU.pairPartner",
+        "ELU.matchMatrix"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/UniformMatching.lean",
+      "source_sha256": "35019884b27648db3716236e13e7b5e327eecf4daa5fca7fcc6e900d58e06b1e",
+      "declarations": [
+        "ELU.matchMatrix_uniform",
+        "ELU.matchMatrix_mean",
+        "ELU.pairPartner_center_mean",
+        "ELU.twice_matchForm",
+        "ELU.matchForm_center_mean"
+      ],
+      "definitions": [
+        "ELU.matchForm"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/MatchCoefficient.lean",
+      "source_sha256": "08752faaeff9716b081f1fd102acd5dbf635d4b405d40216ceb97cfad18d743d",
+      "declarations": [
+        "ELU.matchForm_shuffle",
+        "ELU.matchCoeff_pure",
+        "ELU.matchCoeff_bound"
+      ],
+      "definitions": [
+        "ELU.pairLeft",
+        "ELU.pairRight",
+        "ELU.matchCoeff"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/MatchingTrace.lean",
+      "source_sha256": "caffffffa6c1b4d0a74eed9db789a026190740ec11ff0c4e5572d81935a4e2d3",
+      "declarations": [
+        "ELU.matchTrace_pure",
+        "ELU.matchTrace_bound",
+        "ELU.matchTrace_mean"
+      ],
+      "definitions": [
+        "ELU.doubleLetter",
+        "ELU.matchTrace"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -7148,6 +7223,18 @@
         "ELU/Analysis/PermutationCoefficient.lean"
       ],
       "result_card": "docs/results/P100-permutation-coefficient.md"
+    },
+    {
+      "id": "P101",
+      "title": "Uniform matching coefficients",
+      "scope": "The exact mean of a perfect matching on centered vectors and bounds on every higher coefficient.",
+      "lean_files": [
+        "ELU/Algebra/Matching.lean",
+        "ELU/Algebra/UniformMatching.lean",
+        "ELU/Analysis/MatchCoefficient.lean",
+        "ELU/Analysis/MatchingTrace.lean"
+      ],
+      "result_card": "docs/results/P101-matching-coefficients.md"
     }
   ]
 }

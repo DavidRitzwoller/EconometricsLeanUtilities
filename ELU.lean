@@ -680,6 +680,14 @@ public import ELU.Analysis.PairedWords
 
 public import ELU.Analysis.PermutationCoefficient
 
+public import ELU.Algebra.Matching
+
+public import ELU.Algebra.UniformMatching
+
+public import ELU.Analysis.MatchCoefficient
+
+public import ELU.Analysis.MatchingTrace
+
 /-!
 # Econometrics Lean Utilities
 
