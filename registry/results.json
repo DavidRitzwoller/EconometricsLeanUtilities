@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1799,
-  "definition_count": 355,
+  "authored_theorem_count": 1804,
+  "definition_count": 357,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -7140,6 +7140,54 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/ThresholdCrossing.lean",
+      "source_sha256": "89f6391012228dd6180c87dc2a62a9b1ff4c3ce2847be663331df90646bb3bfa",
+      "declarations": [
+        "ELU.threshold_disagreement",
+        "ELU.relative_threshold_crossing"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ScreenPerturbation.lean",
+      "source_sha256": "fe6654fc7cde2855b212013b32f9b82b7042149e6cd0b09043be611c9be5936c",
+      "declarations": [
+        "ELU.GaussianArray.screen_perturbation"
+      ],
+      "definitions": [
+        "ELU.rowGram",
+        "ELU.residualSelection"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CommonGramBand.lean",
+      "source_sha256": "7a251ab8a29727e244feebb3573506f8f87bcaf9a792acac7f07503b3b3a63cf",
+      "declarations": [
+        "ELU.GaussianArray.common_gram_band"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ResidualSelection.lean",
+      "source_sha256": "b314b760c83eab1a1f546e8daf83bad3b5cc08ec24b65171315afc7ba0e1a1c1",
+      "declarations": [
+        "ELU.GaussianArray.residual_selection_comparison"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -8913,6 +8961,18 @@
         "ELU/Probability/ResidualGramTail.lean"
       ],
       "result_card": "docs/results/P134-residual-gram-tail.md"
+    },
+    {
+      "id": "P135",
+      "title": "Crossings under two block regressions",
+      "scope": "Uniform and relative disagreement probabilities for two absolute Gram thresholds with different normalization factors, including diagonal entries.",
+      "lean_files": [
+        "ELU/Probability/ThresholdCrossing.lean",
+        "ELU/Probability/ScreenPerturbation.lean",
+        "ELU/Probability/CommonGramBand.lean",
+        "ELU/Probability/ResidualSelection.lean"
+      ],
+      "result_card": "docs/results/P135-threshold-crossing.md"
     }
   ]
 }

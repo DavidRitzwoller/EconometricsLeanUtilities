@@ -866,6 +866,14 @@ public import ELU.Probability.RegressionCoordinates
 
 public import ELU.Probability.ResidualGramTail
 
+public import ELU.Probability.ThresholdCrossing
+
+public import ELU.Probability.ScreenPerturbation
+
+public import ELU.Probability.CommonGramBand
+
+public import ELU.Probability.ResidualSelection
+
 /-!
 # Econometrics Lean Utilities
 
