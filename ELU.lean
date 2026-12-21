@@ -1072,6 +1072,22 @@ public import ELU.Probability.UnitPairGeometry
 
 public import ELU.Probability.GramPairRectangle
 
+public import ELU.Algebra.RepeatedCompletion
+
+public import ELU.Algebra.WithinCross
+
+public import ELU.Algebra.PositionalSum
+
+public import ELU.Algebra.QuadRemainder
+
+public import ELU.Algebra.QuadRate
+
+public import ELU.Probability.PositionalIntegral
+
+public import ELU.Probability.QuadMoments
+
+public import ELU.Probability.PositionalRate
+
 /-!
 # Econometrics Lean Utilities
 

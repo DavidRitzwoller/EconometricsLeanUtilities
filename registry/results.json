@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 2135,
-  "definition_count": 458,
+  "authored_theorem_count": 2163,
+  "definition_count": 465,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -8672,6 +8672,126 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/RepeatedCompletion.lean",
+      "source_sha256": "61503535217354751f954b6c6a164f9238ac86fd383357440772681dae547fa1",
+      "declarations": [
+        "ELU.repeated_completion_count",
+        "ELU.repeated_position_sum",
+        "ELU.repeated_cross_average"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/WithinCross.lean",
+      "source_sha256": "54a1fe7c82c6081eb0b9fe0333bba3c6c827487c4a8e20c02c762ee5039e275f",
+      "declarations": [
+        "ELU.quadWithin_nonneg",
+        "ELU.quadAverage_swap_middle",
+        "ELU.row_total_sum",
+        "ELU.quadAverage_first_pair",
+        "ELU.quadAverage_within",
+        "ELU.quadAverage_cross_le",
+        "ELU.quadAverage_within_cross"
+      ],
+      "definitions": [
+        "ELU.quadWithin"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/PositionalSum.lean",
+      "source_sha256": "3c83d81663c1a63f38685fbaf58d7738aadedf38d55ec58f431d4cd4e0069dbd",
+      "declarations": [
+        "ELU.positionalSum_abs",
+        "ELU.positionalSum_uniform",
+        "ELU.quadAverage_positional",
+        "ELU.quadAverage_mono"
+      ],
+      "definitions": [
+        "ELU.positionalSum"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/QuadRemainder.lean",
+      "source_sha256": "d473c85940e0b0ef676238b8ce315cd841cdf480d0d5800cadcf7757db22eb39",
+      "declarations": [
+        "ELU.quadLinear_nonneg",
+        "ELU.quadQuadratic_nonneg",
+        "ELU.quadRemainder_cube",
+        "ELU.quadRemainder_nonneg",
+        "ELU.quadLinear_average",
+        "ELU.quadQuadratic_average"
+      ],
+      "definitions": [
+        "ELU.quadLinear",
+        "ELU.quadQuadratic",
+        "ELU.quadRemainder"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/QuadRate.lean",
+      "source_sha256": "9eb1bf659f5ca1a891cf924955f5cc54de61f2fc66c8e9465b7ed2688cf3aee7",
+      "declarations": [
+        "ELU.quadRemainder_local",
+        "ELU.quadRemainder_repeated",
+        "ELU.quadAverage_moment_rate"
+      ],
+      "definitions": [
+        "ELU.quadMomentFactor"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PositionalIntegral.lean",
+      "source_sha256": "83daa44120823d97a760938e9658da4734c8ae3578a43a3aa70553371e3448d1",
+      "declarations": [
+        "ELU.integrable_quadAverage",
+        "ELU.quadPart_integral",
+        "ELU.quadPart_positional"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadMoments.lean",
+      "source_sha256": "bd61dd92254f73f84211d27757292f3ba22fd795ab1bc23f4c524f03eb79988a",
+      "declarations": [
+        "ELU.weighted_quadRemainder"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PositionalRate.lean",
+      "source_sha256": "620ca221e11f9fe70f26258b2e40aeeff71e80626315b8cce46ca79a06b4ff94",
+      "declarations": [
+        "ELU.quadPart_positional_rate"
+      ],
+      "definitions": [
+        "ELU.rowFourth"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -10759,6 +10879,30 @@
         "ELU/Probability/GramPairRectangle.lean"
       ],
       "result_card": "docs/results/P158-gram-pair-rectangle.md"
+    },
+    {
+      "id": "P159",
+      "title": "Completing the ordered four-row sum",
+      "scope": "Cancel four positional terms and bound the coefficients of the cubic error using the exact five-equality count and absolute row sums.",
+      "lean_files": [
+        "ELU/Algebra/RepeatedCompletion.lean",
+        "ELU/Algebra/WithinCross.lean",
+        "ELU/Algebra/PositionalSum.lean",
+        "ELU/Algebra/QuadRemainder.lean",
+        "ELU/Algebra/QuadRate.lean"
+      ],
+      "result_card": "docs/results/P159-quad-rate.md"
+    },
+    {
+      "id": "P160",
+      "title": "Weighted four-row sums after centering",
+      "scope": "Pass a pointwise positional cancellation through integration and use only the first three weighted moments for the remaining error.",
+      "lean_files": [
+        "ELU/Probability/PositionalIntegral.lean",
+        "ELU/Probability/QuadMoments.lean",
+        "ELU/Probability/PositionalRate.lean"
+      ],
+      "result_card": "docs/results/P160-positional-rate.md"
     }
   ]
 }
