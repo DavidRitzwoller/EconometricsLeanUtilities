@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1102,
-  "definition_count": 213,
+  "authored_theorem_count": 1134,
+  "definition_count": 222,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -4505,6 +4505,132 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/DiagonalChi.lean",
+      "source_sha256": "40bfed3a43f5f2c25ecdc04427f3f72ce37e9a7dae104a4f279404571410bfc1",
+      "declarations": [
+        "ELU.diagonalNormal_integral_change",
+        "ELU.diagonalChi_mgf",
+        "ELU.diagonalChi_control"
+      ],
+      "definitions": [
+        "ELU.diagonalChi"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/DiagonalScore.lean",
+      "source_sha256": "10e8ea4b9a02f129aae87fd509d698bbdc358ae23e8a2cddd5d99164a84c7e36",
+      "declarations": [
+        "ELU.allMoments_sum",
+        "ELU.diagonal_coordinate_moments",
+        "ELU.diagonalScore_moments",
+        "ELU.diagonalCurvature_moments",
+        "ELU.hasDerivAt_varianceLogRatio",
+        "ELU.hasDerivAt_diagonalLogRatio"
+      ],
+      "definitions": [
+        "ELU.diagonalScore",
+        "ELU.diagonalCurvature"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/DiagonalEnvelope.lean",
+      "source_sha256": "6015eefa3804881472f26f3b7447b1994d02b5dd4ea59cfe1cfbf205cc6fad37",
+      "declarations": [
+        "ELU.varianceLogRatio_envelope",
+        "ELU.diagonalScore_term_envelope",
+        "ELU.diagonalEnvelope_moments",
+        "ELU.diagonalScore_envelope",
+        "ELU.diagonalLogRatio_envelope"
+      ],
+      "definitions": [
+        "ELU.diagonalEnvelope"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/DiagonalDerivative.lean",
+      "source_sha256": "ac7c9aa51b4d53d401266f45815acc67e4c4e52404801982a2be50abf7e4815f",
+      "declarations": [
+        "ELU.diagonal_path_neighborhood",
+        "ELU.hasDerivAt_diagonalNormal_integral"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/DiagonalEvent.lean",
+      "source_sha256": "ca44537f71a363f3456216adb8f31d2097ad51251446110c04c0705e0dacf75b",
+      "declarations": [
+        "ELU.ScoreRule.sum",
+        "ELU.diagonalNormal_scoreRule",
+        "ELU.hasDerivAt_diagonalProb",
+        "ELU.hasDerivAt_diagonalMean"
+      ],
+      "definitions": [
+        "ELU.diagonalProb",
+        "ELU.diagonalMean",
+        "ELU.diagonalSecond"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/DiagonalScale.lean",
+      "source_sha256": "59e8f1d9893e2e8b54de648d5603c771f17535cbdc71c9fd9e29e72db7358db0",
+      "declarations": [
+        "ELU.exists_unit_scale",
+        "ELU.diagonalScore_scale",
+        "ELU.diagonalCurvature_scale",
+        "ELU.diagonalCurvature_abs"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/DiagonalBounds.lean",
+      "source_sha256": "2f81f9429c73bd1a1cc866f51ef99182305e78d94a723a0cb87c83fa9521a009",
+      "declarations": [
+        "ELU.diagonalMean_bound",
+        "ELU.diagonalCurvature_integral",
+        "ELU.diagonalSecond_bound"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/DiagonalCovariance.lean",
+      "source_sha256": "98399bab5087ed2126e980e920816d3fcddb5a3cf939e660b99aabfd2ee7e90a",
+      "declarations": [
+        "ELU.hasDerivAt_diagonalCov",
+        "ELU.hasDerivAt_diagonalCovMean",
+        "ELU.diagonal_event_bounds",
+        "ELU.diagonalCovSecond_bound",
+        "ELU.diagonalCov_remainder"
+      ],
+      "definitions": [
+        "ELU.diagonalCovMean",
+        "ELU.diagonalCovSecond"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -5696,6 +5822,22 @@
         "ELU/Algebra/SparseTriple.lean"
       ],
       "result_card": "docs/results/P85-sparse-triple.md"
+    },
+    {
+      "id": "P86",
+      "title": "Gaussian event derivatives in diagonal coordinates",
+      "scope": "Two likelihood derivatives for fixed events along a path of positive variances and a Taylor bound for the covariance of two indicators retaining a probability envelope.",
+      "lean_files": [
+        "ELU/Probability/DiagonalChi.lean",
+        "ELU/Probability/DiagonalScore.lean",
+        "ELU/Probability/DiagonalEnvelope.lean",
+        "ELU/Probability/DiagonalDerivative.lean",
+        "ELU/Probability/DiagonalEvent.lean",
+        "ELU/Probability/DiagonalScale.lean",
+        "ELU/Probability/DiagonalBounds.lean",
+        "ELU/Probability/DiagonalCovariance.lean"
+      ],
+      "result_card": "docs/results/P86-diagonal-covariance.md"
     }
   ]
 }

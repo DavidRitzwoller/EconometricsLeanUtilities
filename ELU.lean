@@ -524,6 +524,22 @@ public import ELU.Probability.GramCovarianceContraction
 
 public import ELU.Algebra.SparseTriple
 
+public import ELU.Probability.DiagonalChi
+
+public import ELU.Probability.DiagonalScore
+
+public import ELU.Probability.DiagonalEnvelope
+
+public import ELU.Probability.DiagonalDerivative
+
+public import ELU.Probability.DiagonalEvent
+
+public import ELU.Probability.DiagonalScale
+
+public import ELU.Probability.DiagonalBounds
+
+public import ELU.Probability.DiagonalCovariance
+
 /-!
 # Econometrics Lean Utilities
 
