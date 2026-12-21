@@ -15,6 +15,7 @@ Use this catalog for a cited theorem that a paper would otherwise take as a math
 | [L9 · Janson](results/L9-janson.md) | Theorems 2.6, 4.5 and 4.9, real finite dimensions | [GaussianChaosTransfer](../ELU/Literature/Janson/Statement.lean) | [Proved for the stated specialization](../ELU/Literature/Janson/Theorem.lean), independent review pending |
 | [L10 · Veraar](results/L10-veraar.md) | Corollary 3.5, equation (3.9) | [EvenGaussianContraction](../ELU/Literature/Veraar/Statement.lean) | [Proved for the stated specialization](../ELU/Literature/Veraar/Theorem.lean), independent review pending |
 | [L11 · Tsybakov](results/L11-two-priors.md) | Theorem 2.15(i), equation (2.102) | [TwoPriorLower](../ELU/Literature/TwoPriors/Statement.lean) | [Proved for the stated specialization](../ELU/Literature/TwoPriors/Theorem.lean), independent review pending |
+| [L12 · Muirhead](results/L12-muirhead-quadratic.md) | Proof of Theorem 1.4.2, equation (1) | [GaussianQuadraticTransform](../ELU/Literature/MuirheadQuadratic/Statement.lean) | [Proved for the stated specialization](../ELU/Literature/MuirheadQuadratic/Theorem.lean), independent review pending |
 
 ## Finding reusable inputs
 

@@ -98,6 +98,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Finite Gaussian chaos transfer](L9-janson.md) | [Identical vectors](../../examples/Janson.lean) |
 | [Even Gaussian covariance contraction](L10-veraar.md) | [A symmetrized tilt](../../examples/Veraar.lean) |
 | [Two fuzzy hypotheses in total variation](L11-two-priors.md) | [Identical data laws at separated parameters](../../examples/TwoPriors.lean) |
+| [Characteristic function of a Gaussian quadratic form](L12-muirhead-quadratic.md) | [A singular Gaussian input](../../examples/MuirheadQuadratic.lean) |
 | [Contraction of even Gaussian row events](P84-gaussian-row-events.md) | [A diagonal pair on independent rows](../../examples/GramCovarianceContraction.lean) |
 | [Sparse triple sums with repeated labels](P85-sparse-triple.md) | [Triples with a coincident label](../../examples/SparseTriple.lean) |
 | [Gaussian event derivatives in diagonal coordinates](P86-diagonal-covariance.md) | [Thresholds with one shared coordinate](../../examples/DiagonalCovariance.lean) |
@@ -158,6 +159,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Selection changes after row transformations](P141-projected-gram-tail.md) | [A bound for the transformed entry](../../examples/ProjectedGramTail.lean) |
 | [Local covariance bounds for regression](P142-residual-load.md) | [A lower bound on fitted variance](../../examples/ResidualLoad.lean) |
 | [Linear and quadratic bounds for Gram selection changes](P143-gram-selection-bound.md) | [Covariance with a diagonal change](../../examples/GramSelectionBound.lean) |
+| [Squared transforms and determinant bounds](P144-square-characteristic.md) | [Nonvanishing and modulus estimates](../../examples/SquareCharacteristic.lean) |
+| [Determinant changes and continuous inverse square roots](P145-determinant-slope.md) | [Two independent factors](../../examples/InverseSquareSlope.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

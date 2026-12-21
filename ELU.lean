@@ -932,6 +932,20 @@ public import ELU.Probability.GramWidthBound
 
 public import ELU.Probability.GramSelectionBound
 
+public import ELU.Algebra.QuadraticDeterminant
+
+public import ELU.Probability.SquareCharacteristic
+
+public import ELU.Literature.MuirheadQuadratic.Statement
+
+public import ELU.Literature.MuirheadQuadratic.Theorem
+
+public import ELU.Analysis.InverseSquareSlope
+
+public import ELU.Analysis.DeterminantSlope
+
+public import ELU.Analysis.DeterminantBounds
+
 /-!
 # Econometrics Lean Utilities
 

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1885,
-  "definition_count": 369,
+  "authored_theorem_count": 1903,
+  "definition_count": 373,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -7581,6 +7581,101 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/QuadraticDeterminant.lean",
+      "source_sha256": "415b7073e40be662edb6b0b57a190db221f22008520e74d22c3b9018f4c21b02",
+      "declarations": [
+        "ELU.quadraticDet_eq_prod",
+        "ELU.quadratic_trace_sq",
+        "ELU.product_linear_lower",
+        "ELU.quadraticDet_sq_lower"
+      ],
+      "definitions": [
+        "ELU.quadraticDet"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SquareCharacteristic.lean",
+      "source_sha256": "60e0fa4a85d2326afcd847980c002cd8eb8a0740c5b9f7e9aff677af539d7409",
+      "declarations": [
+        "ELU.gaussian_square_characteristic"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/MuirheadQuadratic/Statement.lean",
+      "source_sha256": "c10b4600604f916c2c9bc72295e1f452a38869bedf7ad8253fc80b913c20a5b9",
+      "declarations": [],
+      "definitions": [
+        "ELU.GaussianQuadraticTransform"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Literature/MuirheadQuadratic/Theorem.lean",
+      "source_sha256": "925ac58d4ce4d59fb52588ac0a63bbd29569d1b806da93a331a9e3b4abca53ef",
+      "declarations": [
+        "ELU.muirhead_quadraticTransform"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/InverseSquareSlope.lean",
+      "source_sha256": "bfa5a6991e60f6c11835526e1a0eab2aeade89485f47cf90b5208a4073a87418",
+      "declarations": [
+        "ELU.hasDerivWithinAt_of_sq",
+        "ELU.hasDerivWithinAt_inv_sq",
+        "ELU.hasDerivWithinAt_log_product"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/DeterminantSlope.lean",
+      "source_sha256": "6aed629f1f166dd93c2ca10977250898682258a125bfa5f22d3e225efdb32686",
+      "declarations": [
+        "ELU.detSlope_apply",
+        "ELU.hasDerivAt_det",
+        "ELU.norm_perm_sign"
+      ],
+      "definitions": [
+        "ELU.detSlope"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/DeterminantBounds.lean",
+      "source_sha256": "1e6e333a5a821d6926b862b08a412ed99d058deb4778238870575000d923ca66",
+      "declarations": [
+        "ELU.complex_sum_le",
+        "ELU.complex_prod_le",
+        "ELU.complex_prod_change",
+        "ELU.det_change_le",
+        "ELU.detSlope_le",
+        "ELU.detSlope_change_le"
+      ],
+      "definitions": [
+        "ELU.detFactor"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -9459,6 +9554,48 @@
         "ELU/Probability/GramSelectionBound.lean"
       ],
       "result_card": "docs/results/P143-gram-selection-bound.md"
+    },
+    {
+      "id": "P144",
+      "title": "Squared transforms and determinant bounds",
+      "scope": "Complex Gaussian square transform, characteristic determinant and trace-based decay estimate for a real quadratic form.",
+      "lean_files": [
+        "ELU/Algebra/QuadraticDeterminant.lean",
+        "ELU/Probability/SquareCharacteristic.lean"
+      ],
+      "result_card": "docs/results/P144-square-characteristic.md"
+    },
+    {
+      "id": "L12",
+      "title": "Characteristic function of a Gaussian quadratic form",
+      "scope": "Squared transform for centered Gaussian vectors with arbitrary positive semidefinite covariance and real symmetric quadratic coefficients.",
+      "lean_files": [
+        "ELU/Literature/MuirheadQuadratic/Statement.lean",
+        "ELU/Literature/MuirheadQuadratic/Theorem.lean"
+      ],
+      "result_card": "docs/results/L12-muirhead-quadratic.md",
+      "literature": {
+        "source": "Robb J. Muirhead (1982), Aspects of Multivariate Statistical Theory",
+        "url": "https://doi.org/10.1002/9780470316559",
+        "locator": "Pages 28–29, proof of Theorem 1.4.2, equation (1)",
+        "specialization": "Squared transform for centered Gaussian vectors with arbitrary positive semidefinite covariance and real symmetric quadratic coefficients.",
+        "target": "ELU.GaussianQuadraticTransform",
+        "example": "examples/MuirheadQuadratic.lean",
+        "proof_status": "closed",
+        "proof_endpoint": "ELU.muirhead_quadraticTransform",
+        "review": "pending"
+      }
+    },
+    {
+      "id": "P145",
+      "title": "Determinant changes and continuous inverse square roots",
+      "scope": "Entrywise estimates for determinants and their first derivatives, plus a derivative rule for continuous branches on restricted domains.",
+      "lean_files": [
+        "ELU/Analysis/InverseSquareSlope.lean",
+        "ELU/Analysis/DeterminantSlope.lean",
+        "ELU/Analysis/DeterminantBounds.lean"
+      ],
+      "result_card": "docs/results/P145-determinant-slope.md"
     }
   ]
 }
