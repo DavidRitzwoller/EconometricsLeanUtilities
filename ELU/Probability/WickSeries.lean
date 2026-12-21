@@ -92,7 +92,11 @@ theorem wick_series_event (h₀ : ∀ t, MemLp (wickExp t) 2 Q₀)
     filter_upwards [(hm (whiteGaussian I)).coeFn_toLp] with x hx
     rw [hx]
     by_cases hx' : x ∈ E <;> simp [hx']
-  simpa [measureUnivNNReal] using Lp.norm_le_of_ae_bound zero_le_one hn
+  have hu : measureUnivNNReal (whiteGaussian I) = 1 := by
+    change ((whiteGaussian I) Set.univ).toNNReal = 1
+    simp
+  simpa only [hu, NNReal.coe_one, Real.one_rpow, one_mul] using
+    Lp.norm_le_of_ae_bound zero_le_one hn
 
 theorem wick_memLp_of_transform (hp : ∀ t, (∫ x, wickExp t x ∂μ) ≠ 0) (t : I → ℝ) :
     MemLp (wickExp t) 2 μ := by

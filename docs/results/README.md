@@ -125,6 +125,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Gaussian comparison across matching layers](P108-matching-layers.md) | [Two layers with possible repetition](../../examples/MatchingLayers.lean) |
 | [Increasing the variances of independent normals](P109-variance-inflation.md) | [A growing baseline variance](../../examples/VarianceInflation.lean) |
 | [Gaussian means and the constant direction](P110-constant-noise.md) | [Unit-variance shared means](../../examples/ConstantNoise.lean) |
+| [Full-data distance for matching priors](P111-matching-distance.md) | [Finite product prior and row sum](../../examples/MatchingDistance.lean) |
+| [Restricted matching observations](P112-matching-restriction.md) | [Deleting the first vertex](../../examples/RestrictedExperiment.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

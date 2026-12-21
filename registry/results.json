@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1564,
-  "definition_count": 318,
+  "authored_theorem_count": 1600,
+  "definition_count": 329,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -5884,7 +5884,7 @@
     },
     {
       "lean_file": "ELU/Probability/WickSeries.lean",
-      "source_sha256": "7fc4bbbc6b8ae237bd57d9cdf46943bf4f1cab164d2b1765082e78b29489adc2",
+      "source_sha256": "f48322604e00c74d8fe75a5ba734e36e21cdcbe8aabea3ee1ed1493ed620fc20",
       "declarations": [
         "ELU.wickLp_total",
         "ELU.wick_series_bound",
@@ -6198,6 +6198,150 @@
         "ELU.constant_noise_distance"
       ],
       "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MatchingRowSum.lean",
+      "source_sha256": "34b46afc15b92f710e0a2ecaa18ce51fefc30fa4aa8f564f06e11968529475c2",
+      "declarations": [
+        "ELU.matchMatrix_quadratic_bound",
+        "ELU.matchingLayers_row",
+        "ELU.matchingLayers_diag",
+        "ELU.matchingLayers_nonneg",
+        "ELU.matchingLayers_sparse",
+        "ELU.matchingLayers_shift",
+        "ELU.matchingLayers_size",
+        "ELU.matchingCov_lower"
+      ],
+      "definitions": [
+        "ELU.matchingCov"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MatchingMask.lean",
+      "source_sha256": "df1ef98e17aa4fa475febbd0abb439f590b622b0a8d766daaaa367f3d455a369",
+      "declarations": [
+        "ELU.matching_mask",
+        "ELU.matching_mask_event"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/LabelPrior.lean",
+      "source_sha256": "52273841b920ab75e6061d1e94912fe6ed049fce4af2a688a173fe9e6db2b9b1",
+      "declarations": [
+        "ELU.labelPrior_probability",
+        "ELU.labelPrior_draws",
+        "ELU.labelPrior_integral",
+        "ELU.labelPrior_compare"
+      ],
+      "definitions": [
+        "ELU.LabelPoint",
+        "ELU.labelPrior"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MatchingPrior.lean",
+      "source_sha256": "e8630294f87e0722905aa6297a3b08898f71b9ddc81ba99604cc0acea417bcdf",
+      "declarations": [
+        "ELU.matchingCov_psd",
+        "ELU.matchingLaw_probability",
+        "ELU.matchingLaw_measurable",
+        "ELU.matchingPrior_probability",
+        "ELU.matchingPrior_reference"
+      ],
+      "definitions": [
+        "ELU.MatchingPoint",
+        "ELU.matchingLaw",
+        "ELU.matchingPrior",
+        "ELU.matchingReference"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MatchingDistance.lean",
+      "source_sha256": "6e70e491e276dab9874fd93a17c17ca8f59b0723751f2221ad03f262debce836",
+      "declarations": [
+        "ELU.matchingPrior_event"
+      ],
+      "definitions": [
+        "ELU.matchingDistance"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/PrincipalDeletion.lean",
+      "source_sha256": "438f0a990f77ee084d5480d9f368055a2b902c98e9c3f231474ab05ac87e5c5b",
+      "declarations": [
+        "ELU.principal_row_le",
+        "ELU.principal_sparse_le",
+        "ELU.principal_total_one_deletion"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MatchingPrincipal.lean",
+      "source_sha256": "0feaab57e540049185ec49527535cf3cab7c2488644aad45c45818f441cdbdd6",
+      "declarations": [
+        "ELU.restrictedMatchingCov_diag",
+        "ELU.restrictedMatchingCov_sparse",
+        "ELU.restrictedMatchingCov_row",
+        "ELU.restrictedMatchingCov_lower",
+        "ELU.restrictedMatchingCov_upper",
+        "ELU.restrictedMatchingCov_total"
+      ],
+      "definitions": [
+        "ELU.restrictedMatchingCov"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ShiftedRestriction.lean",
+      "source_sha256": "c86bae496d1540da290fb3f8870aa3204d911baa987c26e44da884e2d55ef0f3",
+      "declarations": [
+        "ELU.measurable_selectRows",
+        "ELU.shiftedArrayLaw_restrict",
+        "ELU.shiftedArrayLaw_restrict_real"
+      ],
+      "definitions": [
+        "ELU.selectRows"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/RestrictedExperiment.lean",
+      "source_sha256": "c3e9ee8ce55b971c457bcb8ce3ddea9ea90ef24af49d58c53025b216e081a94d",
+      "declarations": [
+        "ELU.restrictedMatchingLaw_real",
+        "ELU.restrictedMatchingLaw_probability",
+        "ELU.restrictedMatchingLaw_measurable",
+        "ELU.restrictedMatchingPrior_event"
+      ],
+      "definitions": [
+        "ELU.restrictedMatchingLaw"
+      ],
       "source_provenance": {
         "kind": "native"
       }
@@ -7718,6 +7862,31 @@
         "ELU/Probability/ConstantComparison.lean"
       ],
       "result_card": "docs/results/P110-constant-noise.md"
+    },
+    {
+      "id": "P111",
+      "title": "Full-data distance for matching priors",
+      "scope": "Uniform comparison on all measurable events after matching weights, uniform labels and independent Gaussian means have been integrated out.",
+      "lean_files": [
+        "ELU/Probability/MatchingRowSum.lean",
+        "ELU/Probability/MatchingMask.lean",
+        "ELU/Probability/LabelPrior.lean",
+        "ELU/Probability/MatchingPrior.lean",
+        "ELU/Probability/MatchingDistance.lean"
+      ],
+      "result_card": "docs/results/P111-matching-distance.md"
+    },
+    {
+      "id": "P112",
+      "title": "Restricted matching observations",
+      "scope": "Sparsity, spectral and probability comparisons under row selection with an exact covariance total when at most one vertex is missing.",
+      "lean_files": [
+        "ELU/Algebra/PrincipalDeletion.lean",
+        "ELU/Probability/MatchingPrincipal.lean",
+        "ELU/Probability/ShiftedRestriction.lean",
+        "ELU/Probability/RestrictedExperiment.lean"
+      ],
+      "result_card": "docs/results/P112-matching-restriction.md"
     }
   ]
 }

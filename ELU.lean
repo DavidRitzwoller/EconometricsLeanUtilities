@@ -738,6 +738,24 @@ public import ELU.Probability.ConstantNoise
 
 public import ELU.Probability.ConstantComparison
 
+public import ELU.Probability.MatchingRowSum
+
+public import ELU.Probability.MatchingMask
+
+public import ELU.Probability.LabelPrior
+
+public import ELU.Probability.MatchingPrior
+
+public import ELU.Probability.MatchingDistance
+
+public import ELU.Algebra.PrincipalDeletion
+
+public import ELU.Probability.MatchingPrincipal
+
+public import ELU.Probability.ShiftedRestriction
+
+public import ELU.Probability.RestrictedExperiment
+
 /-!
 # Econometrics Lean Utilities
 
