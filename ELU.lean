@@ -316,6 +316,12 @@ public import ELU.Probability.ResidualMoment
 
 public import ELU.Probability.MaximumMoment
 
+public import ELU.Probability.GaussianGramLaw
+
+public import ELU.Probability.GaussianGramTail
+
+public import ELU.Probability.WeightedSelection
+
 /-!
 # Econometrics Lean Utilities
 

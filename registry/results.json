@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 732,
-  "definition_count": 140,
+  "authored_theorem_count": 741,
+  "definition_count": 142,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -2982,6 +2982,49 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianGramLaw.lean",
+      "source_sha256": "70e12cbe05579d79f090aedef1647e0b39b349bea62a648f221f7f0b88f96414",
+      "declarations": [
+        "ELU.GaussianPair.raw_product",
+        "ELU.independent_vector_identDistrib",
+        "ELU.measurable_gaussianGram",
+        "ELU.GaussianArray.gram_identDistrib"
+      ],
+      "definitions": [
+        "ELU.gaussianGram"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianGramTail.lean",
+      "source_sha256": "716326291e5d78bf74a7bb8d39cb828cce84dd769e3a1a8b5bc49183317a06f5",
+      "declarations": [
+        "ELU.gaussianGramTail_range",
+        "ELU.measurable_gaussianGramTail",
+        "ELU.GaussianArray.gram_tail"
+      ],
+      "definitions": [
+        "ELU.gaussianGramTail"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/WeightedSelection.lean",
+      "source_sha256": "510a7ef821ee879002023d768fddd0ddb3784cbd9561a7fb96c38ca7ca4bab98",
+      "declarations": [
+        "ELU.condExp_weighted_indicator",
+        "ELU.integral_weighted_selection_change"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -3729,6 +3772,25 @@
         "ELU/Probability/ResidualMoment.lean"
       ],
       "result_card": "docs/results/P52-residual-moment.md"
+    },
+    {
+      "id": "P53",
+      "title": "Exact weighted Gaussian Gram laws",
+      "scope": "Scale and correlation representation for independent Gaussian columns and a measurable two-sided closed-tail probability, including singular pairs.",
+      "lean_files": [
+        "ELU/Probability/GaussianGramLaw.lean",
+        "ELU/Probability/GaussianGramTail.lean"
+      ],
+      "result_card": "docs/results/P53-gaussian-gram-law.md"
+    },
+    {
+      "id": "P54",
+      "title": "Conditioning weighted selection events",
+      "scope": "Conditional means and signed changes for selection rules depending on two independent inputs, with a weight depending on the first.",
+      "lean_files": [
+        "ELU/Probability/WeightedSelection.lean"
+      ],
+      "result_card": "docs/results/P54-weighted-selection.md"
     }
   ]
 }

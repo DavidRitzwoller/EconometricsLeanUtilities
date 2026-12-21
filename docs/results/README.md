@@ -62,6 +62,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Normalized Gaussian linear forms](P50-normalized-gaussian.md) | [Two coordinates](../../examples/NormalizedGaussian.lean) |
 | [Products and real moment norms](P51-moment-norm.md) | [A shared factor](../../examples/MomentNorm.lean) |
 | [Residual covariance moments](P52-residual-moment.md) | [Five Gaussian coordinates](../../examples/ResidualMoment.lean) |
+| [Exact Gaussian Gram laws](P53-gaussian-gram-law.md) | [Weighted squares and zero scale](../../examples/GaussianGramLaw.lean) |
+| [Conditioning weighted selection](P54-weighted-selection.md) | [Threshold depending on two arguments](../../examples/WeightedSelection.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 
