@@ -848,6 +848,24 @@ public import ELU.Probability.BlockResidual
 
 public import ELU.Probability.GaussianBlockRegression
 
+public import ELU.Probability.GaussianRelativeInterval
+
+public import ELU.Probability.GaussianBand
+
+public import ELU.Probability.SectionComparison
+
+public import ELU.Probability.ConditionalGaussianBand
+
+public import ELU.Probability.GramBand
+
+public import ELU.Algebra.RegressionBound
+
+public import ELU.Algebra.ResidualGramChange
+
+public import ELU.Probability.RegressionCoordinates
+
+public import ELU.Probability.ResidualGramTail
+
 /-!
 # Econometrics Lean Utilities
 

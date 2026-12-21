@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1777,
-  "definition_count": 354,
+  "authored_theorem_count": 1799,
+  "definition_count": 355,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -7026,6 +7026,120 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianRelativeInterval.lean",
+      "source_sha256": "c4dfae3309f01c51e439957e0212633f3210045fe3a0ea97e60bb591bd6cceb4",
+      "declarations": [
+        "ELU.gaussian_interval_average",
+        "ELU.gaussian_density_shift",
+        "ELU.gaussian_relative_interval"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianBand.lean",
+      "source_sha256": "f51cad6b6ee6c931c859c143b2b488c1136b60f1b6cfb86835302f7d310cad27",
+      "declarations": [
+        "ELU.gaussian_boundary_band",
+        "ELU.gaussian_absolute_band"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SectionComparison.lean",
+      "source_sha256": "1638f3cf01eff23467dbd46d896a854a26a351cd003f6ca2f014523624f11a26",
+      "declarations": [
+        "ELU.indep_section_affine"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ConditionalGaussianBand.lean",
+      "source_sha256": "f89ebcc6a59b52c121b64037d2e231b455758bc84458675e720cee9785c79ff0",
+      "declarations": [
+        "ELU.GaussianVector.linear_band",
+        "ELU.GaussianVector.random_linear_band"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramBand.lean",
+      "source_sha256": "2e4d67de9baa5c4506c075123887a0090816db24f63418ad9afef48401604f2e",
+      "declarations": [
+        "ELU.GaussianArray.row_regression",
+        "ELU.GaussianArray.gram_band"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/RegressionBound.lean",
+      "source_sha256": "4ef515d7b331697e2c184ef0ade2d9b922842cf23c32274c588581097eaa4b7e",
+      "declarations": [
+        "ELU.euclideanBound_of_psd_upper",
+        "ELU.rowSelection_bound",
+        "ELU.principal_inverse_bound",
+        "ELU.blockPredictor_bound",
+        "ELU.EuclideanBound.column_sq",
+        "ELU.EuclideanBound.congruence_diagonal"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/ResidualGramChange.lean",
+      "source_sha256": "994e1b95a6c676a5a216e70263e5680541975c75c9540c6975a31fd979001133",
+      "declarations": [
+        "ELU.abs_dotProduct_of_sq_le",
+        "ELU.EuclideanBound.residual_gram_change",
+        "ELU.residualMap_gram_change"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/RegressionCoordinates.lean",
+      "source_sha256": "d78ca43f20cdc47f06b215a823a10af0294fb3016763d12ced23047bf08dc800",
+      "declarations": [
+        "ELU.GaussianVector.selected_squares",
+        "ELU.GaussianVector.regression_coordinates"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ResidualGramTail.lean",
+      "source_sha256": "7987b765ce2655e939dee6b85df718f66e2fbf119d35b6ef2c21ce6655dfaee6",
+      "declarations": [
+        "ELU.GaussianArray.residual_gram_tail"
+      ],
+      "definitions": [
+        "ELU.gramChangeConstant"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -8774,6 +8888,31 @@
         "ELU/Probability/GaussianBlockRegression.lean"
       ],
       "result_card": "docs/results/P132-block-regression.md"
+    },
+    {
+      "id": "P133",
+      "title": "Gaussian inner products near a threshold",
+      "scope": "A simultaneous absolute and relative band estimate for Gram entries, using the actual tail and a quadratic remainder in standardized width.",
+      "lean_files": [
+        "ELU/Probability/GaussianRelativeInterval.lean",
+        "ELU/Probability/GaussianBand.lean",
+        "ELU/Probability/SectionComparison.lean",
+        "ELU/Probability/ConditionalGaussianBand.lean",
+        "ELU/Probability/GramBand.lean"
+      ],
+      "result_card": "docs/results/P133-gram-band.md"
+    },
+    {
+      "id": "P134",
+      "title": "Gram changes after block regression",
+      "scope": "A uniform exponential tail for changes in Gaussian inner products after population regression on any fixed block, including equal rows.",
+      "lean_files": [
+        "ELU/Algebra/RegressionBound.lean",
+        "ELU/Algebra/ResidualGramChange.lean",
+        "ELU/Probability/RegressionCoordinates.lean",
+        "ELU/Probability/ResidualGramTail.lean"
+      ],
+      "result_card": "docs/results/P134-residual-gram-tail.md"
     }
   ]
 }
