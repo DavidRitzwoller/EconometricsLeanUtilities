@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1804,
-  "definition_count": 357,
+  "authored_theorem_count": 1821,
+  "definition_count": 358,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -7188,6 +7188,75 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/SparseExceptions.lean",
+      "source_sha256": "6293e81c83271e853197b8129d49dfa79de81574679dbc66cc228c0804050f84",
+      "declarations": [
+        "ELU.sparse_exception_sum"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SelectionMatrix.lean",
+      "source_sha256": "5a84940e78b8194bf5933be83b6ef1b6529ded3a9bbad4e25a0d1ce9b055f3f7",
+      "declarations": [
+        "ELU.SelectionMatrix.entry_lp",
+        "ELU.SelectionMatrix.entry_mean",
+        "ELU.SelectionMatrix.trace_mean",
+        "ELU.SelectionMatrix.trace_mean_change",
+        "ELU.SelectionMatrix.trace_variance",
+        "ELU.SelectionMatrix.trace_sparse"
+      ],
+      "definitions": [
+        "ELU.SelectionMatrix"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticSpectralBounds.lean",
+      "source_sha256": "b1242908d1604bf9d6a5a172329c3a608108255728f4809ddafaf6a5a05d1f94",
+      "declarations": [
+        "ELU.quadraticVariance_congruence",
+        "ELU.quadraticVariance_upper",
+        "ELU.quadraticVariance_lower"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SelectionVariance.lean",
+      "source_sha256": "912f45296c3429595d069679095868e5f9c7cd7ce417eb2a908e6f1732ca56e4",
+      "declarations": [
+        "ELU.MatrixChoice.expected_variance_upper",
+        "ELU.SelectionMatrix.entry_sq",
+        "ELU.SelectionMatrix.change_sq",
+        "ELU.SelectionMatrix.expected_variance",
+        "ELU.SelectionMatrix.expected_change"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SelectionCost.lean",
+      "source_sha256": "40a75791faa3674c2d79d21c331ddcaa628ab4b6dfd7cd53d803d48f2587d0ec",
+      "declarations": [
+        "ELU.mean_square_change",
+        "ELU.SelectionMatrix.expected_cost"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -8973,6 +9042,19 @@
         "ELU/Probability/ResidualSelection.lean"
       ],
       "result_card": "docs/results/P135-threshold-crossing.md"
+    },
+    {
+      "id": "P136",
+      "title": "Cost of a change of selection matrix",
+      "scope": "Trace variance under sparse dependence, absolute and relative spectral bounds, and expected quadratic cost from entry disagreement probabilities.",
+      "lean_files": [
+        "ELU/Algebra/SparseExceptions.lean",
+        "ELU/Probability/SelectionMatrix.lean",
+        "ELU/Probability/QuadraticSpectralBounds.lean",
+        "ELU/Probability/SelectionVariance.lean",
+        "ELU/Probability/SelectionCost.lean"
+      ],
+      "result_card": "docs/results/P136-selection-cost.md"
     }
   ]
 }

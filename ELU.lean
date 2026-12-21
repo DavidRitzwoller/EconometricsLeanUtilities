@@ -874,6 +874,16 @@ public import ELU.Probability.CommonGramBand
 
 public import ELU.Probability.ResidualSelection
 
+public import ELU.Algebra.SparseExceptions
+
+public import ELU.Probability.SelectionMatrix
+
+public import ELU.Probability.QuadraticSpectralBounds
+
+public import ELU.Probability.SelectionVariance
+
+public import ELU.Probability.SelectionCost
+
 /-!
 # Econometrics Lean Utilities
 
