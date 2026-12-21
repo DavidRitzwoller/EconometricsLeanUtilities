@@ -26,7 +26,7 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 LEAN_VERSION = "leanprover/lean4:v4.37.0"
 MATHLIB_REVISION = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
-# These released modules have a historical source and cannot be relabeled native.
+# Preserve the source records and code fingerprints of extracted modules.
 EXTRACTED_MODULES = {
     f"ELU/{area}/{name}.lean"
     for area, names in (
@@ -237,7 +237,7 @@ def check_literature(registry: dict) -> None:
 
 
 def code_digest(source: str) -> str:
-    """Compare released code independently of documentation and blank lines."""
+    """Fingerprint Lean code independently of documentation and blank lines."""
     lines = lean_code(source, mask_strings=False).splitlines()
     return sha256_bytes("\n".join(line.rstrip() for line in lines if line.strip()).encode())
 
@@ -250,8 +250,8 @@ def check_registered_modules(registry: dict, library_files: list[Path], codes: d
     checks the full registered names and the originating module.
     A new declaration style must extend both this inventory and the compiled
     audit. Generated declarations are covered separately by the compiled audit.
-    Historical modules refer to the first ELU release containing them. Reviewed
-    fingerprints allow offline checks without prior Git objects or other repositories.
+    Extracted modules carry a source path and two hashes. Check the code
+    fingerprint directly against the local file, allowing comments to change.
     """
     records = registry.get("modules")
     if not isinstance(records, list) or not records:
@@ -291,20 +291,17 @@ def check_registered_modules(registry: dict, library_files: list[Path], codes: d
         provenance = record.get("source_provenance", {})
         if provenance == {"kind": "native"}:
             if relative in EXTRACTED_MODULES:
-                raise RuntimeError(f"Historical extraction cannot be relabeled native: {relative}")
+                raise RuntimeError(f"An extracted module cannot be relabeled native: {relative}")
             continue
         if (not isinstance(provenance, dict)
-                or set(provenance) != {"kind", "commit", "lean_file", "source_sha256", "code_sha256"}
-                or provenance.get("kind") != "released"
+                or set(provenance) != {"kind", "lean_file", "source_sha256", "code_sha256"}
+                or provenance.get("kind") != "extracted"
                 or provenance.get("lean_file") != relative
-                or not isinstance(provenance.get("commit"), str)
-                or not re.fullmatch(r"[0-9a-f]{40}", provenance["commit"])
-                or provenance["commit"] == "0" * 40
                 or not isinstance(provenance.get("source_sha256"), str)
                 or not re.fullmatch(r"[0-9a-f]{64}", provenance["source_sha256"])):
             raise RuntimeError(f"Unreviewed extraction provenance for {relative}")
         if provenance["code_sha256"] != code_digest(data.decode()):
-            raise RuntimeError(f"Code differs from the released baseline in {relative}")
+            raise RuntimeError(f"Code fingerprint mismatch in {relative}")
     if len(set(all_names)) != len(all_names):
         raise RuntimeError("Duplicate authored declaration across registry modules")
     if (registry.get("authored_theorem_count") != theorem_count
@@ -452,7 +449,6 @@ def inventory() -> None:
 
 
 def acceptance(*, integration: bool) -> None:
-    # ELU has no paper dependency or historical adapter replay to skip.
     run(sys.executable, "-m", "unittest", "discover", "-s", "tests")
     check_pins()
     check_inventory()

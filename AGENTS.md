@@ -11,7 +11,7 @@ Reuse the designated development branch for the current workstream. Consult [wor
 
 ## Check what changed
 
-Use the [subject guides](docs/results/README.md) and [layout](docs/ARCHITECTURE.md) to choose a home for reusable mathematics. Leave downstream choices of estimators, tuning sequences, index partitions and specialized probability calculations with the application. A lemma that supports a general library result can live in that result's family. Keep the released import paths and the identifiers in [the compatibility record](registry/compatibility.json) stable.
+Use the [subject guides](docs/results/README.md) and [layout](docs/ARCHITECTURE.md) to choose a home for reusable mathematics. Leave downstream choices of estimators, tuning sequences, index partitions and specialized probability calculations with the application. A lemma that supports a general library result can live in that result's family. Preserve the import paths, declaration names and identifiers in [the compatibility record](registry/compatibility.json).
 
 For a new family add its card, source inventory and catalog fields, direct-import example, guide introduction and [identifier lookup](docs/results/IDENTIFIERS.md) entry. Run `python3 scripts/catalog.py --write` to update the tables. The inventory check validates them.
 
@@ -25,4 +25,4 @@ For a substantial result from another paper, read [the literature workflow](docs
 
 - Search the pinned Mathlib first. Check exact definitions, hypotheses, quantifiers, uniformity, conditioning, null sets and boundary cases. Separate primitive hypotheses, technical conditions and unproved inputs. Document discrepancies before altering scope.
 - No unfinished proofs, custom axioms or Scratch imports. Only `propext`, `Classical.choice` and `Quot.sound` are allowed transitively. Root imports and the registry cover all modules, declarations and examples. Keep the result card, nonvacuous application and review status current. Distinguish targeted compilation, acceptance, mathematical correspondence and human review.
-- New ELU modules use `"source_provenance": {"kind": "native"}`. Keep historical extractions, source hashes and released evidence intact. Never edit maintained work in `.lake`. Preserve the pinned environment. Keep private applications and workspace details outside the library.
+- New ELU modules use `"source_provenance": {"kind": "native"}`. Keep extraction records, source hashes and verification evidence intact. Never edit maintained work in `.lake`. Preserve the pinned environment. Keep private applications and workspace details outside the library.

@@ -7,9 +7,9 @@ Audit the exact registered authored declarations and the transitive axioms of
 every declaration originating in the ELU root or an ELU submodule, including
 generated declarations and declarations placed in other namespaces.
 
-Legacy imports preserve theorem bodies for this audit. The registry supplies
-names and defining modules. Source inventory and hashes are checked separately
-by `scripts/check.py`, including the namespace-only extraction provenance.
+The imports above make theorem bodies available to the audit. The registry
+supplies names and defining modules. `scripts/check.py` checks the source
+inventory, file hashes and code fingerprints separately.
 -/
 
 open Lean Elab Command in

@@ -24,4 +24,4 @@ The unconditional theorem is `doob_maximal_second`. An empty row has zero maximu
 
 For a threshold crossing bound for a nonnegative submartingale, Mathlib already provides `MeasureTheory.maximal_ineq` in `Mathlib.Probability.Martingale.OptionalStopping`. The ELU result covers the conditional $L^2$ inequality used between (2.24) and (2.25) of Haeusler (1988), p. 285. Its direct finite-row proof uses the same prior-history convention as [P9](P9-martingale-approximation.md).
 
-Native implementation and source comparison by Codex. Independent review, human review and release verification are pending.
+Native implementation and source comparison by Codex. Independent human review is pending.

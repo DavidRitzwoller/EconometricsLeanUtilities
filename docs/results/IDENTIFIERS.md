@@ -1,8 +1,8 @@
 # Result identifiers
 
-[Browse subjects](README.md) · [Import changes](../MIGRATION.md)
+[Browse subjects](README.md)
 
-The letter identifies a series of cards. The subject guide gives the current mathematical grouping. The final table preserves identifiers of retired development results. Search this page for a number when following an older reference.
+Find a result by its identifier, then follow its title to the statement and proof notes. The subject link leads to related results and examples.
 
 ## Regression
 
@@ -225,27 +225,3 @@ The letter identifies a series of cards. The subject guide gives the current mat
 | [P168 · Independent random Gram projection](P168-independent-gram-projection.md) | [Gaussian vectors and arrays](topics/arrays.md) |
 | [P169 · Normal approximation at zero row correlation](P169-null-gram-cdf.md) | [Normal approximation](topics/normal.md) |
 | [P170 · Ratios of product scales and changes of probability space](P170-log-product-scale.md) | [Convergence and stochastic order](topics/convergence.md) |
-
-## Reserved identifiers
-
-These numbers remain attached to their original calculations. They are excluded from the active library registry.
-
-| Identifier | Historical subject |
-|---|---|
-| [P85](P85-sparse-triple.md) | Sparse triple sums with repeated labels |
-| [P97](P97-cross-interaction.md) | Interaction sums for a two by two cross block |
-| [P104](P104-matching-laplace.md) | A signed Gaussian matching series |
-| [P114](P114-matching-minimax.md) | Minimax relative error for matching covariances |
-| [P116](P116-matching-convergence.md) | Convergence of the matching experiment comparison |
-| [P125](P125-penalty-gap.md) | Coercivity of a contrast penalty |
-| [P143](P143-gram-selection-bound.md) | Linear and quadratic bounds for Gram selection changes |
-| [P147](P147-gram-pair-taylor.md) | Joint Fourier remainder for two Gram entries |
-| [P149](P149-shared-cosine.md) | Mixed change of two Gram probabilities with a common row |
-| [P150](P150-shared-gram-transfer.md) | Change of two threshold indicators with one row in common |
-| [P155](P155-single-rectangle.md) | Changes at one cross correlation |
-| [P156](P156-pair-rectangle.md) | Four single-entry corrections |
-| [P157](P157-pair-rectangle-rate.md) | Summable bounds for two Gaussian pairs |
-| [P158](P158-gram-pair-rectangle.md) | Positional corrections for Gram covariances |
-| [P159](P159-quad-rate.md) | Completing the ordered four-row sum |
-| [P160](P160-positional-rate.md) | Weighted four-row sums after centering |
-| [P161](P161-gram-four-rate.md) | Distinct rows in a weighted Gram comparison |

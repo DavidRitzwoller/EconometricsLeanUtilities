@@ -11,9 +11,9 @@
 | Finite-order and first-order projections | [FiniteOrder](FiniteOrder) · [FirstOrder](FirstOrder) · [Dependent sums](../../docs/results/topics/dependent-sums.md) |
 | Gaussian laws and functionals | [Gaussian](Gaussian/README.md) · [Gaussian vectors and arrays](../../docs/results/topics/arrays.md) |
 
-## Released imports
+## Individual modules
 
-These modules retain their original paths. Start with the card for the assumptions and a selective import.
+Each heading links to the assumptions and examples for a group of related modules. Follow a module name to read its Lean source.
 
 **[Probability representation utilities](../../docs/results/P1-probability-utilities.md)**
 

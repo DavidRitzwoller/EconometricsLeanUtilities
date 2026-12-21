@@ -2,7 +2,7 @@
 
 Choose a subject to find a statement, its assumptions, the Lean declaration and worked examples. Each guide separates **principal results**, **supporting results** and **proof details**. These labels describe where to start reading. The cards record the scope and review status.
 
-[Library layout](../ARCHITECTURE.md) · [Cited theorems](../LITERATURE.md) · [Identifier lookup](IDENTIFIERS.md) · [Import changes](../MIGRATION.md) · [Verification](../VERIFICATION.md)
+[Library layout](../ARCHITECTURE.md) · [Cited theorems](../LITERATURE.md) · [Identifier lookup](IDENTIFIERS.md) · [Verification](../VERIFICATION.md)
 
 ## Estimation and inference
 
@@ -50,4 +50,4 @@ import ELU.Asymptotics.StochasticOrder.StochasticMoment
 #check ELU.isBigOp_of_second
 ```
 
-Use the [release or development revision](../../README.md) that contains the module you need. The [smoke example](../../examples/Smoke.lean) checks the package environment.
+See [how to use ELU](../../README.md#use-elu) to add the library to a project. The [smoke example](../../examples/Smoke.lean) checks the package environment.

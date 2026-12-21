@@ -1,6 +1,6 @@
 # ELU source
 
-[Subject guides and examples](../docs/results/README.md) · [Library layout](../docs/ARCHITECTURE.md) · [Import changes](../docs/MIGRATION.md)
+[Subject guides and examples](../docs/results/README.md) · [Library layout](../docs/ARCHITECTURE.md)
 
 | Directory | Typical use |
 |---|---|

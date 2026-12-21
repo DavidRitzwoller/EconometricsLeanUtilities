@@ -14,4 +14,4 @@ The conditional-law interface represents the supremum CDF distance between real 
 
 [Convergence](../../examples/ProbabilityConvergence.lean) covers varying spaces and random scales. [Array filters](../../examples/ArrayFilter.lean) express high-probability events. [Conditional laws](../../examples/ProbabilityConditionalLaw.lean) and [Gaussian approximation](../../examples/ProbabilityConditionalApproximation.lean) illustrate measurable CDF distances.
 
-The original release checks are archived with the tagged source. Independent mathematical review remains open.
+Independent mathematical review remains open.

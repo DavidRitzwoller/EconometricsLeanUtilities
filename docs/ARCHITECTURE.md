@@ -1,6 +1,6 @@
 # Library layout
 
-[Find a result](results/README.md) · [Cited theorems](LITERATURE.md) · [Changed imports](MIGRATION.md) · [Verification](VERIFICATION.md)
+[Find a result](results/README.md) · [Cited theorems](LITERATURE.md) · [Verification](VERIFICATION.md)
 
 ## Where to look
 
@@ -14,7 +14,7 @@
 | [Statistics](../ELU/Statistics) | [Regression](../ELU/Statistics/Regression), [covariance estimation](../ELU/Statistics/Covariance), [decision theory](../ELU/Statistics/Decision), [selection](../ELU/Statistics/Selection) and [empirical distributions](../ELU/Statistics/EmpiricalDistributions). |
 | [Literature](../ELU/Literature) | Statements and proofs organized by source. The [literature guide](LITERATURE.md) records each specialization, reference and proof status. |
 
-The [root module](../ELU.lean) publicly imports each maintained module once. Importing an individual module uses the same `ELU` namespace. The release paths at the top of `Algebra`, `Analysis` and `Probability` remain available for existing consumers.
+The [root module](../ELU.lean) publicly imports each maintained module once. Importing an individual module uses the same `ELU` namespace.
 
 ## Choosing a home for new work
 
@@ -40,4 +40,4 @@ python3 scripts/catalog.py --write
 python3 scripts/check.py --inventory-only
 ```
 
-The [compatibility record](../registry/compatibility.json) contains released import paths and names by declaration kind, and reserves identifiers of retired development families. The [identifier lookup](results/IDENTIFIERS.md) is an aid to readers following earlier references. Maintain it when adding, moving or retiring a family. The checks on names are separate from comparing types and testing downstream uses.
+The [compatibility record](../registry/compatibility.json) lists the import paths, declaration names, and result identifiers that applications can rely on. Keep the [identifier lookup](results/IDENTIFIERS.md) in sync with the catalog. A name check alone cannot detect a change to a theorem’s assumptions or conclusion.

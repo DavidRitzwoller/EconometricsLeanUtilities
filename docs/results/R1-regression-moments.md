@@ -14,4 +14,4 @@ The conditional-moment interface proves finite sample-mean and centering compati
 
 See [centering](../../examples/Centering.lean), [residualization](../../examples/Residualization.lean), [least squares](../../examples/LeastSquares.lean), [FWL](../../examples/FWL.lean) and [score identities](../../examples/ScoreIdentity.lean). For conditional moments see [conditional expectation](../../examples/ProbabilityConditionalExpectation.lean), [conditional variance](../../examples/ProbabilityConditionalVariance.lean) and [independence](../../examples/ProbabilityIndependentVariance.lean).
 
-The original release checks are archived with the tagged source. Independent mathematical review remains open.
+Independent mathematical review remains open.

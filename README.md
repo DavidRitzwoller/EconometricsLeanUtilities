@@ -1,23 +1,25 @@
-# ELU
+# Econometrics Lean Utilities (ELU)
 
-Reusable Lean mathematics for econometrics research.
+ELU is a Lean 4 library for econometrics. It collects proofs of results in regression, probability, and asymptotic theory so researchers can reuse them across papers.
 
-[Results by subject](docs/results/README.md) · [Source layout](docs/ARCHITECTURE.md) · [Cited theorems](docs/LITERATURE.md) · [Verification](docs/VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+Start with the [results by subject](docs/results/README.md). Each guide links to the assumptions, the Lean proof, and examples that show how to apply the result.
 
-Browse [probability](ELU/Probability/README.md), [Gaussian methods](ELU/Probability/Gaussian/README.md), [asymptotics](ELU/Asymptotics) or [statistics](ELU/Statistics). The subject guides link each result to a Lean declaration, assumptions, proof notes and examples. For an older reference, use the [identifier lookup](docs/results/IDENTIFIERS.md) or the [import map](docs/MIGRATION.md).
+[Source layout](docs/ARCHITECTURE.md) · [Cited theorems](docs/LITERATURE.md) · [Verification](docs/VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
 ## Use ELU
 
-With Lean `4.37.0` and repository access, add this dependency to `lakefile.toml` for the released library.
+ELU uses Lean `4.37.0`. Add the following dependency to your project's `lakefile.toml`. Replace `COMMIT` with the full Git hash of the ELU commit you want to use.
 
 ```toml
 [[require]]
 name = "ELU"
 git = "https://github.com/DavidRitzwoller/EconometricsLeanUtilities.git"
-rev = "v0.2.1"
+rev = "COMMIT"
 ```
 
-The development guides include results added after `v0.2.1`. To use those results, select a verified commit on the development branch and set `rev` to its full hash. Run `lake update ELU`, inspect the manifest and commit the resulting `lake-manifest.json`. Import the module you need, or use `import ELU` for the full library.
+Run `lake update ELU` and commit the resulting `lake-manifest.json`. Import the module you need or use `import ELU` for the full library.
+
+For example, the following Lean code displays the statement of the [Frisch–Waugh–Lovell theorem](docs/results/R1-regression-moments.md) for a regression with an intercept and two regressors.
 
 ```lean
 import ELU.Algebra.FWL
@@ -25,4 +27,4 @@ import ELU.Algebra.FWL
 #check ELU.fwl_minimizes
 ```
 
-[Rights and attribution](RIGHTS.md)
+[Worked example](examples/FWL.lean) · [Rights and attribution](RIGHTS.md)

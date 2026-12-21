@@ -23,8 +23,7 @@
         "ELU.center"
       ],
       "source_provenance": {
-        "kind": "released",
-        "commit": "5b5ac0c7501ac6ee3420bf29b7908d5229c7a3df",
+        "kind": "extracted",
         "lean_file": "ELU/Algebra/Centering.lean",
         "source_sha256": "f866cded7d9d7de3174e5e6652bd67d19b609b47d061c315963fe0a7f273e04e",
         "code_sha256": "89f4f6d3f48fc9aabee0480e03fc4d55b3b4f88eb66cde597fefd9cf9aab32ba"
@@ -51,8 +50,7 @@
         "ELU.fwlIntercept"
       ],
       "source_provenance": {
-        "kind": "released",
-        "commit": "5b5ac0c7501ac6ee3420bf29b7908d5229c7a3df",
+        "kind": "extracted",
         "lean_file": "ELU/Algebra/FWL.lean",
         "source_sha256": "960c57eea2b8a5633372b35b878d54e766ebaf03be15ca4ad3340085d589e3fd",
         "code_sha256": "221087683df939e8bb5ba3dc9ac21addbd9e730a35eaab7ff93b71120dc92ee4"
@@ -321,8 +319,7 @@
         "ELU.regressionLoss"
       ],
       "source_provenance": {
-        "kind": "released",
-        "commit": "5b5ac0c7501ac6ee3420bf29b7908d5229c7a3df",
+        "kind": "extracted",
         "lean_file": "ELU/Algebra/LeastSquares.lean",
         "source_sha256": "10626c1b81e5e6665db4faf5c44454cb5074cc5e499a59a45bff1f7fe755bf64",
         "code_sha256": "4349bc05ae424a5146c02f580c4cd0912366d67e6d17500d3b4dd78fe71b2ac4"
@@ -913,8 +910,7 @@
         "ELU.residualize"
       ],
       "source_provenance": {
-        "kind": "released",
-        "commit": "5b5ac0c7501ac6ee3420bf29b7908d5229c7a3df",
+        "kind": "extracted",
         "lean_file": "ELU/Algebra/Residualization.lean",
         "source_sha256": "0a7fb1f859f2d26e5418c9f5bfd0cb989f935ae302b42bb7c6c3dce32f2d4941",
         "code_sha256": "5a4370a58ec772ed29f482b9de42c12d6fb8fa8c1c04b325864b9d4d070cd215"
@@ -934,8 +930,7 @@
         "ELU.referenceResidual"
       ],
       "source_provenance": {
-        "kind": "released",
-        "commit": "5b5ac0c7501ac6ee3420bf29b7908d5229c7a3df",
+        "kind": "extracted",
         "lean_file": "ELU/Algebra/ScoreIdentity.lean",
         "source_sha256": "eb849b92f842cf62e6f287a041e24eb98a90ecded76cc8512c3729e114a6a447",
         "code_sha256": "044a4056aa2cf1e320e0e3f006268d08075d4526fa0693f39b4248e1061a1b90"
@@ -3073,8 +3068,7 @@
         "ELU.ArrayConditionalGaussianApproximation"
       ],
       "source_provenance": {
-        "kind": "released",
-        "commit": "c2675d6d4eaaf94d0a4d9719342b7fda7ef2ee7b",
+        "kind": "extracted",
         "lean_file": "ELU/Probability/ConditionalApproximation.lean",
         "source_sha256": "5184f547342e7065da2ab59aa86724469e5bda4bf5314e5c11ea47ce9b247f3e",
         "code_sha256": "c465e6d233f0741d939cfcdc732294fd8e9b03682c84aea085d5944a17fba911"
@@ -3104,8 +3098,7 @@
       ],
       "definitions": [],
       "source_provenance": {
-        "kind": "released",
-        "commit": "5b5ac0c7501ac6ee3420bf29b7908d5229c7a3df",
+        "kind": "extracted",
         "lean_file": "ELU/Probability/ConditionalExpectation.lean",
         "source_sha256": "61099dd6b9d40d3d26bed33ef32b05c101475c458dc959b3720f0dc2fdbb9f45",
         "code_sha256": "329f8dee494c896f8189cd3ac36d1ec96078294321e454d7840b931c449f20ca"
@@ -3143,8 +3136,7 @@
         "ELU.kernelCdfDistance"
       ],
       "source_provenance": {
-        "kind": "released",
-        "commit": "c2675d6d4eaaf94d0a4d9719342b7fda7ef2ee7b",
+        "kind": "extracted",
         "lean_file": "ELU/Probability/ConditionalLaw.lean",
         "source_sha256": "08b86d7105af0a1b1da7c6f368fd8ba79d1f730b8cb47b23220c5893a8fc48b8",
         "code_sha256": "88e3ab8df616b1c8da1d79f84cece2cdc6ede4ed0b3a8f75b76a9e587479643f"
@@ -3197,8 +3189,7 @@
       ],
       "definitions": [],
       "source_provenance": {
-        "kind": "released",
-        "commit": "5b5ac0c7501ac6ee3420bf29b7908d5229c7a3df",
+        "kind": "extracted",
         "lean_file": "ELU/Probability/ConditionalVariance.lean",
         "source_sha256": "1140aa03eed3fe794f3535f61ae88cbfc1fa02f801d2cef4221612d75d93ab04",
         "code_sha256": "8b519d7fb15e7fb95c2341d03983076a201edfba64aac723d16ce77d5e6836bd"
@@ -3218,8 +3209,7 @@
         "ELU.ArrayTendstoInProbabilityZero"
       ],
       "source_provenance": {
-        "kind": "released",
-        "commit": "c2675d6d4eaaf94d0a4d9719342b7fda7ef2ee7b",
+        "kind": "extracted",
         "lean_file": "ELU/Probability/Convergence.lean",
         "source_sha256": "382100ba8355b965925d952c4e6d9e74ce0db58f920e6df234536b2a80654ac3",
         "code_sha256": "43bb5257257005f1c1683a3bf32944526c004dcfe668d6ea42343d3e639ab955"
@@ -6548,8 +6538,7 @@
       ],
       "definitions": [],
       "source_provenance": {
-        "kind": "released",
-        "commit": "5b5ac0c7501ac6ee3420bf29b7908d5229c7a3df",
+        "kind": "extracted",
         "lean_file": "ELU/Probability/IndependentVariance.lean",
         "source_sha256": "b37170ec73f1db19c02395dc165657db29b6654e0cbac765ba87db0fea639237",
         "code_sha256": "ace51546ce466aec7da73b939d01d8576ccb6b9e51e62f3fc637fae7b2e90fb3"

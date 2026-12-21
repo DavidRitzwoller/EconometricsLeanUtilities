@@ -4,7 +4,7 @@ No license is granted for this project.
 -/
 module
 
--- Algebra (released paths)
+-- Algebra
 public import ELU.Algebra.Centering
 public import ELU.Algebra.FWL
 public import ELU.Algebra.FiniteSums
@@ -93,7 +93,7 @@ public import ELU.Algebra.TensorProducts.WordInteraction
 public import ELU.Algebra.TensorProducts.WordOperator
 public import ELU.Algebra.TensorProducts.WordPrepend
 
--- Analysis (released paths)
+-- Analysis
 public import ELU.Analysis.TaylorCubic
 
 -- Analysis / Differentiation
@@ -256,7 +256,7 @@ public import ELU.Literature.TwoPriors.Theorem
 public import ELU.Literature.Veraar.Statement
 public import ELU.Literature.Veraar.Theorem
 
--- Probability (released paths)
+-- Probability
 public import ELU.Probability.ArrayFilter
 public import ELU.Probability.BoundedCompletion
 public import ELU.Probability.ConditionalApproximation

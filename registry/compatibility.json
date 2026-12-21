@@ -1,6 +1,4 @@
 {
-  "version": "0.2.1",
-  "commit": "1c651490e73a8eb28e69778e9ff9f364395c9946",
   "result_ids": [
     "L1",
     "P1",
@@ -1004,23 +1002,23 @@
       "definitions": []
     }
   },
-  "reserved": {
-    "P85": "docs/results/P85-sparse-triple.md",
-    "P97": "docs/results/P97-cross-interaction.md",
-    "P104": "docs/results/P104-matching-laplace.md",
-    "P114": "docs/results/P114-matching-minimax.md",
-    "P116": "docs/results/P116-matching-convergence.md",
-    "P125": "docs/results/P125-penalty-gap.md",
-    "P143": "docs/results/P143-gram-selection-bound.md",
-    "P147": "docs/results/P147-gram-pair-taylor.md",
-    "P149": "docs/results/P149-shared-cosine.md",
-    "P150": "docs/results/P150-shared-gram-transfer.md",
-    "P155": "docs/results/P155-single-rectangle.md",
-    "P156": "docs/results/P156-pair-rectangle.md",
-    "P157": "docs/results/P157-pair-rectangle-rate.md",
-    "P158": "docs/results/P158-gram-pair-rectangle.md",
-    "P159": "docs/results/P159-quad-rate.md",
-    "P160": "docs/results/P160-positional-rate.md",
-    "P161": "docs/results/P161-gram-four-rate.md"
-  }
+  "reserved": [
+    "P85",
+    "P97",
+    "P104",
+    "P114",
+    "P116",
+    "P125",
+    "P143",
+    "P147",
+    "P149",
+    "P150",
+    "P155",
+    "P156",
+    "P157",
+    "P158",
+    "P159",
+    "P160",
+    "P161"
+  ]
 }
