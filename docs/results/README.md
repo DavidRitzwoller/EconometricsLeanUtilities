@@ -104,6 +104,9 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Centered sums over sparse triples](P88-triple-cancellation.md) | [Removing the diagonals of a centered sum](../../examples/TripleCancellation.lean) |
 | [Changes and interactions of Gaussian tensor transfers](P89-tensor-difference.md) | [Differences on degrees two and above](../../examples/TensorDifference.lean) |
 | [Cross changes in paired Gaussian arrays](P90-cross-estimates.md) | [A single correlation with a probability envelope](../../examples/CrossEstimates.lean) |
+| [Endpoint bounds for Gaussian event probabilities](P91-array-endpoints.md) | [Fixed variances](../../examples/ArrayEndpoints.lean) |
+| [Second moment bounds for Gaussian smoothing](P92-gaussian-smoothing.md) | [Conditional threshold](../../examples/NoiseVariation.lean) |
+| [Changing both margins of paired Gaussian arrays](P93-marginal-variation.md) | [One cross correlation](../../examples/MarginalVariation.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

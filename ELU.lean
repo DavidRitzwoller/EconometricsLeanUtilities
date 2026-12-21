@@ -582,6 +582,42 @@ public import ELU.Probability.CrossEstimates
 
 public import ELU.Algebra.PairedLower
 
+public import ELU.Analysis.EndpointTaylor
+
+public import ELU.Probability.DiagonalEndpoints
+
+public import ELU.Probability.ArrayEndpoints
+
+public import ELU.Probability.ScoreLinear
+
+public import ELU.Probability.CanonicalArray
+
+public import ELU.Probability.ArrayNoise
+
+public import ELU.Probability.SecondBound
+
+public import ELU.Probability.NoiseEvent
+
+public import ELU.Probability.NoiseMoments
+
+public import ELU.Probability.NoiseVariation
+
+public import ELU.Probability.GaussianFunctional
+
+public import ELU.Probability.PairedFunctional
+
+public import ELU.Probability.PairedNoise
+
+public import ELU.Probability.PairedConvolution
+
+public import ELU.Probability.FunctionalDifference
+
+public import ELU.Probability.FunctionalVariation
+
+public import ELU.Probability.MarginalVariation
+
+public import ELU.Probability.MarginalScore
+
 /-!
 # Econometrics Lean Utilities
 

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1246,
-  "definition_count": 243,
+  "authored_theorem_count": 1319,
+  "definition_count": 257,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -4986,6 +4986,280 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Analysis/EndpointTaylor.lean",
+      "source_sha256": "728855ae43c32b9b134c2f03aa39d11ada5f84e0b08b0655d787d480f178e217",
+      "declarations": [
+        "ELU.endpoint_taylor"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/DiagonalEndpoints.lean",
+      "source_sha256": "cf04665d43e7ef4595f8137bb2d2aed76b435b37be26afa08dd52658041ef7b5",
+      "declarations": [
+        "ELU.diagonalProb_endpoints"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ArrayEndpoints.lean",
+      "source_sha256": "8dba044cdf70146a800e63bfd8fca201a22ffe72ea6e999b110c2e9df79bd66e",
+      "declarations": [
+        "ELU.arrayScoreMean_bound",
+        "ELU.arrayProb_endpoints",
+        "ELU.eigenvalue_abs_of_entry",
+        "ELU.spectralLower_identity_add"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ScoreLinear.lean",
+      "source_sha256": "002d9adb7712079e81298a8ad77b77b6bd70ee59849eb7f2914f9a376c056716",
+      "declarations": [
+        "ELU.arrayScore_integrable",
+        "ELU.arrayScore_neg",
+        "ELU.arrayScoreMean_zero",
+        "ELU.arrayScoreMean_add",
+        "ELU.arrayScoreMean_smul",
+        "ELU.arrayScoreMean_sub"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CanonicalArray.lean",
+      "source_sha256": "33dd8321d4c7712faf491757c17f2a91f773294c8552bc0fc54e595099a3a16d",
+      "declarations": [
+        "ELU.centeredArrayLaw_gaussian",
+        "ELU.gaussianArray_id",
+        "ELU.gaussianArray_of_preserving",
+        "ELU.centeredArrayLaw_neg"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ArrayNoise.lean",
+      "source_sha256": "4f3ea42d1dd1f58903355e8ff84ebd9c95abdb2a067e16751f94c9df911c29bc",
+      "declarations": [
+        "ELU.gaussianArray_add_noise"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SecondBound.lean",
+      "source_sha256": "5057d8b07990fc819ed4f2767634447c6bd06925d0a4a7f2989bd1fb691b1ab0",
+      "declarations": [
+        "ELU.SecondBound.nonneg",
+        "ELU.SecondBound.mono",
+        "ELU.SecondBound.pullback",
+        "ELU.SecondBound.of_le",
+        "ELU.SecondBound.add",
+        "ELU.SecondBound.scale",
+        "ELU.secondBound_const",
+        "ELU.secondBound_probability"
+      ],
+      "definitions": [
+        "ELU.SecondBound"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/NoiseEvent.lean",
+      "source_sha256": "c96f262135c5187ff86492acb0ebce8d19fdc0ac97f8928ef6376893eaf16021",
+      "declarations": [
+        "ELU.measurableSet_noiseEvent",
+        "ELU.smoothedEvent_zero",
+        "ELU.smoothedEvent_mem",
+        "ELU.measurable_smoothedEvent",
+        "ELU.measurable_smoothScore",
+        "ELU.smoothedEvent_even"
+      ],
+      "definitions": [
+        "ELU.noiseEvent",
+        "ELU.smoothedEvent",
+        "ELU.smoothScore"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/NoiseMoments.lean",
+      "source_sha256": "62182c69f9249f33c5b6ab0e88d9b5f7826ff5e766c5eb390794883a88d58691",
+      "declarations": [
+        "ELU.product_event_integral",
+        "ELU.mean_smoothedEvent",
+        "ELU.secondBound_smoothedEvent"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/NoiseVariation.lean",
+      "source_sha256": "e12719a8b62a5e74a9b7bda6a0b165b8502883a83503ba57951d700007480565",
+      "declarations": [
+        "ELU.noiseSize_nonneg",
+        "ELU.secondBound_floor",
+        "ELU.secondBound_smoothScore",
+        "ELU.noiseVariation_of_endpoints",
+        "ELU.noiseVariation"
+      ],
+      "definitions": [
+        "ELU.noiseSize",
+        "ELU.NoiseVariation"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianFunctional.lean",
+      "source_sha256": "572dd91753dcc226d6ef4df027864e14a6b84fe1c8712a9eef2ef2fe9cf55caa",
+      "declarations": [
+        "ELU.SecondBound.centered_ae",
+        "ELU.SecondBound.centered_mean",
+        "ELU.SecondBound.centered_even",
+        "ELU.SecondBound.centered_norm",
+        "ELU.SecondBound.centered_pullback",
+        "ELU.StandardCoupling.functional_bound"
+      ],
+      "definitions": [
+        "ELU.SecondBound.centered"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PairedFunctional.lean",
+      "source_sha256": "c40d6f62cc5fe5e5ed82dcf079b296624010d0f7acebe2cfa50aff451e750027",
+      "declarations": [
+        "ELU.measurable_leftArray",
+        "ELU.measurable_rightArray",
+        "ELU.leftArray_law",
+        "ELU.rightArray_law",
+        "ELU.SpectralLower.functional_bound"
+      ],
+      "definitions": [
+        "ELU.leftArray",
+        "ELU.rightArray",
+        "ELU.pairedFunctional"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PairedNoise.lean",
+      "source_sha256": "8066ba0583a21459ca1611f2ce3fc9b611b0d4f25bc3912ce7941884feb6d31b",
+      "declarations": [
+        "ELU.paired_zero_posSemidef",
+        "ELU.pairedCov_add_noise",
+        "ELU.paired_zero_independent",
+        "ELU.paired_zero_probability",
+        "ELU.gaussianArray_paired_noise"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PairedConvolution.lean",
+      "source_sha256": "53ca6bd8ad7a75d21213a61785c36956387f6977ff9dd6e8b21f0289d861ca9f",
+      "declarations": [
+        "ELU.eventCov_sections",
+        "ELU.pairedEventCov_smoothed"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FunctionalDifference.lean",
+      "source_sha256": "78c0e2e60c2ab38b6f466890a513c9961208a096b12bb243f8c3b8f86abecc08",
+      "declarations": [
+        "ELU.pairedFunctional_sub_left",
+        "ELU.pairedFunctional_sub_right",
+        "ELU.pairedFunctional_difference",
+        "ELU.pairedFunctional_remainder"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FunctionalVariation.lean",
+      "source_sha256": "d415e1cbeded9f1d4fa9d2ec8622bfcc353e1ef9d8bb2f851611063153c73287",
+      "declarations": [
+        "ELU.marginalChangeConstant_nonneg",
+        "ELU.marginalRemainderConstant_nonneg",
+        "ELU.SpectralLower.functional_variation"
+      ],
+      "definitions": [
+        "ELU.marginalChangeConstant",
+        "ELU.marginalRemainderConstant"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MarginalVariation.lean",
+      "source_sha256": "36f55d0b0ed42478b60bb0941f4e6f6857c1f142d425ddfd932fc13e7be89e48",
+      "declarations": [
+        "ELU.SpectralLower.marginal_variation"
+      ],
+      "definitions": [
+        "ELU.leftMarginalScore",
+        "ELU.rightMarginalScore"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MarginalScore.lean",
+      "source_sha256": "3483e7af476ad41273f59ad758939ea0df51048cbb35acc44c8089923e05d4e5",
+      "declarations": [
+        "ELU.smoothedEvent_unit",
+        "ELU.smoothScore_unit",
+        "ELU.leftMarginalScore_sub",
+        "ELU.rightMarginalScore_sub",
+        "ELU.leftMarginalScore_smul",
+        "ELU.rightMarginalScore_smul",
+        "ELU.SpectralLower.leftMarginalScore_bound",
+        "ELU.SpectralLower.rightMarginalScore_bound"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -6246,6 +6520,48 @@
         "ELU/Algebra/PairedLower.lean"
       ],
       "result_card": "docs/results/P90-cross-estimates.md"
+    },
+    {
+      "id": "P91",
+      "title": "Endpoint bounds for Gaussian event probabilities",
+      "scope": "Relative score and second order estimates with an exponential floor for measurable events on finite arrays.",
+      "lean_files": [
+        "ELU/Analysis/EndpointTaylor.lean",
+        "ELU/Probability/DiagonalEndpoints.lean",
+        "ELU/Probability/ArrayEndpoints.lean",
+        "ELU/Probability/ScoreLinear.lean"
+      ],
+      "result_card": "docs/results/P91-array-endpoints.md"
+    },
+    {
+      "id": "P92",
+      "title": "Second moment bounds for Gaussian smoothing",
+      "scope": "Conditional event probabilities and their scores under independent Gaussian noise with perturbed covariance.",
+      "lean_files": [
+        "ELU/Probability/CanonicalArray.lean",
+        "ELU/Probability/ArrayNoise.lean",
+        "ELU/Probability/SecondBound.lean",
+        "ELU/Probability/NoiseEvent.lean",
+        "ELU/Probability/NoiseMoments.lean",
+        "ELU/Probability/NoiseVariation.lean"
+      ],
+      "result_card": "docs/results/P92-gaussian-smoothing.md"
+    },
+    {
+      "id": "P93",
+      "title": "Changing both margins of paired Gaussian arrays",
+      "scope": "Common probability and squared cross norm in first and second order bounds for two even events.",
+      "lean_files": [
+        "ELU/Probability/GaussianFunctional.lean",
+        "ELU/Probability/PairedFunctional.lean",
+        "ELU/Probability/PairedNoise.lean",
+        "ELU/Probability/PairedConvolution.lean",
+        "ELU/Probability/FunctionalDifference.lean",
+        "ELU/Probability/FunctionalVariation.lean",
+        "ELU/Probability/MarginalVariation.lean",
+        "ELU/Probability/MarginalScore.lean"
+      ],
+      "result_card": "docs/results/P93-marginal-variation.md"
     }
   ]
 }
