@@ -146,6 +146,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Dispersion of correlated Gaussian quadratic forms](P129-quadratic-block.md) | [Independent columns](../../examples/QuadraticBlock.lean) |
 | [Averaging mean and variance errors over cyclic blocks](P130-cyclic-blocks.md) | [Blocks of three out of seven](../../examples/CyclicBlocks.lean) |
 | [Independent finite selection of quadratic forms](P131-matrix-choice.md) | [A random diagonal mask](../../examples/MatrixChoice.lean) |
+| [Population regression on nested blocks](P132-block-regression.md) | [Adding a regressor](../../examples/BlockRegression.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

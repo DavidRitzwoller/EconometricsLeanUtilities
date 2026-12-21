@@ -840,6 +840,14 @@ public import ELU.Probability.IndicatorMatrix
 
 public import ELU.Probability.BlockReplacement
 
+public import ELU.Algebra.BlockRegression
+
+public import ELU.Probability.IndependentColumnMaps
+
+public import ELU.Probability.BlockResidual
+
+public import ELU.Probability.GaussianBlockRegression
+
 /-!
 # Econometrics Lean Utilities
 

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1763,
-  "definition_count": 350,
+  "authored_theorem_count": 1777,
+  "definition_count": 354,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -6966,6 +6966,66 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/BlockRegression.lean",
+      "source_sha256": "1d94feed3cb103dd2de39315ad0558acb8ef2cb524246a168e3a8e8699f5fc7b",
+      "declarations": [
+        "ELU.blockPredictor_selected",
+        "ELU.residualMap_selected",
+        "ELU.residualMap_cross",
+        "ELU.residualMap_cov",
+        "ELU.mul_rowSelection_transpose",
+        "ELU.residualMap_nested"
+      ],
+      "definitions": [
+        "ELU.blockPredictor",
+        "ELU.residualMap"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/IndependentColumnMaps.lean",
+      "source_sha256": "a7d211783d4b0c168a519cc8cfbaeac851f18df2a1aa66011aa8b3c54b798009",
+      "declarations": [
+        "ELU.GaussianArray.indep_col_maps"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/BlockResidual.lean",
+      "source_sha256": "6b8611783a258677cc0368cb8a3e6d3a6a382780d98eb2931523cfc3e8b5e020",
+      "declarations": [
+        "ELU.measurable_blockResidual",
+        "ELU.blockResidual_apply",
+        "ELU.blockResidual_selected",
+        "ELU.blockResidual_nested",
+        "ELU.blockResidual_singleton"
+      ],
+      "definitions": [
+        "ELU.blockResidual",
+        "ELU.singletonBlock"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianBlockRegression.lean",
+      "source_sha256": "d37ea47c631fb1e5c61da4dc9f2d6bbe1043a41f7265acbce950aab156e16c65",
+      "declarations": [
+        "ELU.GaussianArray.block_regression",
+        "ELU.GaussianArray.indep_nested_regressions"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -8702,6 +8762,18 @@
         "ELU/Probability/BlockReplacement.lean"
       ],
       "result_card": "docs/results/P131-matrix-choice.md"
+    },
+    {
+      "id": "P132",
+      "title": "Population regression on nested blocks",
+      "scope": "For centered Gaussian arrays with a positive definite column factor, the population residuals for nested blocks are jointly independent of the smaller regressor block.",
+      "lean_files": [
+        "ELU/Algebra/BlockRegression.lean",
+        "ELU/Probability/IndependentColumnMaps.lean",
+        "ELU/Probability/BlockResidual.lean",
+        "ELU/Probability/GaussianBlockRegression.lean"
+      ],
+      "result_card": "docs/results/P132-block-regression.md"
     }
   ]
 }
