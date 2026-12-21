@@ -27,4 +27,4 @@ import ELU.Algebra.FWL
 #check ELU.fwl_minimizes
 ```
 
-[Worked example](examples/FWL.lean) · [Rights and attribution](RIGHTS.md)
+[Worked example](examples/FWL.lean) · [Citation](CITATION.cff) · [Apache 2.0 license](LICENSE)

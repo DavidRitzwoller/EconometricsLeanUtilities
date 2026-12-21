@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use ELU, please cite the version you used."
+title: "Econometrics Lean Utilities (ELU)"
+type: software
+authors:
+  - family-names: Ritzwoller
+    given-names: David M.
+version: "0.2.3"
+license: Apache-2.0
+repository-code: "https://github.com/DavidRitzwoller/EconometricsLeanUtilities"
