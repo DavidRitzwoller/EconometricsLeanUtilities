@@ -66,6 +66,9 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Conditioning weighted selection](P54-weighted-selection.md) | [Threshold depending on two arguments](../../examples/WeightedSelection.lean) |
 | [Geometric mean expansion and weighted errors](P55-geometric-mean-expansion.md) | [Opposite changes](../../examples/GeometricMeanExpansion.lean) |
 | [Cancellation over sparse complements](P56-complement-cancellation.md) | [Quadratic coordinate effects](../../examples/ComplementCancellation.lean) |
+| [Likelihoods for Gaussian variance changes](P57-gaussian-variance-sample.md) | [Reciprocal changes](../../examples/GaussianVarianceSample.lean) |
+| [Event moments from a local quadratic MGF](P58-quadratic-event-moment.md) | [Energy on a rare event](../../examples/QuadraticEventMoment.lean) |
+| [Likelihood differentiation of a Gaussian event](P59-variance-event.md) | [Transferring variance between two samples](../../examples/VarianceEvent.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

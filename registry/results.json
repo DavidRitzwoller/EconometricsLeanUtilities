@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 754,
-  "definition_count": 142,
+  "authored_theorem_count": 807,
+  "definition_count": 161,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -3078,6 +3078,217 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/ProductDensity.lean",
+      "source_sha256": "770b464abea955a1b2efba749a4f1e2e74769c716a610ded7b85bcf371d60031",
+      "declarations": [
+        "ELU.integrable_of_density",
+        "ELU.pi_product_density"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianVarianceDensity.lean",
+      "source_sha256": "cf404afe7a0c3bcf775d83cd4ea0259222118afdb47481b347622cf43dd9cb88",
+      "declarations": [
+        "ELU.varianceLogRatio_self",
+        "ELU.gaussianPDFReal_change_variance",
+        "ELU.zeroNormal_change_variance",
+        "ELU.normalPair_change_variance"
+      ],
+      "definitions": [
+        "ELU.zeroNormal",
+        "ELU.varianceLogRatio",
+        "ELU.normalPair"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianVarianceSample.lean",
+      "source_sha256": "f14792e1771a3476d29be3f7e161010aeec9d03bc9d69be8ffe2c6cc5db35173",
+      "declarations": [
+        "ELU.measurable_leftSquares",
+        "ELU.measurable_rightSquares",
+        "ELU.sum_varianceLogRatio",
+        "ELU.varianceSample_change",
+        "ELU.integral_varianceSample_change"
+      ],
+      "definitions": [
+        "ELU.PairSample",
+        "ELU.varianceSample",
+        "ELU.leftSquares",
+        "ELU.rightSquares"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianVarianceMGF.lean",
+      "source_sha256": "4c46ba0d41a9fc33de129fe5434005c97d8d2b617d6c46d1aa7d227802f98297",
+      "declarations": [
+        "ELU.chiLog_zero",
+        "ELU.chiLog_upper",
+        "ELU.varianceLogRatio_tilt",
+        "ELU.varianceSample_chi_mgf",
+        "ELU.varianceSample_chi_integrable",
+        "ELU.varianceSample_chi_bound"
+      ],
+      "definitions": [
+        "ELU.leftChi",
+        "ELU.rightChi",
+        "ELU.chiLog"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/LocalQuadraticMGF.lean",
+      "source_sha256": "94f4feb4e54c7d6838c4317848a252831421ca8a187f913ecb7d72598c22c2a0",
+      "declarations": [
+        "ELU.LocalQuadraticMGF.allMoments",
+        "ELU.LocalQuadraticMGF.abs_exp",
+        "ELU.LocalQuadraticMGF.envelope"
+      ],
+      "definitions": [
+        "ELU.LocalQuadraticMGF"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianChiControl.lean",
+      "source_sha256": "75b8e2270575e7625f0e3afd2292d017fb28ed7f18dce36ae8bb0022d53c51c7",
+      "declarations": [
+        "ELU.leftChi_control",
+        "ELU.rightChi_control",
+        "ELU.allMoments_leftSquares",
+        "ELU.allMoments_rightSquares"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticEventMoment.lean",
+      "source_sha256": "de718929ad29b7d49af393f4193eb491ba36673cba5130325ef84c39b7f783c9",
+      "declarations": [
+        "ELU.quadraticLevel_pos",
+        "ELU.quadraticLevel_sq",
+        "ELU.quadraticLevel_tilt",
+        "ELU.square_cutoff_exp",
+        "ELU.LocalQuadraticMGF.shifted_exp",
+        "ELU.LocalQuadraticMGF.event_first",
+        "ELU.LocalQuadraticMGF.event_second"
+      ],
+      "definitions": [
+        "ELU.quadraticLevel"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ExponentialTiltDerivative.lean",
+      "source_sha256": "491522c174cfc5e9a7f037260fda6be4746b5696f53ddeb6bed32e91b2f2fd8b",
+      "declarations": [
+        "ELU.exponential_tilt_bound",
+        "ELU.hasDerivAt_tilt_integral"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/VarianceTilt.lean",
+      "source_sha256": "34e90f888c2d70277cf01767420acfbd28bcaa880e17adf60accd626316b4f8d",
+      "declarations": [
+        "ELU.varianceTilt_self",
+        "ELU.varianceLogRatio_eq_tilt",
+        "ELU.hasDerivAt_varianceTilt",
+        "ELU.hasDerivAt_chiLog_zero",
+        "ELU.varianceSample_tilt"
+      ],
+      "definitions": [
+        "ELU.varianceTilt"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/VarianceScore.lean",
+      "source_sha256": "7269291e5372629c452fd640bbda24cc90f422b061344357d913aaef128cab9f",
+      "declarations": [
+        "ELU.varianceScore_allMoments",
+        "ELU.varianceTilt_path",
+        "ELU.hasDerivAt_varianceSample_integral"
+      ],
+      "definitions": [
+        "ELU.varianceScore"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ScoreRule.lean",
+      "source_sha256": "db1977b3d63c01df813dd8a3842f5595fd750a30612f0d6a7b433f16307966c6",
+      "declarations": [
+        "ELU.ScoreRule.add",
+        "ELU.ScoreRule.mul",
+        "ELU.ScoreRule.congr"
+      ],
+      "definitions": [
+        "ELU.ScoreRule"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/VarianceEvent.lean",
+      "source_sha256": "6f6d17759541f4893af3be1945e9a2716a900d8496e4cfae21fd82e781efc9a3",
+      "declarations": [
+        "ELU.varianceSample_scoreRule",
+        "ELU.hasDerivAt_varianceProb",
+        "ELU.scoreRule_component",
+        "ELU.hasDerivAt_scoreMean"
+      ],
+      "definitions": [
+        "ELU.varianceProb",
+        "ELU.scoreMean",
+        "ELU.varianceCurvature",
+        "ELU.scoreSecond"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/VarianceScoreBound.lean",
+      "source_sha256": "c3ac8e210085dbe84749f22329e0e6d3eef1e1a8a63e69e82ef36b8639b16f96",
+      "declarations": [
+        "ELU.varianceScore_abs",
+        "ELU.curvature_component_abs",
+        "ELU.varianceScore_second_abs",
+        "ELU.scoreMean_bound",
+        "ELU.scoreSecond_bound"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -3864,6 +4075,43 @@
         "ELU/Algebra/ComplementCancellation.lean"
       ],
       "result_card": "docs/results/P56-complement-cancellation.md"
+    },
+    {
+      "id": "P57",
+      "title": "Likelihoods for Gaussian variance changes",
+      "scope": "Product densities, centered normal likelihood ratios and the joint transform of two centered sums of squares.",
+      "lean_files": [
+        "ELU/Probability/ProductDensity.lean",
+        "ELU/Probability/GaussianVarianceDensity.lean",
+        "ELU/Probability/GaussianVarianceSample.lean",
+        "ELU/Probability/GaussianVarianceMGF.lean"
+      ],
+      "result_card": "docs/results/P57-gaussian-variance-sample.md"
+    },
+    {
+      "id": "P58",
+      "title": "Event moments from a local quadratic MGF",
+      "scope": "Local exponential integrability and bounds for truncated moments with a freely chosen logarithmic level.",
+      "lean_files": [
+        "ELU/Probability/LocalQuadraticMGF.lean",
+        "ELU/Probability/GaussianChiControl.lean",
+        "ELU/Probability/QuadraticEventMoment.lean"
+      ],
+      "result_card": "docs/results/P58-quadratic-event-moment.md"
+    },
+    {
+      "id": "P59",
+      "title": "Likelihood differentiation of a Gaussian event",
+      "scope": "First and second directional derivatives with bounds depending on the event mass and relative variance changes.",
+      "lean_files": [
+        "ELU/Probability/ExponentialTiltDerivative.lean",
+        "ELU/Probability/VarianceTilt.lean",
+        "ELU/Probability/VarianceScore.lean",
+        "ELU/Probability/ScoreRule.lean",
+        "ELU/Probability/VarianceEvent.lean",
+        "ELU/Probability/VarianceScoreBound.lean"
+      ],
+      "result_card": "docs/results/P59-variance-event.md"
     }
   ]
 }

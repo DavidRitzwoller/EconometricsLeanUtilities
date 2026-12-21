@@ -330,6 +330,32 @@ public import ELU.Probability.WeightedRemainder
 
 public import ELU.Algebra.ComplementCancellation
 
+public import ELU.Probability.ProductDensity
+
+public import ELU.Probability.GaussianVarianceDensity
+
+public import ELU.Probability.GaussianVarianceSample
+
+public import ELU.Probability.GaussianVarianceMGF
+
+public import ELU.Probability.LocalQuadraticMGF
+
+public import ELU.Probability.GaussianChiControl
+
+public import ELU.Probability.QuadraticEventMoment
+
+public import ELU.Probability.ExponentialTiltDerivative
+
+public import ELU.Probability.VarianceTilt
+
+public import ELU.Probability.VarianceScore
+
+public import ELU.Probability.ScoreRule
+
+public import ELU.Probability.VarianceEvent
+
+public import ELU.Probability.VarianceScoreBound
+
 /-!
 # Econometrics Lean Utilities
 
