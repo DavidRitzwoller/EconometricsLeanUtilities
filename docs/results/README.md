@@ -102,6 +102,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Gaussian event derivatives in diagonal coordinates](P86-diagonal-covariance.md) | [Thresholds with one shared coordinate](../../examples/DiagonalCovariance.lean) |
 | [Taylor expansion of Gaussian Gram covariances](P87-gram-covariance-taylor.md) | [Correlation changes on overlapping pairs](../../examples/GramCovarianceTaylor.lean) |
 | [Centered sums over sparse triples](P88-triple-cancellation.md) | [Removing the diagonals of a centered sum](../../examples/TripleCancellation.lean) |
+| [Changes and interactions of Gaussian tensor transfers](P89-tensor-difference.md) | [Differences on degrees two and above](../../examples/TensorDifference.lean) |
+| [Cross changes in paired Gaussian arrays](P90-cross-estimates.md) | [A single correlation with a probability envelope](../../examples/CrossEstimates.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

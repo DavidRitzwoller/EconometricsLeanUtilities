@@ -554,6 +554,34 @@ public import ELU.Probability.GramCovarianceTaylor
 
 public import ELU.Algebra.TripleCancellation
 
+public import ELU.Analysis.MatrixBoundSum
+
+public import ELU.Analysis.WordPrepend
+
+public import ELU.Analysis.WordDifference
+
+public import ELU.Analysis.WordInteraction
+
+public import ELU.Analysis.TensorDifference
+
+public import ELU.Probability.GaussianEventTransfer
+
+public import ELU.Algebra.PairedCovariance
+
+public import ELU.Algebra.SpectralLower
+
+public import ELU.Algebra.CrossEntries
+
+public import ELU.Probability.PairedStandardization
+
+public import ELU.Probability.PairedEvents
+
+public import ELU.Probability.CrossChange
+
+public import ELU.Probability.CrossEstimates
+
+public import ELU.Algebra.PairedLower
+
 /-!
 # Econometrics Lean Utilities
 
