@@ -884,6 +884,12 @@ public import ELU.Probability.SelectionVariance
 
 public import ELU.Probability.SelectionCost
 
+public import ELU.Probability.QuadraticMixture
+
+public import ELU.Probability.ContrastLoss
+
+public import ELU.Probability.GridMoment
+
 /-!
 # Econometrics Lean Utilities
 

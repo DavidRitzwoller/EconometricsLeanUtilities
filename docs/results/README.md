@@ -151,6 +151,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Gram changes after block regression](P134-residual-gram-tail.md) | [Two removed coordinates](../../examples/ResidualGramTail.lean) |
 | [Crossings under two block regressions](P135-threshold-crossing.md) | [Rounding and rare exceedances](../../examples/ThresholdCrossing.lean) |
 | [Cost of a change of selection matrix](P136-selection-cost.md) | [Changing a sparse graph](../../examples/SelectionCost.lean) |
+| [Quadratic mixtures and weighted contrasts](P137-random-contrasts.md) | [A random subset of fixed size](../../examples/QuadraticMixture.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

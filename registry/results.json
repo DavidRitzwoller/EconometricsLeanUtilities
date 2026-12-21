@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1821,
-  "definition_count": 358,
+  "authored_theorem_count": 1828,
+  "definition_count": 359,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -7257,6 +7257,45 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticMixture.lean",
+      "source_sha256": "2c30663dd3f116a01d64b068aade83ca4f19c45d3925d5c6dad2c3edff846ab7",
+      "declarations": [
+        "ELU.MatrixChoice.variance_decomposition",
+        "ELU.square_about_target"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ContrastLoss.lean",
+      "source_sha256": "a0b959641c680e3bc9b8035879aa1dbfc1d7823f59461eb8aa63a0860b0c2d26",
+      "declarations": [
+        "ELU.contrastLoss_nonneg",
+        "ELU.contrastLoss_bound",
+        "ELU.expected_contrastLoss"
+      ],
+      "definitions": [
+        "ELU.contrastLoss"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GridMoment.lean",
+      "source_sha256": "2e0d9311beeb7839d2ad94f79c457ff7dca634b2d6bcebdfef2207408e0614fd",
+      "declarations": [
+        "ELU.grid_moment_bound",
+        "ELU.grid_square_bound"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -9055,6 +9094,17 @@
         "ELU/Probability/SelectionCost.lean"
       ],
       "result_card": "docs/results/P136-selection-cost.md"
+    },
+    {
+      "id": "P137",
+      "title": "Quadratic mixtures and weighted contrasts",
+      "scope": "Exact variance decomposition, a weighted contrast loss and simultaneous moment bounds for finite grids of random variables.",
+      "lean_files": [
+        "ELU/Probability/QuadraticMixture.lean",
+        "ELU/Probability/ContrastLoss.lean",
+        "ELU/Probability/GridMoment.lean"
+      ],
+      "result_card": "docs/results/P137-random-contrasts.md"
     }
   ]
 }
