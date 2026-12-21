@@ -59,6 +59,9 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Directions in a subspace](P48-projection-direction.md) | [Exchange by reflection](../../examples/ProjectionDirection.lean) |
 | [Derivatives of quadratics and moments](P49-power-moment-derivative.md) | [Fourth moment and squared length](../../examples/PowerMomentDerivative.lean) |
 | [Muirhead direction moments](L6-muirhead-direction.md) | [Fourth moment on a sphere](../../examples/MuirheadDirection.lean) |
+| [Normalized Gaussian linear forms](P50-normalized-gaussian.md) | [Two coordinates](../../examples/NormalizedGaussian.lean) |
+| [Products and real moment norms](P51-moment-norm.md) | [A shared factor](../../examples/MomentNorm.lean) |
+| [Residual covariance moments](P52-residual-moment.md) | [Five Gaussian coordinates](../../examples/ResidualMoment.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

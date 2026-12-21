@@ -294,6 +294,28 @@ public import ELU.Literature.MuirheadDirection.Recursion
 
 public import ELU.Literature.MuirheadDirection.Theorem
 
+public import ELU.Algebra.ProjectedSquareRoot
+
+public import ELU.Probability.DirectionMomentBound
+
+public import ELU.Probability.NormalizedGaussian
+
+public import ELU.Probability.MomentNorm
+
+public import ELU.Probability.ThreeProductBound
+
+public import ELU.Probability.GaussianProductNorm
+
+public import ELU.Probability.DirectionNorm
+
+public import ELU.Probability.ResidualDirection
+
+public import ELU.Probability.CenteringSupport
+
+public import ELU.Probability.ResidualMoment
+
+public import ELU.Probability.MaximumMoment
+
 /-!
 # Econometrics Lean Utilities
 

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 705,
-  "definition_count": 139,
+  "authored_theorem_count": 732,
+  "definition_count": 140,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -2843,6 +2843,145 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/ProjectedSquareRoot.lean",
+      "source_sha256": "e774f13278e391c147f1c26a21d457de0dfbfd7b09fe6016d5b22d16eb418a5b",
+      "declarations": [
+        "ELU.symmetric_mulVec_sq",
+        "ELU.exists_projected_sqrt"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/DirectionMomentBound.lean",
+      "source_sha256": "2605ed63ef18a179de1b1111d3d57c42cd373c4f330a82fadf43a51bd2599668",
+      "declarations": [
+        "ELU.GaussianVector.direction_moment_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/NormalizedGaussian.lean",
+      "source_sha256": "47f0c50d6a430bc2e4858c8d5a33ee09549fbdaf9049c7e846f608cea0cfa07c",
+      "declarations": [
+        "ELU.unitDirection_linear_sq",
+        "ELU.GaussianVector.normalized_linear_moment"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MomentNorm.lean",
+      "source_sha256": "641343557ef572d9d0200c95b7b7bfa5d878094ffcbb361f38749a2dc0e97c82",
+      "declarations": [
+        "ELU.AllMoments.abs",
+        "ELU.AllMoments.of_abs_le",
+        "ELU.lpNorm_nat_pow",
+        "ELU.lpNorm_even_pow",
+        "ELU.lpNorm_even_le",
+        "ELU.lpNorm_mul_double",
+        "ELU.weighted_power_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ThreeProductBound.lean",
+      "source_sha256": "f5761ade05c764b924664b86f45e2f393869e947cc583e8d876ee0c725095668",
+      "declarations": [
+        "ELU.AllMoments.lpNorm_abs_mul",
+        "ELU.three_product_bound"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianProductNorm.lean",
+      "source_sha256": "59f7dc7a86ffa453830b10ed949deb415d14deb99b4fbf218ed347bf229ea47c",
+      "declarations": [
+        "ELU.GaussianVector.product_norm"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/DirectionNorm.lean",
+      "source_sha256": "f6f773a42f4415bacb9517c2961023b5c3e540451bf683c300c17e7bc65a1b91",
+      "declarations": [
+        "ELU.allMoments_unitDirection",
+        "ELU.GaussianVector.direction_norm_le",
+        "ELU.GaussianVector.direction_coord_norm"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ResidualDirection.lean",
+      "source_sha256": "0cfbd2529479d9d165375d00973d70fedd1f6e5add681508a1ab1456ee6dac68",
+      "declarations": [
+        "ELU.unitDirection_products",
+        "ELU.residual_congruence_unit_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CenteringSupport.lean",
+      "source_sha256": "ef810380aa987aa7318591f53fa4c53054a84c9c548a589aa7cab88946a70c96",
+      "declarations": [
+        "ELU.centering_trace_of_pos",
+        "ELU.centered_mul_centering",
+        "ELU.centered_quadratic_lower"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ResidualMoment.lean",
+      "source_sha256": "7ed8520a85ec87b1b9601e0cd8b43bfa8a327e02ae2615952a87c4d192c9f875",
+      "declarations": [
+        "ELU.measurable_residualChange",
+        "ELU.GaussianVector.residual_moment"
+      ],
+      "definitions": [
+        "ELU.residualChange"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MaximumMoment.lean",
+      "source_sha256": "efceb83a9fe4b29e9eef2f86b929da1287f4890d7acd91899878af0bd43e8e63",
+      "declarations": [
+        "ELU.AllMoments.max",
+        "ELU.lpNorm_max_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -3555,6 +3694,41 @@
         "proof_endpoint": "ELU.muirhead_direction_moments",
         "review": "pending"
       }
+    },
+    {
+      "id": "P50",
+      "title": "Even moments of normalized Gaussian linear forms",
+      "scope": "Upper bound using the trace of a supporting projector and a quadratic lower bound on its range.",
+      "lean_files": [
+        "ELU/Algebra/ProjectedSquareRoot.lean",
+        "ELU/Probability/DirectionMomentBound.lean",
+        "ELU/Probability/NormalizedGaussian.lean"
+      ],
+      "result_card": "docs/results/P50-normalized-gaussian.md"
+    },
+    {
+      "id": "P51",
+      "title": "Products, powers and real moment norms",
+      "scope": "Hölder and Minkowski estimates, a weighted absolute moment inequality and a bound for Gaussian products.",
+      "lean_files": [
+        "ELU/Probability/MomentNorm.lean",
+        "ELU/Probability/ThreeProductBound.lean",
+        "ELU/Probability/GaussianProductNorm.lean",
+        "ELU/Probability/MaximumMoment.lean"
+      ],
+      "result_card": "docs/results/P51-moment-norm.md"
+    },
+    {
+      "id": "P52",
+      "title": "Moments of residual covariance changes",
+      "scope": "Uniform entrywise bounds for congruence by the projection that removes the mean and a Gaussian regressor.",
+      "lean_files": [
+        "ELU/Probability/DirectionNorm.lean",
+        "ELU/Probability/ResidualDirection.lean",
+        "ELU/Probability/CenteringSupport.lean",
+        "ELU/Probability/ResidualMoment.lean"
+      ],
+      "result_card": "docs/results/P52-residual-moment.md"
     }
   ]
 }
