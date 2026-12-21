@@ -133,6 +133,9 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Convergence of the matching experiment comparison](P116-matching-convergence.md) | [Even and odd ambient sizes](../../examples/MatchingConvergence.lean) |
 | [Gaussian false negatives and logarithmic thresholds](P117-gaussian-miss.md) | [Unit and unknown signals](../../examples/GaussianMiss.lean) |
 | [Logarithms of inverse scales](P118-log-inverse-comparison.md) | [Reciprocal dimension](../../examples/LogInverseComparison.lean) |
+| [Greatest finite optimizers](P119-finite-optimizer.md) | [Tied scores and random objectives](../../examples/FiniteOptimizer.lean) |
+| [Monotone scores and signed tails](P120-signed-tails.md) | [Three levels with signed weights](../../examples/SignedTails.lean) |
+| [Two-sided Gaussian power with increasing variance](P121-gaussian-power.md) | [Power compared with the null](../../examples/GaussianPower.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

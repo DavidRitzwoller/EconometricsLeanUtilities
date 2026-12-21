@@ -770,6 +770,14 @@ public import ELU.Probability.GaussianMiss
 
 public import ELU.Analysis.LogInverseComparison
 
+public import ELU.Algebra.FiniteOptimizer
+
+public import ELU.Probability.MeasurableOptimizer
+
+public import ELU.Algebra.SignedTails
+
+public import ELU.Probability.GaussianPower
+
 /-!
 # Econometrics Lean Utilities
 

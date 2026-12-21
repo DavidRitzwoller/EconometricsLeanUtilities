@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1626,
-  "definition_count": 332,
+  "authored_theorem_count": 1643,
+  "definition_count": 336,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -6447,6 +6447,69 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/FiniteOptimizer.lean",
+      "source_sha256": "da80a60703e8352bb7ee98c0817488de36004163f40a92210fa92011b9cd8177",
+      "declarations": [
+        "ELU.maximizers_nonempty",
+        "ELU.le_lastMax_value",
+        "ELU.le_lastMax_of_ge",
+        "ELU.lastMax_eq_iff",
+        "ELU.lastMin_value_le",
+        "ELU.lastMin_eq_iff"
+      ],
+      "definitions": [
+        "ELU.maximizers",
+        "ELU.lastMax",
+        "ELU.lastMin"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MeasurableOptimizer.lean",
+      "source_sha256": "b1c485eb9386e836b9da764541a646685fa403c0d9cd1cdc8a9476a6c6795cd4",
+      "declarations": [
+        "ELU.measurable_lastMax",
+        "ELU.measurable_lastMin"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/SignedTails.lean",
+      "source_sha256": "32e188af1b2bb9fd056ab453f0fb072d16d147354aabaea19cdcdb18f23a22c8",
+      "declarations": [
+        "ELU.signed_tail_step",
+        "ELU.signed_tail_truncated",
+        "ELU.signed_tail_monotone"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianPower.lean",
+      "source_sha256": "26faed13ed6cb4c8da2b6ebd3f4cc0b7fdae628b7c24deb0f2b7d5be9d42ceff",
+      "declarations": [
+        "ELU.normalPower_deriv",
+        "ELU.normalPower_mono",
+        "ELU.normalPower_anti",
+        "ELU.gaussianReal_power",
+        "ELU.gaussianReal_tail_abs",
+        "ELU.gaussianReal_power_mono"
+      ],
+      "definitions": [
+        "ELU.normalPower"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -8044,6 +8107,34 @@
         "ELU/Analysis/LogInverseComparison.lean"
       ],
       "result_card": "docs/results/P118-log-inverse-comparison.md"
+    },
+    {
+      "id": "P119",
+      "title": "Greatest finite optimizers",
+      "scope": "Largest maximizing or minimizing index, tie characterization and measurable selection.",
+      "lean_files": [
+        "ELU/Algebra/FiniteOptimizer.lean",
+        "ELU/Probability/MeasurableOptimizer.lean"
+      ],
+      "result_card": "docs/results/P119-finite-optimizer.md"
+    },
+    {
+      "id": "P120",
+      "title": "Monotone scores and signed tails",
+      "scope": "Preservation of signed tail bounds under increasing scores by finite summation of successive increments.",
+      "lean_files": [
+        "ELU/Algebra/SignedTails.lean"
+      ],
+      "result_card": "docs/results/P120-signed-tails.md"
+    },
+    {
+      "id": "P121",
+      "title": "Two-sided Gaussian power with increasing variance",
+      "scope": "Monotonicity in absolute signal for variance proportional to one plus the squared signal.",
+      "lean_files": [
+        "ELU/Probability/GaussianPower.lean"
+      ],
+      "result_card": "docs/results/P121-gaussian-power.md"
     }
   ]
 }
