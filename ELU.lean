@@ -814,6 +814,14 @@ public import ELU.Probability.QuadraticSpectrum
 
 public import ELU.Probability.GaussianQuadraticFourth
 
+public import ELU.Probability.ColumnContraction
+
+public import ELU.Probability.QuadraticContraction
+
+public import ELU.Probability.DispersionShortfall
+
+public import ELU.Probability.QuadraticBlock
+
 /-!
 # Econometrics Lean Utilities
 

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1710,
-  "definition_count": 343,
+  "authored_theorem_count": 1725,
+  "definition_count": 346,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -6770,6 +6770,66 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/ColumnContraction.lean",
+      "source_sha256": "f8dabc0d82ad356ec71223c711800a097714e1e4183ba71c0dfca647dde4560f",
+      "declarations": [
+        "ELU.GaussianArray.standard_columns",
+        "ELU.euclideanBound_diagonal_scalar",
+        "ELU.GaussianArray.column_functional"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticContraction.lean",
+      "source_sha256": "ba662abac70ec70717aa3357879d7cc9f1b25ccd296e430b103a7713ad93a705",
+      "declarations": [
+        "ELU.measurable_quadraticDeviation",
+        "ELU.quadraticDeviation_even",
+        "ELU.GaussianVector.deviation_moments",
+        "ELU.quadraticDeviation_secondBound",
+        "ELU.GaussianArray.quadratic_square_covariance"
+      ],
+      "definitions": [
+        "ELU.quadraticDeviation",
+        "ELU.quadraticVariance"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/DispersionShortfall.lean",
+      "source_sha256": "8df64889048256db55f04499807d7d103738fc3afbfebfd1af5343162122fdef",
+      "declarations": [
+        "ELU.sampleSpread_nonneg",
+        "ELU.integral_sampleMean",
+        "ELU.sampleSpread_integrable",
+        "ELU.sampleSpread_shortfall",
+        "ELU.expected_sampleSpread_shortfall"
+      ],
+      "definitions": [
+        "ELU.sampleSpread"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticBlock.lean",
+      "source_sha256": "b3f9a8fa1d19495a069a9c80afcc49ddea81cff14a8e87695555f8ddf85f380e",
+      "declarations": [
+        "ELU.quadraticVariance_nonneg",
+        "ELU.GaussianArray.quadratic_block"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -8469,6 +8529,18 @@
         "ELU/Probability/GaussianQuadraticFourth.lean"
       ],
       "result_card": "docs/results/P128-gaussian-quadratic-fourth.md"
+    },
+    {
+      "id": "P129",
+      "title": "Dispersion of correlated Gaussian quadratic forms",
+      "scope": "Even column contraction with singular row covariance. A block mean square error and expected variance deficit bound with explicit constants.",
+      "lean_files": [
+        "ELU/Probability/ColumnContraction.lean",
+        "ELU/Probability/QuadraticContraction.lean",
+        "ELU/Probability/DispersionShortfall.lean",
+        "ELU/Probability/QuadraticBlock.lean"
+      ],
+      "result_card": "docs/results/P129-quadratic-block.md"
     }
   ]
 }

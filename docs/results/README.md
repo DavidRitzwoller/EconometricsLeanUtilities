@@ -143,6 +143,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Sample correlation and covariance concentration](P126-sample-correlation.md) | [Variance ratio and separation](../../examples/SampleCorrelation.lean) |
 | [Gaussian quadratic forms with independent coefficients](P127-gaussian-quadratic.md) | [Squared norm and independent selection](../../examples/GaussianQuadratic.lean) |
 | [Fourth moment of a Gaussian quadratic form](P128-gaussian-quadratic-fourth.md) | [Difference of correlated squares](../../examples/GaussianQuadraticFourth.lean) |
+| [Dispersion of correlated Gaussian quadratic forms](P129-quadratic-block.md) | [Independent columns](../../examples/QuadraticBlock.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 
