@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1680,
-  "definition_count": 341,
+  "authored_theorem_count": 1691,
+  "definition_count": 343,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -6637,6 +6637,50 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/SampleCorrelation.lean",
+      "source_sha256": "e9fcf3b602721c829c8eff2ed5484a02ea2c75344b48d8d67cb9cd77241753fb",
+      "declarations": [
+        "ELU.sampleCov_comm",
+        "ELU.sampleCov_self",
+        "ELU.one_sub_sampleCorrelation_sq"
+      ],
+      "definitions": [
+        "ELU.sampleCov",
+        "ELU.sampleCorrelation"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianInnerProduct.lean",
+      "source_sha256": "5bcea6f64999e28f5ba64648efdf731d089218f840c0d812ac6054f459bd34d6",
+      "declarations": [
+        "ELU.GaussianVector.product_memLp_two",
+        "ELU.GaussianVector.product_covariance",
+        "ELU.GaussianArray.innerProduct_moments",
+        "ELU.GaussianArray.innerProduct_tail"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SampleCovariance.lean",
+      "source_sha256": "7add7f9e808e187066cda8dfbd487a3392eecf20ddbe7f2c7a95e4641e0b3d01",
+      "declarations": [
+        "ELU.measurable_sampleCov",
+        "ELU.measurable_sampleCorrelation",
+        "ELU.sampleCorrelation_separation",
+        "ELU.GaussianArray.sampleCov_tail"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -8302,6 +8346,17 @@
         "ELU/Analysis/PenaltyCalibration.lean"
       ],
       "result_card": "docs/results/P125-penalty-gap.md"
+    },
+    {
+      "id": "P126",
+      "title": "Sample correlation and covariance concentration",
+      "scope": "Empirical correlations via residual sums, Gaussian column inner product moments and Chebyshev bounds, and separation under fixed perturbations.",
+      "lean_files": [
+        "ELU/Algebra/SampleCorrelation.lean",
+        "ELU/Probability/GaussianInnerProduct.lean",
+        "ELU/Probability/SampleCovariance.lean"
+      ],
+      "result_card": "docs/results/P126-sample-correlation.md"
     }
   ]
 }

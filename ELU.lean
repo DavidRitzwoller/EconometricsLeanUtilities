@@ -794,6 +794,12 @@ public import ELU.Analysis.PenaltyGap
 
 public import ELU.Analysis.PenaltyCalibration
 
+public import ELU.Algebra.SampleCorrelation
+
+public import ELU.Probability.GaussianInnerProduct
+
+public import ELU.Probability.SampleCovariance
+
 /-!
 # Econometrics Lean Utilities
 

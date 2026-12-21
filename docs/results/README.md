@@ -140,6 +140,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Regret bounds from calibrated finite scores](P123-calibrated-choice.md) | [A deterministic penalty](../../examples/CalibratedRegret.lean) |
 | [Weighted root mean squares](P124-weighted-rms.md) | [Simultaneous perturbation](../../examples/WeightedRMS.lean) |
 | [Coercivity of a contrast penalty](P125-penalty-gap.md) | [Spread covering the scale](../../examples/PenaltyGap.lean) |
+| [Sample correlation and covariance concentration](P126-sample-correlation.md) | [Variance ratio and separation](../../examples/SampleCorrelation.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 
