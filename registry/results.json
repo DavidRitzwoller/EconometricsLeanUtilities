@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1666,
-  "definition_count": 339,
+  "authored_theorem_count": 1680,
+  "definition_count": 341,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -6589,6 +6589,54 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Analysis/WeightedRMS.lean",
+      "source_sha256": "1fdd056402658d8c009dbc1cb983924a16ab13346db746170a8b46e3e3924387",
+      "declarations": [
+        "ELU.weightedRMS_norm",
+        "ELU.weightedRMS_reverse",
+        "ELU.weightedRMS_upper",
+        "ELU.weightedRMS_stable",
+        "ELU.sampleMean_sq_sub",
+        "ELU.weightedRMS_lower"
+      ],
+      "definitions": [
+        "ELU.weightedRMS"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/PenaltyGap.lean",
+      "source_sha256": "4c47de7037f2733ce1601271ca21da69477a16c13a25046f9cee5eb809e807ed",
+      "declarations": [
+        "ELU.sqrt_sq_add_transfer",
+        "ELU.penaltyGap_pos",
+        "ELU.penaltyGap_identity",
+        "ELU.penaltyGap_le"
+      ],
+      "definitions": [
+        "ELU.penaltyGap"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/PenaltyCalibration.lean",
+      "source_sha256": "84d4a17059c29f90c6ce2dc10c1af049aa9c09c26607ccd9f971cf6a4210a209",
+      "declarations": [
+        "ELU.weightedRMS_anchor",
+        "ELU.weightedRMS_coercive",
+        "ELU.score_lower_transfer",
+        "ELU.score_upper_transfer"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -8235,6 +8283,25 @@
         "ELU/Probability/CalibratedRegret.lean"
       ],
       "result_card": "docs/results/P123-calibrated-choice.md"
+    },
+    {
+      "id": "P124",
+      "title": "Weighted root mean squares",
+      "scope": "Mean and spread decomposition and stability for contrast norms with denominator weights.",
+      "lean_files": [
+        "ELU/Analysis/WeightedRMS.lean"
+      ],
+      "result_card": "docs/results/P124-weighted-rms.md"
+    },
+    {
+      "id": "P125",
+      "title": "Coercivity of a contrast penalty",
+      "scope": "Positive conditional scale gap, perturbation of anchor and spread, and transfer of upper and lower score bounds.",
+      "lean_files": [
+        "ELU/Analysis/PenaltyGap.lean",
+        "ELU/Analysis/PenaltyCalibration.lean"
+      ],
+      "result_card": "docs/results/P125-penalty-gap.md"
     }
   ]
 }

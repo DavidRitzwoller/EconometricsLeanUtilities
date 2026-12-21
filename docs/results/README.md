@@ -138,6 +138,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Two-sided Gaussian power with increasing variance](P121-gaussian-power.md) | [Power compared with the null](../../examples/GaussianPower.lean) |
 | [Stochastic order on varying sample spaces](P122-stochastic-order.md) | [Data-dependent selection](../../examples/StochasticOrder.lean) |
 | [Regret bounds from calibrated finite scores](P123-calibrated-choice.md) | [A deterministic penalty](../../examples/CalibratedRegret.lean) |
+| [Weighted root mean squares](P124-weighted-rms.md) | [Simultaneous perturbation](../../examples/WeightedRMS.lean) |
+| [Coercivity of a contrast penalty](P125-penalty-gap.md) | [Spread covering the scale](../../examples/PenaltyGap.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

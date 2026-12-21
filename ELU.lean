@@ -788,6 +788,12 @@ public import ELU.Algebra.CalibratedChoice
 
 public import ELU.Probability.CalibratedRegret
 
+public import ELU.Analysis.WeightedRMS
+
+public import ELU.Analysis.PenaltyGap
+
+public import ELU.Analysis.PenaltyCalibration
+
 /-!
 # Econometrics Lean Utilities
 
