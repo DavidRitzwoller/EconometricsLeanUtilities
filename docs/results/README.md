@@ -91,6 +91,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Measurability and range of Gaussian event covariances](P77-gaussian-array-parameter.md) | [A variance passing through zero](../../examples/GaussianArrayParameter.lean) |
 | [Exponential moments of clipped blocks](P78-block-moments.md) | [Endpoint values and the fourth power](../../examples/BlockMoments.lean) |
 | [Sums over two ordered pairs](P79-quad-partition.md) | [Two labels and reversed pairs](../../examples/QuadPartition.lean) |
+| [Gram block marginals and equal pairs](P80-gram-block-marginals.md) | [An independent pair and a diagonal matrix](../../examples/GramBlockMarginals.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

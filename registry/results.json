@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 996,
+  "authored_theorem_count": 1006,
   "definition_count": 187,
   "modules": [
     {
@@ -4120,6 +4120,36 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/GramBlockMarginals.lean",
+      "source_sha256": "b82318a2713940363b8af044a53b2f50d98de9a7ff17dfb77d30046b4961fa11",
+      "declarations": [
+        "ELU.weightedGramEvent_swap",
+        "ELU.weightedGramCov_left",
+        "ELU.weightedGramCov_right",
+        "ELU.weightedGramCov_comm",
+        "ELU.weightedGramEvent_probability",
+        "ELU.abs_weightedGramCov_le_tail",
+        "ELU.gaussianGramTail_growth",
+        "ELU.gram_tail_entry_growth"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/EqualPairBound.lean",
+      "source_sha256": "98ee11337f3fbef0903b5c8940d3a5d9622e6a61795e7a52e2a36b3ef750bdf5",
+      "declarations": [
+        "ELU.sparse_two_level_row",
+        "ELU.quadPart_sameOffPair_bound"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -5201,6 +5231,16 @@
         "ELU/Algebra/SharedPairSum.lean"
       ],
       "result_card": "docs/results/P79-quad-partition.md"
+    },
+    {
+      "id": "P80",
+      "title": "Gram block marginals and equal pairs",
+      "scope": "Symmetries, marginal comparison to unit covariance and the sparse contribution of equal off-diagonal pairs.",
+      "lean_files": [
+        "ELU/Probability/GramBlockMarginals.lean",
+        "ELU/Algebra/EqualPairBound.lean"
+      ],
+      "result_card": "docs/results/P80-gram-block-marginals.md"
     }
   ]
 }

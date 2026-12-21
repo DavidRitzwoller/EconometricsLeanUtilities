@@ -476,6 +476,10 @@ public import ELU.Algebra.QuadPartition
 
 public import ELU.Algebra.SharedPairSum
 
+public import ELU.Probability.GramBlockMarginals
+
+public import ELU.Algebra.EqualPairBound
+
 /-!
 # Econometrics Lean Utilities
 
