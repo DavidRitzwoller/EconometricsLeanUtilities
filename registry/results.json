@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1488,
-  "definition_count": 304,
+  "authored_theorem_count": 1536,
+  "definition_count": 314,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -5932,6 +5932,170 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteMixture.lean",
+      "source_sha256": "07a3b3705c1bee76134c4f2c0b9ff1f6d1ab807dcf00401ba5cfa915b8a18e3e",
+      "declarations": [
+        "ELU.uniformLabels_real",
+        "ELU.integral_uniformLabels",
+        "ELU.finiteMixture_probability",
+        "ELU.integrable_finiteMixture",
+        "ELU.integral_finiteMixture_sum",
+        "ELU.integral_finiteMixture",
+        "ELU.integral_uniformMixture",
+        "ELU.layerMixture_probability",
+        "ELU.layerMixture_integral",
+        "ELU.layerMixture_real"
+      ],
+      "definitions": [
+        "ELU.uniformLabels",
+        "ELU.finiteMixture",
+        "ELU.layerMixture"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MixtureComparison.lean",
+      "source_sha256": "c7fcbf1c707310d7493fd51fd293bb669769df848cd58360d8044d1514bff40d",
+      "declarations": [
+        "ELU.abs_integral_sub_le",
+        "ELU.layer_average_integrable",
+        "ELU.layer_average_integral",
+        "ELU.layer_average_compare"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ArrayCopies.lean",
+      "source_sha256": "18106364d65aab2a8d899ef53c238ae483b21c26c51666a71f4714f7db9e9964",
+      "declarations": [
+        "ELU.arrayCopies_mulVec",
+        "ELU.arrayCopies_quadratic",
+        "ELU.arrayCopies_center",
+        "ELU.arrayCopies_center_sum",
+        "ELU.arrayCopies_center_bound"
+      ],
+      "definitions": [
+        "ELU.arrayCopies"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ResidualMatch.lean",
+      "source_sha256": "0c89be5c88b28ec4119538868b2db58231fac50284a6664747c677e0d05a4c6c",
+      "declarations": [
+        "ELU.matchMatrix_hermitian",
+        "ELU.meanProjection_hermitian",
+        "ELU.residualMatch_hermitian",
+        "ELU.meanProjection_mulVec",
+        "ELU.residualMatch_mulVec",
+        "ELU.residualMatch_quadratic",
+        "ELU.residualMatch_bound",
+        "ELU.residualMatch_psd",
+        "ELU.residualMatch_array"
+      ],
+      "definitions": [
+        "ELU.meanProjection",
+        "ELU.residualMatch"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FlatArrayLaw.lean",
+      "source_sha256": "1639a2459b08cc53fa9ee0b98b30cfa12eee3770d6c9e41b7ee35e379f11e6c3",
+      "declarations": [
+        "ELU.GaussianVector.wick_integral",
+        "ELU.measurable_flatten",
+        "ELU.measurable_unflatten",
+        "ELU.flatArrayLaw_probability",
+        "ELU.flatArrayLaw_real",
+        "ELU.flatArrayLaw_wick",
+        "ELU.flatArrayLaw_integrable"
+      ],
+      "definitions": [
+        "ELU.flatArrayLaw"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MatchingExperiment.lean",
+      "source_sha256": "f84f5146982e631afde297a44a303b55ebe5a57c93f1ed17b33e7652ac24b70a",
+      "declarations": [
+        "ELU.matchingExperiment_probability",
+        "ELU.matchingExperiment_transform",
+        "ELU.matchingExperiment_real",
+        "ELU.matchingExperiment_event"
+      ],
+      "definitions": [
+        "ELU.matchingExperiment",
+        "ELU.matchingCost"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MatchingBackground.lean",
+      "source_sha256": "9de2cfa1286286e358ad11dee3a7593907ebc14bff388c3116d2930d8d5a28d4",
+      "declarations": [
+        "ELU.matching_background"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/SwapCoordinate.lean",
+      "source_sha256": "c7ee1104c0bce197c74ec2cad399485a48178a1ea9def5efbeb24eaf0df2f0ef",
+      "declarations": [
+        "ELU.swapCoordinate_weight",
+        "ELU.expect_update",
+        "ELU.swapCoordinate_sum"
+      ],
+      "definitions": [
+        "ELU.swapCoordinate"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ProductResampling.lean",
+      "source_sha256": "5c54ad81839504bc95dbbc509d15f3347ed3eb7a82637dc239c633404973294a",
+      "declarations": [
+        "ELU.integral_pi_resample",
+        "ELU.product_coordinate_compare",
+        "ELU.product_telescoping"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/LayerTelescoping.lean",
+      "source_sha256": "377ff08c4cf4ad1407f4b2b48152df18b3a3ff28b9fb9b49160e0965113aa3d9",
+      "declarations": [
+        "ELU.integral_expect_update",
+        "ELU.layer_telescoping"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -7384,6 +7548,40 @@
         "ELU/Probability/MatchingLaplace.lean"
       ],
       "result_card": "docs/results/P104-matching-laplace.md"
+    },
+    {
+      "id": "P105",
+      "title": "Finite mixtures under common randomization",
+      "scope": "Uniform labels with an independent finite draw, exact integral formulas, and preservation of an event comparison under common noise.",
+      "lean_files": [
+        "ELU/Probability/FiniteMixture.lean",
+        "ELU/Probability/MixtureComparison.lean"
+      ],
+      "result_card": "docs/results/P105-finite-mixture.md"
+    },
+    {
+      "id": "P106",
+      "title": "Gaussian matching experiment",
+      "scope": "Event bound for centered matching perturbations of a common covariance with a known scalar lower bound.",
+      "lean_files": [
+        "ELU/Probability/ArrayCopies.lean",
+        "ELU/Probability/ResidualMatch.lean",
+        "ELU/Probability/FlatArrayLaw.lean",
+        "ELU/Probability/MatchingExperiment.lean",
+        "ELU/Probability/MatchingBackground.lean"
+      ],
+      "result_card": "docs/results/P106-matching-experiment.md"
+    },
+    {
+      "id": "P107",
+      "title": "Telescoping over finite product laws",
+      "scope": "Changing all independent draws costs at most the number of coordinates times a single-coordinate bound averaged over its independent uniform label.",
+      "lean_files": [
+        "ELU/Algebra/SwapCoordinate.lean",
+        "ELU/Probability/ProductResampling.lean",
+        "ELU/Probability/LayerTelescoping.lean"
+      ],
+      "result_card": "docs/results/P107-layer-telescoping.md"
     }
   ]
 }

@@ -119,6 +119,9 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Exponential series with matching higher moments](P102-matched-series.md) | [Comparison of Laplace transforms](../../examples/MatchedSeries.lean) |
 | [Test bounds from Wick series](P103-wick-series.md) | [Identification of the white law](../../examples/WickSeries.lean) |
 | [A signed Gaussian matching series](P104-matching-laplace.md) | [A four-vertex contrast](../../examples/MatchingLaplace.lean) |
+| [Finite mixtures under common randomization](P105-finite-mixture.md) | [Fair binary mixture](../../examples/FiniteMixture.lean) |
+| [Gaussian matching experiment](P106-matching-experiment.md) | [Adding an arbitrary independent covariance](../../examples/MatchingExperiment.lean) |
+| [Telescoping over finite product laws](P107-layer-telescoping.md) | [Exact equality after label averaging](../../examples/LayerTelescoping.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

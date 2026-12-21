@@ -704,6 +704,26 @@ public import ELU.Probability.MatchingChaos
 
 public import ELU.Probability.MatchingLaplace
 
+public import ELU.Probability.FiniteMixture
+
+public import ELU.Probability.MixtureComparison
+
+public import ELU.Probability.ArrayCopies
+
+public import ELU.Probability.ResidualMatch
+
+public import ELU.Probability.FlatArrayLaw
+
+public import ELU.Probability.MatchingExperiment
+
+public import ELU.Probability.MatchingBackground
+
+public import ELU.Algebra.SwapCoordinate
+
+public import ELU.Probability.ProductResampling
+
+public import ELU.Probability.LayerTelescoping
+
 /-!
 # Econometrics Lean Utilities
 
