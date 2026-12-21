@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1725,
-  "definition_count": 346,
+  "authored_theorem_count": 1763,
+  "definition_count": 350,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -6830,6 +6830,142 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/BlockComparison.lean",
+      "source_sha256": "27df63b8ad61bc282058d1bf9f61beafcc38d62a3c36ad322e8e39f828bc17f7",
+      "declarations": [
+        "ELU.sampleMean_mono",
+        "ELU.sampleMean_sub",
+        "ELU.sampleMean_const_mul",
+        "ELU.sampleMean_sq_le",
+        "ELU.sampleSpread_change",
+        "ELU.blockLoss_nonneg",
+        "ELU.blockLoss_compare"
+      ],
+      "definitions": [
+        "ELU.blockLoss"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/CyclicBlocks.lean",
+      "source_sha256": "47ded0fe663808185a09b20c660e2a3a75bc0248e3d54d4891a1533b63c43e61",
+      "declarations": [
+        "ELU.sampleMean_cyclic",
+        "ELU.sampleMean_loss_cyclic",
+        "ELU.sampleSpread_cyclic",
+        "ELU.blockLoss_cyclic"
+      ],
+      "definitions": [
+        "ELU.cyclicBlock"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/BlockAveraging.lean",
+      "source_sha256": "98bb7ea8bcdb208f9467da31a6bd87fdaeee22be591b7e022230f091c3e1699e",
+      "declarations": [
+        "ELU.integrable_sampleMean",
+        "ELU.integrable_blockLoss",
+        "ELU.expected_loss_cyclic"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteChoice.lean",
+      "source_sha256": "48e3a812446f73c1bcb6536d9324f5145faf71a6887440e0d2c631bbead8f3ee",
+      "declarations": [
+        "ELU.finite_choice_sum",
+        "ELU.memLp_finite_choice",
+        "ELU.integrable_finite_choice",
+        "ELU.allMoments_finite_choice",
+        "ELU.integral_indep_finite_choice"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MatrixChoice.lean",
+      "source_sha256": "5ac8bbf9208d70833d10cbd1eadea5fe94049e4bb66f9e027ace4f349aa9ac33",
+      "declarations": [
+        "ELU.MatrixChoice.sub",
+        "ELU.MatrixChoice.moments",
+        "ELU.MatrixChoice.quadratic_moments",
+        "ELU.MatrixChoice.quadratic_mean",
+        "ELU.MatrixChoice.quadratic_second"
+      ],
+      "definitions": [
+        "ELU.MatrixChoice"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/RandomQuadraticBlock.lean",
+      "source_sha256": "61aca29420dc48ebe570bbdf76258569b1de73bf72941f5ac3391e74dc91c123",
+      "declarations": [
+        "ELU.MatrixChoice.integral_le",
+        "ELU.MatrixChoice.quadratic_block"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticChange.lean",
+      "source_sha256": "eafda66dfe464191ce1ab981b9a9557500aa4d3ac8ea3bcb82bab0c2a290dc52",
+      "declarations": [
+        "ELU.quadraticCost_nonneg",
+        "ELU.quadraticVariance_change",
+        "ELU.quadraticCost_comm",
+        "ELU.quadraticVariance_le_cost",
+        "ELU.quadraticValue_sub",
+        "ELU.MatrixChoice.quadratic_difference"
+      ],
+      "definitions": [
+        "ELU.quadraticCost"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/IndicatorMatrix.lean",
+      "source_sha256": "7068869b05ee10d9a35f3566b9d020d6867290e7ac8079631098a2eb00dd82c6",
+      "declarations": [
+        "ELU.matrixChoice_binary",
+        "ELU.MatrixChoice.scale",
+        "ELU.quadraticValue_scale",
+        "ELU.quadraticVariance_scale",
+        "ELU.quadraticCost_scale"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/BlockReplacement.lean",
+      "source_sha256": "58e39ecea3f1e4099926fba948897d7605c46aa83d99c997a7f3fb1877ebe325",
+      "declarations": [
+        "ELU.MatrixChoice.block_replacement"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -8541,6 +8677,31 @@
         "ELU/Probability/QuadraticBlock.lean"
       ],
       "result_card": "docs/results/P129-quadratic-block.md"
+    },
+    {
+      "id": "P130",
+      "title": "Averaging mean and variance errors over cyclic blocks",
+      "scope": "Comparison of two finite vectors by squared loss and positive dispersion deficit, with deterministic and expected bounds from blocks of any size up to the sample size.",
+      "lean_files": [
+        "ELU/Probability/BlockComparison.lean",
+        "ELU/Probability/CyclicBlocks.lean",
+        "ELU/Probability/BlockAveraging.lean"
+      ],
+      "result_card": "docs/results/P130-cyclic-blocks.md"
+    },
+    {
+      "id": "P131",
+      "title": "Independent finite selection of quadratic forms",
+      "scope": "Random symmetric coefficients with finite range, exact mean and second moments, and squared change bounds for a block of Gaussian columns.",
+      "lean_files": [
+        "ELU/Probability/FiniteChoice.lean",
+        "ELU/Probability/MatrixChoice.lean",
+        "ELU/Probability/RandomQuadraticBlock.lean",
+        "ELU/Probability/QuadraticChange.lean",
+        "ELU/Probability/IndicatorMatrix.lean",
+        "ELU/Probability/BlockReplacement.lean"
+      ],
+      "result_card": "docs/results/P131-matrix-choice.md"
     }
   ]
 }

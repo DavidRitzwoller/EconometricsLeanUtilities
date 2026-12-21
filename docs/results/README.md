@@ -144,6 +144,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Gaussian quadratic forms with independent coefficients](P127-gaussian-quadratic.md) | [Squared norm and independent selection](../../examples/GaussianQuadratic.lean) |
 | [Fourth moment of a Gaussian quadratic form](P128-gaussian-quadratic-fourth.md) | [Difference of correlated squares](../../examples/GaussianQuadraticFourth.lean) |
 | [Dispersion of correlated Gaussian quadratic forms](P129-quadratic-block.md) | [Independent columns](../../examples/QuadraticBlock.lean) |
+| [Averaging mean and variance errors over cyclic blocks](P130-cyclic-blocks.md) | [Blocks of three out of seven](../../examples/CyclicBlocks.lean) |
+| [Independent finite selection of quadratic forms](P131-matrix-choice.md) | [A random diagonal mask](../../examples/MatrixChoice.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

@@ -822,6 +822,24 @@ public import ELU.Probability.DispersionShortfall
 
 public import ELU.Probability.QuadraticBlock
 
+public import ELU.Probability.BlockComparison
+
+public import ELU.Probability.CyclicBlocks
+
+public import ELU.Probability.BlockAveraging
+
+public import ELU.Probability.FiniteChoice
+
+public import ELU.Probability.MatrixChoice
+
+public import ELU.Probability.RandomQuadraticBlock
+
+public import ELU.Probability.QuadraticChange
+
+public import ELU.Probability.IndicatorMatrix
+
+public import ELU.Probability.BlockReplacement
+
 /-!
 # Econometrics Lean Utilities
 
