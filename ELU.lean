@@ -322,6 +322,14 @@ public import ELU.Probability.GaussianGramTail
 
 public import ELU.Probability.WeightedSelection
 
+public import ELU.Analysis.GeometricMeanExpansion
+
+public import ELU.Probability.ParameterPerturbation
+
+public import ELU.Probability.WeightedRemainder
+
+public import ELU.Algebra.ComplementCancellation
+
 /-!
 # Econometrics Lean Utilities
 

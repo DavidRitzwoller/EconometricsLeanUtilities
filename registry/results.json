@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 741,
+  "authored_theorem_count": 754,
   "definition_count": 142,
   "modules": [
     {
@@ -3025,6 +3025,59 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Analysis/GeometricMeanExpansion.lean",
+      "source_sha256": "51544f527a503fce1887a19329df4a2f282928e450af2d56497ed50ef0fe22bb",
+      "declarations": [
+        "ELU.abs_sqrt_sub_sqrt_mul_le",
+        "ELU.abs_sqrt_sub_one_le",
+        "ELU.geometric_mean_linear_identity",
+        "ELU.geometric_mean_remainder"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ParameterPerturbation.lean",
+      "source_sha256": "063c8d7eb4c497f85d561f252c1d1a02a3a4d44eae1f2c84d87fec84ae240b07",
+      "declarations": [
+        "ELU.normalized_covariance_change",
+        "ELU.scale_correlation_change"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/WeightedRemainder.lean",
+      "source_sha256": "948ec1f549f51a79cb5373721cc9a0a56d05468e302ec1e77c445815ae997d87",
+      "declarations": [
+        "ELU.AllMoments.mul_const",
+        "ELU.AllMoments.div_const",
+        "ELU.AllMoments.sqrt",
+        "ELU.weighted_remainder_le",
+        "ELU.abs_integral_mul_le_abs"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/ComplementCancellation.lean",
+      "source_sha256": "f6a7bb2be10d7edfbcbc1b3c38bd456f4954b61f9a290eeaac79337882937a89",
+      "declarations": [
+        "ELU.sum_centered_pair",
+        "ELU.abs_zero_entries_of_cancellation"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -3791,6 +3844,26 @@
         "ELU/Probability/WeightedSelection.lean"
       ],
       "result_card": "docs/results/P54-weighted-selection.md"
+    },
+    {
+      "id": "P55",
+      "title": "Linear expansion and weighted remainders for geometric means",
+      "scope": "Second-order change of scale, local control of a correlation, finite moments and integration against a weight.",
+      "lean_files": [
+        "ELU/Analysis/GeometricMeanExpansion.lean",
+        "ELU/Probability/ParameterPerturbation.lean",
+        "ELU/Probability/WeightedRemainder.lean"
+      ],
+      "result_card": "docs/results/P55-geometric-mean-expansion.md"
+    },
+    {
+      "id": "P56",
+      "title": "Centered pair sums on sparse complements",
+      "scope": "Cancel additive effects under centered product weights and bound the sum on the zero entries of a sparse matrix.",
+      "lean_files": [
+        "ELU/Algebra/ComplementCancellation.lean"
+      ],
+      "result_card": "docs/results/P56-complement-cancellation.md"
     }
   ]
 }
