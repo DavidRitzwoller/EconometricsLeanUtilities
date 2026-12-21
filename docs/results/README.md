@@ -127,6 +127,10 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Gaussian means and the constant direction](P110-constant-noise.md) | [Unit-variance shared means](../../examples/ConstantNoise.lean) |
 | [Full-data distance for matching priors](P111-matching-distance.md) | [Finite product prior and row sum](../../examples/MatchingDistance.lean) |
 | [Restricted matching observations](P112-matching-restriction.md) | [Deleting the first vertex](../../examples/RestrictedExperiment.lean) |
+| [Testing affine means with auxiliary labels](P113-label-testing.md) | [Uninformative observations](../../examples/LabelTesting.lean) |
+| [Minimax relative error for matching covariances](P114-matching-minimax.md) | [Any estimator after deletion](../../examples/MatchingMinimax.lean) |
+| [Logarithmic integer orders](P115-logarithmic-order.md) | [Two remainders at one order](../../examples/LogarithmicOrder.lean) |
+| [Convergence of the matching experiment comparison](P116-matching-convergence.md) | [Even and odd ambient sizes](../../examples/MatchingConvergence.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

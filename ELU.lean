@@ -756,6 +756,16 @@ public import ELU.Probability.ShiftedRestriction
 
 public import ELU.Probability.RestrictedExperiment
 
+public import ELU.Probability.LabelTesting
+
+public import ELU.Probability.MatchingMinimax
+
+public import ELU.Analysis.LogarithmicOrder
+
+public import ELU.Probability.MatchingAmplitude
+
+public import ELU.Probability.MatchingConvergence
+
 /-!
 # Econometrics Lean Utilities
 

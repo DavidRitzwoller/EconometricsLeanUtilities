@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1600,
-  "definition_count": 329,
+  "authored_theorem_count": 1618,
+  "definition_count": 332,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -6345,6 +6345,80 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/LabelTesting.lean",
+      "source_sha256": "598d96f52dcf4329d3330870800d36ff774eab1a3d42d620c11a8ad0adf74d7f",
+      "declarations": [
+        "ELU.MatchedMoments.label_lower",
+        "ELU.MatchedMoments.label_relative"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MatchingMinimax.lean",
+      "source_sha256": "9e9b423fd06a233ca79e00c6c6890a49c319d17021be07352136c97caaa201d8",
+      "declarations": [
+        "ELU.matchingTarget_affine",
+        "ELU.matching_minimax"
+      ],
+      "definitions": [
+        "ELU.matchingTarget"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/LogarithmicOrder.lean",
+      "source_sha256": "b987320d78a4955f7e13f9a08b67fe7cd1e3d7189794a7ab080c3bbbcfbea2f2",
+      "declarations": [
+        "ELU.logOrder_pos",
+        "ELU.logOrder_le",
+        "ELU.logOrder_tail",
+        "ELU.tendsto_logOrder_tail",
+        "ELU.tendsto_logOrder_pow_div"
+      ],
+      "definitions": [
+        "ELU.logOrder"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MatchingAmplitude.lean",
+      "source_sha256": "524a4836c100e8863872d4c56506dfca226d56884ff0967325ceb0cd733fd3e1",
+      "declarations": [
+        "ELU.matchingAmplitude_pos",
+        "ELU.matchingAmplitude_eq",
+        "ELU.matchingAmplitude_mass",
+        "ELU.matchingAmplitude_scale",
+        "ELU.matchingAmplitude_likelihood",
+        "ELU.matchingAmplitude_sq",
+        "ELU.matchingAmplitude_ratio"
+      ],
+      "definitions": [
+        "ELU.matchingAmplitude"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MatchingConvergence.lean",
+      "source_sha256": "613a35df6b94f5d5e2bd9056130ab50b97f6c2f55bfe7abb02f90bacaf5aa557",
+      "declarations": [
+        "ELU.matchingDistance_le",
+        "ELU.matchingDistance_eventually"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -7887,6 +7961,43 @@
         "ELU/Probability/RestrictedExperiment.lean"
       ],
       "result_card": "docs/results/P112-matching-restriction.md"
+    },
+    {
+      "id": "P113",
+      "title": "Testing affine means with auxiliary labels",
+      "scope": "Relative minimax bounds from matched independent draws with arbitrary label-dependent observations.",
+      "lean_files": [
+        "ELU/Probability/LabelTesting.lean"
+      ],
+      "result_card": "docs/results/P113-label-testing.md"
+    },
+    {
+      "id": "P114",
+      "title": "Minimax relative error for matching covariances",
+      "scope": "A finite lower bound for Gaussian sample-mean variance estimation with unknown means and an optional omitted row.",
+      "lean_files": [
+        "ELU/Probability/MatchingMinimax.lean"
+      ],
+      "result_card": "docs/results/P114-matching-minimax.md"
+    },
+    {
+      "id": "P115",
+      "title": "Logarithmic integer orders",
+      "scope": "Simultaneous geometric and polynomial remainder bounds for rounded logarithmic orders.",
+      "lean_files": [
+        "ELU/Analysis/LogarithmicOrder.lean"
+      ],
+      "result_card": "docs/results/P115-logarithmic-order.md"
+    },
+    {
+      "id": "P116",
+      "title": "Convergence of the matching experiment comparison",
+      "scope": "Amplitude control and a uniform small event distance at logarithmic order under a vanishing dimension ratio.",
+      "lean_files": [
+        "ELU/Probability/MatchingAmplitude.lean",
+        "ELU/Probability/MatchingConvergence.lean"
+      ],
+      "result_card": "docs/results/P116-matching-convergence.md"
     }
   ]
 }
