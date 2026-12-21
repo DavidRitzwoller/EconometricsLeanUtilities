@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1319,
-  "definition_count": 257,
+  "authored_theorem_count": 1355,
+  "definition_count": 263,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -5260,6 +5260,132 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/ScoreReflection.lean",
+      "source_sha256": "cc4a4ccf455e3c20dfbf495acfff36093eda8c6d83a0ba41ea6461a530879783",
+      "declarations": [
+        "ELU.measurable_signRows",
+        "ELU.RowSignInvariant.noise_preimage",
+        "ELU.signRows_identity",
+        "ELU.signRows_preserving",
+        "ELU.arrayScore_sign_neg",
+        "ELU.RowSignInvariant.smoothScore_neg"
+      ],
+      "definitions": [
+        "ELU.signRows"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PairedReflection.lean",
+      "source_sha256": "41392fc5c6239c86fea4417d23dec5ac87bb69b3f4268475cb60eb1f13e4f9d1",
+      "declarations": [
+        "ELU.paired_sign_preserving",
+        "ELU.pairedFunctional_sign",
+        "ELU.signRows_one",
+        "ELU.leftMarginalScore_zero",
+        "ELU.rightMarginalScore_zero"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PairSign.lean",
+      "source_sha256": "c1b630e63aa6f85d5fefa10f97794873c787eb264fc648c48a3c95becef77529",
+      "declarations": [
+        "ELU.pairSign_sq",
+        "ELU.pairSign_cov",
+        "ELU.pairSign_offDiagonal",
+        "ELU.leftMarginalScore_diagonal",
+        "ELU.rightMarginalScore_diagonal"
+      ],
+      "definitions": [
+        "ELU.pairSign"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ScoreComponents.lean",
+      "source_sha256": "4eabd7372d86e13bbe5f2396b11a19ab540486d9f379f8cefa8cd94e3c8c0181",
+      "declarations": [
+        "ELU.single_variance_hermitian",
+        "ELU.single_variance_unit",
+        "ELU.pair_diagonal_split",
+        "ELU.single_variance_smul",
+        "ELU.leftMarginalScore_components",
+        "ELU.rightMarginalScore_components"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/CovarianceSplit.lean",
+      "source_sha256": "75366e080e5c4e62732f9df70a01c437e3d9877f0b0d7d052ba4300be41fa45c",
+      "declarations": [
+        "ELU.SpectralLower.sub_scalar",
+        "ELU.SpectralLower.split_margins",
+        "ELU.noiseDirection_hermitian",
+        "ELU.noiseDirection_entries",
+        "ELU.noiseDirection_restore"
+      ],
+      "definitions": [
+        "ELU.noiseDirection"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/MarginalEndpoints.lean",
+      "source_sha256": "e6d30ad495e93ca1184fd9f4b963d60817f09c1b45900aeb4dd60a63a842174d",
+      "declarations": [
+        "ELU.SpectralLower.marginal_endpoints",
+        "ELU.SpectralLower.marginal_change"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SingleCrossScore.lean",
+      "source_sha256": "f37e6b5e142f28eb3130a61e4d166fb4ac469f8b9bd4b54e8b482023c4cd6569",
+      "declarations": [
+        "ELU.singleCrossScore_sub",
+        "ELU.single_cross_split",
+        "ELU.singleCrossScore_weights",
+        "ELU.singleCrossScore_eq"
+      ],
+      "definitions": [
+        "ELU.singleLeftWeight",
+        "ELU.singleRightWeight",
+        "ELU.singleCrossScore"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SingleMarginChange.lean",
+      "source_sha256": "822cf251ad2c03149d677c2873c284ad5739bf027716c1ae1df1da044b8dbb7f",
+      "declarations": [
+        "ELU.RowSignInvariant.even",
+        "ELU.single_margin_expansion",
+        "ELU.single_margin_change"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -6562,6 +6688,30 @@
         "ELU/Probability/MarginalScore.lean"
       ],
       "result_card": "docs/results/P93-marginal-variation.md"
+    },
+    {
+      "id": "P94",
+      "title": "Diagonal score coefficients under a row reflection",
+      "scope": "Off-diagonal score cancellation for two rows when the cross block has a single nonzero entry.",
+      "lean_files": [
+        "ELU/Probability/ScoreReflection.lean",
+        "ELU/Probability/PairedReflection.lean",
+        "ELU/Probability/PairSign.lean",
+        "ELU/Probability/ScoreComponents.lean"
+      ],
+      "result_card": "docs/results/P94-score-reflection.md"
+    },
+    {
+      "id": "P95",
+      "title": "Gaussian marginal estimates in covariance units",
+      "scope": "Finite changes under a lower spectral bound and a common linear expansion at identity for a single cross entry.",
+      "lean_files": [
+        "ELU/Algebra/CovarianceSplit.lean",
+        "ELU/Probability/MarginalEndpoints.lean",
+        "ELU/Probability/SingleCrossScore.lean",
+        "ELU/Probability/SingleMarginChange.lean"
+      ],
+      "result_card": "docs/results/P95-marginal-endpoints.md"
     }
   ]
 }

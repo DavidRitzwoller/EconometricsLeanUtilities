@@ -618,6 +618,22 @@ public import ELU.Probability.MarginalVariation
 
 public import ELU.Probability.MarginalScore
 
+public import ELU.Probability.ScoreReflection
+
+public import ELU.Probability.PairedReflection
+
+public import ELU.Probability.PairSign
+
+public import ELU.Probability.ScoreComponents
+
+public import ELU.Algebra.CovarianceSplit
+
+public import ELU.Probability.MarginalEndpoints
+
+public import ELU.Probability.SingleCrossScore
+
+public import ELU.Probability.SingleMarginChange
+
 /-!
 # Econometrics Lean Utilities
 

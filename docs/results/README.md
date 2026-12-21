@@ -107,6 +107,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Endpoint bounds for Gaussian event probabilities](P91-array-endpoints.md) | [Fixed variances](../../examples/ArrayEndpoints.lean) |
 | [Second moment bounds for Gaussian smoothing](P92-gaussian-smoothing.md) | [Conditional threshold](../../examples/NoiseVariation.lean) |
 | [Changing both margins of paired Gaussian arrays](P93-marginal-variation.md) | [One cross correlation](../../examples/MarginalVariation.lean) |
+| [Diagonal score coefficients under a row reflection](P94-score-reflection.md) | [Off-diagonal cancellation](../../examples/ScoreComponents.lean) |
+| [Gaussian marginal estimates in covariance units](P95-marginal-endpoints.md) | [Unit variances](../../examples/SingleMarginChange.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 
