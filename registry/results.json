@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1691,
+  "authored_theorem_count": 1710,
   "definition_count": 343,
   "modules": [
     {
@@ -6681,6 +6681,95 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/WickTrace.lean",
+      "source_sha256": "efef8428f3e9266a9d70d5e8daf29460add2e7e0b457f1e17c9630d4b3adcfe8",
+      "declarations": [
+        "ELU.trace_pair",
+        "ELU.trace_sandwich",
+        "ELU.wick_trace",
+        "ELU.trace_square_le"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianQuadratic.lean",
+      "source_sha256": "dede8a4e9279623400fc6d5b1f3f2a89845bb9e42af8118c941ed8083b19e939",
+      "declarations": [
+        "ELU.GaussianVector.quadratic_moments",
+        "ELU.GaussianVector.quadratic_mean",
+        "ELU.GaussianArray.quadratic_covariance",
+        "ELU.GaussianVector.quadratic_variance"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/IndependentQuadratic.lean",
+      "source_sha256": "01362fe0a1d6eb0fc7f837742bf130a187f0d820e3989e2d0cea0b377202dde3",
+      "declarations": [
+        "ELU.indep_section_le",
+        "ELU.chebyshev_sd",
+        "ELU.GaussianVector.independent_quadratic_tail"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/IndependentFourth.lean",
+      "source_sha256": "d645d7c0eb7e228d30d988648ee6e6ad592bfea0bd8ddd1df62ab9bd4a67ed86",
+      "declarations": [
+        "ELU.fourth_add_independent",
+        "ELU.independent_sum_fourth"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianSquareFourth.lean",
+      "source_sha256": "2f18a3d6ce67b92886f7d482d35e319b4f7105b06db8db4dfe13e821e7ee105b",
+      "declarations": [
+        "ELU.weighted_square_fourth"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/QuadraticSpectrum.lean",
+      "source_sha256": "0a81c8d75e2337dcf9514d7c403bb9049181e9408450fbb002111988a0c9a851",
+      "declarations": [
+        "ELU.covariance_diagonalization",
+        "ELU.quadraticValue_mulVec",
+        "ELU.GaussianVector.quadratic_spectrum"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianQuadraticFourth.lean",
+      "source_sha256": "bc8e8e63b50c2f64b3c35db02a241ace07a470a12997a21ac45a3ffe288b4d3e",
+      "declarations": [
+        "ELU.gaussian_diagonal_fourth",
+        "ELU.GaussianVector.quadratic_fourth"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -8357,6 +8446,29 @@
         "ELU/Probability/SampleCovariance.lean"
       ],
       "result_card": "docs/results/P126-sample-correlation.md"
+    },
+    {
+      "id": "P127",
+      "title": "Gaussian quadratic forms with independent coefficients",
+      "scope": "Trace contractions, exact moments on correlated Gaussian columns and a conditional standard deviation tail bound.",
+      "lean_files": [
+        "ELU/Algebra/WickTrace.lean",
+        "ELU/Probability/GaussianQuadratic.lean",
+        "ELU/Probability/IndependentQuadratic.lean"
+      ],
+      "result_card": "docs/results/P127-gaussian-quadratic.md"
+    },
+    {
+      "id": "P128",
+      "title": "Fourth moment of a Gaussian quadratic form",
+      "scope": "A centered quadratic form has fourth moment at most fifteen times variance squared. Arbitrary symmetric coefficients and positive semidefinite covariance.",
+      "lean_files": [
+        "ELU/Probability/IndependentFourth.lean",
+        "ELU/Probability/GaussianSquareFourth.lean",
+        "ELU/Probability/QuadraticSpectrum.lean",
+        "ELU/Probability/GaussianQuadraticFourth.lean"
+      ],
+      "result_card": "docs/results/P128-gaussian-quadratic-fourth.md"
     }
   ]
 }

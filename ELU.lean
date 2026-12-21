@@ -800,6 +800,20 @@ public import ELU.Probability.GaussianInnerProduct
 
 public import ELU.Probability.SampleCovariance
 
+public import ELU.Algebra.WickTrace
+
+public import ELU.Probability.GaussianQuadratic
+
+public import ELU.Probability.IndependentQuadratic
+
+public import ELU.Probability.IndependentFourth
+
+public import ELU.Probability.GaussianSquareFourth
+
+public import ELU.Probability.QuadraticSpectrum
+
+public import ELU.Probability.GaussianQuadraticFourth
+
 /-!
 # Econometrics Lean Utilities
 
