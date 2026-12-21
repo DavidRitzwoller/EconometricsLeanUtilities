@@ -177,6 +177,10 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Completing the ordered four-row sum](P159-quad-rate.md) | [Products of two entries](../../examples/QuadRate.lean) |
 | [Weighted four-row sums after centering](P160-positional-rate.md) | [Positional cancellation under the integral](../../examples/PositionalRate.lean) |
 | [Distinct rows in a weighted Gram comparison](P161-gram-four-rate.md) | [Common deterministic load](../../examples/GramFourRate.lean) |
+| [Log ratios under probabilistic comparison](P162-probability-log.md) | [A deterministic factor of two](../../examples/ProbabilityLog.lean) |
+| [Gaussian interquartile fit](P163-gaussian-iqr.md) | [Ties at a jump](../../examples/GaussianIQR.lean) |
+| [Empirical CDF transfer by mean square error](P164-empirical-transfer.md) | [A transferred Gaussian fit](../../examples/EmpiricalTransfer.lean) |
+| [Empirical distributions of sparsely dependent pairs](P165-sparse-empirical-cdf.md) | [Independent rows](../../examples/GaussianEmpiricalCDF.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

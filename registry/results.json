@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 2181,
-  "definition_count": 470,
+  "authored_theorem_count": 2230,
+  "definition_count": 476,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -8868,6 +8868,217 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/ProbabilityFilter.lean",
+      "source_sha256": "7740204eadf337a89182d5e436e89082e9d112a23e42070c8844ab8103f914f5",
+      "declarations": [
+        "ELU.eventually_probabilityFilter",
+        "ELU.probabilityFilter_index",
+        "ELU.probabilityFilter_neBot",
+        "ELU.tendsto_probabilityFilter_iff",
+        "ELU.eventually_probabilityFilter_event",
+        "ELU.probabilityFilter_atTop"
+      ],
+      "definitions": [
+        "ELU.probabilityFilter"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/ComparableLog.lean",
+      "source_sha256": "8da684bcd8af8e4bc59b0c01d6f5677fb479f5f0b1241ebd26886f94e877a6f8",
+      "declarations": [
+        "ELU.comparable_log_bounds",
+        "ELU.tendsto_log_inv_ratio"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ProbabilityLog.lean",
+      "source_sha256": "59fc1e195d05483392f0572ad66f2f0841089b94241c406a5b68efa34610e09f",
+      "declarations": [
+        "ELU.probability_log_inv_ratio"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/EmpiricalCDF.lean",
+      "source_sha256": "298956ea0321dbd946c37559f2cc199e82e45fed10754f56b04f99b5e2995376",
+      "declarations": [
+        "ELU.empiricalCDF_mono",
+        "ELU.empiricalCDF_nonneg",
+        "ELU.empiricalCDF_zero",
+        "ELU.empiricalCDF_one",
+        "ELU.empiricalCDF_div",
+        "ELU.measurable_empiricalCDF"
+      ],
+      "definitions": [
+        "ELU.empiricalCDF"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/EmpiricalQuantile.lean",
+      "source_sha256": "ffdb59410bddaf92440220dfb79de7d887072565839eefff608234ded5e8e075",
+      "declarations": [
+        "ELU.empiricalQuantile_bddBelow",
+        "ELU.empiricalQuantile_le",
+        "ELU.empiricalQuantile_nonempty",
+        "ELU.le_empiricalQuantile",
+        "ELU.empiricalQuantile_lt_iff",
+        "ELU.measurable_empiricalQuantile"
+      ],
+      "definitions": [
+        "ELU.empiricalQuantile"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/EmpiricalInversion.lean",
+      "source_sha256": "df33e3b8a2f6a4b16a3320769eab6aaf2a6584fc48b60374a6ca9827a9a863b2",
+      "declarations": [
+        "ELU.tendsto_empiricalQuantile_div"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianQuartile.lean",
+      "source_sha256": "b9d3158e22a02ff5b3182933047d2ca8811a6ca239c63bfb1e86603882835adf",
+      "declarations": [
+        "ELU.strictMono_stdGaussian_cdf",
+        "ELU.exists_stdGaussian_quartile",
+        "ELU.stdGaussianQuartile_spec",
+        "ELU.stdGaussian_lower_quartile"
+      ],
+      "definitions": [
+        "ELU.stdGaussianQuartile"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianIQR.lean",
+      "source_sha256": "d3928a1aa1a5b8af55d439c650bb559d9eb6c371f4047a886bf65ad45e81d5ae",
+      "declarations": [
+        "ELU.gaussianIQRVariance_nonneg",
+        "ELU.measurable_gaussianIQRVariance",
+        "ELU.tendsto_gaussianIQRVariance"
+      ],
+      "definitions": [
+        "ELU.gaussianIQRVariance"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/ProbabilityMoment.lean",
+      "source_sha256": "86dce41f51df83503acc2e11dfa8b2ae9195986225a08617169d18c835ffedbf",
+      "declarations": [
+        "ELU.tendsto_probabilityFilter_of_events",
+        "ELU.tendsto_probabilityFilter_of_first",
+        "ELU.tendsto_probabilityFilter_of_square",
+        "ELU.tendsto_probabilityFilter_of_variance"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/EmpiricalComparison.lean",
+      "source_sha256": "b65f5b3eef1455bd8eb0db7f46ce9c1d7a70d9100c095b9b836fdef4c9828df1",
+      "declarations": [
+        "ELU.empiricalMSE_nonneg",
+        "ELU.empiricalMSE_comm",
+        "ELU.cdf_indicator_shift",
+        "ELU.empiricalCDF_shift",
+        "ELU.empiricalCDF_sandwich"
+      ],
+      "definitions": [
+        "ELU.empiricalMSE"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/EmpiricalTransfer.lean",
+      "source_sha256": "d5336000873a05274ca99962f70bcad52636eef0d8f7af0b21228f5c0105ef70",
+      "declarations": [
+        "ELU.tendsto_empiricalCDF_of_mse"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/EmpiricalMoments.lean",
+      "source_sha256": "5bfc4c3e631f633e2265a6d67abbde93d4f1183436ad87724dc103197fdbcf40",
+      "declarations": [
+        "ELU.empiricalCDF_le_one",
+        "ELU.memLp_empiricalCDF",
+        "ELU.empiricalMSE_probability_zero",
+        "ELU.empiricalCDF_limit"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PairEmpiricalCDF.lean",
+      "source_sha256": "31303585210feead5c050fe509b5a65e3d4d7901ce27599102b54d15e3ec966b",
+      "declarations": [
+        "ELU.empiricalCDF_pair",
+        "ELU.integral_empiricalCDF",
+        "ELU.variance_empiricalCDF_pair"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SparseEmpiricalCDF.lean",
+      "source_sha256": "ccba21da2fe5ea9c0081bcdad8ca7e7a41a7dd99968a277eff918b8a57246f8c",
+      "declarations": [
+        "ELU.empiricalCDF_mean_error",
+        "ELU.empiricalCDF_variance_bound"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianEmpiricalCDF.lean",
+      "source_sha256": "0e2b0be8311a985c8e5e237b93544fd1e532d3f584f020475c7d1344a84cf2b6",
+      "declarations": [
+        "ELU.GaussianArray.variance_gram_empiricalCDF"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -10992,6 +11203,53 @@
         "ELU/Probability/GramFourRate.lean"
       ],
       "result_card": "docs/results/P161-gram-four-rate.md"
+    },
+    {
+      "id": "P162",
+      "title": "Log ratios under probabilistic comparison",
+      "scope": "Extend the array filter to varying laws and arbitrary index filters, and prove a logarithmic equivalence on an event of probability tending to one.",
+      "lean_files": [
+        "ELU/Probability/ProbabilityFilter.lean",
+        "ELU/Analysis/ComparableLog.lean",
+        "ELU/Probability/ProbabilityLog.lean"
+      ],
+      "result_card": "docs/results/P162-probability-log.md"
+    },
+    {
+      "id": "P163",
+      "title": "Gaussian interquartile fit",
+      "scope": "Invert the empirical distribution function at fixed interior levels, including ties, and recover the Gaussian variance scale from the quartiles.",
+      "lean_files": [
+        "ELU/Probability/EmpiricalCDF.lean",
+        "ELU/Probability/EmpiricalQuantile.lean",
+        "ELU/Probability/EmpiricalInversion.lean",
+        "ELU/Probability/GaussianQuartile.lean",
+        "ELU/Probability/GaussianIQR.lean"
+      ],
+      "result_card": "docs/results/P163-gaussian-iqr.md"
+    },
+    {
+      "id": "P164",
+      "title": "Empirical CDF transfer by mean square error",
+      "scope": "Show that a mean square perturbation negligible relative to the variance scale preserves the pointwise empirical distribution limit at continuity points.",
+      "lean_files": [
+        "ELU/Probability/ProbabilityMoment.lean",
+        "ELU/Probability/EmpiricalComparison.lean",
+        "ELU/Probability/EmpiricalTransfer.lean",
+        "ELU/Probability/EmpiricalMoments.lean"
+      ],
+      "result_card": "docs/results/P164-empirical-transfer.md"
+    },
+    {
+      "id": "P165",
+      "title": "Empirical distributions of sparsely dependent pairs",
+      "scope": "Control the mean and variance of an empirical CDF on ordered pairs under row sparsity and block independence. Specialize to transforms of Gaussian inner products.",
+      "lean_files": [
+        "ELU/Probability/PairEmpiricalCDF.lean",
+        "ELU/Probability/SparseEmpiricalCDF.lean",
+        "ELU/Probability/GaussianEmpiricalCDF.lean"
+      ],
+      "result_card": "docs/results/P165-sparse-empirical-cdf.md"
     }
   ]
 }
