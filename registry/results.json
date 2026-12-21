@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 2115,
-  "definition_count": 452,
+  "authored_theorem_count": 2135,
+  "definition_count": 458,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -8581,6 +8581,97 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Algebra/RectangleRate.lean",
+      "source_sha256": "9452556bebaf64245de72338ff5777058a2dd0d58f426ebc3939a41f3a9b8a13",
+      "declarations": [
+        "ELU.rectangleRateConstant_nonneg",
+        "ELU.rectangleRate_bound"
+      ],
+      "definitions": [
+        "ELU.rectangleRateConstant"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/PairRectangleRate.lean",
+      "source_sha256": "c70de92dcbffca70209c9d56b9f3c8756d7530c2e7649aec17b5d535d1b0963c",
+      "declarations": [
+        "ELU.pair_noise_bound",
+        "ELU.pairMarginFactor_nonneg",
+        "ELU.pairRectangleFactor_nonneg",
+        "ELU.pairMarginCost_le",
+        "ELU.pairRectangleBound_le"
+      ],
+      "definitions": [
+        "ELU.pairMarginFactor",
+        "ELU.pairRectangleFactor"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramPairBlock.lean",
+      "source_sha256": "84321cb8d4399485b07b8c0305cd94f649dbf61e5b8cac110ad4485272218c76",
+      "declarations": [
+        "ELU.gramEndpoint_blocks",
+        "ELU.gramEndpoint_paired",
+        "ELU.gramDifference_rectangle"
+      ],
+      "definitions": [
+        "ELU.pairPositions"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramEntryRectangle.lean",
+      "source_sha256": "57010bb536fe539ecd68a41aa365564409cd4dacd843f6c3148c019eec3951c7",
+      "declarations": [
+        "ELU.abs_rectangle_le_four",
+        "ELU.gramDifference_abs",
+        "ELU.gramEntryRectangle_abs",
+        "ELU.gramEntryRectangle_bound"
+      ],
+      "definitions": [
+        "ELU.gramEntryRectangle"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/UnitPairGeometry.lean",
+      "source_sha256": "d1cc4ebce74996a684a6968f1493c021b78c1fc26a171b70dce3d8e0a0518362",
+      "declarations": [
+        "ELU.unit_pair_near",
+        "ELU.unit_pair_base",
+        "ELU.PairBase.limits",
+        "ELU.GramRemoval.pairs"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/GramPairRectangle.lean",
+      "source_sha256": "c14df5b79dc418fe36ff85355e0b18c502ad9fb718b62102340005aac2004b66",
+      "declarations": [
+        "ELU.GramRemoval.cross",
+        "ELU.GramRemoval.rectangle"
+      ],
+      "definitions": [
+        "ELU.gramEntries"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -10646,6 +10737,28 @@
         "ELU/Probability/PairRectangle.lean"
       ],
       "result_card": "docs/results/P156-pair-rectangle.md"
+    },
+    {
+      "id": "P157",
+      "title": "Summable bounds for two Gaussian pairs",
+      "scope": "Retain cross products at distinct positions and extract a coefficient uniform in the column count.",
+      "lean_files": [
+        "ELU/Algebra/RectangleRate.lean",
+        "ELU/Probability/PairRectangleRate.lean"
+      ],
+      "result_card": "docs/results/P157-pair-rectangle-rate.md"
+    },
+    {
+      "id": "P158",
+      "title": "Positional corrections for Gram covariances",
+      "scope": "Compare a pair of transformed Gram thresholds with their original values after subtracting the four single-entry changes.",
+      "lean_files": [
+        "ELU/Probability/GramPairBlock.lean",
+        "ELU/Probability/GramEntryRectangle.lean",
+        "ELU/Probability/UnitPairGeometry.lean",
+        "ELU/Probability/GramPairRectangle.lean"
+      ],
+      "result_card": "docs/results/P158-gram-pair-rectangle.md"
     }
   ]
 }

@@ -172,6 +172,8 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Marginal terms in a covariance rectangle](P154-marginal-rectangle.md) | [Fixed cross block](../../examples/MarginalRectangle.lean) |
 | [Changes at one cross correlation](P155-single-rectangle.md) | [Zero initial correlation](../../examples/SingleRectangle.lean) |
 | [Four single-entry corrections](P156-pair-rectangle.md) | [Order at independence](../../examples/PairRectangle.lean) |
+| [Summable bounds for two Gaussian pairs](P157-pair-rectangle-rate.md) | [A single original cross position](../../examples/PairRectangleRate.lean) |
+| [Positional corrections for Gram covariances](P158-gram-pair-rectangle.md) | [Four independent rows](../../examples/GramPairRectangle.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

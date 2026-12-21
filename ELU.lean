@@ -1060,6 +1060,18 @@ public import ELU.Probability.PairEnvelope
 
 public import ELU.Probability.PairRectangle
 
+public import ELU.Algebra.RectangleRate
+
+public import ELU.Probability.PairRectangleRate
+
+public import ELU.Probability.GramPairBlock
+
+public import ELU.Probability.GramEntryRectangle
+
+public import ELU.Probability.UnitPairGeometry
+
+public import ELU.Probability.GramPairRectangle
+
 /-!
 # Econometrics Lean Utilities
 
