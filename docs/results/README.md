@@ -88,6 +88,9 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Gaussian array comparison](P74-gaussian-array-comparison.md) | [Variance perturbation in four observations](../../examples/GaussianArrayComparison.lean) |
 | [Conditional pair variance](P75-conditional-pair-variance.md) | [Bernoulli variance given an independent input](../../examples/ConditionalPairVariance.lean) |
 | [Gaussian blocks and fourth moments](P76-gaussian-blocks-comparison.md) | [A two-row comparison and a product moment sum](../../examples/GaussianBlocksComparison.lean) |
+| [Measurability and range of Gaussian event covariances](P77-gaussian-array-parameter.md) | [A variance passing through zero](../../examples/GaussianArrayParameter.lean) |
+| [Exponential moments of clipped blocks](P78-block-moments.md) | [Endpoint values and the fourth power](../../examples/BlockMoments.lean) |
+| [Sums over two ordered pairs](P79-quad-partition.md) | [Two labels and reversed pairs](../../examples/QuadPartition.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

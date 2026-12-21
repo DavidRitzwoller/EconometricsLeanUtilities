@@ -2,8 +2,8 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 959,
-  "definition_count": 180,
+  "authored_theorem_count": 996,
+  "definition_count": 187,
   "modules": [
     {
       "lean_file": "ELU/Probability/Convergence.lean",
@@ -3972,6 +3972,154 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianArrayParameter.lean",
+      "source_sha256": "50bb0700d5569cc3e6a4d636b00eef4508ab992d64b8415c248a7841c5f02e42",
+      "declarations": [
+        "ELU.measurable_covariance_root",
+        "ELU.measurable_arraySample",
+        "ELU.measurable_centeredArrayLaw",
+        "ELU.measurable_weightedGramCov"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/EventCovarianceRange.lean",
+      "source_sha256": "0f648ca17ce4460c0edfaadd794eedde65b58d1672b49905cbaf0a2eebd1fa7c",
+      "declarations": [
+        "ELU.abs_eventCov_le_half",
+        "ELU.weightedGramCov_sub_le_one"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/FiniteAbsMax.lean",
+      "source_sha256": "f091e2d929c95c1a26da64bcf21197ec72832656257d7d40cd364b69a9c65f78",
+      "declarations": [
+        "ELU.abs_le_finiteAbsMax",
+        "ELU.finiteAbsMax_nonneg",
+        "ELU.finiteAbsMax_pow_le_sum",
+        "ELU.allMoments_finiteAbsMax",
+        "ELU.weighted_finiteAbsMax"
+      ],
+      "definitions": [
+        "ELU.finiteAbsMax"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/BlockClipping.lean",
+      "source_sha256": "de43ea5995a7533f7829ba580f3bac10da0981d87bebb8a1beb923185a7413c3",
+      "declarations": [
+        "ELU.measurable_clipIncrement",
+        "ELU.abs_clipIncrement",
+        "ELU.abs_clipIncrement_le",
+        "ELU.AllMoments.clip",
+        "ELU.clipping_power_bound",
+        "ELU.integral_clipping_bound"
+      ],
+      "definitions": [
+        "ELU.clipIncrement"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Analysis/ShiftedMomentSeries.lean",
+      "source_sha256": "fd553abc43f2250a703b5a62ed2b7c89608dabb7f77ff9a1a5a96d1986f96fbd",
+      "declarations": [
+        "ELU.shifted_index_power",
+        "ELU.moment_series_term_shift"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/WeightedShiftedExp.lean",
+      "source_sha256": "f5b611fa8d2c15c0ea895484570951fffe995aee9d97b137abb51f7eb0c28d8b",
+      "declarations": [
+        "ELU.weighted_shifted_exp"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/BlockMoments.lean",
+      "source_sha256": "8b3acea9008c03e253a7aa2b78bd07c3aea48944f9d5bd1cd224436d60ca903c",
+      "declarations": [
+        "ELU.integral_abs_le_lpNorm_two",
+        "ELU.weighted_block_moments"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/QuadAverage.lean",
+      "source_sha256": "e89853713793f5cff6aa766f1f591d4a75dba93819b7311d9fcf2d2f9ce7b698",
+      "declarations": [
+        "ELU.quadAverage_add",
+        "ELU.quadAverage_sub",
+        "ELU.abs_quadAverage_le",
+        "ELU.quadAverage_const",
+        "ELU.abs_quadAverage_uniform"
+      ],
+      "definitions": [
+        "ELU.quadAverage"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/QuadPartition.lean",
+      "source_sha256": "640ad37acd8c7c0bae650c4555db9b566d8aa8becb0fd93be756740feb57c040",
+      "declarations": [
+        "ELU.quadPart_compl",
+        "ELU.quadPart_split",
+        "ELU.quadPart_congr",
+        "ELU.fourDistinct_iff_card",
+        "ELU.quadPart_repeated",
+        "ELU.quadPart_sameOffPair"
+      ],
+      "definitions": [
+        "ELU.quadPart",
+        "ELU.fourDistinct",
+        "ELU.sameOffPair",
+        "ELU.threeRows"
+      ],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Algebra/SharedPairSum.lean",
+      "source_sha256": "c524f8e052593dd67c7f1c706f0668baa7cfeb1538e85b8df1b050e9c109ce9f",
+      "declarations": [
+        "ELU.quadAverage_swap_left",
+        "ELU.quadAverage_swap_right",
+        "ELU.quadAverage_swap_pairs",
+        "ELU.quadPart_threeRows"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -5019,6 +5167,40 @@
         "ELU/Probability/GaussianFourthSum.lean"
       ],
       "result_card": "docs/results/P76-gaussian-blocks-comparison.md"
+    },
+    {
+      "id": "P77",
+      "title": "Measurability and range of Gaussian event covariances",
+      "scope": "Measurable sampling at a positive semidefinite covariance, event section probabilities and unit oscillation of event covariance.",
+      "lean_files": [
+        "ELU/Probability/GaussianArrayParameter.lean",
+        "ELU/Probability/EventCovarianceRange.lean"
+      ],
+      "result_card": "docs/results/P77-gaussian-array-parameter.md"
+    },
+    {
+      "id": "P78",
+      "title": "Exponential moments of clipped blocks",
+      "scope": "Maximum increments over a finite block, clipping at a closed interval, weighted truncation and an exponential bound at any fixed power.",
+      "lean_files": [
+        "ELU/Probability/FiniteAbsMax.lean",
+        "ELU/Probability/BlockClipping.lean",
+        "ELU/Analysis/ShiftedMomentSeries.lean",
+        "ELU/Probability/WeightedShiftedExp.lean",
+        "ELU/Probability/BlockMoments.lean"
+      ],
+      "result_card": "docs/results/P78-block-moments.md"
+    },
+    {
+      "id": "P79",
+      "title": "Sums over two ordered pairs",
+      "scope": "Partitions of a normalized fourfold sum and symmetry factors for pairs sharing one or two indices.",
+      "lean_files": [
+        "ELU/Algebra/QuadAverage.lean",
+        "ELU/Algebra/QuadPartition.lean",
+        "ELU/Algebra/SharedPairSum.lean"
+      ],
+      "result_card": "docs/results/P79-quad-partition.md"
     }
   ]
 }

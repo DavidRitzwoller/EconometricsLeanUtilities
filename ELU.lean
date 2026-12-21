@@ -456,6 +456,26 @@ public import ELU.Probability.GaussianBlockComparison
 
 public import ELU.Probability.GaussianFourthSum
 
+public import ELU.Probability.GaussianArrayParameter
+
+public import ELU.Probability.EventCovarianceRange
+
+public import ELU.Probability.FiniteAbsMax
+
+public import ELU.Probability.BlockClipping
+
+public import ELU.Analysis.ShiftedMomentSeries
+
+public import ELU.Probability.WeightedShiftedExp
+
+public import ELU.Probability.BlockMoments
+
+public import ELU.Algebra.QuadAverage
+
+public import ELU.Algebra.QuadPartition
+
+public import ELU.Algebra.SharedPairSum
+
 /-!
 # Econometrics Lean Utilities
 
