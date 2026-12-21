@@ -153,6 +153,7 @@ Each result links to its assumptions, Lean declarations and proof notes. The exa
 | [Cost of a change of selection matrix](P136-selection-cost.md) | [Changing a sparse graph](../../examples/SelectionCost.lean) |
 | [Quadratic mixtures and weighted contrasts](P137-random-contrasts.md) | [A random subset of fixed size](../../examples/QuadraticMixture.lean) |
 | [Lower bound for the variance after centering a selection matrix](P138-selection-energy.md) | [Selections on disjoint pairs](../../examples/SelectionEnergy.lean) |
+| [Joint tails of two Gaussian Gram entries sharing a row](P139-shared-gram.md) | [Three independent rows and equal weights](../../examples/SharedGram.lean) |
 | [Gärtner–Ellis with a quadratic limit](L3-gartner-ellis.md) | [Normal tail exponent](../../examples/GartnerEllis.lean) |
 | [Berry–Esseen for independent summands](L4-berry-esseen.md) | [Independent standard normals](../../examples/BerryEsseen.lean) |
 

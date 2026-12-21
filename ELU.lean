@@ -900,6 +900,10 @@ public import ELU.Probability.SelectionTails
 
 public import ELU.Probability.SelectionEnergy
 
+public import ELU.Probability.GaussianGramRate
+
+public import ELU.Probability.SharedGram
+
 /-!
 # Econometrics Lean Utilities
 

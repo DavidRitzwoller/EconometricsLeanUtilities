@@ -2,7 +2,7 @@
   "schema_version": 2,
   "stage": "library",
   "package_version": "0.2.1",
-  "authored_theorem_count": 1844,
+  "authored_theorem_count": 1850,
   "definition_count": 361,
   "modules": [
     {
@@ -7366,6 +7366,32 @@
       "source_provenance": {
         "kind": "native"
       }
+    },
+    {
+      "lean_file": "ELU/Probability/GaussianGramRate.lean",
+      "source_sha256": "3244615ff32a5fc7cfb028cec78c99800ca4d5883d335eabdc8f53f1129fe519",
+      "declarations": [
+        "ELU.gaussianGramTail_rate",
+        "ELU.LogRate.double_le_mul_sqrt",
+        "ELU.LogRate.tendsto_zero"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
+    },
+    {
+      "lean_file": "ELU/Probability/SharedGram.lean",
+      "source_sha256": "f803e923b12c249da4e779756bc30f395e1f9b609a56faa4c0af6e50d953588a",
+      "declarations": [
+        "ELU.GaussianArray.mixed_gram_tail",
+        "ELU.abs_sum_or_abs_diff",
+        "ELU.GaussianArray.shared_gram_tail"
+      ],
+      "definitions": [],
+      "source_provenance": {
+        "kind": "native"
+      }
     }
   ],
   "results": [
@@ -9188,6 +9214,16 @@
         "ELU/Probability/SelectionEnergy.lean"
       ],
       "result_card": "docs/results/P138-selection-energy.md"
+    },
+    {
+      "id": "P139",
+      "title": "Joint tails of two Gaussian Gram entries sharing a row",
+      "scope": "Express the shared-row event using two signed rotations. Derive the rate comparison for weighted products at moving thresholds.",
+      "lean_files": [
+        "ELU/Probability/GaussianGramRate.lean",
+        "ELU/Probability/SharedGram.lean"
+      ],
+      "result_card": "docs/results/P139-shared-gram.md"
     }
   ]
 }
